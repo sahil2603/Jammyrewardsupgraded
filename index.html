@@ -6718,13 +6718,13 @@ img.dbl{flex:none;width:auto}
             <span class="gx-txt"><span class="gm-name">Keno</span><span class="gm-meta">Pick up to 10 numbers and watch the draw.</span><span class="gx-chips"><i>99% RTP</i><i>Up to 1,000×</i></span></span>
             <span class="gm-tag" data-tag="keno">Play</span>
           </button>
-          <div class="gm-card gm-slot gm-soon" aria-disabled="true">
+          <button type="button" class="gm-card gm-slot" data-game="slots">
             <span class="gm-art" aria-hidden="true">
               <img class="gm-cover" src="games/art/icon-slots.webp?v=20261126" alt="" loading="lazy" decoding="async">
             </span>
-            <span class="gx-txt"><span class="gm-name">Jammin Slots</span><span class="gm-meta">Jammy's own slot, with jars, bonus buys and free spins.</span><span class="gx-chips"><i>Bonus buys</i><i>Free spins</i></span></span>
-            <span class="gm-tag soon launch">Launching 1 Dec</span>
-          </div>
+            <span class="gx-txt"><span class="gm-name">Jammin Slots</span><span class="gm-meta">Jammy's own slot, with jars, bonus buys and free spins.</span><span class="gx-chips"><i>96% RTP</i><i>Up to 5,000×</i></span></span>
+            <span class="gm-tag" data-tag="slots">Play</span>
+          </button>
         </div>
 
 
@@ -15583,10 +15583,10 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
    Lobby of the four games; a game opens in a frame (games/<name>.html, same site, so it shares
    the login). Each game sends its balance up here, so the coins at the top always match. */
 (function(){
-  var GAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno' };
-  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱' };
+  var GAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓' };
   /* what a switched-off game says on its card (admins still see "Admin test" and can play) */
-  var LAUNCH = { keno: 'Launching 1 Dec' };
+  var LAUNCH = { keno: 'Launching 1 Dec', slots: 'Launching soon' };
   var CUR = null, ENABLED = null, IS_ADMIN = false, FEED_T = 0;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -15607,7 +15607,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     w.onclick = function(){ if(typeof startDiscordLogin === 'function') startDiscordLogin(); };
   }
   /* hero button: cycles through the games you can play, one every 5 seconds */
-  var CTA_ORDER = ['mines', 'plinko', 'hilo', 'blackjack', 'keno'], ctaI = 0;
+  var CTA_ORDER = ['mines', 'plinko', 'hilo', 'blackjack', 'keno', 'slots'], ctaI = 0;
   function ctaList(){ return CTA_ORDER.filter(function(k){ return ENABLED ? !!ENABLED[k] : !LAUNCH[k]; }); }
   function ctaShow(k, animate){
     var b = $('gxCta'); if(!b || !GAMES[k]) return;
@@ -15686,7 +15686,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     document.documentElement.classList.add('bg-paused');
     CUR = k;
     $('gmLobby').hidden = true; $('gmPlay').hidden = false; $('games').classList.add('playing');
-    var f = $('gmFrame'), src = 'games/' + k + '.html?v=20261126e';   /* bump when a game file changes so browsers fetch the new one */
+    var f = $('gmFrame'), src = 'games/' + k + '.html?v=20261130a';   /* bump when a game file changes so browsers fetch the new one */
     if(f.getAttribute('src') !== src) f.setAttribute('src', src);
     paintSwitch();
     if(!fromHistory && window.history && history.pushState && location.hash !== '#games/' + k) history.pushState({ page: 'games/' + k }, '', '#games/' + k);
@@ -15996,7 +15996,7 @@ window.fruitSvg = function(key){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function n0(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   async function call(path, body){ return botFetch(path, body); }
-  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno' };
+  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
 
   /* ── Games ── */
   window.agSeeds = async function(){
@@ -16025,8 +16025,8 @@ window.fruitSvg = function(key){
     $('agGames').innerHTML = Object.keys(NAMES).map(function(k){
       var g = S.games[k], x = st[k] || { rounds: 0, wagered: 0, paid: 0, wagered_today: 0, paid_today: 0 };
       var profit = x.wagered - x.paid, today = x.wagered_today - x.paid_today;
-      return '<div class="bt-card ag-g"><h4>' + NAMES[k] + (k === 'keno' && !g.enabled ? ' <small style="font:600 .72rem Poppins;color:#fbbf24">Players see “Launching 1 Dec”</small>' : '') + '<label class="bt-f sw sw2"><input type="checkbox" ' + (g.enabled ? 'checked' : '') + ' onchange="agSet(\'' + k + '\',{enabled:this.checked})"> Open to players</label></h4>'
-        + '<div class="bt-row"><label class="bt-f" style="flex:1">Max bet (coins)<input type="number" min="1" value="' + g.max_bet + '" onchange="agSet(\'' + k + '\',{max_bet:this.value})"></label>'
+      return '<div class="bt-card ag-g"><h4>' + NAMES[k] + ((k === 'keno' || k === 'slots') && !g.enabled ? ' <small style="font:600 .72rem Poppins;color:#fbbf24">Players see “' + (k === 'slots' ? 'Launching soon' : 'Launching 1 Dec') + '”</small>' : '') + '<label class="bt-f sw sw2"><input type="checkbox" ' + (g.enabled ? 'checked' : '') + ' onchange="agSet(\'' + k + '\',{enabled:this.checked})"> Open to players</label></h4>'
+        + '<div class="bt-row"><label class="bt-f" style="flex:1">Max bet (coins)<input type="number" min="1" value="' + g.max_bet + '" onchange="agSet(\'' + k + '\',{max_bet:this.value})"></label>' + (k === 'slots' ? '<small style="flex:1 1 100%;font:500 .74rem Poppins;color:var(--faint)">Bets come in steps (5, 10, 20, 50, 100, 200, 500, 1,000) up to this. A bonus buy costs up to 100× the bet and the max win is 5,000× it.</small>' : '')
         + (k === 'blackjack' ? '<label class="bt-f" style="flex:1">Max side bet (coins)<input type="number" min="1" value="' + g.max_side + '" onchange="agSet(\'' + k + '\',{max_side:this.value})"></label>' : '') + '</div>'
         + '<div class="ag-stats"><div><span>Rounds</span><b>' + n0(x.rounds) + '</b></div><div><span>Wagered</span><b>' + n0(x.wagered) + '</b></div><div><span>Paid out</span><b>' + n0(x.paid) + '</b></div>'
         + '<div><span>Site result, all time</span><b class="' + (profit >= 0 ? 'pos' : 'neg') + '">' + (profit >= 0 ? '+' : '') + n0(profit) + '</b></div><div><span>Wagered today</span><b>' + n0(x.wagered_today) + '</b></div><div><span>Site result today</span><b class="' + (today >= 0 ? 'pos' : 'neg') + '">' + (today >= 0 ? '+' : '') + n0(today) + '</b></div></div></div>';
