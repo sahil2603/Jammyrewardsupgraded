@@ -3342,6 +3342,11 @@ video.vp-mascot-img{animation:none;border-radius:16px;object-fit:cover}
 .rd-ann.done{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.1);color:#86efac}
 .rd-ann:disabled{opacity:.6;cursor:wait}
 html body #lbxInfo.lbx-off{display:none!important}
+
+/* Jammin Slots: framed like a cabinet, sized to the game's own shape */
+#gmPlay.is-slots #gmFrame{margin:4px auto 0;min-height:0;border-radius:20px;background:#2a0b45;
+  box-shadow:0 0 0 2px #ffcf55,0 0 0 5px rgba(232,63,160,.55),0 0 0 6px rgba(0,0,0,.35),0 0 50px 4px rgba(232,63,160,.28),0 30px 70px -30px rgba(0,0,0,.9)}
+@media (max-width:700px){#gmPlay.is-slots #gmFrame{border-radius:16px;box-shadow:0 0 0 2px #ffcf55,0 0 0 4px rgba(232,63,160,.55),0 0 30px 2px rgba(232,63,160,.25)}}
 </style>
 <style>
 
@@ -4350,7 +4355,7 @@ html.ice .hx-wm-glow{background:radial-gradient(ellipse 38% 50% at 28% 55%,rgba(
 .gm-switch button.on{background:rgba(56,189,248,.18);border-color:rgba(125,211,252,.55);color:#fff}
 #games.playing .gm-head{display:none}
 #games.playing .gm{padding-top:16px}
-#gmFrame{display:block;width:100%;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:420px;border:0;border-radius:22px;background:#0b0615;box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+#gmFrame{display:block;width:100%;max-width:100%;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:420px;border:0;border-radius:22px;background:#0b0615;box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
 
 
 @media(max-width:1100px){.gm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -15699,7 +15704,14 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     var top = f.getBoundingClientRect().top + window.scrollY;
     var mob = window.innerWidth <= 700, gap = mob ? 6 : 14;
     var h = Math.round((window.visualViewport ? window.visualViewport.height : window.innerHeight) - top - gap);
-    f.style.height = Math.max(mob ? 440 : 460, h) + 'px';
+    h = Math.max(mob ? 440 : 460, h);
+    $('gmPlay').classList.toggle('is-slots', CUR === 'slots');
+    if(CUR === 'slots'){
+      /* the slot has a fixed shape (wide on computers, tall on phones): size the frame to exactly that shape so there are no empty bands */
+      var W = f.parentElement.clientWidth, ratio = (mob || window.innerHeight > window.innerWidth * 1.05) ? 560 / 900 : 1200 / 680;
+      var w = Math.min(W, Math.floor(h * ratio));
+      f.style.width = w + 'px'; f.style.height = Math.round(w / ratio) + 'px';
+    } else { f.style.width = ''; f.style.height = h + 'px'; }
   }
   window.gmFit = gmFit;
   var _gmW = window.innerWidth;
