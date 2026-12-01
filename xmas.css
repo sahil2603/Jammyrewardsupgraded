@@ -257,3 +257,24 @@ html.xmas-rm .xm-bb,html.xmas-rm .xm-mistle,html.xmas-rm .dlb-pc::before,html.xm
 
 /* page change: frost & shatter overlay */
 .xm-shatter{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482500;pointer-events:auto;cursor:progress}
+
+/* ---------- admin dashboard: crisp ink text, Christmas-red headings and accents ---------- */
+html.xmas body #admin{--adm-bg:#ffffff;--adm-s1:#ffffff;--adm-s2:rgba(212,32,44,.05);--adm-ln:rgba(36,29,31,.12);--adm-ln2:rgba(36,29,31,.2);
+  --adm-tx:#1f1a1c;--adm-mu:#3a3134;--adm-fa:#5c5154;--adm-ac:#e0182b;--adm-ac2:#ff2a3d;--muted:#3a3134;--faint:#5c5154;--text:#1f1a1c;color:#1f1a1c}
+html.xmas #admin :is(p,small,label,td,li,.adm-sub,#adminSubhead){color:#3a3134}
+html.xmas #admin h1,html.xmas #admin #adminHeading{color:#1f1a1c!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html.xmas #admin h2,html.xmas #admin h3,html.xmas #admin h4{color:#e0182b!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html.xmas #admin .adm-grp{color:#e0182b!important;font-weight:800!important}
+html.xmas body #admin .admin-tabs{background:#fff!important;border:1px solid rgba(36,29,31,.1)!important;box-shadow:0 18px 40px -30px rgba(60,20,20,.35)!important}
+html.xmas body #admin .admin-tabs .admin-tab{color:#2b2326!important}
+html.xmas body #admin .admin-tabs .admin-tab .ai{color:#e0182b!important}
+html.xmas body #admin .admin-tabs .admin-tab:hover{background:rgba(224,24,43,.07)!important;color:#e0182b!important}
+html.xmas body #admin .admin-tabs .admin-tab.active{background:linear-gradient(180deg,#f0343f,#d4202c 55%,#b3141f)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -10px rgba(163,18,28,.6)!important}
+html.xmas body #admin .admin-tabs .admin-tab.active *{color:#fff!important}
+html.xmas #admin a{color:#e0182b}
+html.xmas #admin input,html.xmas #admin select,html.xmas #admin textarea{color:#1f1a1c!important;background:#fff!important;border-color:rgba(36,29,31,.18)!important}
+html.xmas #admin input::placeholder,html.xmas #admin textarea::placeholder{color:#8a7f82!important}
+/* pills / segmented filters: selected one in red */
+html.xmas #admin :is(button,.chip,.pill)[class*="on"],html.xmas #admin :is(button,.chip,.pill).active:not(.admin-tab),html.xmas #admin [aria-selected="true"]{background:#e0182b!important;color:#fff!important;border-color:#e0182b!important}
+html.xmas #admin button{color:inherit}
+html.xmas body #admin .admin-tabs .admin-tab.active .ai{background:rgba(255,255,255,.2)!important;color:#fff!important}

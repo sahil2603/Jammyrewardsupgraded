@@ -170,6 +170,7 @@ html.xmas .loy2-earn:hover{border-color:rgba(35,185,110,0.45);box-shadow:0 20px 
 html.xmas .rq-count b{color:#241e1f}
 html.xmas .rq-bigbtn{background:rgba(15,61,38,0.031);color:#241e1f}
 html.xmas .rq-bigbtn.on{background:linear-gradient(135deg,#e31d2a,#1fa160)}
+html.xmas .adm-ro-note{color:#20a763;background:rgba(31,163,97,0.08);border:1px solid rgba(38,197,117,0.28)}
 html.xmas .rq{background:linear-gradient(180deg,rgba(15,61,38,0.028),rgba(15,61,38,0.012));border:1px solid rgba(20,69,43,0.149)}
 html.xmas .rq-num{color:#241e1f}
 html.xmas .rq-vspick{background:rgba(15,61,38,0.031);border:1px solid rgba(20,69,43,0.204);color:#241e1f}
@@ -257,6 +258,10 @@ html.xmas .login-err-toast button{background:rgba(15,61,38,0.05);color:#241e1f}
 html.xmas .dup-dismiss{background:rgba(28,149,81,0.1);border:1px solid rgba(35,183,99,0.45);color:#1e9e55}
 html.xmas .dup-dismiss:hover{background:rgba(28,149,81,0.2)}
 html.xmas .dup-foot button{color:#20a763}
+html.xmas .admin-tag.vlink i{color:#1a884a}
+html.xmas .admin-tag.vlink b{color:#241e1f}
+html.xmas .admin-tag.vlink.powerwin{border-color:rgba(233,76,87,0.45);background:rgba(229,44,57,0.12)}
+html.xmas .admin-tag.vlink.degencity{border-color:rgba(232,68,79,0.42);background:rgba(228,37,49,0.1)}
 html.xmas .lbx-live{background:rgba(28,149,81,0.1);border:1px solid rgba(35,183,99,0.4);color:#1a884a}
 html.xmas .lbx-live i{background:#1c9551;box-shadow:0 0 0 0 rgba(35,183,99,0.385)}
 html.xmas .lbx-sub b{color:#9e7610}
@@ -495,6 +500,10 @@ html.xmas .hx-tag{color:rgba(36,30,31,0.85)}
 html.xmas .hx-tag i{background:linear-gradient(135deg,#e52c39,#1b8e54)}
 html.xmas .hx-btn-c{color:#20a763;background:rgba(27,142,84,0.07);border:1px solid rgba(34,176,105,0.38)}
 html.xmas .hx-btn-c:hover{background:rgba(27,142,84,0.15);border-color:rgba(34,176,105,0.7)}
+html.xmas .adm-qp:hover{box-shadow:inset 0 0 0 1px rgba(209,26,41,0.07)}
+html.xmas .adm-qp i{background:#1c9551;box-shadow:0 0 10px rgba(35,183,99,0.55)}
+html.xmas .adm-qp.warn i{background:#cd1925;box-shadow:0 0 10px rgba(227,28,42,0.55)}
+html.xmas .adm-qp.warn b{color:#9e7610}
 html.xmas .lc-grid input[type=text]{background:rgba(15,61,38,0.025);color:#241e1f}
 html.xmas .lc-grid .lc-sw{color:#241e1f}
 html.xmas .lc-grid .lc-sw input{accent-color:#cd1925}
@@ -636,9 +645,15 @@ html.xmas .audit-ic.redemptions{background:rgba(229,44,57,0.14)}
 html.xmas .audit-ic.requests{background:rgba(31,163,97,0.14)}
 html.xmas .audit-ic.roles{background:rgba(228,37,49,0.14)}
 html.xmas .audit-who{color:#322b2c}
+html.xmas .audit-role.admin{background:rgba(233,176,33,0.14);color:#9e7610;border:1px solid rgba(234,180,42,0.35)}
 html.xmas .audit-role.mod{background:rgba(31,163,97,0.14);color:#1d9659;border:1px solid rgba(38,197,117,0.35)}
 html.xmas .audit-det b{color:#241e1f}
 html.xmas .audit-det .n{background:rgba(15,61,38,0.025);border-left:3px solid #eab42a;color:#bf8e13}
+html.xmas .adm-modal{background:rgba(255,255,255,0.87)}
+html.xmas .adm-modal-card{background:linear-gradient(180deg,#edf3f0,#f4f7f5);border:1px solid rgba(20,69,43,0.16);box-shadow:0 30px 80px rgba(76,26,26,0.168)}
+html.xmas .adm-input{background:rgba(15,61,38,0.025);color:#241e1f}
+html.xmas .adm-err{color:#d61a27}
+html.xmas .adm-err.ok{color:#1a884a}
 html.xmas .uav{color:#ffffff;background:linear-gradient(135deg,#e31d2a,#1b8e54);box-shadow:0 0 0 1.5px rgba(209,26,41,0.049)}
 html.xmas .vpp-medal-badge{filter:drop-shadow(0 2px 4px rgba(76,26,26,0.168))}
 html.xmas .rej-presets button{background:rgba(15,61,38,0.025)}
@@ -676,6 +691,24 @@ html.xmas .act-bar.has-sel{border-color:rgba(234,180,42,0.55)}
 html.xmas .coin-dir button{background:rgba(15,61,38,0.019)}
 html.xmas .coin-dir button.active[data-dir="1"]{background:rgba(28,149,81,0.14);border-color:rgba(35,183,99,0.5);color:#1a884a}
 html.xmas .coin-dir button.active[data-dir="-1"]{background:rgba(228,37,50,0.14);border-color:rgba(232,69,80,0.5);color:#d61a27}
+html.xmas .admin-when{color:#4e4244;background:rgba(15,61,38,0.062);border:1px solid rgba(20,69,43,0.325)}
+html.xmas .admin-tab{background:rgba(15,61,38,0.019)}
+html.xmas .admin-tab.active{background:linear-gradient(135deg,rgba(227,29,42,0.25),rgba(227,30,44,0.15));border-color:rgba(231,60,72,0.7);color:#241e1f;box-shadow:0 6px 20px -6px rgba(230,51,63,0.275)}
+html.xmas .admin-badge{background:#dc1b28;color:#ffffff}
+html.xmas .admin-tab[data-tab="adminUsersTab"].active{background:linear-gradient(135deg,rgba(27,142,84,0.25),rgba(26,135,80,0.15));border-color:rgba(34,176,105,0.7);box-shadow:0 6px 20px -6px rgba(34,176,105,0.275)}
+html.xmas .admin-tab[data-tab="adminRedemptionsTab"].active{background:linear-gradient(135deg,rgba(28,149,81,0.25),rgba(22,117,63,0.15));border-color:rgba(35,183,99,0.7);box-shadow:0 6px 20px -6px rgba(35,183,99,0.275)}
+html.xmas .admin-tab[data-tab="adminAnalyticsTab"].active{background:linear-gradient(135deg,rgba(233,176,33,0.25),rgba(195,24,35,0.15));border-color:rgba(234,180,42,0.7);box-shadow:0 6px 20px -6px rgba(234,180,42,0.275)}
+html.xmas .admin-tab[data-tab="adminVerifyTab"].active{background:linear-gradient(135deg,rgba(228,37,49,0.25),rgba(205,25,37,0.15));border-color:rgba(232,68,79,0.7);box-shadow:0 6px 20px -6px rgba(231,59,71,0.275)}
+html.xmas .admin-tab[data-tab="adminSlotsTab"].active{background:linear-gradient(135deg,rgba(221,27,40,0.25),rgba(202,25,37,0.15));border-color:rgba(230,54,66,0.7);box-shadow:0 6px 20px -6px rgba(229,45,57,0.275)}
+html.xmas .admin-tab[data-tab="adminBattlesTab"].active{background:linear-gradient(135deg,rgba(31,163,97,0.25),rgba(27,142,84,0.15));border-color:rgba(38,197,117,0.7);box-shadow:0 6px 20px -6px rgba(38,197,117,0.275)}
+@media (hover:hover) and (pointer:fine){html.xmas .admin-tab:hover{border-color:rgba(231,60,72,0.5);color:#241e1f}}
+html.xmas #adminUsersTab .admin-row{border-left:3px solid #22b069}
+html.xmas #adminRedemptionsTab .admin-row{border-left:3px solid #23b763}
+html.xmas .admin-tag{background:rgba(15,61,38,0.037)}
+html.xmas .admin-pill-none{background:rgba(15,61,38,0.031)}
+html.xmas .admin-pill-profit{background:rgba(28,149,81,0.14);color:#1a884a;border:1px solid rgba(35,183,99,0.35)}
+html.xmas .admin-pill-loss{background:rgba(228,37,50,0.14);color:#d61a27;border:1px solid rgba(232,69,80,0.35)}
+html.xmas .admin-pill-no_play{background:rgba(15,61,38,0.087);color:#7f6c6f;border:1px solid rgba(20,69,43,0.435)}
 html.xmas .pcc-card{box-shadow:0 1px 0 rgba(209,26,41,0.014) inset,0 10px 22px -12px rgba(76,26,26,0.168),0 2px 8px rgba(76,26,26,0.098)}
 html.xmas .push-prompt{background:linear-gradient(160deg,#edf3f0,#f4f7f5);border:1px solid rgba(233,76,87,0.35);box-shadow:0 24px 60px -12px rgba(76,26,26,0.224),0 0 0 1px rgba(209,26,41,0.01) inset}
 html.xmas .pp-icon{background:linear-gradient(135deg,#e31d2a,#1fa160);box-shadow:0 6px 18px -6px rgba(230,51,63,0.385)}
@@ -743,6 +776,9 @@ html.xmas .pcc-pick-item:hover,html.xmas .pcc-pick-item:focus{background:rgba(22
 html.xmas .pcc-pick-ok{color:#1a884a}
 html.xmas .pcc-card:hover{box-shadow:0 1px 0 rgba(209,26,41,0.021) inset,0 18px 34px -12px rgba(76,26,26,0.182),0 4px 12px rgba(76,26,26,0.112)}
 html.xmas .pcc-card-top::after,html.xmas .battle-card-topbar::after{background:rgba(15,61,38,0.434)}
+html.xmas .admin-overview-card{box-shadow:0 1px 0 rgba(209,26,41,0.014) inset,0 10px 22px -12px rgba(76,26,26,0.168),0 2px 8px rgba(76,26,26,0.098)}
+html.xmas .admin-overview-card:hover{border-color:rgba(231,60,72,0.4);box-shadow:0 1px 0 rgba(209,26,41,0.025) inset,0 18px 34px -12px rgba(76,26,26,0.182),0 4px 12px rgba(76,26,26,0.112)}
+html.xmas .admin-empty-state{background:rgba(15,61,38,0.009)}
 html.xmas .rdx-bal b{color:#241e1f}
 html.xmas .rdx-seg{background:rgba(15,61,38,0.025)}
 html.xmas .rdx-seg .pf-redeem-method.active{background:rgba(15,61,38,0.062);color:#241e1f}
@@ -790,14 +826,26 @@ html.xmas .lot-pk{filter:drop-shadow(0 0 22px rgba(228,40,53,0.44))}
 html.xmas .lot-lbl{color:#d81b27}
 html.xmas .lot-num b{color:#241e1f;text-shadow:0 0 24px rgba(228,40,53,0.385)}
 html.xmas .lot-ok{background:linear-gradient(135deg,#d41a27,#bd1722);color:#ffffff}
+html.xmas .admin-pill.rd-reqd{background:rgba(31,163,97,0.14);color:#20a663;border:1px solid rgba(38,197,117,0.4)}
 html.xmas .rd-req-by{color:#20a663}
 html.xmas .rq-ctrl .rd-req-btn{border:1px solid rgba(38,197,117,0.5);background:rgba(31,163,97,0.1);color:#20a763}
 html.xmas .rq-ctrl .rd-req-btn:hover{background:rgba(31,163,97,0.2)}
 html.xmas .rq-ctrl .rd-req-btn.on{background:rgba(15,61,38,0.025)}
 html.xmas .rd-proof-none{color:#e31c29}
+html.xmas .admin-filter-pill{background:rgba(15,61,38,0.025)}
+html.xmas .admin-filter-pill:hover{border-color:rgba(231,60,72,0.4);color:#241e1f}
+html.xmas .admin-filter-pill.active{background:linear-gradient(135deg,#e31d2a,#1fa160);color:#ffffff;box-shadow:0 4px 14px -4px rgba(230,51,63,0.275)}
 html.xmas .battle-card{box-shadow:0 1px 0 rgba(209,26,41,0.014) inset,0 10px 22px -12px rgba(76,26,26,0.168),0 2px 8px rgba(76,26,26,0.098)}
 html.xmas .battle-card:hover{box-shadow:0 1px 0 rgba(209,26,41,0.025) inset,0 20px 36px -12px rgba(var(--glow),.35),0 4px 12px rgba(76,26,26,0.112)}
 html.xmas .battle-icon-shimmer::after{background:rgba(15,61,38,0.217)}
+html.xmas #adminVerifyTab .admin-row{border-left:3px solid #e8444f}
+html.xmas #adminSlotsList .admin-row{border-left:3px solid #e63642}
+html.xmas .admin-btn-primary{background:linear-gradient(135deg,#d51a27,#e31d2a,#d81b27);color:#ffffff;box-shadow:0 10px 26px -8px rgba(230,51,63,0.33)}
+@media (hover:hover) and (pointer:fine){html.xmas .admin-btn-primary:hover{box-shadow:0 14px 32px -8px rgba(230,51,63,0.413)}}
+html.xmas .admin-btn-secondary{background:rgba(29,151,90,0.06);border:1.5px solid rgba(35,185,110,0.4);color:#1e9f5f}
+html.xmas .admin-btn-secondary.active{background:rgba(29,151,90,0.18);border-color:#23b96e;color:#241e1f}
+@media (hover:hover) and (pointer:fine){html.xmas .admin-btn-secondary:hover{background:rgba(29,151,90,0.14);border-color:#23b96e}}
+html.xmas .admin-btn-row-action{background:linear-gradient(135deg,#d51a27,#e31d2a);color:#ffffff;box-shadow:0 4px 14px -4px rgba(230,51,63,0.33)}
 html.xmas .pf-btn-claim{background:linear-gradient(135deg,#e9af1c,#1c9551);color:#0a2012;box-shadow:0 10px 24px -8px rgba(35,183,99,0.303)}
 @media (hover:hover) and (pointer:fine){html.xmas .pf-btn-claim:hover{box-shadow:0 14px 30px -8px rgba(35,183,99,0.385)}}
 html.xmas .pf-btn-claim:disabled{background:rgba(15,61,38,0.037)}
@@ -1030,6 +1078,22 @@ html.xmas .bcard:hover{box-shadow:0 28px 64px -16px rgba(230,51,63,0.22),0 0 0 1
 html.xmas .lb2-pod:hover{box-shadow:0 22px 48px -12px rgba(230,51,63,0.209) !important}
 html.xmas .mascot-wrap:hover .mascot{filter:drop-shadow(0 0 18px rgba(230,51,63,0.385)) drop-shadow(0 0 35px rgba(35,185,110,0.248)) drop-shadow(0 14px 28px rgba(76,26,26,0.14)) !important}
 @media (max-width:820px){html.xmas .mobbar{background:rgba(255,255,255,0.92)}html.xmas .mobbar-item.active{color:#9e7610}}
+html.xmas #admin{--adm-bg:#f8faf9;--adm-s1:rgba(15,61,38,0.015);--adm-s2:rgba(15,61,38,0.028);--adm-ln:rgba(15,61,38,0.046);--adm-ln2:rgba(15,61,38,0.074);--adm-tx:#342c2e;--adm-mu:#7d6b6e;--adm-fa:#eaf0ed;--adm-ac:#e11c29;--adm-ac2:#e52936}
+html.xmas #admin .admin-tabs .admin-tab.active{background:rgba(227,30,44,0.14) !important;color:#241e1f !important;border-color:rgba(231,62,74,0.28) !important}
+html.xmas #admin .admin-badge{background:rgba(220,27,40,0.16) !important;color:#e31c29 !important;border:1px solid rgba(230,53,65,0.35)}
+html.xmas #admin input:not([type=checkbox]):not([type=radio]),html.xmas #admin select,html.xmas #admin textarea,html.xmas #admin .adm-input{background:rgba(15,51,33,0.055) !important}
+html.xmas #admin input:focus,html.xmas #admin select:focus,html.xmas #admin textarea:focus{border-color:rgba(231,62,74,0.6) !important;box-shadow:0 0 0 3px rgba(230,53,65,0.083) !important}
+html.xmas #admin .admin-btn-primary{border:1px solid rgba(20,69,43,0.16) !important}
+html.xmas #admin .admin-btn-primary:hover{background:#d81b27 !important}
+html.xmas #admin .admin-btn-secondary:hover,html.xmas #admin .admin-btn-secondary.active{background:rgba(227,30,44,0.16) !important;border-color:rgba(231,62,74,0.45) !important}
+html.xmas #admin .adm-stat.hot{border-color:rgba(234,180,42,0.35) !important}
+html.xmas #admin .adm-stat.hot .v{color:#ab8011}
+html.xmas #admin .adm-stat .b{background:rgba(15,61,38,0.043)}
+html.xmas #admin .adm-stat .b i{background:linear-gradient(90deg,#e31e2c,#198246)}
+html.xmas #admin .admin-btn-row-action:hover{border-color:rgba(231,62,74,0.5) !important;background:rgba(227,30,44,0.12) !important}
+html.xmas #admin .admin-btn-row-action[style*="dc2626"]{color:#e31c29 !important}
+html.xmas #admin .admin-btn-row-action[style*="f59e0b"]{color:#ab8011 !important}
+html.xmas #admin .admin-btn-row-action[style*="3b82f6"]{color:#20a663 !important}
 html.xmas #jmDlg{background:rgba(255,255,255,0.77)}
 html.xmas .jmd-box{background:linear-gradient(180deg,#eff4f1,#f4f8f6);border:1px solid rgba(20,69,43,0.16);box-shadow:0 30px 80px rgba(76,26,26,0.168),0 0 0 1px rgba(230,51,63,0.066);color:#241e1f}
 html.xmas .jmd-ic{background:rgba(227,29,42,0.16);border:1px solid rgba(231,60,72,0.35)}
@@ -1176,6 +1240,25 @@ html.xmas .ag-tbl th{border-bottom:1px solid rgba(20,69,43,0.138)}
 html.xmas .ag-tbl td{border-bottom:1px solid rgba(20,69,43,0.105)}
 html.xmas .ag-tbl input{background:rgba(15,51,33,0.066);border:1px solid rgba(20,69,43,0.204);color:#241e1f}
 html.xmas .ag-tbl .x{color:#d71b27}
+html.xmas .bx-hero{background:radial-gradient(80% 140% at 0% 0%,rgba(227,30,44,0.22),transparent 60%),radial-gradient(60% 120% at 100% 100%,rgba(27,143,77,0.08),transparent 60%),rgba(15,61,38,0.015);box-shadow:inset 0 0 0 1px rgba(209,26,41,0.028)}
+html.xmas .bx-ava{background:linear-gradient(135deg,rgba(227,30,44,0.35),rgba(29,151,90,0.25));box-shadow:inset 0 0 0 1px rgba(209,26,41,0.042)}
+html.xmas .bx-hero h3{color:#241e1f}
+html.xmas .bx-hero p{color:var(--adm-mu,#7d6b6e)}
+html.xmas .bx-t{background:rgba(15,51,33,0.055);box-shadow:inset 0 0 0 1px rgba(209,26,41,0.025)}
+html.xmas .bx-t span{color:var(--adm-fa,#77718a)}
+html.xmas .bx-t b{color:#241e1f}
+html.xmas .bx-t b::before{background:var(--dot,#eaf0ed)}
+html.xmas .bx-t.ok{--dot:#1b8c4c}
+html.xmas .bx-t.bad{--dot:#e4212e}
+html.xmas .bx-t.live{--dot:#d71b27}
+html.xmas .bx-t.live b{color:#e31c29}
+html.xmas .bx-mini{background:rgba(15,61,38,0.05)}
+html.xmas .bx-mini em{background:linear-gradient(90deg,#1c9551,#e9af1c,#e42532)}
+html.xmas .bx-tabs{background:rgba(15,61,38,0.019);box-shadow:inset 0 0 0 1px rgba(209,26,41,0.025)}
+html.xmas .bx-tabs button{color:var(--adm-mu,#7d6b6e)}
+html.xmas .bx-tabs button:hover{color:#241e1f;background:rgba(15,61,38,0.031)}
+html.xmas .bx-tabs button.on{color:#241e1f;background:rgba(227,30,44,0.2);box-shadow:inset 0 0 0 1px rgba(230,53,65,0.22)}
+html.xmas .bx-tabs button:focus-visible{outline:2px solid #e94e58}
 html.xmas .bx .bt-btn.bt-danger{background:rgba(220,27,40,0.12);border-color:rgba(230,53,65,0.4);color:#e31c29}
 html.xmas .bx .bt-btn.bt-danger:hover{background:rgba(220,27,40,0.22)}
 html.xmas .bx .bt-btn.p{background:linear-gradient(135deg,#e31e2c,#cd1925)}
@@ -1329,15 +1412,64 @@ html.xmas #maintScreen p{color:#20a763}
 html.xmas #maintScreen button{border:1px solid rgba(41,214,128,0.35);color:#20a763}
 html.xmas #maintScreen button:hover,html.xmas #maintScreen button:focus-visible{border-color:#27ce7b;color:#241e1f}
 html.xmas #maintBar{background:#cd1925;color:#ffffff;box-shadow:0 6px 24px rgba(76,26,26,0.112)}
+html.xmas #admin{--adm-bg:#f7faf8;--adm-s1:rgba(32,169,100,0.06);--adm-s2:rgba(33,171,102,0.1);--adm-ln:rgba(33,171,102,0.12);--adm-ln2:rgba(33,171,102,0.2);--adm-tx:#2d2627;--adm-mu:#6a5a5d;--adm-fa:#1a8851;--adm-ac:#1fa361;--adm-ac2:#21ab66;--g-fill:linear-gradient(160deg,rgba(33,171,102,0.1),rgba(30,156,93,0.045) 60%,rgba(29,150,89,0.06));--g-edge:inset 0 1px 0 rgba(15,61,38,0.056),0 24px 60px -28px rgba(255,255,255,0.92);--panel:rgba(32,166,99,0.06);--line:rgba(33,171,102,0.12);--muted:#6a5a5d;--faint:#19844f}
 html.xmas body.on-admin::before{background:radial-gradient(900px 620px at 88% -8%,rgba(29,151,90,0.3),transparent 60%),
   radial-gradient(760px 560px at -8% 30%,rgba(29,150,89,0.3),transparent 60%),
   radial-gradient(700px 480px at 60% 108%,rgba(26,138,75,0.16),transparent 60%),
   radial-gradient(420px 320px at 40% 40%,rgba(33,172,102,0.07),transparent 70%),
   linear-gradient(180deg,#f5f8f6,#f3f6f4 45%,#f7f9f8) !important}
 html.xmas body.on-admin::after{background-image:linear-gradient(rgba(34,180,107,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(34,180,107,0.03) 1px,transparent 1px)}
+html.xmas #admin .battle-card,html.xmas #admin .rq,html.xmas #admin .admin-row,html.xmas #admin .audit-row,html.xmas #admin .sec-card{background:rgba(34,180,107,0.05) !important;box-shadow:inset 0 1px 0 rgba(209,26,41,0.017) !important}
+html.xmas #admin .battle-card:hover,html.xmas #admin .rq:hover,html.xmas #admin .admin-row:hover{background:rgba(34,180,107,0.085) !important}
+html.xmas #admin .adm-top h1{color:#241e1f}
+html.xmas #admin .adm-top p b{color:#241e1f}
+html.xmas #admin .adm-top p .ok{color:#1e9e55}
+html.xmas #admin .adm-date,html.xmas #admin .adm-pill{background:rgba(255,255,255,0.87);border:1px solid rgba(41,214,128,0.14);color:#372f30;box-shadow:inset 0 1px 0 rgba(209,26,41,0.021)}
+html.xmas #admin .adm-pill:hover{background:rgba(255,255,255,0.92);border-color:rgba(39,206,123,0.45)}
+html.xmas #admin .admin-tabs .admin-tab .ai{background:rgba(34,180,107,0.07);color:#1fa361}
+html.xmas #admin .admin-tabs .admin-tab:hover{background:rgba(34,180,107,0.07) !important;color:#241e1f !important}
+html.xmas #admin .admin-tabs .admin-tab.active{background:linear-gradient(180deg,rgba(34,180,107,0.17),rgba(34,180,107,0.09)) !important;border-color:rgba(41,214,128,0.22) !important;color:#241e1f !important;box-shadow:inset 0 1px 0 rgba(209,26,41,0.042),0 8px 20px -10px rgba(76,26,26,0.168)}
+html.xmas #admin .admin-tabs .admin-tab.active .ai{background:linear-gradient(135deg,#21ac66,#21ac66);color:#ffffff}
+html.xmas #admin .admin-badge{background:rgba(33,172,102,0.16) !important;color:#20a763 !important;border:1px solid rgba(39,206,123,0.35)}
+html.xmas #admin .admin-tab.active .admin-badge{background:#ffffff !important;color:#06142a !important}
+html.xmas #admin .adm-sec{color:#241e1f}
+html.xmas #admin .adm-stat .ic{color:#06142a;box-shadow:inset 0 1px 0 rgba(209,26,41,0.14)}
+html.xmas #admin .adm-stat .ic.c1{background:linear-gradient(135deg,#21ac66,#1d975a)}
+html.xmas #admin .adm-stat .ic.c2{background:linear-gradient(135deg,#22b46b,#21ac66)}
+html.xmas #admin .adm-stat .ic.c3{background:linear-gradient(135deg,#1e9e55,#1a8a4b)}
+html.xmas #admin .adm-stat .ic.c4{background:linear-gradient(135deg,#ecbc41,#e9b021)}
+html.xmas #admin .adm-stat .v{color:#241e1f}
+html.xmas #admin .adm-stat .s{background:rgba(34,180,107,0.09);color:#4f4345;border:1px solid rgba(41,214,128,0.1)}
+html.xmas #admin .adm-stat .s.up{background:rgba(28,149,81,0.12);color:#1e9e55;border-color:rgba(35,183,99,0.25)}
+html.xmas #admin .adm-stat.hot{border-color:rgba(235,184,54,0.35) !important}
+html.xmas #admin .adm-stat.hot{background:linear-gradient(160deg,rgba(234,180,44,0.1),rgba(31,164,98,0.05) 55%) !important}
+html.xmas #admin .adm-stat.hot .v{color:#bf8e13}
+html.xmas #admin .adm-stat.link:hover{background:linear-gradient(160deg,rgba(34,180,107,0.16),rgba(31,164,98,0.07)) !important}
+html.xmas #admin .adm-stat .b{background:rgba(34,180,107,0.1)}
+html.xmas #admin .adm-stat .b i{background:linear-gradient(90deg,#21ac66,#21ac66)}
+html.xmas #admin input[type=checkbox],html.xmas #admin input[type=radio]{accent-color:#1e9f5f}
+html.xmas #admin .bx-hero{background:radial-gradient(80% 140% at 0% 0%,rgba(29,151,90,0.18),transparent 60%),radial-gradient(60% 120% at 100% 100%,rgba(31,161,96,0.14),transparent 60%),var(--g-fill) !important}
+html.xmas #admin .bx-ava{background:linear-gradient(135deg,rgba(33,172,102,0.35),rgba(33,172,102,0.3))}
+html.xmas #admin .bx-t{background:rgba(15,51,33,0.088)}
+html.xmas #admin .bx-tabs{background:rgba(15,51,33,0.099) !important}
+html.xmas #admin .bx-tabs button.on{background:linear-gradient(180deg,rgba(34,180,107,0.2),rgba(34,180,107,0.1));box-shadow:inset 0 0 0 1px rgba(41,214,128,0.138)}
+html.xmas #admin .bx-tabs button:focus-visible,html.xmas #admin .admin-tab:focus-visible,html.xmas #admin .adm-pill:focus-visible{outline:2px solid #27ce7b}
+html.xmas #admin .admin-btn-primary,html.xmas #admin .bt-btn.p{background:linear-gradient(180deg,#ffffff,#22b46b) !important;color:#06142a !important;border:1px solid rgba(20,69,43,0.6) !important;box-shadow:0 8px 22px -10px rgba(39,206,123,0.385) !important}
+html.xmas #admin .admin-btn-primary:hover,html.xmas #admin .bt-btn.p:hover{background:#ffffff !important}
+html.xmas #admin .bt-btn,html.xmas #admin .admin-btn-secondary,html.xmas #admin .admin-btn-row-action{background:rgba(255,255,255,0.7) !important;border:1px solid rgba(41,214,128,0.16) !important;color:#31292b !important}
+html.xmas #admin .bt-btn:hover,html.xmas #admin .admin-btn-secondary:hover,html.xmas #admin .admin-btn-row-action:hover,html.xmas #admin .admin-btn-secondary.active{background:rgba(33,172,102,0.14) !important;border-color:rgba(39,206,123,0.45) !important}
+html.xmas #admin .admin-btn-row-action[style*="dc2626"]{color:#e31c29 !important}
+html.xmas #admin input:not([type=checkbox]):not([type=radio]),html.xmas #admin select,html.xmas #admin textarea,html.xmas #admin .adm-input{background:rgba(255,255,255,0.7) !important;border:1px solid rgba(41,214,128,0.16) !important}
+html.xmas #admin input:focus,html.xmas #admin select:focus,html.xmas #admin textarea:focus{border-color:rgba(39,206,123,0.65) !important;box-shadow:0 0 0 3px rgba(39,206,123,0.088) !important}
+html.xmas #admin .ag-tbl th{border-bottom-color:rgba(41,214,128,0.12)}
+html.xmas #admin .ag-tbl td{border-bottom-color:rgba(41,214,128,0.07)}
+html.xmas #admin .ag-tbl tr:hover td{background:rgba(34,180,107,0.04)}
+html.xmas #admin ::-webkit-scrollbar-thumb{background:rgba(34,180,107,0.16)}
+@media (max-width:900px){html.xmas #admin .bt-card,html.xmas #admin .adm-stat,html.xmas #admin .admin-tab-panel > div[style*="background:var(--panel)"]{background:rgba(33,174,104,0.075) !important}}
 html.xmas .jx-num,html.xmas .jx-sel{background:linear-gradient(180deg,rgba(255,255,255,0.87),rgba(255,255,255,0.75));border:1px solid rgba(41,214,128,0.15);box-shadow:inset 0 1px 0 rgba(209,26,41,0.014),inset 0 -10px 20px -14px rgba(39,206,123,0.099)}
 html.xmas .jx-num:hover,html.xmas .jx-sel:hover{border-color:rgba(41,214,128,0.26)}
 html.xmas .jx-num:focus-within,html.xmas .jx-sel.open,html.xmas .jx-sel:focus-within{border-color:rgba(39,206,123,0.7);box-shadow:0 0 0 3px rgba(39,206,123,0.088),inset 0 1px 0 rgba(209,26,41,0.017)}
+html.xmas #admin .jx-num input[type=number],html.xmas #jmDlg .jx-num input[type=number],html.xmas .jx-num input[type=number]{color:#241e1f !important}
 html.xmas .jx-num .jx-b{color:#20a663}
 html.xmas .jx-num .jx-b:hover{background:rgba(33,172,102,0.13);color:#241e1f}
 html.xmas .jx-num .jx-b:active{background:rgba(33,172,102,0.22)}
@@ -1352,6 +1484,17 @@ html.xmas .jx-seg{background:rgba(255,255,255,0.75);border:1px solid rgba(41,214
 html.xmas .jx-seg button{color:#6a5a5d}
 html.xmas .jx-seg button:hover{color:#241e1f}
 html.xmas .jx-seg button.on{background:linear-gradient(180deg,rgba(34,180,107,0.22),rgba(34,180,107,0.12));color:#241e1f;box-shadow:inset 0 0 0 1px rgba(41,214,128,0.138),0 6px 14px -8px rgba(76,26,26,0.168)}
+html.xmas #admin .bt-f.sw input[type=checkbox],html.xmas #jmDlg .jd-to input[type=checkbox]{background:rgba(33,176,105,0.16);border:1px solid rgba(41,214,128,0.2)}
+html.xmas #admin .bt-f.sw input[type=checkbox]::after,html.xmas #jmDlg .jd-to input[type=checkbox]::after{background:#ffffff;box-shadow:0 2px 6px rgba(76,26,26,0.112)}
+html.xmas #admin .bt-f.sw input[type=checkbox]:checked,html.xmas #jmDlg .jd-to input[type=checkbox]:checked{background:linear-gradient(135deg,#1d975a,#21ac66)}
+html.xmas #admin .bt-f.sw input[type=checkbox]:checked::after,html.xmas #jmDlg .jd-to input[type=checkbox]:checked::after{background:#ffffff}
+html.xmas #admin .bt-f.sw input[type=checkbox]:focus-visible,html.xmas #jmDlg .jd-to input:focus-visible,html.xmas .jx-b:focus-visible,html.xmas .jx-trig:focus-visible,html.xmas .jx-seg button:focus-visible{outline:2px solid #27ce7b}
+html.xmas #admin .bt-f > input:not([type=checkbox]):not([type=color]):not([type=number]),html.xmas #admin .bt-f > textarea{background:linear-gradient(180deg,rgba(255,255,255,0.87),rgba(255,255,255,0.75)) !important}
+html.xmas #admin .bt-f{color:#6d5d5f}
+html.xmas #admin .ach-foot{border-top:1px solid rgba(41,214,128,0.1)}
+html.xmas #admin .ach-foot .ach-cost small{color:#1b8c53}
+html.xmas #admin .ach-foot .ach-cost b{color:#241e1f}
+html.xmas #admin .ach-foot .ach-cost i{color:#6d5d5f}
 html.xmas #jmDlg{background:rgba(255,255,255,0.77)}
 html.xmas #jmDlg .jmd-box.jdrop{background:radial-gradient(120% 60% at 0% 0%,rgba(29,151,90,0.16),transparent 55%),radial-gradient(90% 60% at 100% 0%,rgba(33,172,102,0.14),transparent 60%),linear-gradient(180deg,#eef3f0,#f5f8f6 70%);border:1px solid rgba(41,214,128,0.16);box-shadow:0 40px 100px -20px rgba(76,26,26,0.224),inset 0 1px 0 rgba(209,26,41,0.028);scrollbar-color:rgba(34,180,107,0.2) transparent}
 html.xmas #jmDlg .jdrop::-webkit-scrollbar-thumb{background:rgba(34,180,107,0.2)}
@@ -1379,6 +1522,7 @@ html.xmas #jmDlg .jd-prev span{color:#1a884a}
 html.xmas #jmDlg .jdrop .jmd-b .jmd-no{background:rgba(255,255,255,0.7);border:1px solid rgba(41,214,128,0.16)}
 html.xmas #jmDlg .jdrop .jmd-b .jmd-ok{background:linear-gradient(180deg,#ffffff,#22b46b);color:#06142a;border:1px solid rgba(20,69,43,0.6);box-shadow:0 10px 26px -10px rgba(39,206,123,0.44)}
 html.xmas #jmDlg .jdrop .jmd-b .jmd-ok:hover{background:#ffffff}
+html.xmas #admin .gf-card::before{background:radial-gradient(closest-side,rgba(29,151,90,0.1),transparent 70%)}
 html.xmas .gf-title h4{color:#241e1f}
 html.xmas .gf-live{color:#1e9e55;background:rgba(28,149,81,0.1);border:1px solid rgba(35,183,99,0.28)}
 html.xmas .gf-live i{background:#1c9551;box-shadow:0 0 0 0 rgba(35,183,99,0.33)}
