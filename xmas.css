@@ -254,3 +254,6 @@ html.xmas-rm .xm-bb,html.xmas-rm .xm-mistle,html.xmas-rm .dlb-pc::before,html.xm
   html.xmas .dlb-pc::before,html.xmas .lbx-pod .lbx-card::before{width:min(86px,52%);margin-top:-60px}
   html.xmas .dlb-pc.p1::before,html.xmas .lbx-pod.p1 .lbx-card::before{width:min(104px,40%)}
 }
+
+/* page change: frost & shatter overlay */
+.xm-shatter{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482500;pointer-events:auto;cursor:progress}
