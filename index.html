@@ -3629,12 +3629,31 @@ var HW_SVG = (function(){
 }catch(e){ window.isHW = window.isHW || function(){ return false; }; }})();
 </script>
 <script>
+/* Christmas theme switch: on from 1 Dec to 6 Jan (visitor's local date). ?xmas=0 / ?xmas=1 override for the tab session.
+   Replaces the ice theme while it is on. The admin page keeps the normal look (see xmas.js). */
+(function(){try{
+  var h = document.documentElement, q = location.search, ss = null, d = new Date(), m = d.getMonth(), day = d.getDate();
+  try{ ss = window.sessionStorage; }catch(e){}
+  var on = (m === 11) || (m === 0 && day <= 6);
+  if(/[?&]xmas=0/.test(q)){ on = false; try{ ss && ss.setItem('xmas_force','0'); }catch(e){} }
+  else if(/[?&]xmas=1/.test(q)){ on = true; try{ ss && ss.setItem('xmas_force','1'); }catch(e){} }
+  else { var f = null; try{ f = ss && ss.getItem('xmas_force'); }catch(e){} if(f) on = f === '1'; }
+  window.isXMAS = function(){ return h.classList.contains('xmas'); };
+  if(!on || h.classList.contains('hw')) return;
+  h.classList.add('xmas');
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('xmas-rm');
+  var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  if(window.innerWidth < 760 || (window.matchMedia && matchMedia('(hover:none)').matches) || weak) h.classList.add('xmas-lite');
+  document.write('<link rel="stylesheet" href="xmas-skin.css?v=1"><link rel="stylesheet" href="xmas.css?v=1"><meta name="theme-color" content="#ffffff">');
+}catch(e){ window.isXMAS = window.isXMAS || function(){ return false; }; }})();
+</script>
+<script>
 /* Ice theme switch: on by default from launch (31 Oct 2026). ?ice=0 turns it off for the tab session.
    ice-lite = phones and weak devices: same look, less motion. */
 (function(){try{
   var h = document.documentElement, q = location.search, ss = null;
   try{ ss = window.sessionStorage; }catch(e){}
-  var on = !h.classList.contains('hw');
+  var on = !h.classList.contains('hw') && !h.classList.contains('xmas');
   if(/[?&]ice=0/.test(q)){ on = false; try{ ss && ss.setItem('ice_force','0'); }catch(e){} }
   else if(/[?&]ice=1/.test(q)){ on = true; try{ ss && ss.setItem('ice_force','1'); }catch(e){} }
   else { var f = null; try{ f = ss && ss.getItem('ice_force'); }catch(e){} if(f) on = f === '1'; }
@@ -18003,6 +18022,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   if(first) lbTab(first, 'double');
 })();
 </script>
+<script src="xmas.js?v=1" defer></script>
 </body>
 </html>
 <!-- INJECTED STYLES -->

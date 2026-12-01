@@ -1,0 +1,256 @@
+/* =====================================================================
+   JammmyRewards — Christmas theme (html.xmas), hand-written layer.
+   xmas-skin.css (generated) re-colours the whole site to white/red/green;
+   this file adds the festive pieces and fixes what the generator can't know.
+   ===================================================================== */
+html.xmas{
+  --bg:#ffffff;--bg2:#ffffff;
+  --xr:#d4202c;--xr-d:#a3121c;--xr-l:#f04a52;
+  --xg:#13804a;--xg-d:#0b5a33;--xg-l:#2fae6a;
+  --xgold:#b9860f;--ink:#241d1f;--ink-2:#5a5153;
+  --xsatin:linear-gradient(180deg,#ef3b45 0%,#d4202c 38%,#a3121c 62%,#c81b27 82%,#e8434c 100%);
+}
+html.xmas,html.xmas body{background:#fff!important;color:var(--ink)}
+html.xmas #bgCanvas,html.xmas .aurora,html.xmas .ribbon-wrap,html.xmas .ambient-glow-blob,
+html.xmas .hx-mesh,html.xmas .hx-grid,html.xmas body::before,html.xmas body::after{display:none!important}
+html.xmas ::selection{background:rgba(212,32,44,.18);color:var(--ink)}
+
+/* ---------- white logos that vanished on white ---------- */
+html.xmas img[src*="double.svg"]:not(.hx-p-logo img){filter:brightness(0) saturate(100%)!important;opacity:.88}
+html.xmas img[src*="tgg-logo"]{filter:drop-shadow(0 0 1px rgba(60,30,10,.85)) drop-shadow(0 1px 2px rgba(60,30,10,.45))!important}
+html.xmas .pt-chip img.dbl{opacity:1}
+
+/* ---------- NAV ---------- */
+html.xmas nav:not(.mobbar){background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:0!important;box-shadow:0 1px 0 rgba(20,60,40,.08)}
+html.xmas nav:not(.mobbar)::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--xr) 0 7px,#fff 7px 12px,var(--xg) 12px 19px,#fff 19px 24px);opacity:.9}
+html.xmas .nav-links a{color:#3a3033!important;-webkit-text-fill-color:currentColor}
+html.xmas .nav-links a:hover{color:var(--xr)!important}
+html.xmas .nav-links a.active{color:var(--xr)!important}
+html.xmas .nav-indicator{background:var(--xr)!important;box-shadow:none!important}
+html.xmas #navLiveTag{background:#fff!important;border:1px solid rgba(212,32,44,.25)!important;color:var(--xr)!important}
+html.xmas #navLiveTag.is-live{background:var(--xr)!important;color:#fff!important}
+html.xmas .brand span{color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+html.xmas .brand img{filter:drop-shadow(0 3px 10px rgba(212,32,44,.25))!important}
+html.xmas .mobbar{background:rgba(255,255,255,.94)!important;border-top:1px solid rgba(20,60,40,.1)!important;box-shadow:0 -6px 24px rgba(40,20,20,.08)!important}
+html.xmas .mobbar-item{color:#4a4043!important}
+html.xmas .mobbar-item.active{color:var(--xr)!important}
+
+/* countdown chip */
+.xm-cd{display:none}
+html.xmas .xm-cd{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;margin-left:8px;padding:5px 11px 5px 8px;border-radius:999px;
+  background:#fff;border:1px solid rgba(19,128,74,.28);color:var(--xg-d);font:700 .7rem/1 'Poppins',system-ui;white-space:nowrap;
+  box-shadow:0 4px 14px -6px rgba(19,128,74,.35)}
+html.xmas .xm-cd b{color:var(--xr);font-weight:800}
+html.xmas .xm-cd svg{width:15px;height:15px;flex:none}
+@media(max-width:1180px){html.xmas .xm-cd .xm-cd-t{display:none}}
+@media(max-width:900px){html.xmas .xm-cd{display:none}}
+
+/* mistletoe over the login / profile button */
+html.xmas #authArea{position:relative}
+.xm-mistle{display:none}
+html.xmas .xm-mistle{display:block;position:absolute;left:50%;top:-30px;width:46px;height:40px;margin-left:-23px;pointer-events:none;z-index:2;
+  transform-origin:50% 0;animation:xmSway 4.5s ease-in-out infinite}
+@media(max-width:900px){html.xmas .xm-mistle{display:none}}
+
+/* ---------- HERO ---------- */
+html.xmas .hx-hero-bg{background:#fff}
+.xm-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+html.xmas .hx-l{background-size:100% 100%!important;background-position:0 0!important;position:relative}
+html.xmas .hx-l.j{background-image:linear-gradient(180deg,#f2464f 0%,#d4202c 45%,#a3121c 78%,#c41c27 100%)!important}
+html.xmas .hx-l.r{background-image:linear-gradient(180deg,#2fae6a 0%,#13804a 50%,#0b5a33 100%)!important}
+html.xmas .hx-wm{filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 14px 22px rgba(163,18,28,.18))!important}
+html.xmas .hx-wm-glow{display:none!important}
+html.xmas .hx-eyebrow{background:#fff!important;border:1px solid rgba(19,128,74,.25)!important;color:var(--xg-d)!important}
+html.xmas .hx-eyebrow-dot{background:var(--xr)!important;box-shadow:0 0 0 4px rgba(212,32,44,.15)!important}
+html.xmas .hx-tag{color:#3a3033!important}
+html.xmas .hx-tag i{background:var(--xg)!important}
+html.xmas .hx-tag .hx-shine{background:none!important;-webkit-text-fill-color:var(--xr)!important;color:var(--xr)!important}
+html.xmas .hx-lead{color:var(--ink-2)!important}
+
+/* the jar stage becomes a snow globe */
+html.xmas.xm-globe-on .hx-jar,html.xmas.xm-globe-on .hx-halo,html.xmas.xm-globe-on .hx-rings{display:none!important}
+.xm-globe{display:none}
+html.xmas .xm-globe{display:block;position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;transform:translate(-50%,-52%);cursor:pointer;z-index:2;
+  -webkit-tap-highlight-color:transparent}
+.xm-globe .xm-dome{position:absolute;left:12%;top:0;width:76%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  -webkit-mask-image:-webkit-radial-gradient(white,black)}
+.xm-globe .xm-dome-fb{position:absolute;inset:0;border-radius:50%;display:none;
+  background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.2),rgba(220,235,245,.55) 70%,rgba(190,215,235,.8) 100%)}
+html.xm-nogl .xm-globe .xm-dome-fb{display:block}
+.xm-globe .xm-man{position:absolute;left:50%;bottom:3%;width:74%;transform:translateX(-50%);transform-origin:50% 100%;
+  filter:drop-shadow(0 6px 8px rgba(60,40,40,.25));pointer-events:none;user-select:none}
+.xm-globe .xm-inner{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xm-globe .xm-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(38% 26% at 30% 22%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+    radial-gradient(12% 8% at 74% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 80%),
+    radial-gradient(circle at 50% 50%,transparent 64%,rgba(255,255,255,.35) 72%,rgba(200,225,240,.0) 76%,rgba(150,190,220,.35) 96%,rgba(120,160,200,.55) 100%);
+  box-shadow:inset 0 -14px 30px rgba(120,160,200,.25),inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.xm-globe .xm-base{position:absolute;left:0;width:100%;top:66%;pointer-events:none;user-select:none;filter:drop-shadow(0 18px 18px rgba(80,30,20,.25))}
+.xm-globe .xm-plaque{position:absolute;left:50%;top:93.2%;transform:translate(-50%,-50%);font:400 clamp(.5rem,.95vw,.68rem)/1 'Lilita One',sans-serif;letter-spacing:.08em;
+  color:#5a3a06;text-shadow:0 1px 0 rgba(255,240,190,.8);pointer-events:none;white-space:nowrap}
+.xm-globe.shake{animation:xmShake .7s cubic-bezier(.36,.07,.19,.97)}
+@keyframes xmShake{10%,90%{rotate:-2deg;translate:-4px 0}20%,80%{rotate:3deg;translate:5px 0}30%,50%,70%{rotate:-4deg;translate:-7px 0}40%,60%{rotate:4deg;translate:7px 0}}
+.xm-globe-hint{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);font:600 .68rem 'Poppins',system-ui;color:var(--ink-2);opacity:.75;white-space:nowrap;pointer-events:none}
+html.xmas .hx-oc{filter:drop-shadow(0 8px 12px rgba(120,40,40,.25))!important}
+
+/* real-glass panels: WebGL draws the glass under them, so the DOM card itself is clear */
+html.xmas .hx-fc,html.xmas .hx-code{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:0 18px 40px -18px rgba(90,20,30,.35),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
+html.xm-gl-on .hx-fc,html.xm-gl-on .hx-code{background:rgba(255,255,255,.08)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-color:rgba(255,255,255,.55)!important}
+html.xmas .hx-fc *{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html.xmas .hx-fc-cd b,html.xmas .hx-fc-sub b{color:var(--xr)!important;-webkit-text-fill-color:currentColor}
+html.xmas .hx-code b{color:var(--xr)!important;-webkit-text-fill-color:currentColor}
+html.xmas .hx-code-c{background:var(--xg)!important;color:#fff!important;border:0!important}
+html.xmas .hx-code-k{color:var(--ink-2)!important}
+html.xmas .hxl-big,html.xmas #hxlGiven{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
+html.xmas .hxl-dots i{background:rgba(36,29,31,.2)!important}
+html.xmas .hxl-dots i.on{background:var(--xr)!important}
+html.xmas .hx-fc-race .hxl-ring,html.xmas .hx-fc-race .hxl-glow{display:none!important}
+
+/* swinging glass baubles (glass drawn by WebGL; cap + string here) */
+.xm-baubs{display:none}
+html.xmas .xm-baubs{display:block;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.xm-bb{position:absolute;top:-2px;transform-origin:50% 0;animation:xmSwing var(--sw,5s) ease-in-out var(--dl,0s) infinite}
+.xm-bb i{display:block;width:1.5px;margin:0 auto;height:var(--len,80px);background:linear-gradient(#c99520,#e8c35a)}
+.xm-bb b{display:block;width:22%;min-width:12px;height:12px;margin:-1px auto 0;border-radius:3px 3px 2px 2px;
+  background:linear-gradient(90deg,#8a6512,#f3d27a 40%,#b88a1c 70%,#7a560c);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.xm-bb .xm-ball{display:block;width:var(--d,64px);height:var(--d,64px);border-radius:50%;margin:-2px auto 0}
+html.xm-nogl .xm-bb .xm-ball{background:radial-gradient(circle at 34% 30%,#fff 0 6%,rgba(255,255,255,.0) 16%),radial-gradient(circle at 50% 55%,var(--bc,#d4202c),color-mix(in srgb,var(--bc,#d4202c) 55%,#000) 100%)}
+@keyframes xmSwing{0%,100%{transform:rotate(var(--a,5deg))}50%{transform:rotate(calc(var(--a,5deg) * -1))}}
+@keyframes xmSway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+
+/* buttons */
+html.xmas .hx-btn-p{background:var(--xsatin)!important;color:#fff!important;border:0!important;box-shadow:0 14px 30px -12px rgba(163,18,28,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html.xmas .hx-btn-g{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(36,29,31,.14)!important}
+html.xmas .hx-btn-c{background:#fff!important;color:var(--xg-d)!important;border:1px solid rgba(19,128,74,.3)!important}
+html.xmas .hx-btn-c span{color:var(--xg-d)!important}
+html.xmas .hx-scroll{border-color:rgba(36,29,31,.25)!important}
+html.xmas .hx-scroll span{background:var(--xr)!important}
+
+/* ---------- marquee = red satin ribbon ---------- */
+html.xmas .hx-marquee{background:var(--xsatin)!important;border:0!important;box-shadow:0 18px 30px -18px rgba(163,18,28,.6)}
+html.xmas .hx-marquee::before,html.xmas .hx-marquee::after{content:'';position:absolute;left:0;right:0;height:2px;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 8px,transparent 8px 14px)}
+html.xmas .hx-marquee::before{top:6px}html.xmas .hx-marquee::after{bottom:6px}
+html.xmas .hx-mq-row span,html.xmas .hx-mq-row span b{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;text-shadow:0 1px 0 rgba(90,0,10,.35)}
+html.xmas .hx-mq-row i{color:#ffd76a!important;-webkit-text-fill-color:#ffd76a!important}
+
+/* ---------- headings: major words in red ---------- */
+html.xmas .hx-h2{color:var(--ink)!important}
+html.xmas .hx-grad,html.xmas .hx-grad.g2{background-image:linear-gradient(180deg,#ef3b45,#d4202c 50%,#a3121c)!important;filter:none!important}
+html.xmas .hx-kicker{color:var(--xg)!important}
+html.xmas .hx-kicker::before,html.xmas .hx-kicker::after{background:var(--xg)!important}
+html.xmas :is(.lbx-title,.pwx-h1,.vp-title,.rsx-title,.rbx-title,.sec-head h2,.gm-h1,.tgx-h1,.vfx-title,.dbx-h,.dlb-h){color:var(--ink)!important;-webkit-text-fill-color:currentColor}
+html.xmas :is(.lbx-title .g,.pwx-grad,.vp-title .vv,.rsx-title span,.rbx-title span,.sec-head h2 .g,.vfx-title b,.prc-title b,.gd-h1,.pt-switch .pt-h,.rk-h1,.rk3-h1){
+  background:linear-gradient(180deg,#ef3b45,#d4202c 52%,#a3121c)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 6px 14px rgba(163,18,28,.16))!important;text-shadow:none!important}
+/* ribbon divider with a bow above each home section heading */
+html.xmas .hx-head::before{content:'';display:block;width:min(520px,86%);height:46px;margin:0 auto 14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 46'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ef3b45'/%3E%3Cstop offset='.5' stop-color='%23c81b27'/%3E%3Cstop offset='1' stop-color='%23e8434c'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d4202c' stop-opacity='0'/%3E%3Cstop offset='.25' stop-color='%23d4202c'/%3E%3Cstop offset='.75' stop-color='%23d4202c'/%3E%3Cstop offset='1' stop-color='%23d4202c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='20' width='520' height='6' rx='3' fill='url(%23f)'/%3E%3Cpath d='M260 23 C236 4 214 6 218 22 C214 38 236 42 260 23Z' fill='url(%23r)'/%3E%3Cpath d='M260 23 C284 4 306 6 302 22 C306 38 284 42 260 23Z' fill='url(%23r)'/%3E%3Cpath d='M256 26 L240 45 L249 44 L253 46Z M264 26 L280 45 L271 44 L267 46Z' fill='%23b3141f'/%3E%3Cpath d='M231 14 C240 12 250 16 257 22' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3Cpath d='M289 14 C280 12 270 16 263 22' stroke='%23fff' stroke-opacity='.35' stroke-width='2' fill='none'/%3E%3Crect x='252' y='16' width='16' height='14' rx='5' fill='%23a3121c'/%3E%3Ccircle cx='190' cy='23' r='3' fill='%2313804a'/%3E%3Ccircle cx='330' cy='23' r='3' fill='%2313804a'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ---------- home cards ---------- */
+html.xmas .hx-stat,html.xmas .hx-b,html.xmas .hx-step,html.xmas .hx-p{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important;box-shadow:0 18px 40px -28px rgba(60,20,20,.35)!important}
+html.xmas .hx-stat-num{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
+html.xmas .hx-stat-ico{color:var(--xg)!important;background:rgba(19,128,74,.08)!important;border-color:rgba(19,128,74,.2)!important}
+html.xmas .hx-b h3{color:var(--ink)!important}
+html.xmas .hx-b-tag{background:rgba(19,128,74,.09)!important;color:var(--xg-d)!important;border:1px solid rgba(19,128,74,.2)!important}
+html.xmas .hx-b-tag-dbl{background:#fff!important}
+html.xmas .hx-b p b{color:var(--xr)!important}
+html.xmas .hx-b-link{color:var(--xr)!important}
+html.xmas .hx-step-n{background:var(--xsatin)!important;color:#fff!important;box-shadow:0 0 0 6px rgba(212,32,44,.1)!important}
+html.xmas .hx-step-n span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.xmas .hx-steps-line{background:rgba(20,60,40,.1)!important}
+html.xmas .hx-steps-line i{background:repeating-linear-gradient(90deg,var(--xr) 0 10px,#fff 10px 14px,var(--xg) 14px 24px,#fff 24px 28px)!important}
+html.xmas .hx-chip-card{background:#fff!important}
+html.xmas .hx-podium .p1 span{background:linear-gradient(180deg,rgba(212,32,44,.35),rgba(212,32,44,.04))!important}
+html.xmas .hx-podium .p2 span{background:linear-gradient(180deg,rgba(19,128,74,.3),rgba(19,128,74,.04))!important}
+html.xmas .hx-podium .p3 span{background:linear-gradient(180deg,rgba(185,134,15,.35),rgba(185,134,15,.04))!important}
+html.xmas .hx-vault,html.xmas .hx-final{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important}
+html.xmas .hx-vault-glow{background:radial-gradient(closest-side,rgba(19,128,74,.12),transparent)!important}
+html.xmas .hx-final{background:radial-gradient(80% 120% at 0% 0%,rgba(212,32,44,.07),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(19,128,74,.08),transparent 60%),#fff!important}
+
+/* ---------- candy-cane progress bars ---------- */
+html.xmas :is(.hx-vbar-fill,.vp-bar-fill,.rk-bar i,.rx-bar i,.pfx-bar i,.pwx-track-bar i,.lbx-prog span,.bt-bar i){
+  background:repeating-linear-gradient(-45deg,#d4202c 0 9px,#fff 9px 15px,#d4202c 15px 24px,#fff 24px 30px)!important;background-size:42.4px 100%!important;
+  box-shadow:inset 0 -2px 3px rgba(120,0,10,.25),inset 0 2px 2px rgba(255,255,255,.5),0 0 0 1px rgba(163,18,28,.25)!important;
+  animation:xmCane 1.2s linear infinite!important}
+@keyframes xmCane{to{background-position:42.4px 0}}
+html.xmas :is(.hx-vbar,.vp-bar,.rk-bar,.rx-bar,.pfx-bar,.pwx-track-bar,.lbx-prog,.bt-bar){background:rgba(19,128,74,.08)!important;box-shadow:inset 0 1px 2px rgba(20,60,40,.12)!important}
+
+/* peppermint rim on coin icons */
+html.xmas :is(.hx-oc,.hxl-coinbig,.lbx-tgg-wait img,.vp-coin,.pfx-coin){border-radius:50%;padding:2px;
+  background:repeating-conic-gradient(#d4202c 0 15deg,#fff 15deg 30deg)}
+
+/* ---------- leaderboards: stockings on a mantel ---------- */
+html.xmas .dlb-pod,html.xmas .lbx-podium{position:relative;padding-top:58px!important}
+html.xmas .dlb-pod::before,html.xmas .lbx-podium::before{content:'';position:absolute;left:-2%;right:-2%;top:0;height:30px;border-radius:6px;z-index:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,0) 40%,rgba(0,0,0,.18)),
+    repeating-linear-gradient(90deg,#7a3d1c 0 2px,#8c4a24 2px 40px,#80421f 40px 42px,#93502a 42px 90px),#8a4724;
+  box-shadow:0 14px 20px -12px rgba(70,30,10,.55)}
+html.xmas .dlb-pod::after,html.xmas .lbx-podium::after{content:'';position:absolute;left:-3%;right:-3%;top:-16px;height:28px;z-index:1;pointer-events:none;
+  background:url(xmas/drift.webp) 0 100%/auto 100% repeat-x}
+html.xmas .dlb-pc,html.xmas .lbx-pod{position:relative;z-index:2}
+html.xmas .dlb-pod,html.xmas .lbx-podium{align-items:start!important;padding-top:72px!important}
+html.xmas .dlb-pc::before,html.xmas .lbx-pod .lbx-card::before{content:'';display:block;position:relative;inset:auto;height:auto;width:min(118px,64%);aspect-ratio:465/724;margin:-74px auto 6px;
+  background:url(xmas/stock-gold.webp) 50% 0/contain no-repeat;transform-origin:50% 0;animation:xmSock 5.5s ease-in-out infinite;filter:drop-shadow(0 12px 12px rgba(60,30,10,.28))}
+html.xmas .dlb-pc.p2::before,html.xmas .lbx-pod.p2 .lbx-card::before{background-image:url(xmas/stock-silver.webp);animation-delay:-1.8s}
+html.xmas .dlb-pc.p3::before,html.xmas .lbx-pod.p3 .lbx-card::before{background-image:url(xmas/stock-bronze.webp);animation-delay:-3.1s}
+html.xmas .dlb-pc.p1::before,html.xmas .lbx-pod.p1 .lbx-card::before{width:min(140px,70%)}
+@keyframes xmSock{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
+html.xmas .dlb-pc{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important;box-shadow:0 22px 40px -30px rgba(60,20,20,.45)!important;padding-top:0!important;overflow:visible!important}
+html.xmas .dlb-pc .md{display:none!important}
+html.xmas .dlb-pc .pl{color:var(--ink-2)!important}
+html.xmas .dlb-pc .amt{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
+html.xmas .dlb-pc .nm{color:var(--xg-d)!important}
+html.xmas .lbx-pod .lbx-card{overflow:visible!important;background:#fff!important;border:1px solid rgba(20,60,40,.1)!important}
+html.xmas .lbx-pod .lbx-crown{display:none!important}
+html.xmas .lbx-pod .lbx-step{background:var(--xsatin)!important;color:#fff!important}
+html.xmas .lbx-pod .lbx-step b,html.xmas .lbx-pod .lbx-step small{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.xmas .lbx-name{color:var(--ink)!important}
+html.xmas .dlb-li .amt,html.xmas .dlb-row b{color:var(--xr)!important}
+
+/* ---------- fixes the generator can't infer ---------- */
+html.xmas .dbx-code small,html.xmas .lbx-code span{color:var(--ink-2)!important}
+html.xmas .dbx-code b,html.xmas .lbx-code b{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important}
+html.xmas .pt-chip .live-tag{background:#fff!important;color:var(--xg)!important}
+html.xmas .hxl-kind{color:var(--xgold)!important}
+html.xmas .sl-read,html.xmas .sl-read.search{color:#fff!important}
+html.xmas .sl-facts .rel{color:var(--xg-d)!important;background:rgba(19,128,74,.1)!important}
+html.xmas .sl-prov{color:var(--ink-2)!important}
+html.xmas .gm-meta{color:#3a3033!important}
+html.xmas .rk-sub b,html.xmas .vpl-est,html.xmas .vpl-est b,html.xmas #vpMiniPct{color:var(--xgold)!important}
+html.xmas .hx-p-badge.live{background:var(--xg)!important;color:#fff!important}
+html.xmas .hx-b-req .hx-b-tag,html.xmas .hx-b-coin .hx-b-tag,html.xmas .hx-b-race .hx-b-tag{color:var(--xg-d)!important;background:rgba(19,128,74,.09)!important}
+
+/* ---------- snow drifts + footer snowman ---------- */
+html.xmas footer{position:relative;background:linear-gradient(180deg,#f4faf6,#fff 70%)!important;border-top:0!important;margin-top:60px}
+html.xmas footer::before{content:'';position:absolute;left:0;right:0;top:-44px;height:56px;pointer-events:none;z-index:1;
+  background:url(xmas/drift.webp) 0 100%/auto 100% repeat-x}
+.xm-fman{display:none}
+html.xmas .xm-fman{display:block;position:absolute;right:4%;top:-118px;width:120px;z-index:2;pointer-events:none;
+  filter:drop-shadow(0 10px 10px rgba(60,40,40,.2))}
+@media(max-width:700px){html.xmas .xm-fman{width:84px;top:-84px;right:3%}html.xmas footer::before{height:40px;top:-30px}}
+html.xmas .hx-hero::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:44px;pointer-events:none;z-index:0;
+  background:url(xmas/drift.webp) 30% 100%/auto 100% repeat-x;opacity:.95}
+
+/* ---------- page snowfall canvas ---------- */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+html:not(.xmas) .xm-snow,html.xmas-rm .xm-snow{display:none}
+
+/* sidetabs keep their art; soften */
+html.xmas .sidetab img{filter:drop-shadow(0 8px 14px rgba(60,20,30,.25))}
+
+/* reduced motion */
+html.xmas-rm .xm-bb,html.xmas-rm .xm-mistle,html.xmas-rm .dlb-pc::before,html.xmas-rm .lbx-pod .lbx-card::before,html.xmas-rm :is(.hx-vbar-fill,.vp-bar-fill,.rk-bar i,.rx-bar i,.pfx-bar i,.pwx-track-bar i,.lbx-prog span,.bt-bar i){animation:none!important}
+
+/* ---------- phones ---------- */
+@media(max-width:640px){
+  html.xmas .xm-baubs{display:none}
+  html.xmas .xm-globe{width:78%;transform:translate(-50%,-46%)}
+  html.xmas .dlb-pod,html.xmas .lbx-podium{row-gap:58px!important;padding-top:60px!important}
+  html.xmas .dlb-pc::before,html.xmas .lbx-pod .lbx-card::before{width:min(86px,52%);margin-top:-60px}
+  html.xmas .dlb-pc.p1::before,html.xmas .lbx-pod.p1 .lbx-card::before{width:min(104px,40%)}
+}
