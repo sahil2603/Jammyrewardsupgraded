@@ -4876,6 +4876,8 @@ body.games-off #gmLobby,body.games-off #gmPlay{display:none!important}
 .bb-it[data-g=mines]{--gc:56,189,248}
 .bb-it[data-g=plinko]{--gc:250,204,21}
 .bb-it[data-g=hilo]{--gc:167,139,250}
+.bb-it[data-g=keno]{--gc:52,211,153}
+.bb-it[data-g=slots]{--gc:251,113,133}
 .bb-it[data-g=ch]{--gc:244,114,182}
 .bb-tx{display:flex;flex-direction:column;line-height:1.2}
 .bb-tx b{font-size:.86rem;color:#fff;font-weight:700}
@@ -6887,7 +6889,7 @@ img.dbl{flex:none;width:auto}
           </div>
           <div class="lbx-how-b" data-for="jammmygames" hidden>
             <p>Every coin you wager in Jammmy Games counts, weighted by <b>the multiplier you play for</b>. Safe, low-multiplier play counts less, so nobody can farm the board.</p>
-            <div class="lbx-how-t"><div><span>Mines and HiLo at <em>2× or more</em></span><b>100% counts</b></div><div><span>Mines and HiLo at <em>1.5× to 2×</em></span><b>50% counts</b></div><div><span>Mines and HiLo <em>under 1.5×</em></span><b>25% counts</b></div><div><span>Plinko <em>high / medium / low risk</em></span><b>100% / 50% / 25%</b></div><div><span>Blackjack <em>main bet / side bets</em></span><b>50% / 100%</b></div></div>
+            <div class="lbx-how-t"><div><span>Mines and HiLo at <em>2× or more</em></span><b>100% counts</b></div><div><span>Mines and HiLo at <em>1.5× to 2×</em></span><b>50% counts</b></div><div><span>Mines and HiLo <em>under 1.5×</em></span><b>25% counts</b></div><div><span>Plinko <em>high / medium / low risk</em></span><b>100% / 50% / 25%</b></div><div><span>Blackjack <em>main bet / side bets</em></span><b>50% / 100%</b></div><div><span>Keno <em>high / medium / classic / low risk</em></span><b>100% / 75% / 50% / 25%</b></div><div><span>Jammin Slots <em>every spin and bonus buy</em></span><b>100% counts</b></div></div>
             <p class="lbx-how-s">Mines and HiLo: the multiplier you cash out at, or the one your last pick was going for. Example: 100 coins on Mines cashed out at 3.2× counts 100; at 1.2× it counts 25.</p>
           </div>
         </details>
@@ -7456,7 +7458,7 @@ img.dbl{flex:none;width:auto}
           <section class="gd-sec" id="gdGames">
             <h2>Jammmy Games</h2>
             <div class="gd-wv"><div>
-            <p class="gd-p">Blackjack, Mines, Plinko and HiLo, played with your Jammmy Coins. Every coin you wager counts for the monthly Jammmy Games leaderboard (40,000 coins to the top 20) and for your rank.</p>
+            <p class="gd-p">Blackjack, Mines, Plinko, HiLo, Keno and Jammin Slots, played with your Jammmy Coins. Every coin you wager counts for the monthly Jammmy Games leaderboard (40,000 coins to the top 20) and for your rank.</p>
             </div><figure class="gd-vid"><div class="gd-phone"><video muted loop playsinline preload="none" poster="guide-games.jpg" data-src="guide-games.mp4" aria-label="Playing Jammmy Games"></video><button type="button" class="gd-vplay" aria-label="Play video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div><figcaption>Playing Jammmy Games</figcaption></figure></div>
             <div class="gd-two">
               <div><h3>Provably fair</h3><p class="gd-p">Before you play you see a hash of the secret server seed. Your client seed and the bet number are mixed in. Rotate your seed pair to reveal the old server seed, then tap any of your bets to check it yourself.</p></div>
@@ -7973,7 +7975,7 @@ img.dbl{flex:none;width:auto}
               <div class="gf-title"><span class="gf-live" id="gfLive"><i></i>Live</span><h4>Jammmy's balance from games</h4></div>
               <div class="gf-ctrl">
                 <div class="gf-seg" id="gfRange" role="tablist" aria-label="Time range"><button data-r="1h">1H</button><button data-r="24h" class="on">24H</button><button data-r="7d">7D</button><button data-r="30d">30D</button><button data-r="all">All</button></div>
-                <div class="gf-seg gf-games" id="gfGame" aria-label="Game"><button data-g="" class="on">All games</button><button data-g="blackjack">Blackjack</button><button data-g="mines">Mines</button><button data-g="plinko">Plinko</button><button data-g="hilo">HiLo</button></div>
+                <div class="gf-seg gf-games" id="gfGame" aria-label="Game"><button data-g="" class="on">All games</button><button data-g="blackjack">Blackjack</button><button data-g="mines">Mines</button><button data-g="plinko">Plinko</button><button data-g="hilo">HiLo</button><button data-g="keno">Keno</button><button data-g="slots">Jammin Slots</button></div>
               </div>
             </div>
             <div class="gf-top">
@@ -8043,7 +8045,7 @@ img.dbl{flex:none;width:auto}
             <p class="ag-note"><b>Jammmy Games</b> challenges are checked and paid the moment a player hits the target. <b>Slot</b> challenges (at a partner casino) need a screenshot from the player, which you approve below. The bot posts every new challenge and every winner in the Discord announcements channel.</p>
             <div class="ach-grid">
               <label class="bt-f c4">Type<select id="achKind" data-seg onchange="achKindChange()"><option value="mult">Jammmy Games</option><option value="slot">Slot screenshot</option></select></label>
-              <label class="bt-f c4" id="achGameW">Game<select id="achGame"><option value="any">Any game</option><option value="plinko">Plinko</option><option value="mines">Mines</option><option value="hilo">HiLo</option><option value="blackjack">Blackjack</option></select></label>
+              <label class="bt-f c4" id="achGameW">Game<select id="achGame"><option value="any">Any game</option><option value="plinko">Plinko</option><option value="mines">Mines</option><option value="hilo">HiLo</option><option value="blackjack">Blackjack</option><option value="keno">Keno</option><option value="slots">Jammin Slots</option></select></label>
               <label class="bt-f c4" style="display:none" id="achSlotW">Slot name<input id="achSlot" placeholder="e.g. Sweet Bonanza"></label>
               <label class="bt-f c4">Target multiplier (×)<input id="achX" type="number" min="1.01" step="0.01" value="100"></label>
               <label class="bt-f">Min bet (coins)<input id="achMin" type="number" min="0" value="0"></label>
@@ -16624,7 +16626,7 @@ window.fruitSvg = function(key){
   var TX_NAMES = { rank_reward: 'Rank rewards', rank_reward_reversal: 'Rank rewards taken back', redemption: 'Redeemed', redemption_refund: 'Redemption refunds',
     vault_distribution: 'Vault payouts', wager_revoked: 'Vault wager taken back', challenge: 'Challenges', games_lb_prize: 'Games leaderboard prizes',
     slot_request_reward: 'Slot request rewards', daily: 'Daily claims', daily_claim: 'Daily claims', admin: 'Staff changes', admin_adjust: 'Staff changes', manual: 'Staff changes' };
-  var GAME = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo' };
+  var GAME = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
   function e(v){ return pccEsc(v == null ? '' : v); }
   function c(n){ return fmtCoins(Number(n) || 0); }
   function usd(n){ return '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -17077,7 +17079,7 @@ window.fruitSvg = function(key){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(n){ return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function left(ms){ var s = Math.max(0, Math.floor((ms - Date.now()) / 1000)); if(s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h'; if(s >= 3600) return Math.floor(s / 3600) + 'h ' + Math.floor(s / 60) % 60 + 'm'; return Math.floor(s / 60) + 'm'; }
-  var GN = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo' };
+  var GN = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
   var CH = null, SENT = {};
   try{ SENT = JSON.parse(localStorage.getItem('jr_ch_sent') || '{}') || {}; }catch(e){}
   async function loadCh(){ try{ var r = await fetch(AUTH_API + '/api/challenges'); CH = await r.json(); }catch(e){} return CH; }
@@ -17129,7 +17131,7 @@ window.fruitSvg = function(key){
   window.addEventListener('message', function(e){ if(e.origin === location.origin && e.data && e.data.type === 'jg-challenge') setTimeout(function(){ loadCh().then(paintCh); }, 1500); });
 
   /* Live wins strip on the Games lobby: today's biggest wins + latest wins + challenge winners */
-  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼' };
+  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓' };
   async function bb(){
     var home = $('games'); if(!home || !home.classList.contains('show') || document.hidden) return;
     try{
@@ -17353,7 +17355,7 @@ window.fruitSvg = function(key){
 /* Admin → Games: live running total from Jammmy's side (coins bet minus coins paid back). */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo' };
+  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
   var S = { range: '24h', game: '', pts: [], cur: null, tot: { wagered: 0, paid: 0, rounds: 0 }, from: 0, busy: false, gen: 0, loadedAt: 0 };
   var V = { yMin: -1, yMax: 1, shown: 0, numFrom: 0, numTo: 0, numAt: 0, tail: null, hover: -1 };
   var cv, ctx, W = 0, H = 0, DPR = 1, raf = 0, pollT = 0;
