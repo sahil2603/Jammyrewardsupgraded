@@ -1,47 +1,49 @@
 /* =====================================================================
    JammmyRewards — Christmas theme (html.xmas), hand-written layer.
-   xmas-skin.css (generated) re-colours the whole site to white/red/green;
+   xmas-skin.css (generated) re-colours the whole site to a dark pine night with red, green and gold;
    this file adds the festive pieces and fixes what the generator can't know.
    ===================================================================== */
 html.xmas{
-  --bg:#ffffff;--bg2:#ffffff;
-  --xr:#d4202c;--xr-d:#a3121c;--xr-l:#f04a52;
-  --xg:#13804a;--xg-d:#0b5a33;--xg-l:#2fae6a;
-  --xgold:#b9860f;--ink:#241d1f;--ink-2:#5a5153;
+  --bg:#0d3622;--bg2:#104229;--xnight:#0d3622;--xpine:#114630;--xpine-2:#165438;--xln:rgba(255,255,255,.09);
+  --xr:#ec4450;--xr-d:#a3121c;--xr-l:#ff6b74;
+  --xg:#f6f1e8;--xg-d:#e9e2d6;--xg-l:#f6f1e8;
+  --xgold:#f2c54e;--ink:#f6f1e8;--ink-2:#cfc6b6;
   --xsatin:linear-gradient(180deg,#ef3b45 0%,#d4202c 38%,#a3121c 62%,#c81b27 82%,#e8434c 100%);
 }
-html.xmas,html.xmas body{background:#fff!important;color:var(--ink)}
+html.xmas,html.xmas body{background:var(--xnight)!important;color:var(--ink)}
+/* a quiet night sky behind every page: deep pine with a soft red glow top-right and green bottom-left */
+html.xmas::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 50% at 88% 0%,rgba(226,59,71,.16),transparent 70%),radial-gradient(55% 50% at 0% 100%,rgba(255,255,255,.05),transparent 70%),linear-gradient(180deg,#0f3d27 0%,#0d3622 50%,#0a2c1c 100%)}
 html.xmas #bgCanvas,html.xmas .aurora,html.xmas .ribbon-wrap,html.xmas .ambient-glow-blob,
 html.xmas .hx-mesh,html.xmas .hx-grid,html.xmas body::before,html.xmas body::after{display:none!important}
-html.xmas ::selection{background:rgba(212,32,44,.18);color:var(--ink)}
+html.xmas ::selection{background:rgba(236,68,80,.35);color:#fff}
 
 /* ---------- white logos that vanished on white ---------- */
-html.xmas img[src*="double.svg"]:not(.hx-p-logo img){filter:brightness(0) saturate(100%)!important;opacity:.88}
-html.xmas img[src*="tgg-logo"]{filter:drop-shadow(0 0 1px rgba(60,30,10,.85)) drop-shadow(0 1px 2px rgba(60,30,10,.45))!important}
-html.xmas .pt-chip img.dbl{opacity:1}
+/* logos are made for dark backgrounds, so they stay as they are */
 
 /* ---------- NAV ---------- */
-html.xmas nav:not(.mobbar){background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:0!important;box-shadow:0 1px 0 rgba(20,60,40,.08)}
+html.xmas nav:not(.mobbar){background:rgba(10,44,28,.86)!important;-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);border-bottom:0!important;box-shadow:0 1px 0 rgba(255,255,255,.05)}
 html.xmas nav:not(.mobbar)::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;pointer-events:none;
-  background:repeating-linear-gradient(-45deg,var(--xr) 0 7px,#fff 7px 12px,var(--xg) 12px 19px,#fff 19px 24px);opacity:.9}
-html.xmas .nav-links a{color:#3a3033!important;-webkit-text-fill-color:currentColor}
+  background:repeating-linear-gradient(-45deg,var(--xr) 0 8px,#f6f1e8 8px 14px);opacity:.9}
+html.xmas .nav-links a{color:#e9e2d6!important;-webkit-text-fill-color:currentColor}
 html.xmas .nav-links a:hover{color:var(--xr)!important}
 html.xmas .nav-links a.active{color:var(--xr)!important}
 html.xmas .nav-indicator{background:var(--xr)!important;box-shadow:none!important}
-html.xmas #navLiveTag{background:#fff!important;border:1px solid rgba(212,32,44,.25)!important;color:var(--xr)!important}
+html.xmas #navLiveTag{background:rgba(236,68,80,.1)!important;border:1px solid rgba(236,68,80,.35)!important;color:var(--xr-l)!important}
 html.xmas #navLiveTag.is-live{background:var(--xr)!important;color:#fff!important}
 html.xmas .brand span{color:var(--ink)!important;-webkit-text-fill-color:currentColor}
-html.xmas .brand img{filter:drop-shadow(0 3px 10px rgba(212,32,44,.25))!important}
-html.xmas .mobbar{background:rgba(255,255,255,.94)!important;border-top:1px solid rgba(20,60,40,.1)!important;box-shadow:0 -6px 24px rgba(40,20,20,.08)!important}
-html.xmas .mobbar-item{color:#4a4043!important}
-html.xmas .mobbar-item.active{color:var(--xr)!important}
+html.xmas .brand img{filter:drop-shadow(0 3px 12px rgba(236,68,80,.35))!important}
+html.xmas .mobbar{background:rgba(10,44,28,.95)!important;border-top:1px solid var(--xln)!important;box-shadow:0 -6px 24px rgba(0,0,0,.4)!important}
+html.xmas .mobbar-item{color:#cfc6b6!important}
+html.xmas .mobbar-item.active{color:var(--xr-l)!important}
 
 /* countdown chip */
 .xm-cd{display:none}
 html.xmas .xm-cd{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;margin-left:8px;padding:5px 11px 5px 8px;border-radius:999px;
-  background:#fff;border:1px solid rgba(19,128,74,.28);color:var(--xg-d);font:700 .7rem/1 'Poppins',system-ui;white-space:nowrap;
-  box-shadow:0 4px 14px -6px rgba(19,128,74,.35)}
-html.xmas .xm-cd b{color:var(--xr);font-weight:800}
+  background:rgba(52,196,122,.1);border:1px solid rgba(52,196,122,.35);color:var(--xg-l);font:700 .7rem/1 'Poppins',system-ui;white-space:nowrap;
+  box-shadow:0 4px 14px -6px rgba(52,196,122,.35)}
+html.xmas .xm-cd b{color:var(--xr-l);font-weight:800}
+html.xmas .xm-cd{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.3)!important;box-shadow:none!important}
 html.xmas .xm-cd svg{width:15px;height:15px;flex:none}
 @media(max-width:1180px){html.xmas .xm-cd .xm-cd-t{display:none}}
 @media(max-width:900px){html.xmas .xm-cd{display:none}}
@@ -54,18 +56,18 @@ html.xmas .xm-mistle{display:block;position:absolute;left:50%;top:-30px;width:46
 @media(max-width:900px){html.xmas .xm-mistle{display:none}}
 
 /* ---------- HERO ---------- */
-html.xmas .hx-hero-bg{background:#fff}
+html.xmas .hx-hero-bg{background:var(--xnight)}
 .xm-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 html.xmas .hx-l{background-size:100% 100%!important;background-position:0 0!important;position:relative}
-html.xmas .hx-l.j{background-image:linear-gradient(180deg,#f2464f 0%,#d4202c 45%,#a3121c 78%,#c41c27 100%)!important}
-html.xmas .hx-l.r{background-image:linear-gradient(180deg,#2fae6a 0%,#13804a 50%,#0b5a33 100%)!important}
-html.xmas .hx-wm{filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 14px 22px rgba(163,18,28,.18))!important}
+html.xmas .hx-l.j{background-image:linear-gradient(180deg,#ff7a82 0%,#ec4450 38%,#c41c27 72%,#e2343f 100%)!important}
+html.xmas .hx-l.r{background-image:linear-gradient(180deg,#ffffff 0%,#f6f1e8 45%,#d9d2c4 80%,#f1ece2 100%)!important}
+html.xmas .hx-wm{filter:drop-shadow(0 3px 0 rgba(0,0,0,.45)) drop-shadow(0 0 30px rgba(236,68,80,.22))!important}
 html.xmas .hx-wm-glow{display:none!important}
-html.xmas .hx-eyebrow{background:#fff!important;border:1px solid rgba(19,128,74,.25)!important;color:var(--xg-d)!important}
-html.xmas .hx-eyebrow-dot{background:var(--xr)!important;box-shadow:0 0 0 4px rgba(212,32,44,.15)!important}
-html.xmas .hx-tag{color:#3a3033!important}
+html.xmas .hx-eyebrow{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.25)!important;color:#f6f1e8!important}
+html.xmas .hx-eyebrow-dot{background:var(--xr)!important;box-shadow:0 0 0 4px rgba(236,68,80,.2)!important}
+html.xmas .hx-tag{color:#f6f1e8!important}
 html.xmas .hx-tag i{background:var(--xg)!important}
-html.xmas .hx-tag .hx-shine{background:none!important;-webkit-text-fill-color:var(--xr)!important;color:var(--xr)!important}
+html.xmas .hx-tag .hx-shine{background:none!important;-webkit-text-fill-color:var(--xr-l)!important;color:var(--xr-l)!important}
 html.xmas .hx-lead{color:var(--ink-2)!important}
 
 /* the jar stage becomes a snow globe */
@@ -96,16 +98,17 @@ html.xm-nogl .xm-globe .xm-dome-fb{display:block}
 html.xmas .hx-oc{filter:drop-shadow(0 8px 12px rgba(120,40,40,.25))!important}
 
 /* real-glass panels: WebGL draws the glass under them, so the DOM card itself is clear */
-html.xmas .hx-fc,html.xmas .hx-code{background:rgba(255,255,255,.5)!important;border:1px solid rgba(255,255,255,.85)!important;
-  box-shadow:0 18px 40px -18px rgba(90,20,30,.35),inset 0 1px 0 rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
-html.xm-gl-on .hx-fc,html.xm-gl-on .hx-code{background:rgba(255,255,255,.08)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-color:rgba(255,255,255,.55)!important}
-html.xmas .hx-fc *{text-shadow:0 1px 0 rgba(255,255,255,.6)}
+html.xmas .hx-fc,html.xmas .hx-code{background:rgba(14,33,24,.55)!important;border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+html.xm-gl-on .hx-fc,html.xm-gl-on .hx-code{background:rgba(7,19,14,.12)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-color:rgba(255,255,255,.28)!important}
+html.xmas .hx-fc *{text-shadow:0 1px 2px rgba(0,0,0,.55)}
 html.xmas .hx-fc-cd b,html.xmas .hx-fc-sub b{color:var(--xr)!important;-webkit-text-fill-color:currentColor}
 html.xmas .hx-code b{color:var(--xr)!important;-webkit-text-fill-color:currentColor}
-html.xmas .hx-code-c{background:var(--xg)!important;color:#fff!important;border:0!important}
+html.xmas .hx-code-c{background:var(--xr)!important;color:#fff!important;border:0!important}
 html.xmas .hx-code-k{color:var(--ink-2)!important}
+html.xmas .hx-fc-cd b,html.xmas .hx-fc-sub b,html.xmas .hx-code b,html.xmas .hxl-big,html.xmas #hxlGiven{color:var(--xr-l)!important;-webkit-text-fill-color:var(--xr-l)!important}
 html.xmas .hxl-big,html.xmas #hxlGiven{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
-html.xmas .hxl-dots i{background:rgba(36,29,31,.2)!important}
+html.xmas .hxl-dots i{background:rgba(255,255,255,.2)!important}
 html.xmas .hxl-dots i.on{background:var(--xr)!important}
 html.xmas .hx-fc-race .hxl-ring,html.xmas .hx-fc-race .hxl-glow{display:none!important}
 
@@ -117,16 +120,16 @@ html.xmas .xm-baubs{display:block;position:absolute;inset:0;pointer-events:none;
 .xm-bb b{display:block;width:22%;min-width:12px;height:12px;margin:-1px auto 0;border-radius:3px 3px 2px 2px;
   background:linear-gradient(90deg,#8a6512,#f3d27a 40%,#b88a1c 70%,#7a560c);box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .xm-bb .xm-ball{display:block;width:var(--d,64px);height:var(--d,64px);border-radius:50%;margin:-2px auto 0}
-html.xm-nogl .xm-bb .xm-ball{background:radial-gradient(circle at 34% 30%,#fff 0 6%,rgba(255,255,255,.0) 16%),radial-gradient(circle at 50% 55%,var(--bc,#d4202c),color-mix(in srgb,var(--bc,#d4202c) 55%,#000) 100%)}
+.xm-bb .xm-ball svg{display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
 @keyframes xmSwing{0%,100%{transform:rotate(var(--a,5deg))}50%{transform:rotate(calc(var(--a,5deg) * -1))}}
 @keyframes xmSway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
 
 /* buttons */
 html.xmas .hx-btn-p{background:var(--xsatin)!important;color:#fff!important;border:0!important;box-shadow:0 14px 30px -12px rgba(163,18,28,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
-html.xmas .hx-btn-g{background:#fff!important;color:var(--ink)!important;border:1px solid rgba(36,29,31,.14)!important}
-html.xmas .hx-btn-c{background:#fff!important;color:var(--xg-d)!important;border:1px solid rgba(19,128,74,.3)!important}
-html.xmas .hx-btn-c span{color:var(--xg-d)!important}
-html.xmas .hx-scroll{border-color:rgba(36,29,31,.25)!important}
+html.xmas .hx-btn-g{background:rgba(255,255,255,.06)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.16)!important}
+html.xmas .hx-btn-c{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+html.xmas .hx-btn-c span{color:var(--xg-l)!important}
+html.xmas .hx-scroll{border-color:rgba(255,255,255,.25)!important}
 html.xmas .hx-scroll span{background:var(--xr)!important}
 
 /* ---------- marquee = red satin ribbon ---------- */
@@ -139,45 +142,43 @@ html.xmas .hx-mq-row i{color:#ffd76a!important;-webkit-text-fill-color:#ffd76a!i
 
 /* ---------- headings: major words in red ---------- */
 html.xmas .hx-h2{color:var(--ink)!important}
-html.xmas .hx-grad,html.xmas .hx-grad.g2{background-image:linear-gradient(180deg,#ef3b45,#d4202c 50%,#a3121c)!important;filter:none!important}
-html.xmas .hx-kicker{color:var(--xg)!important}
+html.xmas .hx-grad,html.xmas .hx-grad.g2{background-image:linear-gradient(180deg,#ff8088,#ec4450 50%,#c41c27)!important;filter:none!important}
+html.xmas .hx-kicker{color:var(--xg-l)!important}
 html.xmas .hx-kicker::before,html.xmas .hx-kicker::after{background:var(--xg)!important}
 html.xmas :is(.lbx-title,.pwx-h1,.vp-title,.rsx-title,.rbx-title,.sec-head h2,.gm-h1,.tgx-h1,.vfx-title,.dbx-h,.dlb-h){color:var(--ink)!important;-webkit-text-fill-color:currentColor}
 html.xmas :is(.lbx-title .g,.pwx-grad,.vp-title .vv,.rsx-title span,.rbx-title span,.sec-head h2 .g,.vfx-title b,.prc-title b,.gd-h1,.pt-switch .pt-h,.rk-h1,.rk3-h1){
-  background:linear-gradient(180deg,#ef3b45,#d4202c 52%,#a3121c)!important;-webkit-background-clip:text!important;background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 6px 14px rgba(163,18,28,.16))!important;text-shadow:none!important}
+  background:linear-gradient(180deg,#ff8088,#ec4450 52%,#c41c27)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 4px 18px rgba(236,68,80,.3))!important;text-shadow:none!important}
 /* ribbon divider with a bow above each home section heading */
 html.xmas .hx-head::before{content:'';display:block;width:min(520px,86%);height:46px;margin:0 auto 14px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 46'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ef3b45'/%3E%3Cstop offset='.5' stop-color='%23c81b27'/%3E%3Cstop offset='1' stop-color='%23e8434c'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23d4202c' stop-opacity='0'/%3E%3Cstop offset='.25' stop-color='%23d4202c'/%3E%3Cstop offset='.75' stop-color='%23d4202c'/%3E%3Cstop offset='1' stop-color='%23d4202c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='20' width='520' height='6' rx='3' fill='url(%23f)'/%3E%3Cpath d='M260 23 C236 4 214 6 218 22 C214 38 236 42 260 23Z' fill='url(%23r)'/%3E%3Cpath d='M260 23 C284 4 306 6 302 22 C306 38 284 42 260 23Z' fill='url(%23r)'/%3E%3Cpath d='M256 26 L240 45 L249 44 L253 46Z M264 26 L280 45 L271 44 L267 46Z' fill='%23b3141f'/%3E%3Cpath d='M231 14 C240 12 250 16 257 22' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none'/%3E%3Cpath d='M289 14 C280 12 270 16 263 22' stroke='%23fff' stroke-opacity='.35' stroke-width='2' fill='none'/%3E%3Crect x='252' y='16' width='16' height='14' rx='5' fill='%23a3121c'/%3E%3Ccircle cx='190' cy='23' r='3' fill='%2313804a'/%3E%3Ccircle cx='330' cy='23' r='3' fill='%2313804a'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* ---------- home cards ---------- */
-html.xmas .hx-stat,html.xmas .hx-b,html.xmas .hx-step,html.xmas .hx-p{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important;box-shadow:0 18px 40px -28px rgba(60,20,20,.35)!important}
-html.xmas .hx-stat-num{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
-html.xmas .hx-stat-ico{color:var(--xg)!important;background:rgba(19,128,74,.08)!important;border-color:rgba(19,128,74,.2)!important}
+html.xmas .hx-stat,html.xmas .hx-b,html.xmas .hx-step,html.xmas .hx-p{background:linear-gradient(180deg,var(--xpine-2),var(--xpine))!important;border:1px solid var(--xln)!important;box-shadow:0 22px 40px -28px rgba(0,0,0,.7)!important}
+html.xmas .hx-stat-num{color:var(--xr-l)!important;-webkit-text-fill-color:var(--xr-l)!important;background:none!important}
+html.xmas .hx-stat-ico{color:#fff!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.2)!important}
 html.xmas .hx-b h3{color:var(--ink)!important}
-html.xmas .hx-b-tag{background:rgba(19,128,74,.09)!important;color:var(--xg-d)!important;border:1px solid rgba(19,128,74,.2)!important}
-html.xmas .hx-b-tag-dbl{background:#fff!important}
-html.xmas .hx-b p b{color:var(--xr)!important}
-html.xmas .hx-b-link{color:var(--xr)!important}
-html.xmas .hx-step-n{background:var(--xsatin)!important;color:#fff!important;box-shadow:0 0 0 6px rgba(212,32,44,.1)!important}
+html.xmas .hx-b-tag{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important}
+html.xmas .hx-b p b{color:var(--xr-l)!important}
+html.xmas .hx-b-link{color:var(--xr-l)!important}
+html.xmas .hx-step-n{background:var(--xsatin)!important;color:#fff!important;box-shadow:0 0 0 6px rgba(236,68,80,.14)!important}
 html.xmas .hx-step-n span{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html.xmas .hx-steps-line{background:rgba(20,60,40,.1)!important}
-html.xmas .hx-steps-line i{background:repeating-linear-gradient(90deg,var(--xr) 0 10px,#fff 10px 14px,var(--xg) 14px 24px,#fff 24px 28px)!important}
-html.xmas .hx-chip-card{background:#fff!important}
+html.xmas .hx-steps-line{background:rgba(255,255,255,.08)!important}
+html.xmas .hx-steps-line i{background:repeating-linear-gradient(90deg,var(--xr) 0 10px,#f6f1e8 10px 16px)!important}
 html.xmas .hx-podium .p1 span{background:linear-gradient(180deg,rgba(212,32,44,.35),rgba(212,32,44,.04))!important}
 html.xmas .hx-podium .p2 span{background:linear-gradient(180deg,rgba(19,128,74,.3),rgba(19,128,74,.04))!important}
 html.xmas .hx-podium .p3 span{background:linear-gradient(180deg,rgba(185,134,15,.35),rgba(185,134,15,.04))!important}
-html.xmas .hx-vault,html.xmas .hx-final{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important}
-html.xmas .hx-vault-glow{background:radial-gradient(closest-side,rgba(19,128,74,.12),transparent)!important}
-html.xmas .hx-final{background:radial-gradient(80% 120% at 0% 0%,rgba(212,32,44,.07),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(19,128,74,.08),transparent 60%),#fff!important}
+html.xmas .hx-vault,html.xmas .hx-final{background:linear-gradient(180deg,var(--xpine-2),var(--xpine))!important;border:1px solid var(--xln)!important}
+html.xmas .hx-vault-glow{background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent)!important}
+html.xmas .hx-final{background:radial-gradient(80% 120% at 0% 0%,rgba(236,68,80,.16),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(255,255,255,.06),transparent 60%),var(--xpine)!important}
 
 /* ---------- candy-cane progress bars ---------- */
 html.xmas :is(.hx-vbar-fill,.vp-bar-fill,.rk-bar i,.rx-bar i,.pfx-bar i,.pwx-track-bar i,.lbx-prog span,.bt-bar i){
-  background:repeating-linear-gradient(-45deg,#d4202c 0 9px,#fff 9px 15px,#d4202c 15px 24px,#fff 24px 30px)!important;background-size:42.4px 100%!important;
+  background:repeating-linear-gradient(-45deg,#e2343f 0 9px,#fff 9px 15px,#e2343f 15px 24px,#fff 24px 30px)!important;background-size:42.4px 100%!important;
   box-shadow:inset 0 -2px 3px rgba(120,0,10,.25),inset 0 2px 2px rgba(255,255,255,.5),0 0 0 1px rgba(163,18,28,.25)!important;
   animation:xmCane 1.2s linear infinite!important}
 @keyframes xmCane{to{background-position:42.4px 0}}
-html.xmas :is(.hx-vbar,.vp-bar,.rk-bar,.rx-bar,.pfx-bar,.pwx-track-bar,.lbx-prog,.bt-bar){background:rgba(19,128,74,.08)!important;box-shadow:inset 0 1px 2px rgba(20,60,40,.12)!important}
+html.xmas :is(.hx-vbar,.vp-bar,.rk-bar,.rx-bar,.pfx-bar,.pwx-track-bar,.lbx-prog,.bt-bar){background:rgba(255,255,255,.07)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)!important}
 
 /* peppermint rim on coin icons */
 html.xmas :is(.hx-oc,.hxl-coinbig,.lbx-tgg-wait img,.vp-coin,.pfx-coin){border-radius:50%;padding:2px;
@@ -200,38 +201,39 @@ html.xmas .dlb-pc.p2::before,html.xmas .lbx-pod.p2 .lbx-card::before{background-
 html.xmas .dlb-pc.p3::before,html.xmas .lbx-pod.p3 .lbx-card::before{background-image:url(xmas/stock-bronze.webp);animation-delay:-3.1s}
 html.xmas .dlb-pc.p1::before,html.xmas .lbx-pod.p1 .lbx-card::before{width:min(140px,70%)}
 @keyframes xmSock{0%,100%{transform:rotate(2.5deg)}50%{transform:rotate(-2.5deg)}}
-html.xmas .dlb-pc{background:#fff!important;border:1px solid rgba(20,60,40,.1)!important;box-shadow:0 22px 40px -30px rgba(60,20,20,.45)!important;padding-top:0!important;overflow:visible!important}
+html.xmas .dlb-pc{background:linear-gradient(180deg,var(--xpine-2),var(--xpine))!important;border:1px solid var(--xln)!important;box-shadow:0 22px 40px -30px rgba(0,0,0,.7)!important;padding-top:0!important;overflow:visible!important}
 html.xmas .dlb-pc .md{display:none!important}
 html.xmas .dlb-pc .pl{color:var(--ink-2)!important}
-html.xmas .dlb-pc .amt{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important;background:none!important}
-html.xmas .dlb-pc .nm{color:var(--xg-d)!important}
-html.xmas .lbx-pod .lbx-card{overflow:visible!important;background:#fff!important;border:1px solid rgba(20,60,40,.1)!important}
+html.xmas .dlb-pc .amt{color:var(--xr-l)!important;-webkit-text-fill-color:var(--xr-l)!important;background:none!important}
+html.xmas .dlb-pc .nm{color:var(--xg-l)!important}
+html.xmas .lbx-pod .lbx-card{overflow:visible!important;background:linear-gradient(180deg,var(--xpine-2),var(--xpine))!important;border:1px solid var(--xln)!important}
 html.xmas .lbx-pod .lbx-crown{display:none!important}
 html.xmas .lbx-pod .lbx-step{background:var(--xsatin)!important;color:#fff!important}
 html.xmas .lbx-pod .lbx-step b,html.xmas .lbx-pod .lbx-step small{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.xmas .lbx-name{color:var(--ink)!important}
-html.xmas .dlb-li .amt,html.xmas .dlb-row b{color:var(--xr)!important}
+html.xmas .dlb-li .amt,html.xmas .dlb-row b{color:var(--xr-l)!important}
 
 /* ---------- fixes the generator can't infer ---------- */
 html.xmas .dbx-code small,html.xmas .lbx-code span{color:var(--ink-2)!important}
-html.xmas .dbx-code b,html.xmas .lbx-code b{color:var(--xr)!important;-webkit-text-fill-color:var(--xr)!important}
-html.xmas .pt-chip .live-tag{background:#fff!important;color:var(--xg)!important}
+html.xmas .dbx-code b,html.xmas .lbx-code b{color:var(--xr-l)!important;-webkit-text-fill-color:var(--xr-l)!important}
 html.xmas .hxl-kind{color:var(--xgold)!important}
 html.xmas .sl-read,html.xmas .sl-read.search{color:#fff!important}
-html.xmas .sl-facts .rel{color:var(--xg-d)!important;background:rgba(19,128,74,.1)!important}
+html.xmas .sl-facts .rel{color:#fff!important;background:rgba(255,255,255,.1)!important}
 html.xmas .sl-prov{color:var(--ink-2)!important}
-html.xmas .gm-meta{color:#3a3033!important}
+html.xmas .gm-meta{color:var(--ink-2)!important}
 html.xmas .rk-sub b,html.xmas .vpl-est,html.xmas .vpl-est b,html.xmas #vpMiniPct{color:var(--xgold)!important}
-html.xmas .hx-p-badge.live{background:var(--xg)!important;color:#fff!important}
-html.xmas .hx-b-req .hx-b-tag,html.xmas .hx-b-coin .hx-b-tag,html.xmas .hx-b-race .hx-b-tag{color:var(--xg-d)!important;background:rgba(19,128,74,.09)!important}
+html.xmas .hx-p-badge.live{background:var(--xr)!important;color:#fff!important}
+html.xmas .pt-chip .live-tag{background:var(--xr)!important;color:#fff!important}
+html.xmas .dbl-row .md.mn{color:#eafaf1!important}
+
 
 /* ---------- snow drifts + footer snowman ---------- */
-html.xmas footer{position:relative;background:linear-gradient(180deg,#f4faf6,#fff 70%)!important;border-top:0!important;margin-top:60px}
+html.xmas footer{position:relative;background:linear-gradient(180deg,#114630,#0a2c1c 70%)!important;border-top:0!important;margin-top:60px}
 html.xmas footer::before{content:'';position:absolute;left:0;right:0;top:-44px;height:56px;pointer-events:none;z-index:1;
   background:url(xmas/drift.webp) 0 100%/auto 100% repeat-x}
 .xm-fman{display:none}
 html.xmas .xm-fman{display:block;position:absolute;right:4%;top:-118px;width:120px;z-index:2;pointer-events:none;
-  filter:drop-shadow(0 10px 10px rgba(60,40,40,.2))}
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
 @media(max-width:700px){html.xmas .xm-fman{width:84px;top:-84px;right:3%}html.xmas footer::before{height:40px;top:-30px}}
 html.xmas .hx-hero::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:44px;pointer-events:none;z-index:0;
   background:url(xmas/drift.webp) 30% 100%/auto 100% repeat-x;opacity:.95}
@@ -241,7 +243,7 @@ html.xmas .hx-hero::after{content:'';position:absolute;left:0;right:0;bottom:-6p
 html:not(.xmas) .xm-snow,html.xmas-rm .xm-snow{display:none}
 
 /* sidetabs keep their art; soften */
-html.xmas .sidetab img{filter:drop-shadow(0 8px 14px rgba(60,20,30,.25))}
+html.xmas .sidetab img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 
 /* reduced motion */
 html.xmas-rm .xm-bb,html.xmas-rm .xm-mistle,html.xmas-rm .dlb-pc::before,html.xmas-rm .lbx-pod .lbx-card::before,html.xmas-rm :is(.hx-vbar-fill,.vp-bar-fill,.rk-bar i,.rx-bar i,.pfx-bar i,.pwx-track-bar i,.lbx-prog span,.bt-bar i){animation:none!important}
@@ -258,23 +260,13 @@ html.xmas-rm .xm-bb,html.xmas-rm .xm-mistle,html.xmas-rm .dlb-pc::before,html.xm
 /* page change: frost & shatter overlay */
 .xm-shatter{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147482500;pointer-events:auto;cursor:progress}
 
-/* ---------- admin dashboard: crisp ink text, Christmas-red headings and accents ---------- */
-html.xmas body #admin{--adm-bg:#ffffff;--adm-s1:#ffffff;--adm-s2:rgba(212,32,44,.05);--adm-ln:rgba(36,29,31,.12);--adm-ln2:rgba(36,29,31,.2);
-  --adm-tx:#1f1a1c;--adm-mu:#3a3134;--adm-fa:#5c5154;--adm-ac:#e0182b;--adm-ac2:#ff2a3d;--muted:#3a3134;--faint:#5c5154;--text:#1f1a1c;color:#1f1a1c}
-html.xmas #admin :is(p,small,label,td,li,.adm-sub,#adminSubhead){color:#3a3134}
-html.xmas #admin h1,html.xmas #admin #adminHeading{color:#1f1a1c!important;-webkit-text-fill-color:currentColor!important;background:none!important}
-html.xmas #admin h2,html.xmas #admin h3,html.xmas #admin h4{color:#e0182b!important;-webkit-text-fill-color:currentColor!important;background:none!important}
-html.xmas #admin .adm-grp{color:#e0182b!important;font-weight:800!important}
-html.xmas body #admin .admin-tabs{background:#fff!important;border:1px solid rgba(36,29,31,.1)!important;box-shadow:0 18px 40px -30px rgba(60,20,20,.35)!important}
-html.xmas body #admin .admin-tabs .admin-tab{color:#2b2326!important}
-html.xmas body #admin .admin-tabs .admin-tab .ai{color:#e0182b!important}
-html.xmas body #admin .admin-tabs .admin-tab:hover{background:rgba(224,24,43,.07)!important;color:#e0182b!important}
-html.xmas body #admin .admin-tabs .admin-tab.active{background:linear-gradient(180deg,#f0343f,#d4202c 55%,#b3141f)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -10px rgba(163,18,28,.6)!important}
+/* ---------- admin dashboard: Christmas-red headings, red active tab ---------- */
+html.xmas #admin h2,html.xmas #admin h3,html.xmas #admin h4{color:var(--xr-l)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+html.xmas #admin .adm-grp{color:var(--xr-l)!important;font-weight:800!important}
+html.xmas body #admin .admin-tabs .admin-tab{color:#e9e2d6!important}
+html.xmas body #admin .admin-tabs .admin-tab .ai{color:var(--xr-l)!important}
+html.xmas body #admin .admin-tabs .admin-tab:hover{background:rgba(236,68,80,.1)!important;color:#fff!important}
+html.xmas body #admin .admin-tabs .admin-tab.active{background:linear-gradient(180deg,#f0434e,#d4202c 55%,#b3141f)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -10px rgba(236,68,80,.6)!important}
 html.xmas body #admin .admin-tabs .admin-tab.active *{color:#fff!important}
-html.xmas #admin a{color:#e0182b}
-html.xmas #admin input,html.xmas #admin select,html.xmas #admin textarea{color:#1f1a1c!important;background:#fff!important;border-color:rgba(36,29,31,.18)!important}
-html.xmas #admin input::placeholder,html.xmas #admin textarea::placeholder{color:#8a7f82!important}
-/* pills / segmented filters: selected one in red */
-html.xmas #admin :is(button,.chip,.pill)[class*="on"],html.xmas #admin :is(button,.chip,.pill).active:not(.admin-tab),html.xmas #admin [aria-selected="true"]{background:#e0182b!important;color:#fff!important;border-color:#e0182b!important}
-html.xmas #admin button{color:inherit}
 html.xmas body #admin .admin-tabs .admin-tab.active .ai{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html.xmas #admin a{color:var(--xr-l)}

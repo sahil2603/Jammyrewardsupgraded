@@ -22,23 +22,20 @@ var Recolor = (function(){
     if(d){ s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, l, s]; }
   function hue2(p, q, t){ if(t < 0) t += 1; if(t > 1) t -= 1; if(t < 1/6) return p + (q - p) * 6 * t; if(t < 1/2) return q; if(t < 2/3) return p + (q - p) * (2/3 - t) * 6; return p; }
   function hls2rgb(h, l, s){ if(!s) return [l, l, l]; var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; return [hue2(p, q, h + 1/3), hue2(p, q, h), hue2(p, q, h - 1/3)]; }
-  var BASE = {acc:{red:.44, green:.30, gold:.38}, fg:{red:.40, green:.29, gold:.32}, clip:{red:.42, green:.30, gold:.36}, line:{red:.52, green:.40, gold:.52}, shadow:{red:.5, green:.4, gold:.52}, bg:{red:.45, green:.32, gold:.50}};
-  function remap(r, g, b, a, ctx, keep){
-    var hls = rgb2hls(r, g, b), h = hls[0], l = hls[1], chroma = Math.max(r, g, b) - Math.min(r, g, b);
+  /* same mapping as xmas-skin.css: old navy/purple -> pine night, purple/pink -> red, blue/cyan -> green, gold stays */
+  var BASE = {acc:{red:.55, green:.44, gold:.58}, fg:{red:.62, green:.55, gold:.64}, clip:{red:.6, green:.52, gold:.62}, line:{red:.56, green:.46, gold:.6}, shadow:{red:.52, green:.44, gold:.58}, bg:{red:.48, green:.36, gold:.52}};
+  function remap(r, g, b, a, ctx){
+    var hls = rgb2hls(r, g, b), h = hls[0], l = hls[1], s = hls[2], chroma = Math.max(r, g, b) - Math.min(r, g, b);
     if(chroma < .2 || l < .16 || l > .9){
-      if(ctx === 'fg' || ctx === 'clip'){ if(keep){ if(keep === true && l < .5) return [1, 1, 1, a]; return [r, g, b, a]; } if(l > .5){ var c = hls2rgb(350/360, .13 + (1 - l) * .95, .08); return [c[0], c[1], c[2], a >= 1 ? a : Math.max(a, .62)]; } return [r, g, b, a]; }
-      if(ctx === 'shadow') return l < .4 ? [.3, .1, .1, a * .28] : [.82, .1, .16, a * .35];
-      if(ctx === 'line'){ if(l > .5) return [.08, .27, .17, a < 1 ? Math.min(1, a * 1.1 + .05) : 1]; var c2 = hls2rgb(146/360, .9, .12); return [c2[0], c2[1], c2[2], a]; }
-      if(l > .5) return a >= 1 ? [1, 1, 1, 1] : [.06, .24, .15, a * .62];
-      if(a < .5) return [.06, .2, .13, a * .22];
-      if(a < 1) return [1, 1, 1, Math.min(.92, a + .15)];
-      var nl = clamp(1 - l * .45, .93, 1), c3 = hls2rgb(146/360, nl, nl < .995 ? .18 : 0); return [c3[0], c3[1], c3[2], a];
+      if(l > .6){ var w = hls2rgb(40/360, l, l < .99 ? Math.min(s, .35) : 0); return [w[0], w[1], w[2], a]; }
+      if(ctx === 'shadow') return [r, g, b, a];
+      var p = hls2rgb(150/360, .085 + l*.85, .6); return [p[0], p[1], p[2], a];
     }
     var d = h * 360, kind = (d >= 40 && d < 68) ? 'gold' : (d >= 68 && d < 250) ? 'green' : 'red';
+    if(kind === 'green' && ctx !== 'bg' && ctx !== 'shadow') return [.965, .945, .91, a];      // green accents -> snow white
     var nh = kind === 'gold' ? 43/360 : kind === 'green' ? (d < 175 ? 146 : 150) / 360 : 356/360;
-    var ns = kind === 'gold' ? .82 : kind === 'green' ? .68 : .78;
-    var base = BASE[ctx][kind], L = clamp(base + (l - .5) * .34, base - .1, base + .1);
-    if(ctx === 'shadow') a *= .55;
+    var ns = kind === 'gold' ? .85 : kind === 'green' ? .55 : .8;
+    var base = BASE[ctx][kind], L = clamp(base + (l - .5) * .4, base - .12, base + .12);
     var o = hls2rgb(nh, L, ns); return [o[0], o[1], o[2], a];
   }
   var TOK = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*(?:,\s*[\d.]+%?\s*)?\)|\b(?:white|black)\b/g;
@@ -192,6 +189,27 @@ function startSnow(){
   requestAnimationFrame(tick);
 }
 
+/* a glass bauble drawn as vector art, so it stays razor sharp at any size or screen density */
+function baubleSVG(c, k, band){
+  var hx = function(v){ return ('0' + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2); };
+  var mix = function(t, w){ return '#' + c.map(function(v){ return hx(v + (t - v) * w); }).join(''); };
+  var id = 'xb' + k, lite = mix(1, .45), mid = mix(1, .08), dark = mix(0, .62), deep = mix(0, .82);
+  return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs>'
+    + '<radialGradient id="' + id + 'b" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="' + lite + '"/><stop offset=".38" stop-color="' + mid + '"/><stop offset=".8" stop-color="' + dark + '"/><stop offset="1" stop-color="' + deep + '"/></radialGradient>'
+    + '<radialGradient id="' + id + 'r" cx="70%" cy="82%" r="45%"><stop offset="0" stop-color="' + lite + '" stop-opacity=".55"/><stop offset="1" stop-color="' + lite + '" stop-opacity="0"/></radialGradient>'
+    + '<filter id="' + id + 'f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>'
+    + '<clipPath id="' + id + 'c"><circle cx="50" cy="50" r="48"/></clipPath>'
+    + '<pattern id="' + id + 'g" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#ffe7a3"/><circle cx="3" cy="3" r=".6" fill="#fff6d6"/></pattern></defs>'
+    + '<circle cx="50" cy="50" r="48" fill="url(#' + id + 'b)"/>'
+    + '<g clip-path="url(#' + id + 'c)">'
+    + (band ? '<path d="M-2 44 Q50 60 102 44 L102 56 Q50 72 -2 56Z" fill="#c99520"/><path d="M-2 44 Q50 60 102 44 L102 56 Q50 72 -2 56Z" fill="url(#' + id + 'g)" opacity=".85"/><path d="M-2 44 Q50 60 102 44" stroke="#fff1c2" stroke-width=".8" fill="none" opacity=".8"/>' : '')
+    + '<circle cx="50" cy="50" r="48" fill="url(#' + id + 'r)"/>'
+    + '<ellipse cx="33" cy="27" rx="17" ry="10" transform="rotate(-32 33 27)" fill="#fff" opacity=".5" filter="url(#' + id + 'f)"/>'
+    + '<rect x="62" y="20" width="9" height="13" rx="3" transform="rotate(18 66 26)" fill="#fff" opacity=".28"/>'
+    + '<circle cx="29" cy="23" r="3.6" fill="#fff" opacity=".95"/><circle cx="36" cy="18" r="1.4" fill="#fff" opacity=".8"/>'
+    + '<circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/></g></svg>';
+}
+
 /* ---------------- snow globe + baubles (DOM) ---------------- */
 var globe = null, dome = null, glassEls = [], ballEls = [];
 (function(){
@@ -209,17 +227,16 @@ var globe = null, dome = null, glassEls = [], ballEls = [];
   if(hero){
     var wrap = el('div', 'xm-baubs'); wrap.setAttribute('aria-hidden', 'true');
     var B = LITE
-      ? [{l:'5%', len:34, d:42, c:[.83, .13, .17], a:4, sw:5.2, dl:-1}, {l:'88%', len:58, d:38, c:[.07, .5, .29], a:5, sw:6, dl:-3}]
-      : [{l:'4%', len:120, d:66, c:[.83, .13, .17], a:4, sw:5.6, dl:-1}, {l:'11.5%', len:28, d:44, c:[.75, .55, .12], a:6, sw:6.4, dl:-2.6},
-         {l:'88.5%', len:22, d:50, c:[.07, .5, .29], a:5, sw:6, dl:-3.4}, {l:'96%', len:90, d:46, c:[.83, .13, .17], a:6, sw:5, dl:-.4}];
+      ? [{l:'5%', len:34, d:42, c:[.83, .13, .17], a:4, sw:5.2, dl:-1}, {l:'88%', len:58, d:38, c:[.86, .88, .9], a:5, sw:6, dl:-3}]
+      : [{l:'4%', len:120, d:70, c:[.86, .1, .16], a:4, sw:5.6, dl:-1, band:1}, {l:'11.5%', len:28, d:46, c:[.85, .62, .14], a:6, sw:6.4, dl:-2.6},
+         {l:'88.5%', len:22, d:54, c:[.86, .88, .9], a:5, sw:6, dl:-3.4, band:1}, {l:'96%', len:90, d:48, c:[.86, .1, .16], a:6, sw:5, dl:-.4}];
     B.forEach(function(b){
       var d = el('div', 'xm-bb'); d.style.left = b.l; d.style.setProperty('--len', (b.len + 70) + 'px'); d.style.setProperty('--d', b.d + 'px');
       d.style.setProperty('--a', b.a + 'deg'); d.style.setProperty('--sw', b.sw + 's'); d.style.setProperty('--dl', b.dl + 's');
       d.style.setProperty('--bc', 'rgb(' + b.c.map(function(v){ return Math.round(v * 255); }).join(',') + ')');
       d.style.marginLeft = (-b.d / 2) + 'px';
-      d.innerHTML = '<i></i><b></b><span class="xm-ball"></span>';
+      d.innerHTML = '<i></i><b></b><span class="xm-ball">' + baubleSVG(b.c, wrap.children.length, b.band) + '</span>';
       wrap.appendChild(d);
-      glassEls.push({el:d.querySelector('.xm-ball'), kind:2, tint:b.c, str:1});
     });
     hero.appendChild(wrap);
   }
@@ -307,17 +324,17 @@ function startGL(){
     '  return vec4(c,m);}',
     'vec3 scene(vec2 q){', /* q: px, y down */
     '  vec2 u=q/R;',
-    '  vec3 col=vec3(1.);',
-    '  col=mix(col,vec3(.94,.985,.96),smoothstep(.35,1.1,u.y)*.9);',
-    '  col=mix(col,vec3(1.,.95,.95),smoothstep(.75,0.,distance(u,vec2(.88,.12)))*.35);',
+    '  vec3 col=mix(vec3(.06,.25,.155),vec3(.04,.18,.11),u.y);',
+    '  col+=vec3(.28,.04,.06)*smoothstep(.8,0.,distance(u*vec2(R.x/R.y,1.),vec2(.88*R.x/R.y,.05)))*.45;',
+    '  col+=vec3(.06,.08,.07)*smoothstep(.9,0.,distance(u*vec2(R.x/R.y,1.),vec2(.08*R.x/R.y,1.)))*.5;',
     /* bokeh (positions computed on the CPU) */
     '  for(int i=0;i<10;i++){',
     '    vec4 b=BK[i];float d=length((u-b.xy)*vec2(R.x/R.y,1.));',
-    '    col=mix(col,BC[i],smoothstep(b.z,b.z*.7,d)*b.w);}',
+    '    col+=BC[i]*smoothstep(b.z,b.z*.4,d)*b.w*.9;}',
     /* ribbons */
     '  float band=YB*R.y;',
     '  vec4 r1=ribbon(q,band,R.y*.035,4.6/R.x,.35,0.,R.y*.032,vec3(.86,.12,.17));',
-    '  vec4 r2=ribbon(q,band+R.y*.05,R.y*.03,3.3/R.x,-.28,2.1,R.y*.018,vec3(.07,.5,.29));',
+    '  vec4 r2=ribbon(q,band+R.y*.05,R.y*.03,3.3/R.x,-.28,2.1,R.y*.018,vec3(.93,.91,.88));',
     '  vec4 r3=ribbon(q,band-R.y*.04,R.y*.045,2.6/R.x,.22,4.,R.y*.011,vec3(.9,.68,.18));',
     '  float fade=smoothstep(.0,.16,u.x)*smoothstep(1.,.84,u.x);',
     '  col=mix(col,r3.rgb,r3.a*.9*fade);col=mix(col,r2.rgb,r2.a*fade);col=mix(col,r1.rgb,r1.a*fade);',
@@ -335,11 +352,11 @@ function startGL(){
     '        float bev=14.;float t=clamp(-d/bev,0.,1.);float b=1.-t;',
     '        vec2 off=-n*b*b*bev*1.6 - p*.05;',
     '        vec2 o2=q+off;vec3 s=scene(o2)*.5+scene(o2+vec2(5.,3.)-off*.12)*.25+scene(o2+vec2(-4.,-5.)+off*.12)*.25;',
-    '        s=mix(s,vec3(1.),.55);',
+    '        s=mix(s,vec3(.55,.68,.62),.16)+vec3(.035);',
     '        float rim=pow(b,5.);float L=dot(n,normalize(vec2(-.6,-.8)));',
-    '        s+=vec3(1.)*rim*(.35+.45*max(L,0.));s-=vec3(.12,.1,.1)*rim*max(-L,0.)*.6;',
+    '        s+=vec3(1.)*rim*(.25+.55*max(L,0.));s-=vec3(.02)*rim*max(-L,0.);',
     '        col=s;hit=true;break;',
-    '      } else { shade*=1.-.10*exp(-max(d-2.,0.)/12.)*smoothstep(-20.,30.,q.y-c.y); }',
+    '      } else { shade*=1.-.35*exp(-max(d-2.,0.)/14.)*smoothstep(-20.,30.,q.y-c.y); }',
     '    } else {', /* sphere: dome (1) or bauble (2) */
     '      float Rr=g.z*.5;vec2 p=(q-c)/Rr;float r2=dot(p,p);',
     '      if(r2<1.){',
