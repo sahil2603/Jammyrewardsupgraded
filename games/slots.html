@@ -1892,6 +1892,104 @@ html:not(#_):not(#__):not(#___) .mascot.poses.r-gold > img.pose{ animation:r-gol
 @media (min-width:761px){ html:not(#_):not(#__):not(#___):not(#____) .fcard .fc-art{ height:52px !important; } html:not(#_):not(#__):not(#___):not(#____) .fcard .fc-art img.card-art{ height:50px !important; } html:not(#_):not(#__):not(#___):not(#____) .fcard .fc-odds{ margin:2px 0 !important; transform:scale(.92); } html:not(#_):not(#__):not(#___):not(#____) .feat-grid{ gap:8px !important; } html:not(#_):not(#__):not(#___):not(#____) .fcard .fc-bolts{ margin:4px 0 0 !important; } html:not(#_):not(#__):not(#___):not(#____) .fcard p{ min-height:0 !important; margin:2px 0 4px !important; } html:not(#_):not(#__):not(#___):not(#____) .fcard .fc-btn{ padding-top:7px !important; padding-bottom:7px !important; } }
 html:not(#_):not(#__):not(#___):not(#____) .feat-modal{ overflow-y:auto !important; overscroll-behavior:contain; }
 .fcard .card-art.hue2{ filter:hue-rotate(70deg) saturate(1.3) drop-shadow(0 6px 10px rgba(0,0,0,.45)) !important; }
+
+/* ===== bonus menu, redesigned (Dec 2026): sized to the game box, two clear sections ===== */
+html:not(#_):not(#__):not(#___):not(#____) .feat-modal.bm{ position:fixed; left:50%; top:50%; inset:auto; left:50%; top:50%; width:var(--bmw,1160px); max-width:none; max-height:none; height:auto; margin:0; translate:none;
+  transform:translate(-50%,-50%) scale(calc(var(--bms,1) * .94)); transform-origin:50% 50%;
+  display:flex; flex-direction:column; gap:10px; padding:16px 20px 12px; overflow:visible; border-radius:28px;
+  background:radial-gradient(120% 80% at 50% -10%, rgba(255,122,217,.22), transparent 55%), radial-gradient(90% 70% at 50% 120%, rgba(124,58,237,.35), transparent 60%), linear-gradient(180deg, rgba(38,12,70,.98), rgba(18,6,38,.99));
+  border:0; box-shadow:0 0 0 2px rgba(255,207,85,.6), 0 0 0 6px rgba(255,79,163,.2), 0 30px 80px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:none; backdrop-filter:none; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .3s cubic-bezier(.2,1.4,.4,1); z-index:80; }
+html:not(#_):not(#__):not(#___):not(#____) .feat-modal.bm.open{ opacity:1; pointer-events:auto; transform:translate(-50%,-50%) scale(var(--bms,1)); }
+.bm-head{ display:flex; align-items:center; gap:14px; }
+.bm-title{ margin:0; font-size:34px; line-height:1; letter-spacing:.03em; background:linear-gradient(180deg,#fffbe0,#ffd54a 55%,#ff9a3c); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:2px #5a1d6e; paint-order:stroke fill; filter:drop-shadow(0 3px 0 #3a0d4f); }
+.bm-bet{ margin-left:auto; display:flex; align-items:center; gap:8px; padding:5px 8px 5px 14px; border-radius:999px; background:rgba(0,0,0,.35); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); font:800 12px Poppins,system-ui,sans-serif; color:#c9b8ef; letter-spacing:.08em; }
+.bm-bet b{ min-width:44px; text-align:center; font-size:18px; color:#fff; letter-spacing:0; }
+.bm-bet button{ width:30px; height:30px; border-radius:50%; border:0; cursor:pointer; font:900 18px/1 Poppins,system-ui,sans-serif; color:#fff; background:linear-gradient(180deg,#8b5cf6,#5b21b6); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 #3b0f78; }
+.bm-x{ width:40px; height:40px; border-radius:50%; border:0; cursor:pointer; font:900 18px/1 Poppins,system-ui,sans-serif; color:#fff; background:linear-gradient(180deg,#ff6fb5,#e11d74); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 4px 0 #8a0f45; }
+.bm-label{ display:flex; align-items:center; gap:10px; font:900 12px Poppins,system-ui,sans-serif; letter-spacing:.16em; color:#ffd54a; }
+.bm-label i{ flex:1; height:1px; background:linear-gradient(90deg,rgba(255,213,74,.5),transparent); }
+.bm-label small{ font:700 11px Poppins,system-ui,sans-serif; letter-spacing:.02em; color:#a99bcb; }
+.bm-buys{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.bm-modes{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.bm-card{ position:relative; isolation:isolate; overflow:hidden; border:0; cursor:pointer; text-align:left; color:#fff; font:600 12px Poppins,system-ui,sans-serif; border-radius:22px; padding:0;
+  background:radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 38%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, var(--c2) 55%, #1b0a33), #170a2c 70%);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent), inset 0 2px 0 rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.45);
+  transition:transform .18s cubic-bezier(.2,1.6,.4,1), box-shadow .2s; animation:bm-in .42s cubic-bezier(.2,1.3,.3,1) both; animation-delay:calc(var(--i)*45ms); }
+.feat-modal.bm:not(.open) .bm-card{ animation:none; }
+@keyframes bm-in{ from{ opacity:0; transform:translateY(14px) scale(.96); } }
+.bm-card::after{ content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.14) 45%, transparent 55%); transform:translateX(-120%); transition:transform .7s ease; }
+.bm-card:hover{ transform:translateY(-3px); box-shadow:inset 0 0 0 2px var(--c), inset 0 2px 0 rgba(255,255,255,.22), 0 16px 30px rgba(0,0,0,.5), 0 0 26px color-mix(in srgb, var(--c) 45%, transparent); }
+.bm-card:hover::after{ transform:translateX(120%); }
+.bm-card:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+.bm-name{ display:block; font-size:24px; line-height:1.05; letter-spacing:.02em; color:#fff; -webkit-text-stroke:1.5px color-mix(in srgb, var(--c2) 80%, #000); paint-order:stroke fill; text-shadow:0 3px 0 color-mix(in srgb, var(--c2) 70%, #000); }
+.bm-card b{ color:color-mix(in srgb, var(--c) 70%, #fff); }
+/* buy cards */
+.bm-buy{ display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 14px 14px; min-height:0; }
+.bm-glow{ position:absolute; left:50%; top:62px; width:190px; height:190px; translate:-50% -50%; z-index:-1; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent), transparent 65%); animation:bm-pulse 3s ease-in-out infinite; }
+@keyframes bm-pulse{ 50%{ opacity:.55; scale:1.12; } }
+.bm-buy .bm-art{ height:140px; display:grid; place-items:center; margin-bottom:2px; }
+.bm-buy .bm-art img{ max-height:140px; max-width:88%; width:auto; filter:drop-shadow(0 8px 12px rgba(0,0,0,.5)); animation:bm-float 3.2s ease-in-out infinite; animation-delay:calc(var(--i)*-.7s); transition:transform .25s cubic-bezier(.2,1.6,.4,1); }
+.bm-buy:hover .bm-art img{ transform:scale(1.08) rotate(-3deg); }
+@keyframes bm-float{ 50%{ translate:0 -5px; } }
+.bm-sub{ margin-top:3px; font:800 11px Poppins,system-ui,sans-serif; letter-spacing:.04em; color:#e7dcff; }
+.bm-vol{ display:flex; gap:4px; margin:6px 0 8px; }
+.bm-vol i{ width:16px; height:6px; border-radius:3px; background:var(--c); box-shadow:0 0 6px var(--c); }
+.bm-vol i.off{ background:rgba(255,255,255,.14); box-shadow:none; }
+.bm-odds{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin:5px 0 7px; }
+.bm-odds span{ font:800 9.5px Poppins,system-ui,sans-serif; letter-spacing:.02em; padding:3px 7px; border-radius:999px; background:rgba(0,0,0,.35); color:var(--oc,#fff); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--oc,#fff) 45%, transparent); }
+.bm-odds span i{ font-style:normal; color:#fff; margin-left:2px; }
+.bm-cta{ margin-top:auto; width:100%; display:block; padding:9px 0 8px; border-radius:16px; font:900 19px/1 'Lilita One','Baloo 2',Poppins,sans-serif; letter-spacing:.06em; color:#fff; text-align:center;
+  background:linear-gradient(180deg,#8dff6e,#29c74f 55%,#15913a); box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.18), 0 4px 0 #0d5f27, 0 8px 16px rgba(0,0,0,.35); text-shadow:0 2px 0 #0d5f27; }
+.bm-buy .bm-price{ margin-top:7px; }
+.bm-price{ display:inline-flex; align-items:center; gap:5px; font:900 16px Poppins,system-ui,sans-serif; color:#fff; white-space:nowrap; }
+.bm-price img{ width:18px; height:18px; }
+.bm-price em{ font:700 11px Poppins,system-ui,sans-serif; font-style:normal; color:#c9b8ef; }
+.bm-buy.sel{ box-shadow:inset 0 0 0 3px #fff, 0 0 0 3px var(--c), 0 0 34px color-mix(in srgb, var(--c) 60%, transparent); transform:translateY(-3px); }
+.bm-buy.poor .bm-cta{ background:linear-gradient(180deg,#6b6584,#4a4560); box-shadow:inset 0 2px 0 rgba(255,255,255,.2), 0 4px 0 #2d2940; text-shadow:none; font-size:13px; padding:12px 0 11px; }
+.bm-buy:disabled{ cursor:not-allowed; filter:saturate(.45) brightness(.8); transform:none; }
+/* spin mode cards */
+.bm-mode{ display:flex; align-items:center; gap:10px; padding:10px 12px 10px 8px; min-height:0; }
+.bm-mode .bm-art{ flex:0 0 84px; height:100px; display:grid; place-items:center; }
+.bm-mode .bm-art img{ max-height:96px; max-width:84px; width:auto; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)); transition:transform .25s cubic-bezier(.2,1.6,.4,1); }
+.bm-mode:hover .bm-art img{ transform:scale(1.08) rotate(4deg); }
+.bm-mtext{ display:flex; flex-direction:column; gap:4px; min-width:0; flex:1; }
+.bm-mode .bm-name{ font-size:19px; }
+.bm-desc{ font:600 11px/1.3 Poppins,system-ui,sans-serif; color:#d8ccf5; }
+.bm-mrow{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:2px; }
+.bm-mode .bm-price{ font-size:14px; }
+.bm-sw{ position:relative; min-width:58px; text-align:right; padding:6px 10px 6px 28px; border-radius:999px; font:900 10.5px/1 Poppins,system-ui,sans-serif; letter-spacing:.06em; color:#fff; background:rgba(0,0,0,.4); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25); white-space:nowrap; }
+.bm-sw::before{ content:""; position:absolute; left:6px; right:auto; top:50%; width:14px; height:14px; margin-top:-7px; border-radius:50%; background:#8f85ab; transition:background .2s, box-shadow .2s; }
+.bm-mode.on{ box-shadow:inset 0 0 0 3px var(--c), 0 0 0 2px color-mix(in srgb, var(--c) 40%, transparent), 0 0 30px color-mix(in srgb, var(--c) 55%, transparent); }
+.bm-mode.on .bm-sw{ background:linear-gradient(180deg, color-mix(in srgb, var(--c) 85%, #fff), var(--c2)); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 12px color-mix(in srgb, var(--c) 60%, transparent); }
+.bm-mode.on .bm-sw{ text-align:left; padding:6px 28px 6px 10px; } .bm-mode.on .bm-sw::before{ left:auto; right:6px; background:#fff; box-shadow:0 0 8px #fff; }
+.bm-risk::before{ content:"HIGH RISK"; position:absolute; left:8px; top:8px; z-index:2; font:900 8.5px Poppins,system-ui,sans-serif; letter-spacing:.12em; color:#fff; padding:3px 6px; border-radius:6px; background:#e11d48; box-shadow:0 0 10px rgba(225,29,72,.6); }
+.feat-modal.bm .feat-foot{ margin:2px 0 0; padding-top:2px; font:600 11px Poppins,system-ui,sans-serif; color:#a99bcb; text-align:center; }
+.feat-modal.bm .feat-foot b{ color:#ffd54a; }
+/* phone portrait: buys become rows, modes 2 by 2 */
+.bm.pt{ padding:14px 14px 10px; gap:8px; }
+.bm.pt .bm-title{ font-size:26px; }
+.bm.pt .bm-head{ gap:8px; } .bm.pt .bm-bet{ padding:4px 5px 4px 10px; gap:6px; } .bm.pt .bm-bet b{ min-width:36px; font-size:16px; } .bm.pt .bm-bet button{ width:28px; height:28px; } .bm.pt .bm-x{ width:36px; height:36px; }
+.bm.pt .bm-label small{ display:none; }
+.bm.pt .bm-buys{ grid-template-columns:1fr; gap:8px; }
+.bm.pt .bm-buy{ display:grid; grid-template-columns:86px 1fr 104px; grid-template-rows:auto auto auto; column-gap:8px; align-items:center; text-align:left; padding:8px 10px 8px 4px; }
+.bm.pt .bm-buy .bm-art{ grid-row:1/4; grid-column:1; height:86px; margin:0; } .bm.pt .bm-buy .bm-art img{ max-height:84px; max-width:84px; }
+.bm.pt .bm-glow{ left:44px; top:50%; width:120px; height:120px; }
+.bm.pt .bm-buy .bm-name{ grid-column:2; grid-row:1; font-size:19px; align-self:end; }
+.bm.pt .bm-sub{ grid-column:2; grid-row:2; font-size:9.5px; margin:0; }
+.bm.pt .bm-vol, .bm.pt .bm-odds{ grid-column:2; grid-row:3; margin:2px 0 0; justify-content:flex-start; align-self:start; }
+.bm.pt .bm-odds{ gap:3px; } .bm.pt .bm-odds span{ font-size:8px; padding:2px 5px; }
+.bm.pt .bm-cta{ grid-column:3; grid-row:1/3; align-self:end; font-size:17px; padding:9px 0 8px; margin:0; }
+.bm.pt .bm-buy.poor .bm-cta{ font-size:9px; padding:10px 0; }
+.bm.pt .bm-buy .bm-price{ grid-column:3; grid-row:3; justify-self:center; margin-top:4px; font-size:13px; }
+.bm.pt .bm-modes{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.bm.pt .bm-mode{ flex-direction:column; align-items:stretch; gap:2px; padding:8px 10px 10px; text-align:center; }
+.bm.pt .bm-mode .bm-art{ flex:none; height:70px; } .bm.pt .bm-mode .bm-art img{ max-height:68px; max-width:90px; }
+.bm.pt .bm-mode .bm-name{ font-size:17px; } .bm.pt .bm-desc{ font-size:10px; min-height:26px; }
+.bm.pt .bm-mrow{ margin-top:4px; } .bm.pt .bm-mode .bm-price{ font-size:13px; }
+.bm.pt .bm-risk::before{ font-size:7.5px; }
+.bm.pt .feat-foot{ font-size:9.5px; }
+@media (prefers-reduced-motion:reduce){ .bm-card, .bm-glow, .bm-buy .bm-art img{ animation:none !important; } }
 </style>
 </head>
 <body>
@@ -2071,59 +2169,59 @@ html:not(#_):not(#__):not(#___):not(#____) .feat-modal{ overflow-y:auto !importa
 </div>
 
 <div class="sheet-backdrop" id="buyBackdrop"></div>
-<div class="feat-modal" id="featModal" role="dialog" aria-modal="true" aria-label="Bonus menu">
-  <div class="feat-head">
-    <h3 class="display-font">BONUS MENU</h3>
-    <div class="feat-betbox"><span>BET</span><button id="featBetDown" aria-label="Decrease bet">&minus;</button><b id="featBet">10</b><button id="featBetUp" aria-label="Increase bet">+</button></div>
-    <button class="feat-x" id="featClose" aria-label="Close">&#10005;</button>
+<div class="feat-modal bm" id="featModal" role="dialog" aria-modal="true" aria-label="Bonus menu">
+  <div class="bm-head">
+    <h3 class="display-font bm-title">BONUS MENU</h3>
+    <div class="bm-bet"><span>BET</span><button id="featBetDown" aria-label="Decrease bet">&minus;</button><b id="featBet">10</b><button id="featBetUp" aria-label="Increase bet">+</button></div>
+    <button class="bm-x" id="featClose" aria-label="Close">&#10005;</button>
   </div>
-  <div class="feat-grid">
-    <button class="fcard" id="fcAnte" style="--c:#22d3ee;--i:0" aria-pressed="false">
-      <div class="fc-art"><img class="card-art" data-card="ante" alt=""></div>
-      <h4>JAM BOOST</h4>
-      <p>Spins cost <b><span data-bind="anteCost"></span>&times;</b><br>Bonus about <b><span data-bind="anteX"></span>&times; more often</b></p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="antespin"></span><span class="fc-x">per spin</span></div>
-      <div class="fc-sw"></div>
+  <div class="bm-label"><span>BUY A BONUS</span><i></i></div>
+  <div class="bm-buys">
+    <button class="bm-card bm-buy" data-buy="jam" style="--c:#c084fc;--c2:#7c3aed;--i:0">
+      <span class="bm-glow"></span><span class="bm-art"><img class="card-art" data-card="jamsession" alt=""></span>
+      <span class="bm-name display-font" data-bind="nJam"></span>
+      <span class="bm-sub"><b data-bind="spJam"></b> FREE SPINS &middot; STARTS &times;<b data-bind="stJam"></b></span>
+      <span class="bm-vol" aria-label="Volatility 3 of 5"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span>
+      <span class="fc-btn bm-cta">BUY</span>
+      <span class="bm-price"><img class="coin-ic" alt=""><b data-cost="jam"></b><em data-bind="xJam"></em></span>
     </button>
-    <button class="fcard" id="fcAnte2" style="--c:#a78bfa;--i:1" aria-pressed="false">
-      <div class="fc-art"><img class="card-art" data-card="superboost" alt=""></div>
-      <h4>SUPER BOOST</h4>
-      <p>Spins cost <b><span data-bind="ante2Cost"></span>&times;</b><br>Bonus about <b><span data-bind="ante2X"></span>&times; more often</b></p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="ante2spin"></span><span class="fc-x">per spin</span></div>
-      <div class="fc-sw"></div>
+    <button class="bm-card bm-buy" data-buy="super" style="--c:#fbbf24;--c2:#ea580c;--i:1">
+      <span class="bm-glow"></span><span class="bm-art"><img class="card-art" data-card="jarbreaker" alt=""></span>
+      <span class="bm-name display-font" data-bind="nSuper"></span>
+      <span class="bm-sub"><b data-bind="spSuper"></b> FREE SPINS &middot; STARTS &times;<b data-bind="stSuper"></b> &middot; STICKY ORBS</span>
+      <span class="bm-vol" aria-label="Volatility 4 of 5"><i></i><i></i><i></i><i></i><i class="off"></i></span>
+      <span class="fc-btn bm-cta">BUY</span>
+      <span class="bm-price"><img class="coin-ic" alt=""><b data-cost="super"></b><em data-bind="xSuper"></em></span>
     </button>
-    <button class="fcard" id="fcOrb" style="--c:#fbbf24;--i:2" aria-pressed="false">
-      <div class="fc-art"><img class="card-art" data-card="orbspin" alt=""></div>
-      <h4>ORB SPINS</h4>
-      <p>Spins cost <b><span data-bind="orbCost"></span>&times;</b><br>Every spin lands <b>1&ndash;3 orbs</b>, up to <b>&times;<span data-bind="orbSpinTop"></span></b> each</p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="orbspin"></span><span class="fc-x">per spin</span></div>
-      <div class="fc-sw"></div>
+    <button class="bm-card bm-buy" data-buy="mystery" style="--c:#f472b6;--c2:#be185d;--i:2">
+      <span class="bm-glow"></span><span class="bm-art"><img class="card-art" data-card="mystery" alt=""></span>
+      <span class="bm-name display-font">MYSTERY JAR</span>
+      <span class="fc-odds bm-odds" id="fcOdds"></span>
+      <span class="fc-btn bm-cta">BUY</span>
+      <span class="bm-price"><img class="coin-ic" alt=""><b data-cost="mystery"></b><em data-bind="xMystery"></em></span>
     </button>
-    <button class="fcard" data-buy="jam" style="--c:#c084fc;--i:1">
-      <div class="fc-art"><img class="card-art" data-card="jamsession" alt=""></div>
-      <h4 data-bind="nJam"></h4>
-      <p><b data-bind="spJam"></b> free spins<br>Tumbles, Jam Meter &amp; <b>Jam Orbs</b></p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="jam"></span><span class="fc-x" data-bind="xJam"></span></div>
+  </div>
+  <div class="bm-label"><span>SPIN MODES</span><i></i><small>one at a time &middot; every spin costs more</small></div>
+  <div class="bm-modes">
+    <button class="bm-card bm-mode" id="fcAnte" style="--c:#22d3ee;--c2:#0e7490;--i:3" aria-pressed="false">
+      <span class="bm-art"><img class="card-art" data-card="ante" alt=""></span>
+      <span class="bm-mtext"><span class="bm-name display-font">JAM BOOST</span><span class="bm-desc">Bonus about <b><span data-bind="anteX"></span>&times;</b> more often</span>
+        <span class="bm-mrow"><span class="bm-price"><img class="coin-ic" alt=""><b data-cost="antespin"></b><em>/ spin</em></span><span class="fc-btn bm-sw">OFF</span></span></span>
     </button>
-    <button class="fcard" data-buy="super" style="--c:#fbbf24;--i:2">
-      <div class="fc-art"><img class="card-art" data-card="jarbreaker" alt=""></div>
-      <h4 data-bind="nSuper"></h4>
-      <p><b data-bind="spSuper"></b> free spins<br>Starts <b>&times;<span data-bind="stSuper"></span></b> &amp; <b>sticky</b> orbs</p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="super"></span><span class="fc-x" data-bind="xSuper"></span></div>
+    <button class="bm-card bm-mode" id="fcAnte2" style="--c:#a78bfa;--c2:#6d28d9;--i:4" aria-pressed="false">
+      <span class="bm-art"><img class="card-art" data-card="superboost" alt=""></span>
+      <span class="bm-mtext"><span class="bm-name display-font">SUPER BOOST</span><span class="bm-desc">Bonus about <b><span data-bind="ante2X"></span>&times;</b> more often</span>
+        <span class="bm-mrow"><span class="bm-price"><img class="coin-ic" alt=""><b data-cost="ante2spin"></b><em>/ spin</em></span><span class="fc-btn bm-sw">OFF</span></span></span>
     </button>
-    <button class="fcard" data-buy="mystery" style="--c:#f472b6;--i:3">
-      <div class="fc-art"><img class="card-art" data-card="mystery" alt=""></div>
-      <h4>MYSTERY JAR</h4>
-      <p>One mystery spin<br>Could be anything up to <b data-bind="nEpic"></b></p>
-      <div class="fc-odds" id="fcOdds"></div>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="mystery"></span><span class="fc-x" data-bind="xMystery"></span></div>
+    <button class="bm-card bm-mode" id="fcOrb" style="--c:#fbbf24;--c2:#b45309;--i:5" aria-pressed="false">
+      <span class="bm-art"><img class="card-art" data-card="orbspin" alt=""></span>
+      <span class="bm-mtext"><span class="bm-name display-font">ORB SPINS</span><span class="bm-desc"><b>1&ndash;3 orbs</b> every spin, up to <b>&times;<span data-bind="orbSpinTop"></span></b></span>
+        <span class="bm-mrow"><span class="bm-price"><img class="coin-ic" alt=""><b data-cost="orbspin"></b><em>/ spin</em></span><span class="fc-btn bm-sw">OFF</span></span></span>
     </button>
-    <button class="fcard" id="fcDegen" style="--c:#f87171;--i:4" aria-pressed="false">
-      <div class="fc-art"><img class="card-art" data-card="maxornothing" alt=""></div>
-      <h4>HERO OR ZERO</h4>
-      <p>Spins cost <b><span data-bind="dgCost"></span>&times;</b>, about 1 in 4 pays<br>Needs a multiplier (up to <b>&times;<span data-bind="dgTop"></span></b>) <b>and</b> a win</p>
-      <div class="fc-price"><img class="coin-ic" alt=""><span data-cost="degenspin"></span><span class="fc-x">per spin</span></div>
-      <div class="fc-sw"></div>
+    <button class="bm-card bm-mode bm-risk" id="fcDegen" style="--c:#fb7185;--c2:#be123c;--i:6" aria-pressed="false">
+      <span class="bm-art"><img class="card-art" data-card="maxornothing" alt=""></span>
+      <span class="bm-mtext"><span class="bm-name display-font">HERO OR ZERO</span><span class="bm-desc">Multiplier <b>and</b> a win, or zero. Up to <b>&times;<span data-bind="dgTop"></span></b></span>
+        <span class="bm-mrow"><span class="bm-price"><img class="coin-ic" alt=""><b data-cost="degenspin"></b><em>/ spin</em></span><span class="fc-btn bm-sw">OFF</span></span></span>
     </button>
   </div>
   <div class="feat-confirm" id="featConfirm"><span id="featConfirmText"></span><span class="sp"></span><span class="btns"><button class="no" id="featNo">Cancel</button><button class="yes" id="featYes">Buy now</button></span></div>
@@ -2935,6 +3033,11 @@ function createAudio(ctx, dest){
   }
   window.addEventListener('resize', fit);
   fit();
+  function fitBM(){ const m = document.getElementById('featModal'); if(!m) return;
+    const vw = window.visualViewport ? visualViewport.width : innerWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
+    const pt = vw / vh < .85; m.classList.toggle('pt', pt); const W = pt ? 400 : 1160; m.style.setProperty('--bmw', W + 'px');
+    const H = m.scrollHeight || (pt ? 820 : 600); m.style.setProperty('--bms', Math.min((vw - 16) / W, (vh - 16) / H, pt ? 1.6 : 1.3).toFixed(4)); }
+  window.addEventListener('resize', ()=>{ if(document.getElementById('featModal')?.classList.contains('open')) fitBM(); });
 
   setInterval(()=>{                                                           // an occasional brief glint on gems and stars (replaces endless per-symbol animations)
     if(document.hidden || $('game').classList.contains('lite')) return;
@@ -3263,7 +3366,7 @@ function createAudio(ctx, dest){
   function openFeat(){
     if(spinning || inFreeSpins) return;
     if(auto){ auto = false; autoBtn.classList.remove('active'); clearTimeout(autoTimer); }
-    closeSheet(); featPick = null; refreshFeat(); featModal.classList.add('open'); buyBackdrop.classList.add('open'); playSfx('featOpen');
+    closeSheet(); featPick = null; refreshFeat(); fitBM(); featModal.classList.add('open'); buyBackdrop.classList.add('open'); playSfx('featOpen');
   }
   function closeBuyModal(){ featModal.classList.remove('open'); buyBackdrop.classList.remove('open'); featPick = null; }
   const MODE_MSG = {
@@ -3318,7 +3421,7 @@ function createAudio(ctx, dest){
   featModal.querySelectorAll('.fcard').forEach(c=>{ const k = c.dataset.buy || c.id, v = VOL[k] || 3;
     c.querySelector('.fc-art').insertAdjacentHTML('afterend', '<div class="fc-bolts" aria-label="Volatility ' + v + ' of 5">' + [1,2,3,4,5].map(i => '<i class="' + (i <= v ? '' : 'off') + '">⚡</i>').join('') + '</div>');
     c.insertAdjacentHTML('beforeend', '<div class="fc-btn">' + (c.dataset.buy ? 'BUY' : 'ACTIVATE') + '</div>'); });
-  const syncToggleBtns = ()=>{ Object.values(MODE_CARD).forEach(c=>{ const b = c.querySelector('.fc-btn'); if(b) b.textContent = c.classList.contains('on') ? 'ON ✓' : 'ACTIVATE'; }); };
+  const syncToggleBtns = ()=>{ Object.values(MODE_CARD).forEach(c=>{ const b = c.querySelector('.fc-btn'); if(b) b.textContent = c.classList.contains('on') ? 'ON' : 'OFF'; }); };
   Object.values(MODE_CARD).forEach(c=> new MutationObserver(syncToggleBtns).observe(c, {attributes:true, attributeFilter:['class']}));
   featModal.querySelectorAll('.coin-ic').forEach(i=>{ i.src = COINICON_URL; });
   document.addEventListener('keydown', e=>{                                                           // space bar spins
