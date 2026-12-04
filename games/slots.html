@@ -2091,6 +2091,13 @@ html:not(#_):not(#__):not(#___) .game.portrait :is(.bottombar, .credit-strip){ m
 .bm.short .bm-mode{ padding:6px 10px 6px 6px; } .bm.short .bm-mode .bm-art{ flex-basis:70px; height:76px; } .bm.short .bm-mode .bm-art img{ max-height:74px; max-width:70px; }
 .bm.short .bm-sw{ font-size:12px; padding:8px 12px 8px 30px; } .bm.short .bm-mode.on .bm-sw{ padding:8px 30px 8px 12px; }
 .bm.short .bm-bet button{ width:36px; height:36px; } .bm.short .bm-x{ width:44px; height:44px; }
+/* INSTANT is longer than TURBO: same pill size, slightly smaller text */
+html:not(#_):not(#__):not(#___) .pill.bb-turbo.instant .pl-t{ font-size:8px !important; letter-spacing:0 !important; }
+html:not(#_):not(#__):not(#___) .game.portrait .pill.bb-turbo.instant .pl-t{ font-size:11.5px !important; }
+/* big win: one clear CONTINUE button, always inside the game box (it used to sit below it on desktop) */
+html:not(#_):not(#__) .bigwin-overlay .tap-hint{ display:none; }
+html:not(#_):not(#__) .bigwin-overlay .bw-tap{ position:absolute; left:50%; bottom:6%; translate:-50% 0; margin:0; z-index:8; white-space:nowrap; }
+html:not(#_):not(#__) .game.portrait .bigwin-overlay .bw-tap{ bottom:9%; }
 </style>
 </head>
 <body>
@@ -4678,20 +4685,15 @@ function jsRunWith(floats, mode, bet) {
   /* no win under the multiplier: it cracks and fizzles out */
   /* Hero or Zero: the board won but no multiplier landed, so the round pays nothing */
   async function hzZero(won, T){
-    setMusicTension(false); playSfx('fizzle'); haptic([60,40,60]);
-    const st = document.createElement('div'), q = gpos(reelsAreaEl); st.className = 'dg-nothing display-font'; st.textContent = 'ZERO'; st.style.left = q.x + 'px'; st.style.top = q.y + 'px';
-    game.appendChild(st); setTimeout(()=>{ shakeS(); playSfx('orbImpact', 1); }, 260); setTimeout(()=> st.classList.add('out'), 1050); setTimeout(()=> st.remove(), 1400);
-    twSet('WIN', 0, '\u00d70'); setMessage('The board won ' + won.toLocaleString() + ' but no multiplier landed: ZERO', false);
-    await T(1500);
+    setMusicTension(false);   /* quiet: no stamp, no sound -- the win just reads 0 */
+    twSet('WIN', 0, '\u00d70'); setMessage('No multiplier landed, so this spin pays 0', false);
+    await T(500);
   }
   async function dgFizzle(orbs, T){
     setMusicTension(false);
     orbs.forEach((o,k)=>{ o.el.classList.remove('idle'); o.el.style.setProperty('--k', k); o.el.classList.add('fizzle'); });
-    playSfx('fizzle'); haptic([60,40,60]);
-    { const st = document.createElement('div'), q = gpos(reelsAreaEl); st.className = 'dg-nothing display-font'; st.textContent = 'ZERO'; st.style.left = q.x + 'px'; st.style.top = q.y + 'px';
-      game.appendChild(st); setTimeout(()=>{ shakeS(); playSfx('orbImpact', 1); }, 260); setTimeout(()=> st.classList.add('out'), 1050); setTimeout(()=> st.remove(), 1400); }
-    setMessage('×' + orbs.reduce((a,o)=> a + o.v, 0).toLocaleString() + ' landed, but the board didn’t win: ZERO', false);
-    await T(1150); orbs.forEach(o=> o.el.remove());
+    setMessage('×' + orbs.reduce((a,o)=> a + o.v, 0).toLocaleString() + ' landed, but the board didn’t win', false);
+    await T(650); orbs.forEach(o=> o.el.remove());
   }
   function rollNum(el, from, to, ms){ return new Promise(res=>{ const t0 = performance.now(); let last = -1;
     const f = now=>{ const k = Math.min(1, (now - t0)/ms), e = 1 - Math.pow(1 - k, 3), v = Math.round(from + (to - from)*e);
