@@ -8981,7 +8981,7 @@ function lbcd2(){
   if(datesEl){
     var opts = {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'};
     /* Only write when the text changes (no flicker). */
-    var dt = period.start.toLocaleDateString('en-US',opts)+' \u2192 '+period.end.toLocaleDateString('en-US',opts)+' ('+(CURRENT_LB_CASINO==='treasuregg'&&TGG.board?period.end.toISOString().slice(11,16):'00:00')+' UTC)';
+    var dt = period.start.toLocaleDateString('en-US',opts)+' \u2192 '+period.end.toLocaleDateString('en-US',opts)+' ('+((CURRENT_LB_CASINO==='treasuregg'&&TGG.board)||(CURRENT_LB_CASINO==='double'&&_realPeriodOverride)?period.end.toISOString().slice(11,16):'00:00')+' UTC)';
     if(datesEl.textContent !== dt) datesEl.textContent = dt;
   }
   var updEl = document.getElementById('lbUpdatedTime');
@@ -9023,9 +9023,10 @@ function lbxSetNotice(meta){
   var el = document.getElementById('lbxNotice'); if(!el) return;
   if(LB_RACE !== 'current' || !meta.startDate || !meta.endDate){ el.style.display = 'none'; return; }
   var f = function(d){ return new Date(d).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' }); };
+  var t = function(d){ return new Date(d).toISOString().slice(11, 16); };
   el.innerHTML = meta.upcoming
-    ? '🏁 <b>New leaderboard starts '+f(meta.startDate)+', 00:00 UTC</b> and runs until '+f(meta.endDate)+', 00:00 UTC'
-    : '🏁 This leaderboard: <b>'+f(meta.startDate)+' 00:00 UTC → '+f(meta.endDate)+' 00:00 UTC</b>';
+    ? '🏁 <b>New leaderboard starts '+f(meta.startDate)+', '+t(meta.startDate)+' UTC</b> and runs until '+f(meta.endDate)+', '+t(meta.endDate)+' UTC'
+    : '🏁 This leaderboard: <b>'+f(meta.startDate)+' '+t(meta.startDate)+' UTC → '+f(meta.endDate)+' '+t(meta.endDate)+' UTC</b>';
   el.classList.toggle('soon', !!meta.upcoming);
   el.style.display = '';
 }
@@ -15794,8 +15795,9 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
       : 'Wager under code <b>JAMMMY</b>, climb the ranks and win a share of the prize pool. Updated live.';
     var cl = document.querySelector('.lbx-cta .lbx-lbl'); if(cl) cl.textContent = casino === 'jammmygames' ? 'PLAY TO CLIMB' : 'USE CODE';
     var pn = document.getElementById('lbxPaidN'); if(pn) pn.textContent = casino === 'jammmygames' ? 'Top 20 paid in Jammmy Coins' : 'Top 10 paid';
-    document.querySelectorAll('#lbxHow .lbx-how-b').forEach(function(b){ b.hidden = b.dataset.for !== (casino === 'jammmygames' ? 'jammmygames' : 'powerwin'); });
-    var ht = document.getElementById('lbxHowT'); if(ht) ht.textContent = casino === 'jammmygames' ? 'How Jammmy Games wagers are weighted' : 'How Power.win points work';
+    var howKey = casino === 'jammmygames' || casino === 'treasuregg' || casino === 'double' ? casino : 'powerwin';
+    document.querySelectorAll('#lbxHow .lbx-how-b').forEach(function(b){ b.hidden = b.dataset.for !== howKey; });
+    var ht = document.getElementById('lbxHowT'); if(ht) ht.textContent = { jammmygames:'How Jammmy Games wagers are weighted', treasuregg:'How the TreasureGG leaderboard works', double:'How the Double leaderboard works' }[howKey] || 'How Power.win points work';
     return _tab(btn, casino);
   };
   var _rows = window.renderLeaderboardRows;
