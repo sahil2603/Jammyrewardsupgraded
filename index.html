@@ -6883,7 +6883,7 @@ img.dbl{flex:none;width:auto}
             <p class="lbx-how-s">TreasureGG's own Daily Case Race and Weekly Race (reset at 17:55 UTC) are separate. See them on the TreasureGG partner page.</p>
           </div>
           <div class="lbx-how-b" data-for="double" hidden>
-            <p>Double ranks this leaderboard by how much you <b>wager on Double</b> under code <b>JAMMMY</b>. We'll post the exact counting rules here before the first race starts.</p>
+            <p class="dbl-how-w">Double ranks this leaderboard by how many <b>dollars you wager on Double</b> under code <b>JAMMMY</b> during the race: originals, slots and sportsbook all count. It updates every couple of minutes.</p><p class="dbl-how-r" hidden>This leaderboard is Double's own race for code <b>JAMMMY</b>. Your score is in <b>points</b>: dollars wagered × the game's house edge ÷ 1%, so every game counts fairly. Double pays the prizes straight to your account.</p><p class="lbx-how-s">If your Double profile is private you show as <b>Hidden player</b>. Turn privacy off on Double to show up by name.</p>
             <p>The top 10 split <b>$500</b> in every bi-weekly race. Winners claim their prize by opening a ticket in our Discord.</p>
             <p class="lbx-how-s">Double's own $10,000 Weekly Race is separate and open to everyone on Double. You can win both.</p>
           </div>
@@ -7329,7 +7329,7 @@ img.dbl{flex:none;width:auto}
         <ol class="dbx-steps">
           <li><b>Sign up on Double</b><span>Create your account on <a class="dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Double</a>.</span></li>
           <li><b>Use code JAMMMY</b><span>Enter it when you sign up so your play counts for Jammy's leaderboard.</span></li>
-          <li><b>Link your account here</b><span>Account linking for the vault and ranks opens the day the Double leaderboard goes live.</span></li>
+          <li><b>Link your account here</b><span data-dbl-live="Link your Double username in Profile so your wagering counts for the vault and ranks.">Account linking for the vault and ranks opens the day the Double leaderboard goes live.</span></li>
         </ol>
 
         <div class="dbx-posters" aria-label="Double promotions">
@@ -7429,8 +7429,8 @@ img.dbl{flex:none;width:auto}
             <div class="gd-link" data-l="dbl">
               <ol class="gd-steps sm">
                 <li>Sign up on <a class="dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Double</a> with code <b>JAMMMY</b>.</li>
-                <li>Play as usual. Your wagering counts for Jammy's $500 Double leaderboard, and later for the vault and ranks.</li>
-                <li>Linking your Double username in <b>Profile</b> opens the day the Double leaderboard goes live. We'll announce it in Discord.</li>
+                <li data-dbl-live="Play as usual. Your wagering counts for Jammy's $500 Double leaderboard, the vault and ranks.">Play as usual. Your wagering counts for Jammy's $500 Double leaderboard, and later for the vault and ranks.</li>
+                <li data-dbl-live="Link your Double username in <b>Profile</b> so your wagering counts for the vault and ranks.">Linking your Double username in <b>Profile</b> opens the day the Double leaderboard goes live. We'll announce it in Discord.</li>
               </ol>
             </div>
             <div class="gd-link" data-l="p2" hidden>
@@ -8792,6 +8792,7 @@ var LB_CASINO_PRIZES = {
 /* Races that started before the $750 change (23 Nov 2026) paid the old $1,000 table. */
 var LB_CASINO_PRIZES_OLD = { powerwin: { before: Date.UTC(2026, 10, 23), prizes: {1:300, 2:200, 3:130, 4:100, 5:75, 6:55, 7:45, 8:35, 9:30, 10:30} } };
 function lbPrizeTable(casino){
+  if(casino === 'double' && window._dblMeta && _dblMeta.racePrizes) return null;   /* Double's own race: its prizes come from Double */
   var old = LB_CASINO_PRIZES_OLD[casino];
   if(old && LB_RACE === 'previous'){
     var st = (typeof _realPeriodOverride !== 'undefined' && _realPeriodOverride && _realPeriodOverride.start) || (casino === 'powerwin' ? powerwinRaces(Date.now()).previous.start : null);
@@ -8838,7 +8839,7 @@ function goToLeaderboard(casino){
 function maskUsername(name){
   name = String(name || '').trim();
   if(!name) return 'Player';
-  if(name === 'Hidden') return 'Hidden';   /* players with a private profile */
+  if(name === 'Hidden' || name === 'Hidden player') return name;   /* players with a private profile */
   if(name.length <= 2) return name.charAt(0) + '*';
   if(name.length <= 5) return name.slice(0,2) + '*'.repeat(name.length - 2);
   return name.slice(0,2) + '****' + name.slice(-2);
@@ -9099,6 +9100,11 @@ async function loadLeaderboard(casino){
     /* If the casino's API returns its leaderboard's real start/end dates, use them for the
        countdown and date range; otherwise fall back to the generic assumed cycle. */
     _lbWaiting = false;
+    if(casino === 'double'){ window._dblMeta = data.meta || {}; var race = _dblMeta.source === 'race';
+      document.querySelectorAll('.dbl-how-w').forEach(function(p){ p.hidden = race; }); document.querySelectorAll('.dbl-how-r').forEach(function(p){ p.hidden = !race; }); }
+    var cnote = document.getElementById('lbxClaimNote');
+    if(cnote){ if(!cnote.dataset.base) cnote.dataset.base = cnote.innerHTML;
+      cnote.innerHTML = casino === 'double' && data.meta && data.meta.source === 'race' ? '<b>Prizes are paid by Double</b> straight to your Double account when the race ends. Wager abuse voids all rewards.' : cnote.dataset.base; }
     lbxSetNotice(data.meta || {});
     if(data.waiting){ renderPrevWaiting(data.meta || {}); return; }
     if(podiumEl) podiumEl.classList.remove('lbx-hide');
@@ -9125,7 +9131,7 @@ var _lbxAll = [], _lbxShowAll = false, LBX_VISIBLE = 10;
 function lbxMoney(v){ return '$' + Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 /* Power.win leaderboard shows race points (the vault still counts 1 point = $1). */
 function lbxPts(v){ return Number(v||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}) + ' pts'; }
-function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && CURRENT_LB_CASINO === 'powerwin'; }
+function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && (CURRENT_LB_CASINO === 'powerwin' || (CURRENT_LB_CASINO === 'double' && window._dblMeta && _dblMeta.points)); }
 function lbxVal(v){ return lbxIsPts() ? lbxPts(v) : lbxMoney(v); }
 function renderLeaderboardRows(wagers, rewards){
   var rowsEl = document.getElementById('lbFullRows');
@@ -17885,7 +17891,7 @@ function tggRaceEnd(kind, now){
    DOUBLE.start : first race start, e.g. Date.UTC(2026, 10, 30, 0, 0, 0) (months count from 0).
                   null shows "in the next few days".
    DOUBLE.live  : set to true once the worker has Double's API; the normal live leaderboard then shows. */
-var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://double.com/?ref=Jammmy', code: 'JAMMMY', start: null, len: 14 * 864e5, live: false,
+var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://double.com/?ref=Jammmy', code: 'JAMMMY', start: Date.UTC(2026, 11, 7, 0, 0, 0), len: 14 * 864e5, live: false,
   prizes: {1:150, 2:100, 3:75, 4:50, 5:35, 6:25, 7:20, 8:15, 9:15, 10:15} };
 (function(){
   if(typeof LB_CASINO_PRIZES !== 'undefined') LB_CASINO_PRIZES.double = DOUBLE.prizes;
@@ -18010,6 +18016,17 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   })();
   paintPrizes(); paintStart(); wireLinks();
   setInterval(paintStart, 30000);
+  /* Goes live by itself: the worker says "comingSoon" until Double's API token is set there. */
+  function goLive(){
+    if(DOUBLE.live) return; DOUBLE.live = true; document.documentElement.classList.add('dbl-live');
+    document.querySelectorAll('[data-dbl-live]').forEach(function(el){ el.innerHTML = el.getAttribute('data-dbl-live'); });
+    var soon = document.querySelector('.dlb-soon'); if(soon) soon.lastChild.nodeValue = 'Leaderboard live';
+    if(BOX) BOX.hidden = true;
+    if(CURRENT_LB_CASINO === 'double'){ var b = document.querySelector('#lbxTabs .lbt-dbl'); if(b) lbTab(b, 'double'); }
+    if(typeof renderProfileCasinos === 'function' && document.getElementById('profile') && !document.getElementById('profile').hidden){ try{ renderProfileCasinos(); }catch(e){} }
+  }
+  if(typeof LB_PROXY_URL !== 'undefined') fetch(LB_PROXY_URL + '?casino=double').then(function(r){ return r.json(); })
+    .then(function(d){ if(d && !(d.meta && d.meta.comingSoon)) goLive(); }).catch(function(){});
   /* 2x rank-up offer: countdown, and the whole block hides itself once the 30 days are over */
   function paintRank(){
     var box = document.querySelector('.drk'), el = document.getElementById('drkCd'); if(!box || !el) return;
