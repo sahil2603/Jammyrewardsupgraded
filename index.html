@@ -1027,6 +1027,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
 .rd-casino.powerwin{background:rgba(192,132,252,.12);border-color:rgba(192,132,252,.45)}
 .rd-casino.powerwin img{height:46px;mix-blend-mode:screen;filter:none;margin:-4px 0}
 .rd-casino.treasuregg{background:rgba(245,180,40,.1);border-color:rgba(245,180,40,.42)}
+.rd-casino.double{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.42)}
 .rd-casino.treasuregg img{height:30px;filter:none;margin:2px 0}
 .rd-casino.degencity{background:rgba(244,114,182,.10);border-color:rgba(244,114,182,.42)}
 .rd-amt{text-align:right}
@@ -5847,6 +5848,7 @@ img.dbl{flex:none;width:auto}
 .pcc-hint a{text-decoration:underline}
 .vpp-cas{display:inline-block;font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:999px;background:rgba(192,132,252,.12);color:#d8b4fe;border:1px solid rgba(192,132,252,.28);margin-left:6px}
 .vpp-cas-treasuregg{background:rgba(245,180,40,.12);color:#fcd34d;border-color:rgba(245,180,40,.32)}
+.vpp-cas-double{background:rgba(59,130,246,.12);color:#93c5fd;border-color:rgba(59,130,246,.34)}
 </style>
 <style id="nav-brand-fix">
 .nav-in>.brand{flex-shrink:0}
@@ -6937,6 +6939,7 @@ img.dbl{flex:none;width:auto}
           <button class="lbx-code" onclick="copy(this.querySelector('b'),'JAMMMY')"><b>JAMMMY</b><span>Copy</span></button>
           <button type="button" class="lbx-jgplay" onclick="nav('games')">Play Jammmy Games</button>
           <a id="lbJoinPowerwin" class="lbx-join" href="https://power.win/?aff=jammmy" target="_blank" rel="noopener"><img src="powerwin.webp" alt="" aria-hidden="true">Join Power.win <span aria-hidden="true">↗</span></a>
+          <a id="lbJoinDouble" class="lbx-join dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener" style="display:none"><img src="double-x2.svg" alt="" aria-hidden="true">Join Double <span aria-hidden="true">↗</span></a>
           <a id="lbJoinTreasure" class="lbx-join tgg-link" href="https://treasure.gg/r/jammmy" target="_blank" rel="noopener" style="display:none"><img src="tgg-coin.webp" alt="" aria-hidden="true">Join TreasureGG <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -17978,10 +17981,11 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     if(LB) LB.classList.remove('lb-dbl');
     if(BOX) BOX.hidden = true;
     if(SUB && CURRENT_LB_CASINO === 'double') SUB.innerHTML = SUB0;
-    var ht2 = document.getElementById('lbxHowT'); if(ht2) ht2.textContent = 'How points work';
+    var ht2 = document.getElementById('lbxHowT'); if(ht2) ht2.textContent = casino === 'double' ? 'How the Double leaderboard works' : 'How points work';
     var lt2 = document.getElementById('lbxLiveTxt'); if(lt2 && lt2.textContent === 'SOON') lt2.textContent = 'LIVE';
-    howFor(casino === 'treasuregg' || casino === 'jammmygames' ? casino : 'powerwin');
-    var jp = document.getElementById('lbJoinPowerwin'); if(jp) jp.style.display = '';
+    howFor(casino === 'treasuregg' || casino === 'jammmygames' || casino === 'double' ? casino : 'powerwin');
+    var jp = document.getElementById('lbJoinPowerwin'); if(jp) jp.style.display = casino === 'powerwin' ? '' : 'none';
+    var jd = document.getElementById('lbJoinDouble'); if(jd) jd.style.display = casino === 'double' ? '' : 'none';
     return _tab(btn, casino);
   };
   var _load = window.loadLeaderboard;
