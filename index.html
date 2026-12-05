@@ -6243,11 +6243,11 @@ img.dbl{flex:none;width:auto}
 #adminStreamTab .ss-day.off{opacity:.6}
 @media(max-width:1100px){#adminStreamTab .ss-day{grid-template-columns:1fr 1fr}}
 #adminStreamTab .ss-img{display:flex;gap:6px;align-items:center}
-#adminStreamTab .ss-img img{width:54px;height:40px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+#adminStreamTab .ss-img img{width:44px;height:44px;object-fit:cover;cursor:zoom-in;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
 #adminStreamTab .ss-img label{cursor:pointer}
 #adminStreamTab .ss-msg{font-size:.84rem;color:#9fb4d1;margin-top:8px}
 #adminStreamTab .ss-poster{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-#adminStreamTab .ss-poster img{max-width:260px;max-height:150px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+#adminStreamTab .ss-poster img{cursor:zoom-in;max-width:260px;max-height:150px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
 /* public: Live Room */
 #live .lr-wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
 #live .lr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
@@ -6303,7 +6303,7 @@ img.dbl{flex:none;width:auto}
 @media(max-width:1000px){.lr-sched{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.lr-sched{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lr-day{position:relative;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);min-height:150px;display:flex;flex-direction:column}
-.lr-day .im{aspect-ratio:4/3;background:#0b2a1c center/cover no-repeat}
+.lr-day .im{aspect-ratio:1/1;background:#0b2a1c center/cover no-repeat}   /* square day pictures (ChatGPT 1024×1024) */
 .lr-day .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
 .lr-day .dn{font:400 1.1rem 'Lilita One',sans-serif;color:#fff}
 .lr-day .tm{font:700 .82rem 'Poppins';color:#fde68a}
@@ -6311,6 +6311,11 @@ img.dbl{flex:none;width:auto}
 .lr-day.off{opacity:.55}.lr-day.off .tm{color:#b7cfc1}
 .lr-day.today{border-color:#fde68a;box-shadow:0 0 0 2px rgba(253,230,138,.35)}
 .lr-day.today::after{content:"TODAY";position:absolute;top:8px;right:8px;font:700 .62rem 'Poppins';letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:#fde68a;color:#451a03}
+.lr-day .im,.lr-poster{cursor:zoom-in}
+#imgLb{position:fixed;inset:0;z-index:100000;background:rgba(3,14,9,.9);display:flex;align-items:center;justify-content:center;padding:4vmin;cursor:zoom-out;opacity:0;transition:opacity .18s}
+#imgLb.on{opacity:1}
+#imgLb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#imgLb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;cursor:pointer}
 .lr-poster{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:18px;margin-bottom:14px;background:rgba(0,0,0,.2)}
 #homeSched{max-width:1240px;margin:28px auto 0;padding:0 18px}
 #homeSched .hs-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
@@ -8314,8 +8319,8 @@ img.dbl{flex:none;width:auto}
           <div class="ss-pane" id="ssSchedPane">
             <div class="bt-card" style="margin-bottom:14px">
               <h4>📅 This week's streams</h4>
-              <p class="ag-note">Times are in <b id="ssTz">your</b> time; every viewer sees them in their own time. Leave a day off for no stream. Pictures are optional (a ChatGPT image per day works great), and you can add one poster for the whole week.</p>
-              <div class="ss-acts" style="margin:0 0 12px"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Week starts<input type="date" id="ssSStart" onchange="ssSchedDays()"></label><input id="ssSNote" maxlength="200" placeholder="Note under the schedule (optional)" style="flex:1"></div>
+              <p class="ag-note">Type times in the time zone you pick below; every viewer sees them in their own time. Leave a day off for no stream. Pictures are optional (a ChatGPT image per day works great), and you can add one poster for the whole week.</p>
+              <div class="ss-acts" style="margin:0 0 12px"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Week starts<input type="date" id="ssSStart" onchange="ssSchedDays()"></label><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Time zone<select id="ssTzSel" onchange="ssTzChange()"></select></label><input id="ssSNote" maxlength="200" placeholder="Note under the schedule (optional)" style="flex:1"></div>
               <div class="ss-days" id="ssDays"></div>
               <div class="ss-acts"><span class="grow"></span><button class="bt-btn" onclick="ssSchedPost()">Post to Discord</button><button class="bt-btn p" onclick="ssSchedSave()">Save schedule</button></div>
               <div class="ss-msg" id="ssSMsg"></div>
@@ -18413,7 +18418,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var day = new Date(sc.start + 'T00:00:00'); day.setDate(day.getDate() + i);
       var at = d.on && d.at ? new Date(d.at) : null, isToday = (at ? new Date(at) : day).setHours(0,0,0,0) === today.getTime();
       var dn = (at || day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-      return '<div class="lr-day' + (d.on ? '' : ' off') + (isToday ? ' today' : '') + '">' + (d.img ? '<div class="im" style="background-image:url(\'' + API + d.img + '\')"></div>' : '')
+      return '<div class="lr-day' + (d.on ? '' : ' off') + (isToday ? ' today' : '') + '">' + (d.img ? '<div class="im" role="button" tabindex="0" aria-label="Show picture" data-full="' + API + d.img + '" style="background-image:url(\'' + API + d.img + '\')"></div>' : '')
         + '<div class="tx"><span class="dn">' + esc(dn) + '</span><span class="tm">' + (d.on ? (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Time TBA') : 'No stream') + '</span>'
         + (d.title ? '<span class="tt">' + esc(d.title) + '</span>' : '') + (d.note ? '<span class="tt" style="opacity:.75">' + esc(d.note) + '</span>' : '') + '</div></div>';
     }).join('') + '</div>';
@@ -18624,9 +18629,34 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   /* schedule */
   function nextMonday(){ var d = new Date(); d.setHours(0,0,0,0); var k = (8 - d.getDay()) % 7; if(d.getDay() === 1) k = 0; d.setDate(d.getDate() + k); return ymd(d); }   /* local date, not UTC (which is a day early east of UTC) */
   function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  /* time zone picker: times are typed as wall-clock time in this zone (default UTC) */
+  var LOCAL_TZ = (function(){ try{ var z = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; return z === 'Asia/Calcutta' ? 'Asia/Kolkata' : z; }catch(e){ return 'UTC'; } })();
+  var TZ_LIST = [['UTC','UTC (Jammy\'s stream time)'],['Europe/London','UK (London)'],['Europe/Berlin','Central Europe'],['America/New_York','US East'],['America/Los_Angeles','US West'],['Asia/Kolkata','India (IST)']];
+  function ssTz(){ var v = ''; try{ v = localStorage.getItem('ss_tz') || ''; }catch(e){} return v || 'UTC'; }
+  function tzParts(ms, tz){ var o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms)).forEach(function(p){ o[p.type] = +p.value; }); return o; }
+  function tzOffset(ms, tz){ var p = tzParts(ms, tz); return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(ms / 1000) * 1000; }
+  /* wall time y-m-d h:m in tz -> UTC ms (two passes handle DST edges) */
+  function wallToUtc(y, mo, d, h, mi, tz){ var g = Date.UTC(y, mo - 1, d, h, mi); var t = g - tzOffset(g, tz); return g - tzOffset(t, tz); }
+  function ssTzFill(){
+    var sel = $('ssTzSel'); if(!sel || sel.options.length) return; var cur = ssTz(), list = TZ_LIST.slice();
+    if(!list.some(function(x){ return x[0] === LOCAL_TZ; })) list.push([LOCAL_TZ, 'My computer (' + LOCAL_TZ + ')']);
+    if(!list.some(function(x){ return x[0] === cur; })) list.push([cur, cur]);
+    sel.innerHTML = list.map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('');
+  }
+  window.ssTzChange = function(){
+    /* keep the same moments: convert typed times from the old zone to the new one */
+    var oldTz = ssTz(), newTz = $('ssTzSel').value, start = $('ssSStart').value || nextMonday();
+    var rows = Array.from(document.querySelectorAll('#ssDays .ss-day'));
+    var ats = rows.map(function(r, i){ var hm = r.querySelector('.hm').value; if(!hm) return null; var b = start.split('-'), p = hm.split(':'); var day = new Date(Date.UTC(+b[0], +b[1] - 1, +b[2] + i)); return wallToUtc(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), +p[0], +p[1], oldTz); });
+    try{ localStorage.setItem('ss_tz', newTz); }catch(e){}
+    var moved = false;
+    rows.forEach(function(r, i){ if(ats[i] == null) return; var q = tzParts(ats[i], newTz); r.querySelector('.hm').value = String(q.hour).padStart(2,'0') + ':' + String(q.minute).padStart(2,'0');
+      var b = start.split('-'), day = new Date(Date.UTC(+b[0], +b[1] - 1, +b[2] + i)); if(q.day !== day.getUTCDate()) moved = true; });
+    if(moved) $('ssSMsg').textContent = '⚠ In this time zone some streams fall on a different day. Check the times before saving.';
+  };
   function ssSchedUI(){
     var sc = SS.d.schedule, raw = SS.d.schedule_raw || {};
-    try{ $('ssTz').textContent = 'your (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')'; }catch(e){}
+    ssTzFill();
     if(!SS._sInit){ SS._sInit = 1; $('ssSStart').value = sc.start || nextMonday(); $('ssSNote').value = sc.note || ''; }
     SS.sched = sc; ssSchedDays();
     var p = $('ssPosterImg'); if(sc.poster){ p.src = API + sc.poster; p.style.display = ''; $('ssPosterDel').style.display = ''; } else { p.style.display = 'none'; $('ssPosterDel').style.display = 'none'; }
@@ -18636,19 +18666,19 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var keep = Array.from(document.querySelectorAll('#ssDays .ss-day')).map(readDay);
     $('ssDays').innerHTML = Array.from({ length: 7 }, function(_, i){
       var day = new Date(start + 'T00:00:00'); day.setDate(day.getDate() + i);
-      var d = keep[i] || sc.days[i] || {}, at = d.at ? new Date(d.at) : null, hm = at ? String(at.getHours()).padStart(2,'0') + ':' + String(at.getMinutes()).padStart(2,'0') : (d.hm || '');
+      var d = keep[i] || sc.days[i] || {}, q = d.at ? tzParts(Date.parse(d.at), ssTz()) : null, hm = keep[i] ? (d.hm || '') : q ? String(q.hour).padStart(2,'0') + ':' + String(q.minute).padStart(2,'0') : (d.hm || '');
       var img = (sc.days[i] || {}).img;
       return '<div class="ss-day' + (d.on ? '' : ' off') + '" data-i="' + i + '"><b>' + day.toLocaleDateString(undefined, { weekday: 'long' }) + '<small>' + day.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + '</small></b>'
         + '<label class="bt-f sw" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" class="on"' + (d.on ? ' checked' : '') + ' onchange="this.closest(\'.ss-day\').classList.toggle(\'off\',!this.checked)"> On</label>'
         + '<input type="time" class="hm" value="' + hm + '"><input class="tt" maxlength="60" placeholder="Title, e.g. $2K bonus hunt" value="' + esc(d.title || '') + '"><input class="nt" maxlength="140" placeholder="Note (optional)" value="' + esc(d.note || '') + '">'
-        + '<div class="ss-img">' + (img ? '<img src="' + API + img + '" alt="">' : '') + '<label class="ss-mini">' + (img ? 'Change' : '+ Picture') + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="ssImg(\'day' + i + '\',this)"></label>' + (img ? '<button class="ss-mini" onclick="ssImgDel(\'day' + i + '\')">✕</button>' : '') + '</div></div>';
+        + '<div class="ss-img">' + (img ? '<img src="' + API + img + '" alt="" data-full="' + API + img + '" title="Click to view">' : '') + '<label class="ss-mini">' + (img ? 'Change' : '+ Picture') + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="ssImg(\'day' + i + '\',this)"></label>' + (img ? '<button class="ss-mini" onclick="ssImgDel(\'day' + i + '\')">✕</button>' : '') + '</div></div>';
     }).join('');
   };
   function readDay(r){ return { on: r.querySelector('.on').checked, hm: r.querySelector('.hm').value, title: r.querySelector('.tt').value, note: r.querySelector('.nt').value }; }
   window.ssSchedSave = async function(){
     var start = $('ssSStart').value || nextMonday();
     var days = Array.from(document.querySelectorAll('#ssDays .ss-day')).map(function(r, i){ var d = readDay(r), day = new Date(start + 'T00:00:00'); day.setDate(day.getDate() + i);
-      var at = null; if(d.hm){ var p = d.hm.split(':'); day.setHours(+p[0], +p[1], 0, 0); at = day.toISOString(); } return { on: d.on, at: at, title: d.title, note: d.note }; });
+      var at = null; if(d.hm){ var p = d.hm.split(':'), b = start.split('-'), cd = new Date(Date.UTC(+b[0], +b[1] - 1, +b[2] + i)); at = new Date(wallToUtc(cd.getUTCFullYear(), cd.getUTCMonth() + 1, cd.getUTCDate(), +p[0], +p[1], ssTz())).toISOString(); } return { on: d.on, at: at, title: d.title, note: d.note }; });
     var d = await act({ action: 'sched_save', start: start, note: $('ssSNote').value, days: days }, $('ssSMsg'), 'Schedule saved. It shows on the home page and in the Live Room.');
     if(d) ssLoad();
   };
@@ -18671,4 +18701,17 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 
 </body>
 </html>
+<script>
+/* click any schedule picture / poster to see it full size */
+(function(){
+  function open(src){ if(!src) return; var lb = document.createElement('div'); lb.id = 'imgLb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<img alt=""><button aria-label="Close">✕</button>'; lb.querySelector('img').src = src; document.body.appendChild(lb);
+    requestAnimationFrame(function(){ lb.classList.add('on'); }); lb.querySelector('button').focus();
+    function close(){ lb.remove(); document.removeEventListener('keydown', key); } function key(e){ if(e.key === 'Escape') close(); }
+    lb.addEventListener('click', close); document.addEventListener('keydown', key); }
+  function src(t){ if(!t || !t.closest) return null; var el = t.closest('.lr-day .im, .lr-poster, #adminStreamTab .ss-img img, #ssPosterImg'); if(!el) return null; return el.getAttribute('data-full') || el.currentSrc || el.src; }
+  document.addEventListener('click', function(e){ var s = src(e.target); if(s){ e.preventDefault(); open(s); } });
+  document.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.lr-day .im')){ e.preventDefault(); open(src(e.target)); } });
+})();
+</script>
 <!-- INJECTED STYLES -->
