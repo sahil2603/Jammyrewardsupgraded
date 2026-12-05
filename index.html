@@ -6303,7 +6303,7 @@ img.dbl{flex:none;width:auto}
 @media(max-width:1000px){.lr-sched{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.lr-sched{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lr-day{position:relative;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);min-height:150px;display:flex;flex-direction:column}
-.lr-day .im{aspect-ratio:1/1;background:#0b2a1c center/cover no-repeat}   /* square day pictures (ChatGPT 1024×1024) */
+.lr-day .im{display:block;flex:none;width:100%;height:auto;background:#0b2a1c}   /* whole picture, any shape: never cropped */
 .lr-day .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
 .lr-day .dn{font:400 1.1rem 'Lilita One',sans-serif;color:#fff}
 .lr-day .tm{font:700 .82rem 'Poppins';color:#fde68a}
@@ -7025,7 +7025,7 @@ img.dbl{flex:none;width:auto}
             <p class="lbx-how-s">For the Community Vault, 1 point counts as $1 wagered.</p>
           </div>
           <div class="lbx-how-b" data-for="treasuregg" hidden>
-            <p>TreasureGG ranks this leaderboard by <b>points</b> earned on the games the race counts (cases, house games and more), for players on code <b>JAMMMY</b>. The dates and prize split come straight from TreasureGG.</p>
+            <p>TreasureGG ranks this leaderboard by <b>points</b> earned on the games the race counts (cases, house games and more), for players on code <b>JAMMMY</b>. Games earn points at different rates, so the most wagered isn't always first. The dates and prize split come straight from TreasureGG.</p>
             <p>The top 10 split <b>$500</b>. Winners claim their prize by opening a ticket in our Discord.</p>
             <p class="lbx-how-s">TreasureGG's own Daily Case Race and Weekly Race (reset at 17:55 UTC) are separate. See them on the TreasureGG partner page.</p>
           </div>
@@ -9126,7 +9126,7 @@ function shareLeaderboardOnX(){
   var medals = ['1\u20e3','2\u20e3','3\u20e3'];
   var lines = top3.map(function(w, i){
     var wagered = (Math.round((w.wager||0) * 100) / 100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-    return medals[i] + ' ' + maskUsername(w.name) + (casino === 'powerwin' ? ' - ' + wagered + ' pts' : ' - $' + wagered);
+    return medals[i] + ' ' + maskUsername(w.name) + ((casino === 'powerwin' || casino === 'treasuregg') ? ' - ' + wagered + ' pts' : ' - $' + wagered);
   }).join('\n');
 
   var dates = document.getElementById('lb2-dates') ? document.getElementById('lb2-dates').textContent : '';
@@ -9405,7 +9405,7 @@ var _lbxAll = [], _lbxShowAll = false, LBX_VISIBLE = 10;
 function lbxMoney(v){ return '$' + Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 /* Power.win leaderboard shows race points (the vault still counts 1 point = $1). */
 function lbxPts(v){ return Number(v||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}) + ' pts'; }
-function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && (CURRENT_LB_CASINO === 'powerwin' || (CURRENT_LB_CASINO === 'double' && window._dblMeta && _dblMeta.points)); }
+function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && (CURRENT_LB_CASINO === 'powerwin' || CURRENT_LB_CASINO === 'treasuregg' || (CURRENT_LB_CASINO === 'double' && window._dblMeta && _dblMeta.points)); }
 function lbxVal(v){ return lbxIsPts() ? lbxPts(v) : lbxMoney(v); }
 function renderLeaderboardRows(wagers, rewards){
   var rowsEl = document.getElementById('lbFullRows');
@@ -18089,7 +18089,7 @@ function tggRaceEnd(kind, now){
     }).catch(function(){ return null; });
     return TGG._p;
   };
-  function tggRows(b){ return ((b && b.players) || []).map(function(p){ return { rank: p.position, name: p.anon ? 'Anonymous' : p.username, wager: Number(p.wagered) || 0, points: p.points, prize: p.prize }; }); }
+  function tggRows(b){ return ((b && b.players) || []).map(function(p){ return { rank: p.position, name: p.anon ? 'Anonymous' : p.username, wager: Number(p.points != null ? p.points : p.wagered) || 0, wagered: Number(p.wagered) || 0, points: p.points, prize: p.prize }; }); }   /* TreasureGG ranks by points, so show points */
   function tggPrizeMap(b){ var t = {}; ((b && b.prizes) || []).forEach(function(p){ t[p.position] = p.amount; }); return t; }
   var _lbPT = window.lbPrizeTable;
   if(_lbPT) window.lbPrizeTable = lbPrizeTable = function(c){
@@ -18418,7 +18418,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var day = new Date(sc.start + 'T00:00:00'); day.setDate(day.getDate() + i);
       var at = d.on && d.at ? new Date(d.at) : null, isToday = (at ? new Date(at) : day).setHours(0,0,0,0) === today.getTime();
       var dn = (at || day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-      return '<div class="lr-day' + (d.on ? '' : ' off') + (isToday ? ' today' : '') + '">' + (d.img ? '<div class="im" role="button" tabindex="0" aria-label="Show picture" data-full="' + API + d.img + '" style="background-image:url(\'' + API + d.img + '\')"></div>' : '')
+      return '<div class="lr-day' + (d.on ? '' : ' off') + (isToday ? ' today' : '') + '">' + (d.img ? '<img class="im" role="button" tabindex="0" alt="' + esc(d.title || 'Stream picture') + '" loading="lazy" data-full="' + API + d.img + '" src="' + API + d.img + '">' : '')
         + '<div class="tx"><span class="dn">' + esc(dn) + '</span><span class="tm">' + (d.on ? (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Time TBA') : 'No stream') + '</span>'
         + (d.title ? '<span class="tt">' + esc(d.title) + '</span>' : '') + (d.note ? '<span class="tt" style="opacity:.75">' + esc(d.note) + '</span>' : '') + '</div></div>';
     }).join('') + '</div>';
