@@ -6184,6 +6184,129 @@ img.dbl{flex:none;width:auto}
 
 @media(prefers-reduced-motion:reduce){.dbx-art img,.dbx-o,.dbl-banner-v,.dbl-banner-code{transition:none;transform:none}.dbx-badge i,.dlb-pulse{animation:none}}
 </style>
+<style>
+/* ===================== Stream Studio (admin) + Live Room (public) ===================== */
+.ssw{position:relative;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto}
+.ssw svg{width:100%;height:100%;display:block;overflow:visible}
+.ssw .ssw-rot{transform-origin:50% 50%;transform-box:view-box}
+.ssw .ssw-ptr{position:absolute;left:50%;top:-6px;width:34px;height:42px;translate:-50% 0;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.ssw .ssw-hub{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#fbbf24 45%,#b45309);box-shadow:0 0 0 5px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.45);display:grid;place-items:center;z-index:2}
+.ssw .ssw-hub img{width:66%;height:auto}
+.ssw-res{min-height:56px;margin-top:14px;text-align:center;font:400 1.6rem/1.15 'Lilita One',sans-serif;color:#fff;letter-spacing:.01em}
+.ssw-res small{display:block;font:600 .74rem 'Poppins',sans-serif;letter-spacing:.14em;color:#9fb4d1;text-transform:uppercase;margin-bottom:4px}
+.ssw-res.pop{animation:sswPop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sswPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+/* admin */
+#adminStreamTab .ss-seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+#adminStreamTab .ss-seg button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbe7f6;border-radius:999px;padding:9px 16px;font:600 .86rem 'Poppins';cursor:pointer}
+#adminStreamTab .ss-seg button.on{background:#e0f2fe;color:#06142a;border-color:transparent}
+#adminStreamTab .ss-pane{display:none}#adminStreamTab .ss-pane.on{display:block}
+#adminStreamTab .ss-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}
+@media(max-width:980px){#adminStreamTab .ss-2{grid-template-columns:1fr}}
+#adminStreamTab .ss-row{display:grid;grid-template-columns:38px minmax(0,1fr) 92px 34px;gap:8px;align-items:center;margin-bottom:7px}
+#adminStreamTab .ss-row input[type=color]{width:38px;height:38px;border:0;border-radius:10px;padding:0;background:none;cursor:pointer}
+#adminStreamTab input,#adminStreamTab select,#adminStreamTab textarea{min-width:0}
+#adminStreamTab .ss-row .w,#adminStreamTab .ss-row .t{padding:9px 10px!important;height:40px}
+#adminStreamTab .ss-x{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fda4af;cursor:pointer;font-size:1rem}
+#adminStreamTab .ss-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#adminStreamTab .ss-acts .grow{flex:1}
+#adminStreamTab .ss-spin{width:100%;height:56px;font:400 1.35rem 'Lilita One',sans-serif!important;letter-spacing:.04em;margin-top:6px}
+#adminStreamTab .ss-hist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;margin-top:8px}
+#adminStreamTab .ss-hist div{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+#adminStreamTab .ss-hist span{color:#9fb4d1}
+#adminStreamTab .ss-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#adminStreamTab .ss-sq{min-height:58px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#e8f0fb;font:600 .8rem/1.25 'Poppins';padding:8px;cursor:pointer;text-align:center}
+#adminStreamTab .ss-sq.on{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;border-color:transparent;box-shadow:0 6px 16px -6px rgba(74,222,128,.7)}
+#adminStreamTab .ss-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+#adminStreamTab .ss-stat{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+#adminStreamTab .ss-stat small{display:block;font-size:.7rem;color:#9fb4d1;text-transform:uppercase;letter-spacing:.1em}
+#adminStreamTab .ss-stat b{font:400 1.25rem 'Lilita One',sans-serif;color:#fff}
+#adminStreamTab .ss-tbl input{width:100%;padding:7px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.2);color:#fff;font:500 .84rem 'Poppins'}
+#adminStreamTab .ss-tbl td{vertical-align:middle}
+#adminStreamTab .ss-tbl tr.open td{background:rgba(74,222,128,.06)}
+#adminStreamTab .ss-mini{border:0;background:rgba(255,255,255,.06);color:#dbe7f6;border-radius:8px;padding:5px 8px;cursor:pointer;font-size:.8rem}
+#adminStreamTab .ss-days{display:flex;flex-direction:column;gap:8px}
+#adminStreamTab .ss-day{display:grid;grid-template-columns:120px 60px 120px minmax(0,1fr) minmax(0,1fr) 150px;gap:8px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+#adminStreamTab .ss-day b{font:400 1.05rem 'Lilita One',sans-serif;color:#fff}#adminStreamTab .ss-day b small{display:block;font:500 .72rem 'Poppins';color:#9fb4d1}
+#adminStreamTab .ss-day.off{opacity:.6}
+@media(max-width:1100px){#adminStreamTab .ss-day{grid-template-columns:1fr 1fr}}
+#adminStreamTab .ss-img{display:flex;gap:6px;align-items:center}
+#adminStreamTab .ss-img img{width:54px;height:40px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+#adminStreamTab .ss-img label{cursor:pointer}
+#adminStreamTab .ss-msg{font-size:.84rem;color:#9fb4d1;margin-top:8px}
+#adminStreamTab .ss-poster{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#adminStreamTab .ss-poster img{max-width:260px;max-height:150px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+/* public: Live Room */
+#live .lr-wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+#live .lr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+#live .lr-head h1{margin:0;font:400 clamp(2.4rem,6vw,4.2rem)/.95 'Lilita One',sans-serif;color:#fff;letter-spacing:.01em}
+#live .lr-head h1 span{color:var(--red,#ff4d5e)}
+#live .lr-head p{margin:8px 0 0;color:#d6e6dc;font-size:1rem;max-width:560px}
+#live .lr-kick{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:#53fc18;color:#062b00;font:700 .92rem 'Poppins';text-decoration:none;box-shadow:0 10px 26px -12px rgba(83,252,24,.8)}
+#live .lr-kick i{width:9px;height:9px;border-radius:50%;background:#062b00;box-shadow:0 0 0 3px rgba(6,43,0,.25)}
+#live .lr-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+#live .lr-card{grid-column:span 6;position:relative;border-radius:24px;padding:20px;background:linear-gradient(180deg,rgba(18,58,40,.92),rgba(10,34,24,.95));border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px -24px rgba(0,0,0,.7);min-width:0}
+#live .lr-card.full{grid-column:1/-1}
+@media(max-width:900px){#live .lr-card{grid-column:1/-1}}
+#live .lr-card h2{margin:0 0 4px;font:400 1.6rem 'Lilita One',sans-serif;color:#fff;display:flex;align-items:center;gap:10px}
+#live .lr-card h2 .lr-pill{font:700 .66rem 'Poppins';letter-spacing:.12em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:#d6e6dc}
+#live .lr-card h2 .lr-pill.live{background:#ef4444;color:#fff}
+#live .lr-sub{margin:0 0 14px;color:#b7cfc1;font-size:.88rem}
+#live .lr-empty{padding:26px 10px;text-align:center;color:#b7cfc1;font-size:.92rem}
+#live .lr-empty b{display:block;font:400 1.2rem 'Lilita One',sans-serif;color:#fff;margin-bottom:4px}
+#live .lr-hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#live .lr-hist span{font-size:.74rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#d6e6dc}
+#live .lr-bingo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px;margin:0 auto}
+#live .lr-bingo div{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:5px;border-radius:12px;background:#f8fafc;color:#0f172a;font:600 clamp(.56rem,1.35vw,.74rem)/1.15 'Poppins';border:2px solid transparent;transition:background .25s,transform .25s}
+#live .lr-bingo div.on{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;transform:scale(1.02)}
+#live .lr-bingo div.free{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font:400 1rem 'Lilita One',sans-serif}
+#live .lr-bingo div.just{animation:lrJust 1s ease}
+@keyframes lrJust{0%{box-shadow:0 0 0 0 rgba(74,222,128,.9)}100%{box-shadow:0 0 0 14px rgba(74,222,128,0)}}
+#live .lr-bhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#live .lr-chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#e6f2ea}
+#live .lr-chip b{color:#fde68a}
+#live .lr-btn{border:0;cursor:pointer;border-radius:999px;padding:12px 20px;font:700 .92rem 'Poppins';background:#fff;color:#0b2a1c;box-shadow:0 10px 24px -12px rgba(255,255,255,.6)}
+#live .lr-btn.red{background:var(--red,#ff4d5e);color:#fff}
+#live .lr-won{margin:12px auto 0;max-width:520px;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font:400 1.35rem 'Lilita One',sans-serif}
+#live .lr-winners{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+#live .lr-called{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px;max-height:84px;overflow:auto}
+#live .lr-called span{font-size:.7rem;padding:4px 8px;border-radius:8px;background:rgba(74,222,128,.14);color:#bbf7d0}
+#live .lr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-bottom:14px}
+#live .lr-stat{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+#live .lr-stat small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#b7cfc1}
+#live .lr-stat b{font:400 1.35rem 'Lilita One',sans-serif;color:#fff}
+#live .lr-stat.hl b{color:#fde68a}
+#live .lr-hunt{width:100%;border-collapse:collapse;font-size:.86rem}
+#live .lr-hunt th{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#b7cfc1;text-align:left;padding:6px 8px;font-weight:600}
+#live .lr-hunt td{padding:9px 8px;border-top:1px solid rgba(255,255,255,.06);color:#e6f2ea}
+#live .lr-hunt tr.done td{color:#fff}
+#live .lr-hunt tr.next td{background:rgba(253,230,138,.08)}
+#live .lr-hunt tr.next td:first-child{box-shadow:inset 3px 0 0 #fde68a}
+#live .lr-hunt .x{font-weight:700}
+#live .lr-hunt .x.big{color:#4ade80}#live .lr-hunt .x.low{color:#fca5a5}
+#live .lr-huntwrap{max-height:430px;overflow:auto;border-radius:14px}
+#live .lr-guess{margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(83,252,24,.09);border:1px solid rgba(83,252,24,.28);color:#e6f2ea;font-size:.88rem}
+#live .lr-guess code{background:rgba(0,0,0,.3);padding:2px 7px;border-radius:6px;color:#bef264}
+.lr-sched{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:1000px){.lr-sched{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.lr-sched{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lr-day{position:relative;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);min-height:150px;display:flex;flex-direction:column}
+.lr-day .im{aspect-ratio:4/3;background:#0b2a1c center/cover no-repeat}
+.lr-day .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.lr-day .dn{font:400 1.1rem 'Lilita One',sans-serif;color:#fff}
+.lr-day .tm{font:700 .82rem 'Poppins';color:#fde68a}
+.lr-day .tt{font-size:.8rem;color:#d6e6dc}
+.lr-day.off{opacity:.55}.lr-day.off .tm{color:#b7cfc1}
+.lr-day.today{border-color:#fde68a;box-shadow:0 0 0 2px rgba(253,230,138,.35)}
+.lr-day.today::after{content:"TODAY";position:absolute;top:8px;right:8px;font:700 .62rem 'Poppins';letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:#fde68a;color:#451a03}
+.lr-poster{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:18px;margin-bottom:14px;background:rgba(0,0,0,.2)}
+#homeSched{max-width:1240px;margin:28px auto 0;padding:0 18px}
+#homeSched .hs-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+#homeSched .hs-h h2{margin:0;font:400 1.9rem 'Lilita One',sans-serif;color:#fff}
+#homeSched .hs-h a{color:#fde68a;font:600 .9rem 'Poppins';cursor:pointer}
+.lr-conf{position:fixed;inset:0;pointer-events:none;z-index:200}
+@media (prefers-reduced-motion:reduce){.ssw .ssw-rot{transition:none!important}#live .lr-bingo div.just{animation:none}}
+</style>
 </head>
 <body>
 <svg id="frDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -6278,6 +6401,7 @@ img.dbl{flex:none;width:auto}
       <a data-page="new">Partners</a>
       <a data-page="ranks">Ranks</a>
       <a data-page="games">Games</a>
+      <a data-page="live">Live Room</a>
       <a data-page="vault">Vault</a>
       <a data-page="reviews">Reviews</a>
       <a data-page="loyalty">Guide</a>
@@ -6442,6 +6566,10 @@ img.dbl{flex:none;width:auto}
       </div>
     </div>
 
+    <div id="homeSched" hidden>
+      <div class="hs-h"><h2>📅 This week on stream</h2><a onclick="nav('live')">Live Room →</a></div>
+      <div class="lr-sched" id="homeSchedGrid"></div>
+    </div>
     <!-- ===================== STATS ===================== -->
     <div class="hx-wrap">
       <div class="hx-stats hx-rv">
@@ -7936,6 +8064,38 @@ img.dbl{flex:none;width:auto}
     </div>
   </section>
 
+  <!-- LIVE ROOM -->
+  <section class="page" id="live">
+    <div class="lr-wrap">
+      <div class="lr-head">
+        <div><h1>Live <span>Room</span></h1><p>Play along while Jammy streams: watch the wheel, fill your bingo card and follow the bonus hunt as it happens.</p></div>
+        <a class="lr-kick" href="https://kick.com/jammmyslots" target="_blank" rel="noopener"><i></i>Watch on Kick</a>
+      </div>
+      <div class="lr-grid">
+        <div class="lr-card" id="lrWheelCard">
+          <h2>🎡 <span id="lrWTitle">Challenge Wheel</span> <span class="lr-pill" id="lrWPill">WHEEL</span></h2>
+          <p class="lr-sub">Jammy spins it on stream. The slice it lands on is what happens next.</p>
+          <div class="ssw" id="lrWheel"></div>
+          <div class="ssw-res" id="lrWRes"></div>
+          <div class="lr-hist" id="lrWHist"></div>
+        </div>
+        <div class="lr-card" id="lrBingoCard">
+          <h2>🎱 Slot Bingo <span class="lr-pill" id="lrBPill">OFF</span></h2>
+          <p class="lr-sub" id="lrBSub">Get a free card, then watch the squares light up as things happen on stream.</p>
+          <div id="lrBingo"></div>
+        </div>
+        <div class="lr-card full" id="lrHuntCard">
+          <h2>🎯 <span id="lrHTitle">Bonus Hunt</span> <span class="lr-pill" id="lrHPill">OFF</span></h2>
+          <div id="lrHunt"></div>
+        </div>
+        <div class="lr-card full" id="lrSchedCard">
+          <h2>📅 This week's streams</h2>
+          <p class="lr-sub">Shown in your own time.</p>
+          <div id="lrSched"></div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="page" id="admin">
     <div class="wrap" style="max-width:1100px;margin:0 auto;padding:60px 20px 100px">
       <div id="adminDenied" style="display:none;text-align:center;padding:80px 20px">
@@ -7961,6 +8121,7 @@ img.dbl{flex:none;width:auto}
           <button class="admin-tab" data-tab="adminGamesTab" onclick="switchAdminTab('adminGamesTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="13.8" r="1"/></svg><span>Games</span></button>
           <button class="admin-tab" data-tab="adminRanksTab" onclick="switchAdminTab('adminRanksTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><circle cx="16.5" cy="14" r="4.5"/><path d="M8 10.5C9 6 12 4 15 3.5M16.5 9.5C15.8 6.5 15.5 5 15 3.5"/></svg><span>Ranks</span></button>
           <button class="admin-tab" data-tab="adminChallengesTab" onclick="switchAdminTab('adminChallengesTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Challenges</span></button>
+          <button class="admin-tab" data-tab="adminStreamTab" onclick="switchAdminTab('adminStreamTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 9.2v3.6l3.2-1.8z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Stream Studio</span></button>
           <button class="admin-tab" data-tab="adminPartnersTab" onclick="switchAdminTab('adminPartnersTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-5"/><path d="M3 12l4-4 3 2 4-3 3 2 4 3-4 4-3 3-3 1-4-4z"/></svg><span>Partners</span></button>
           <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
           <div class="adm-grp" data-admin-only>Bot &amp; settings</div>
@@ -8061,6 +8222,97 @@ img.dbl{flex:none;width:auto}
           </div>
           <div class="bt-card" style="margin-bottom:14px"><h4>📸 Screenshots to check</h4><div id="achPending">Loading&hellip;</div></div>
           <div class="bt-card"><h4>📋 Challenges</h4><div id="achList">Loading&hellip;</div></div>
+        </div>
+        <div id="adminStreamTab" class="admin-tab-panel" style="display:none">
+          <div class="ss-seg" role="tablist">
+            <button class="on" data-ss="wheel" onclick="ssPane('wheel')">🎡 Wheel</button>
+            <button data-ss="bingo" onclick="ssPane('bingo')">🎱 Slot Bingo</button>
+            <button data-ss="hunt" onclick="ssPane('hunt')">🎯 Bonus Hunt</button>
+            <button data-ss="sched" onclick="ssPane('sched')">📅 Schedule</button>
+            <a class="bt-btn" style="margin-left:auto;text-decoration:none" href="#live" onclick="nav('live');return false">Open the Live Room ↗</a>
+          </div>
+          <!-- wheel -->
+          <div class="ss-pane on" id="ssWheelPane">
+            <div class="ss-2">
+              <div class="bt-card">
+                <div class="ssw" id="ssAdmWheel"></div>
+                <div class="ssw-res" id="ssAdmRes"></div>
+                <button class="bt-btn p ss-spin" id="ssSpinBtn" onclick="ssSpin()">SPIN THE WHEEL</button>
+                <label class="bt-f sw" style="flex-direction:row;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" id="ssSpinKick" checked> Say the result in Kick chat</label>
+                <h4 style="margin:16px 0 0">Last spins</h4><div class="ss-hist" id="ssHist"></div>
+              </div>
+              <div class="bt-card">
+                <h4>Slices</h4>
+                <p class="ag-note">Bigger weight = bigger slice = more likely. Viewers see the wheel exactly as it is, so the odds are fair and visible.</p>
+                <label class="bt-f" style="margin-bottom:10px">Wheel title<input id="ssWTitle" maxlength="60" placeholder="Challenge Wheel"></label>
+                <div id="ssRows"></div>
+                <div class="ss-acts"><button class="bt-btn" onclick="ssAddRow()">+ Add slice</button><label class="bt-f sw" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ssWRemove"> Remove a slice after it lands</label><span class="grow"></span><button class="bt-btn p" onclick="ssSaveWheel()">Save wheel</button></div>
+                <div class="ss-msg" id="ssWMsg"></div>
+                <h4 style="margin:18px 0 6px">Presets</h4>
+                <div class="ss-acts" style="margin-top:0"><select id="ssPreset" style="flex:1"></select><button class="bt-btn" onclick="ssLoadPreset()">Load</button><button class="bt-btn" onclick="ssDelPreset()">Delete</button></div>
+                <div class="ss-acts"><input id="ssPresetName" placeholder="Name, e.g. Weekend wheel" maxlength="40" style="flex:1"><button class="bt-btn" onclick="ssSavePreset()">Save as preset</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- bingo -->
+          <div class="ss-pane" id="ssBingoPane">
+            <div class="bt-card" id="ssBingoNew">
+              <h4>🎱 New Slot Bingo game</h4>
+              <p class="ag-note">Viewers take a free card on the Live Room page. Each card gets 24 random squares from your list plus a FREE centre. You tick squares here as they happen on stream; the first cards to finish win the prize straight to their balance.</p>
+              <div class="ach-grid">
+                <label class="bt-f c4">Title <span style="opacity:.6">(optional)</span><input id="ssBTitle" maxlength="60" placeholder="e.g. Friday bonus hunt bingo"></label>
+                <label class="bt-f c4">Win with<select id="ssBPattern"><option value="line">One full line</option><option value="two">Two lines</option><option value="full">The whole card</option></select></label>
+                <label class="bt-f">Prize each (coins)<input id="ssBPrize" type="number" min="1" value="1000"></label>
+                <label class="bt-f">Winners<input id="ssBWinners" type="number" min="1" max="100" value="3"></label>
+                <label class="bt-f c12"><span>Squares, one per line <b id="ssBCount" style="color:#e0f2fe"></b></span><textarea id="ssBSquares" rows="9" style="resize:vertical"></textarea></label>
+              </div>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssBDc" checked> Announce on Discord</label><label class="bt-f sw"><input type="checkbox" id="ssBKick" checked> Announce in Kick chat</label><span id="ssBCost" class="ach-cost"></span><button class="bt-btn p" onclick="ssBingoStart()">🎱 Start bingo</button></div>
+            </div>
+            <div class="bt-card" id="ssBingoRun" style="display:none">
+              <div class="ss-acts" style="margin:0 0 12px"><h4 style="margin:0" id="ssBRunTitle"></h4><span class="grow"></span><span id="ssBRunInfo" class="ss-msg" style="margin:0"></span><button class="bt-btn" onclick="ssBingoEnd()">End game</button></div>
+              <p class="ag-note">Tap a square when it happens on stream. Tap again to take it back (only the last one, once someone has won).</p>
+              <div class="ss-board" id="ssBoard"></div>
+              <div class="ss-msg" id="ssBWinnersList"></div>
+            </div>
+          </div>
+          <!-- hunt -->
+          <div class="ss-pane" id="ssHuntPane">
+            <div class="bt-card" id="ssHuntNew">
+              <h4>🎯 Start a bonus hunt</h4>
+              <div class="ach-grid"><label class="bt-f c4">Hunt name<input id="ssHTitle" maxlength="60" placeholder="e.g. Saturday $2K hunt"></label><label class="bt-f c4">Start ($ spent collecting bonuses)<input id="ssHStart" type="number" min="0" step="0.01" placeholder="2000"></label></div>
+              <div class="ach-foot"><button class="bt-btn p" onclick="ssHuntCreate()">Start hunt</button></div>
+            </div>
+            <div id="ssHuntRun" style="display:none">
+              <div class="bt-card" style="margin-bottom:14px">
+                <div class="ss-acts" style="margin:0 0 12px"><input id="ssHEditTitle" maxlength="60" style="flex:1"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Start $<input id="ssHEditStart" type="number" min="0" step="0.01" style="width:120px"></label><button class="bt-btn" onclick="ssHuntEdit()">Save</button><button class="bt-btn" onclick="ssHuntEnd()">Finish hunt</button></div>
+                <div class="ss-stats" id="ssHStats"></div>
+                <div class="ss-acts" style="margin:0 0 10px"><input id="ssHSlot" placeholder="Slot name" maxlength="50" style="flex:2" onkeydown="if(event.key==='Enter')ssHuntAdd()"><input id="ssHBet" type="number" min="0.01" step="0.01" placeholder="Bet $" style="flex:1" onkeydown="if(event.key==='Enter')ssHuntAdd()"><button class="bt-btn p" onclick="ssHuntAdd()">+ Add bonus</button></div>
+                <div style="overflow:auto"><table class="ag-tbl ss-tbl" id="ssHTable"></table></div>
+              </div>
+              <div class="bt-card">
+                <h4>🎯 Guess the win (Kick + Discord)</h4>
+                <p class="ag-note">Viewers guess the hunt's final total with <b>!guess</b> in Kick chat or in the Discord guess channel. The closest guess wins your prize (it comes out of Jammmy Bot's weekly budget).</p>
+                <div class="ss-msg" id="ssGStatus" style="margin:0 0 10px"></div>
+                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Prize<input id="ssGPrize" type="number" min="1" value="2000" style="width:110px"> coins</label><button class="bt-btn p" onclick="ssGuess('guess_open')">Open guessing</button><button class="bt-btn" onclick="ssGuess('guess_close')">Close guessing</button></div>
+                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Final total $<input id="ssGTotal" type="number" min="0" step="0.01" style="width:130px"></label><button class="bt-btn p" onclick="ssGuess('guess_settle')">Pick the winner &amp; pay</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- schedule -->
+          <div class="ss-pane" id="ssSchedPane">
+            <div class="bt-card" style="margin-bottom:14px">
+              <h4>📅 This week's streams</h4>
+              <p class="ag-note">Times are in <b id="ssTz">your</b> time; every viewer sees them in their own time. Leave a day off for no stream. Pictures are optional (a ChatGPT image per day works great), and you can add one poster for the whole week.</p>
+              <div class="ss-acts" style="margin:0 0 12px"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Week starts<input type="date" id="ssSStart" onchange="ssSchedDays()"></label><input id="ssSNote" maxlength="200" placeholder="Note under the schedule (optional)" style="flex:1"></div>
+              <div class="ss-days" id="ssDays"></div>
+              <div class="ss-acts"><span class="grow"></span><button class="bt-btn" onclick="ssSchedPost()">Post to Discord</button><button class="bt-btn p" onclick="ssSchedSave()">Save schedule</button></div>
+              <div class="ss-msg" id="ssSMsg"></div>
+            </div>
+            <div class="bt-card">
+              <h4>🖼️ Week poster <span style="opacity:.6;font-size:.8rem">(optional)</span></h4>
+              <div class="ss-poster"><img id="ssPosterImg" alt="" style="display:none"><label class="bt-btn">Upload poster<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="ssImg('poster',this)"></label><button class="bt-btn" id="ssPosterDel" style="display:none" onclick="ssImgDel('poster')">Remove</button></div>
+            </div>
+          </div>
         </div>
         <!-- JAMMMY BOT TAB -->
         <div id="adminBotTab" class="admin-tab-panel bx" style="display:none">
@@ -8603,6 +8855,7 @@ function showPage(id){
   if(id==='ranks' && window.rkShow) rkShow();
   if(id==='loyalty' && window.gdShow) gdShow();
   if(id==='admin') loadAdminDashboard();
+  if(id==='live' && window.lrStart) lrStart();
   if(id==='requestslot') loadRequestSlotPage();
   if(id==='requestbattle') loadRequestBattlePage();
   if(id==='home') loadHomeActivePlayers();
@@ -11537,6 +11790,7 @@ function switchAdminTab(tabId){
   if(tabId==='adminRanksTab') arkLoad();
   if(tabId==='adminPartnersTab') aptLoad();
   if(tabId==='adminChallengesTab') achLoad();
+  if(tabId==='adminStreamTab' && window.ssLoad) ssLoad();
   if(tabId==='adminMaintTab') amtLoad();
   if(tabId==='adminHomeTab'){ if(typeof loadLiveCardSettings==='function') loadLiveCardSettings(); if(typeof loadAdminPushStats==='function') loadAdminPushStats(); }
 }
@@ -18048,6 +18302,336 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 })();
 </script>
 <script src="xmas.js?v=1" defer></script>
+<script>
+/* ===== Stream Studio + Live Room ===== */
+(function(){
+  var API = (typeof AUTH_API !== 'undefined' ? AUTH_API : '');
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function n2(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function usd(v){ return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function tok(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
+  var COLORS = ['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a6','#f97316','#84cc16','#6366f1','#e11d48','#0ea5e9'];
+
+  /* ---------- the wheel (shared) ---------- */
+  function txtCol(hex){ var h = hex.replace('#',''), r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16); return (r*299 + g*587 + b*114)/1000 > 150 ? '#1a1a1a' : '#ffffff'; }
+  function wheelSVG(slices){
+    var tot = slices.reduce(function(s,x){ return s + x.w; }, 0) || 1, a0 = -Math.PI/2, R = 190, out = '';
+    slices.forEach(function(s){
+      var a = s.w / tot * Math.PI * 2, a1 = a0 + a, large = a > Math.PI ? 1 : 0;
+      var x0 = 200 + R*Math.cos(a0), y0 = 200 + R*Math.sin(a0), x1 = 200 + R*Math.cos(a1), y1 = 200 + R*Math.sin(a1);
+      out += slices.length === 1 ? '<circle cx="200" cy="200" r="190" fill="'+s.c+'"/>' : '<path d="M200 200 L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="'+s.c+'" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>';
+      /* labels sit against the rim and read inward, so long ones never reach the hub */
+      var mid = a0 + a/2, deg = mid*180/Math.PI, lab = s.t.length > 20 ? s.t.slice(0, 19) + '…' : s.t, fs = Math.max(9, Math.min(16, a * 62, 136 / (lab.length * .56)));
+      var tx = (200 + 176*Math.cos(mid)).toFixed(1), ty = (200 + 176*Math.sin(mid)).toFixed(1);
+      out += '<text x="'+tx+'" y="'+ty+'" transform="rotate('+deg.toFixed(2)+' '+tx+' '+ty+')" fill="'+txtCol(s.c)+'" font-family="Poppins,sans-serif" font-weight="700" font-size="'+fs.toFixed(1)+'" text-anchor="end" dominant-baseline="middle">'+esc(lab)+'</text>';
+      a0 = a1;
+    });
+    var dots = ''; for(var i = 0; i < 24; i++){ var t = i/24*Math.PI*2; dots += '<circle cx="'+(200+197*Math.cos(t)).toFixed(1)+'" cy="'+(200+197*Math.sin(t)).toFixed(1)+'" r="3.2" fill="'+(i%2?'#fde68a':'#fff')+'"/>'; }
+    return '<svg viewBox="-4 -4 408 408" aria-hidden="true"><circle cx="200" cy="200" r="203" fill="#7c2d12"/><circle cx="200" cy="200" r="199" fill="#b45309"/><g class="ssw-rot">'+out+'</g>'+dots+'</svg>';
+  }
+  function mkWheel(el){
+    el.innerHTML = '<svg class="ssw-ptr" viewBox="0 0 34 42"><path d="M17 41 2 8a15 15 0 1 1 30 0z" fill="#ef4444" stroke="#fff" stroke-width="3"/><circle cx="17" cy="13" r="5" fill="#fff"/></svg><div class="ssw-body"></div><div class="ssw-hub"><img src="jammmy-coin.png" alt=""></div>';
+    return { el: el, rot: 0, slices: null, spinning: false };
+  }
+  function drawWheel(w, slices){ w.slices = slices; w.el.querySelector('.ssw-body').innerHTML = wheelSVG(slices); var g = w.el.querySelector('.ssw-rot'); if(g) g.style.transform = 'rotate(' + w.rot + 'deg)'; }
+  /* rotate so the middle of slice idx (nudged by a value both admin and viewers share) stops under the pointer */
+  function spinWheel(w, slices, idx, seed, ms){
+    drawWheel(w, slices);
+    var tot = slices.reduce(function(s,x){ return s + x.w; }, 0), start = 0;
+    for(var i = 0; i < idx; i++) start += slices[i].w / tot * 360;
+    var span = slices[idx].w / tot * 360, nudge = ((seed * 9301 + 49297) % 233280) / 233280 - .5, target = start + span/2 + nudge * span * .6;
+    var base = w.rot - (w.rot % 360), rot = base + 360 * 7 + (360 - target);
+    var g = w.el.querySelector('.ssw-rot'); w.spinning = true;
+    g.style.transition = 'none'; g.style.transform = 'rotate(' + w.rot + 'deg)'; void g.getBoundingClientRect();
+    g.style.transition = 'transform ' + ms + 'ms cubic-bezier(.12,.62,.08,1)'; g.style.transform = 'rotate(' + rot + 'deg)';
+    w.rot = rot; ticks(ms);
+    return new Promise(function(res){ setTimeout(function(){ w.spinning = false; res(); }, ms + 80); });
+  }
+  var AC = null;
+  function ticks(ms){
+    if(!window.__ssSound) return;
+    try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t0 = AC.currentTime, n = 46;
+      for(var i = 0; i < n; i++){ var k = i/n, t = t0 + (1 - Math.pow(1 - k, 2.6)) * ms/1000 * .97, o = AC.createOscillator(), g = AC.createGain();
+        o.type = 'square'; o.frequency.value = 1500 - k*500; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .045);
+        o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .05); } }catch(e){}
+  }
+  function confetti(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.createElement('canvas'); c.className = 'lr-conf'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    var x = c.getContext('2d'), P = [], cols = ['#ef4444','#fde68a','#22c55e','#ffffff','#3b82f6','#ec4899'];
+    for(var i = 0; i < 140; i++) P.push({ x: innerWidth/2 + (Math.random()-.5)*160, y: innerHeight*.35, vx: (Math.random()-.5)*14, vy: -Math.random()*14 - 4, r: Math.random()*6+3, c: cols[i % cols.length], a: Math.random()*6 });
+    var t0 = performance.now();
+    (function f(now){ var k = (now - t0)/1800; x.clearRect(0,0,c.width,c.height);
+      P.forEach(function(p){ p.vy += .38; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.globalAlpha = Math.max(0, 1 - k); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6); x.restore(); });
+      if(k < 1) requestAnimationFrame(f); else c.remove(); })(t0);
+  }
+  window.__ssWheel = { mk: mkWheel, draw: drawWheel, spin: spinWheel };
+
+  /* ---------- schedule (shared) ---------- */
+  function schedHTML(sc){
+    if(!sc || !sc.start) return '';
+    var today = new Date(); today.setHours(0,0,0,0);
+    return '<div class="lr-sched">' + sc.days.map(function(d, i){
+      var day = new Date(sc.start + 'T00:00:00'); day.setDate(day.getDate() + i);
+      var at = d.on && d.at ? new Date(d.at) : null, isToday = (at ? new Date(at) : day).setHours(0,0,0,0) === today.getTime();
+      var dn = (at || day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      return '<div class="lr-day' + (d.on ? '' : ' off') + (isToday ? ' today' : '') + '">' + (d.img ? '<div class="im" style="background-image:url(\'' + API + d.img + '\')"></div>' : '')
+        + '<div class="tx"><span class="dn">' + esc(dn) + '</span><span class="tm">' + (d.on ? (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Time TBA') : 'No stream') + '</span>'
+        + (d.title ? '<span class="tt">' + esc(d.title) + '</span>' : '') + (d.note ? '<span class="tt" style="opacity:.75">' + esc(d.note) + '</span>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  window.__ssSchedHTML = schedHTML;
+
+  /* ---------- public: Live Room ---------- */
+  var LR = { st: null, wheel: null, lastSpin: null, card: null, cardGame: null, timer: 0, busy: false, prevCalled: [] };
+  function onLive(){ var p = $('live'); return p && p.classList.contains('show'); }
+  async function lrPoll(){
+    clearTimeout(LR.timer);
+    if(!onLive()){ LR.timer = 0; return; }
+    if(!document.hidden && !LR.busy){
+      LR.busy = true;
+      try{ var r = await fetch(API + '/api/stream/state'); if(r.ok){ LR.st = await r.json(); lrRender(); } }catch(e){}
+      LR.busy = false;
+    }
+    var st = LR.st, active = st && ((st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000));
+    LR.timer = setTimeout(lrPoll, document.hidden ? 30000 : active ? 4000 : 8000);
+  }
+  window.lrStart = function(){ if(!LR.wheel) LR.wheel = mkWheel($('lrWheel')); if(!LR.timer) lrPoll(); };
+  if(onLive()) lrStart();   /* opened straight on #live: the page was shown before this script loaded */
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && onLive()) lrPoll(); });
+  function lrRender(){
+    var st = LR.st; if(!st) return;
+    /* wheel */
+    var W = st.wheel; $('lrWTitle').textContent = W.title || 'Challenge Wheel';
+    var L = W.last, fresh = L && (!LR.lastSpin || L.id !== LR.lastSpin) && st.now - L.at < 30000;
+    if(fresh && !LR.wheel.spinning){
+      LR.lastSpin = L.id; $('lrWRes').innerHTML = '<small>Spinning…</small>&nbsp;'; $('lrWPill').textContent = 'SPINNING'; $('lrWPill').classList.add('live');
+      spinWheel(LR.wheel, L.slices, L.idx, L.id, 5600).then(function(){ var r = $('lrWRes'); r.innerHTML = '<small>The wheel says</small>' + esc(L.label); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); $('lrWPill').textContent = 'WHEEL'; $('lrWPill').classList.remove('live'); confetti(); setTimeout(function(){ if(LR.st) drawWheel(LR.wheel, LR.st.wheel.slices); }, 4000); });
+    } else if(!LR.wheel.spinning){
+      if(L && LR.lastSpin === null){ LR.lastSpin = L.id; $('lrWRes').innerHTML = '<small>Last spin</small>' + esc(L.label); }
+      if(JSON.stringify(LR.wheel.slices) !== JSON.stringify(W.slices)) drawWheel(LR.wheel, W.slices);
+    }
+    $('lrWHist').innerHTML = (W.history || []).slice(1, 9).map(function(h){ return '<span>' + esc(h.label) + '</span>'; }).join('');
+    /* bingo */
+    var B = st.bingo, bp = $('lrBPill');
+    if(!B){ bp.textContent = 'OFF'; bp.classList.remove('live'); $('lrBingo').innerHTML = '<div class="lr-empty"><b>No bingo right now</b>Jammy starts Slot Bingo during streams. Your card will be waiting here.</div>'; }
+    else lrBingo(B);
+    /* hunt */
+    lrHunt(st.hunt, st.guess);
+    /* schedule */
+    var sc = st.schedule;
+    $('lrSched').innerHTML = (sc && sc.poster ? '<img class="lr-poster" src="' + API + sc.poster + '" alt="This week\'s stream schedule">' : '') + (schedHTML(sc) || '<div class="lr-empty"><b>Schedule coming soon</b>Jammy posts the week\'s streams here.</div>') + (sc && sc.note ? '<p class="lr-sub" style="margin:12px 0 0">' + esc(sc.note) + '</p>' : '');
+  }
+  async function lrCard(take){
+    if(!tok()) return null;
+    try{ var r = await fetch(API + '/api/stream/bingo/card', { method: take ? 'POST' : 'GET', headers: { 'Authorization': 'Bearer ' + tok() } }); var d = await r.json();
+      if(d.error){ if(take && window.jmAlert) jmAlert(d.error); return null; } LR.cardGame = d.game_id; LR.card = d.card; return d.card; }catch(e){ return null; }
+  }
+  window.lrTakeCard = async function(btn){ if(!tok()){ if(window.startDiscordLogin) startDiscordLogin(); return; } btn.disabled = true; btn.textContent = 'Shuffling…'; await lrCard(true); if(LR.st) lrBingo(LR.st.bingo); };
+  async function lrBingo(B){
+    var bp = $('lrBPill'), on = B.status === 'active';
+    bp.textContent = on ? 'LIVE' : 'FINISHED'; bp.classList.toggle('live', on);
+    if(LR.cardGame !== B.id){ LR.card = null; LR.cardGame = B.id; if(tok()) await lrCard(false); }
+    var called = new Set(B.called), pat = { line: 'one full line', two: 'two lines', full: 'the whole card' }[B.pattern];
+    var head = '<div class="lr-bhead"><span class="lr-chip">🏆 <b>' + n2(B.prize) + '</b> coins each</span><span class="lr-chip">Win with ' + pat + '</span><span class="lr-chip">' + B.winners.length + ' / ' + B.max_winners + ' winners</span><span class="lr-chip">' + B.players + ' playing</span></div>';
+    if(LR.card && !LR.card.won_at && B.winners.length !== LR._wl){ LR._wl = B.winners.length; await lrCard(false); }
+    var body;
+    if(!LR.card){
+      body = on ? '<div class="lr-empty"><b>' + esc(B.title || 'Slot Bingo is live!') + '</b>Your card gets 24 random slot moments. Free to play.<br><br><button class="lr-btn red" onclick="lrTakeCard(this)">' + (tok() ? '🎱 Get my free card' : 'Log in with Discord to play') + '</button></div>'
+        : '<div class="lr-empty"><b>This game has finished</b>Look out for the next one on stream.</div>';
+    } else {
+      var just = B.called.slice(-1)[0];
+      body = '<div class="lr-bingo">' + LR.card.cells.map(function(ci){
+        if(ci === -1) return '<div class="free">FREE</div>';
+        return '<div class="' + (called.has(ci) ? 'on' : '') + (ci === just && LR.prevCalled.indexOf(ci) < 0 ? ' just' : '') + '">' + esc(B.squares[ci]) + '</div>'; }).join('') + '</div>'
+        + (LR.card.won_at ? '<div class="lr-won">🎉 BINGO! +' + n2(LR.card.prize) + ' coins</div>' : '');
+    }
+    var tail = (B.winners.length ? '<div class="lr-winners">' + B.winners.map(function(w){ return '<span class="lr-chip">🏆 ' + esc(w.name) + '</span>'; }).join('') + '</div>' : '')
+      + (B.called.length ? '<div class="lr-called">' + B.called.slice().reverse().map(function(i){ return '<span>✓ ' + esc(B.squares[i]) + '</span>'; }).join('') + '</div>' : '');
+    $('lrBingo').innerHTML = head + body + tail;
+    if(LR.card && LR.card.won_at && LR._cel !== B.id && Date.now() - LR.card.won_at < 120000){ LR._cel = B.id; confetti(); }
+    LR.prevCalled = B.called.slice();
+  }
+  function lrHunt(H, G){
+    var p = $('lrHPill');
+    if(!H){ p.textContent = 'OFF'; p.classList.remove('live'); $('lrHunt').innerHTML = '<div class="lr-empty"><b>No bonus hunt yet</b>When Jammy collects bonuses, the whole list and the live numbers show up here.</div>'; return; }
+    var on = H.status === 'active'; p.textContent = on ? 'LIVE' : 'FINISHED'; p.classList.toggle('live', on); $('lrHTitle').textContent = H.title || 'Bonus Hunt';
+    var S = H.stats, next = H.bonuses.find(function(b){ return b.win === null || b.win === undefined; });
+    var guess = '';
+    if(G && (G.status === 'open' || G.status === 'closed')) guess = '<div class="lr-guess">' + (G.status === 'open' ? '🎯 <b>Guess the final total!</b> Type <code>!guess 1500</code> in Kick chat or post your number in the Discord guess channel. Closest wins <b>' + n2(G.prize) + ' coins</b>. ' + G.entries + ' guesses so far.' : '🔒 Guessing is closed with ' + G.entries + ' guesses. The closest one wins ' + n2(G.prize) + ' coins.') + '</div>';
+    else if(G && G.status === 'done' && G.result !== null && Date.now() - G.at < 2 * 864e5) guess = '<div class="lr-guess">🏁 The hunt finished at <b>' + usd(G.result) + '</b>. The closest guess won ' + n2(G.prize) + ' coins.</div>';
+    var stats = '<div class="lr-stats">'
+      + '<div class="lr-stat"><small>Start</small><b>' + (H.start ? usd(H.start) : '—') + '</b></div>'
+      + '<div class="lr-stat"><small>Opened</small><b>' + S.opened + ' / ' + S.count + '</b></div>'
+      + '<div class="lr-stat hl"><small>Total won</small><b>' + usd(S.won) + '</b></div>'
+      + '<div class="lr-stat"><small>Average</small><b>' + (S.avg_x !== null ? n2(S.avg_x) + '×' : '—') + '</b></div>'
+      + '<div class="lr-stat"><small>Break-even</small><b>' + (S.be_x !== null ? n2(S.be_x) + '×' : '—') + '</b></div>'
+      + '<div class="lr-stat"><small>Best</small><b>' + (S.best ? n2(S.best.x) + '×' : '—') + '</b></div></div>';
+    var rows = H.bonuses.map(function(b, i){
+      var done = b.win !== null && b.win !== undefined, x = done ? b.win / b.bet : null;
+      return '<tr class="' + (done ? 'done' : (next && next.id === b.id ? 'next' : '')) + '"><td>' + (i + 1) + '</td><td>' + esc(b.slot) + '</td><td>' + usd(b.bet) + '</td><td>' + (done ? usd(b.win) : (next && next.id === b.id && on ? 'Opening next' : '')) + '</td><td class="x' + (x !== null ? (x >= 100 ? ' big' : x < 20 ? ' low' : '') : '') + '">' + (x !== null ? n2(x) + '×' : '') + '</td></tr>';
+    }).join('');
+    $('lrHunt').innerHTML = guess + stats + (H.bonuses.length ? '<div class="lr-huntwrap"><table class="lr-hunt"><tr><th>#</th><th>Slot</th><th>Bet</th><th>Win</th><th>Multi</th></tr>' + rows + '</table></div>' : '<div class="lr-empty">Bonuses appear here as Jammy collects them.</div>');
+  }
+  /* home page strip */
+  async function homeSched(){
+    try{ var r = await fetch(API + '/api/stream/state'); if(!r.ok) return; var st = await r.json(); var h = schedHTML(st.schedule);
+      if(h){ $('homeSchedGrid').outerHTML = h.replace('class="lr-sched"', 'class="lr-sched" id="homeSchedGrid"'); $('homeSched').hidden = false; } }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(homeSched, 1500); }); else setTimeout(homeSched, 1500);
+
+  /* ---------- admin: Stream Studio ---------- */
+  var SS = { d: null, wheel: null, pane: 'wheel', busy: false };
+  function call(body){ return (typeof botFetch === 'function') ? botFetch('/api/admin/stream', body) : Promise.resolve({ error: 'not ready' }); }
+  window.ssPane = function(p){ SS.pane = p; document.querySelectorAll('#adminStreamTab .ss-seg button').forEach(function(b){ b.classList.toggle('on', b.dataset.ss === p); });
+    ['wheel','bingo','hunt','sched'].forEach(function(k){ $('ss' + k.charAt(0).toUpperCase() + k.slice(1) + 'Pane').classList.toggle('on', k === p); }); };
+  window.ssLoad = async function(){
+    window.__ssSound = true;
+    if(!SS.wheel) SS.wheel = mkWheel($('ssAdmWheel'));
+    var d = await call(); if(d.error){ $('ssWMsg').textContent = d.error; return; }
+    SS.d = d; ssWheelUI(); ssBingoUI(); ssHuntUI(); ssSchedUI();
+  };
+  async function act(body, msgEl, okText){
+    var d = await call(body);
+    if(d.error){ if(msgEl) msgEl.textContent = '⚠ ' + d.error; else if(window.jmAlert) jmAlert(d.error); return null; }
+    if(msgEl && (okText || d.message)) msgEl.textContent = '✓ ' + (d.message || okText);
+    return d;
+  }
+  /* wheel */
+  function rowsToSlices(){ return Array.from(document.querySelectorAll('#ssRows .ss-row')).map(function(r){ return { t: r.querySelector('.t').value.trim(), c: r.querySelector('.c').value, w: Number(r.querySelector('.w').value) || 1 }; }).filter(function(s){ return s.t; }); }
+  function rowHTML(s, i){ return '<div class="ss-row"><input type="color" class="c" value="' + (s.c || COLORS[i % COLORS.length]) + '"><input class="t" maxlength="60" value="' + esc(s.t || '') + '" placeholder="e.g. $100 bonus buy"><input class="w" type="number" min="0.1" step="0.1" value="' + (s.w || 1) + '" title="Weight"><button class="ss-x" onclick="this.parentNode.remove();ssPreview()" title="Remove">✕</button></div>'; }
+  function ssWheelUI(){
+    var W = SS.d.wheel; $('ssWTitle').value = W.title || ''; $('ssWRemove').checked = !!W.remove;
+    $('ssRows').innerHTML = W.slices.map(rowHTML).join(''); drawWheel(SS.wheel, W.slices);
+    $('ssPreset').innerHTML = (SS.d.presets || []).length ? SS.d.presets.map(function(p, i){ return '<option value="' + i + '">' + esc(p.name) + ' (' + p.slices.length + ' slices)</option>'; }).join('') : '<option value="">No presets yet</option>';
+    $('ssHist').innerHTML = (W.history || []).map(function(h){ return '<div><b>' + esc(h.label) + '</b><span>' + new Date(h.at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '</span></div>'; }).join('') || '<div><span>No spins yet</span></div>';
+  }
+  window.ssPreview = function(){ if(!SS.wheel.spinning){ var s = rowsToSlices(); if(s.length) drawWheel(SS.wheel, s); } };
+  document.addEventListener('input', function(e){ if(e.target.closest && e.target.closest('#ssRows')) ssPreview(); if(e.target.id === 'ssBSquares' || e.target.id === 'ssBPrize' || e.target.id === 'ssBWinners') ssBCount(); });
+  window.ssAddRow = function(){ var n = document.querySelectorAll('#ssRows .ss-row').length; $('ssRows').insertAdjacentHTML('beforeend', rowHTML({ t: '', w: 1 }, n)); $('ssRows').lastChild.querySelector('.t').focus(); };
+  window.ssSaveWheel = async function(){ var d = await act({ action: 'wheel_save', title: $('ssWTitle').value, remove: $('ssWRemove').checked, slices: rowsToSlices() }, $('ssWMsg'), 'Wheel saved. Viewers see it in the Live Room.'); if(d) ssLoad(); };
+  window.ssSpin = async function(){
+    if(SS.wheel.spinning) return;
+    var cur = JSON.stringify(rowsToSlices()), saved = JSON.stringify(SS.d.wheel.slices.map(function(s){ return { t: s.t, c: s.c, w: s.w }; }));
+    if(cur !== saved){ if(!await jmConfirm('Save your slice changes before spinning?')) return; var sv = await act({ action: 'wheel_save', title: $('ssWTitle').value, remove: $('ssWRemove').checked, slices: rowsToSlices() }, $('ssWMsg')); if(!sv) return; }
+    $('ssSpinBtn').disabled = true; $('ssAdmRes').innerHTML = '<small>Spinning…</small>&nbsp;';
+    var d = await act({ action: 'wheel_spin', kick: $('ssSpinKick').checked }, $('ssWMsg'));
+    if(!d){ $('ssSpinBtn').disabled = false; $('ssAdmRes').textContent = ''; return; }
+    await spinWheel(SS.wheel, d.spin.slices, d.spin.idx, d.spin.id, 5600);
+    var r = $('ssAdmRes'); r.innerHTML = '<small>The wheel says</small>' + esc(d.spin.label); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); confetti();
+    $('ssSpinBtn').disabled = false; setTimeout(ssLoad, 2500);
+  };
+  window.ssSavePreset = async function(){ var d = await act({ action: 'preset_save', name: $('ssPresetName').value, slices: rowsToSlices() }, $('ssWMsg'), 'Preset saved.'); if(d){ $('ssPresetName').value = ''; ssLoad(); } };
+  window.ssLoadPreset = function(){ var p = (SS.d.presets || [])[$('ssPreset').value]; if(!p) return; $('ssRows').innerHTML = p.slices.map(rowHTML).join(''); ssPreview(); $('ssWMsg').textContent = 'Loaded "' + p.name + '". Press Save wheel to use it.'; };
+  window.ssDelPreset = async function(){ var p = (SS.d.presets || [])[$('ssPreset').value]; if(!p || !await jmConfirm('Delete the preset "' + p.name + '"?')) return; await act({ action: 'preset_delete', name: p.name }, $('ssWMsg'), 'Preset deleted.'); ssLoad(); };
+  /* bingo */
+  function ssBCount(){ var n = new Set($('ssBSquares').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean)).size; $('ssBCount').textContent = '(' + n + (n < 24 ? ', need at least 24' : '') + ')';
+    var c = (Number($('ssBPrize').value) || 0) * (Number($('ssBWinners').value) || 0); $('ssBCost').innerHTML = '<small>Most it can pay</small><b>' + n2(c) + ' coins<i>≈ $' + (c / 100).toFixed(2) + '</i></b>'; }
+  function ssBingoUI(){
+    var B = SS.d.bingo, run = B && B.status === 'active';
+    $('ssBingoNew').style.display = run ? 'none' : ''; $('ssBingoRun').style.display = run ? '' : 'none';
+    if(!$('ssBSquares').value) $('ssBSquares').value = (SS.d.bingo_defaults || []).join('\n');
+    ssBCount();
+    if(!run) return;
+    $('ssBRunTitle').textContent = '🎱 ' + (B.title || 'Slot Bingo') + ' · live';
+    $('ssBRunInfo').textContent = B.players + ' cards · ' + B.winners.length + '/' + B.max_winners + ' winners · ' + n2(B.prize) + ' coins each';
+    var called = new Set(B.called);
+    $('ssBoard').innerHTML = B.squares.map(function(s, i){ return '<button class="ss-sq' + (called.has(i) ? ' on' : '') + '" onclick="ssCall(' + i + ',this)">' + esc(s) + '</button>'; }).join('');
+    $('ssBWinnersList').innerHTML = B.winners.length ? '🏆 ' + B.winners.map(function(w){ return esc(w.name); }).join(', ') : 'No winners yet.';
+  }
+  window.ssCall = async function(i, btn){
+    var on = btn.classList.contains('on'); btn.disabled = true;
+    var d = await act({ action: on ? 'bingo_uncall' : 'bingo_call', idx: i });
+    btn.disabled = false;
+    if(d){ if(d.winners && d.winners.length && window.jmAlert) jmAlert('🎉 BINGO! Paid: ' + d.winners.join(', ')); await ssLoad(); }
+  };
+  window.ssBingoStart = async function(){
+    var sq = $('ssBSquares').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!await jmConfirm('Start Slot Bingo? Up to ' + n2((Number($('ssBPrize').value) || 0) * (Number($('ssBWinners').value) || 0)) + ' coins can be paid out.')) return;
+    var d = await act({ action: 'bingo_create', title: $('ssBTitle').value, pattern: $('ssBPattern').value, prize: $('ssBPrize').value, max_winners: $('ssBWinners').value, squares: sq, announce: $('ssBDc').checked, kick: $('ssBKick').checked });
+    if(d) ssLoad();
+  };
+  window.ssBingoEnd = async function(){ if(!await jmConfirm('End this bingo game? Nobody else can win it.')) return; await act({ action: 'bingo_end' }); ssLoad(); };
+  /* hunt */
+  function ssHuntUI(){
+    var H = SS.d.hunt, run = H && H.status === 'active';
+    $('ssHuntNew').style.display = run ? 'none' : ''; $('ssHuntRun').style.display = run ? '' : 'none';
+    var G = SS.d.guess;
+    $('ssGStatus').innerHTML = !G ? 'No guessing round yet.' : G.status === 'open' ? '🟢 Guessing is <b>open</b>: ' + G.entries + ' guesses, prize ' + n2(G.prize) + ' coins.' : G.status === 'closed' ? '🔒 Guessing is <b>closed</b>: ' + G.entries + ' guesses. Settle it with the final total.' : 'Last round: ' + G.status + (G.result !== null ? ' at ' + usd(G.result) : '') + '.';
+    if(!run) return;
+    $('ssHEditTitle').value = H.title || ''; $('ssHEditStart').value = H.start || '';
+    var S = H.stats;
+    $('ssHStats').innerHTML = [['Start', H.start ? usd(H.start) : '—'], ['Opened', S.opened + ' / ' + S.count], ['Total won', usd(S.won)], ['Average', S.avg_x !== null ? n2(S.avg_x) + '×' : '—'], ['Break-even', S.be_x !== null ? n2(S.be_x) + '×' : '—'], ['Best', S.best ? esc(S.best.slot) + ' ' + n2(S.best.x) + '×' : '—']]
+      .map(function(s){ return '<div class="ss-stat"><small>' + s[0] + '</small><b>' + s[1] + '</b></div>'; }).join('');
+    if(!$('ssGTotal').value || $('ssGTotal').dataset.auto) { $('ssGTotal').value = S.won; $('ssGTotal').dataset.auto = '1'; }
+    $('ssHTable').innerHTML = '<tr><th>#</th><th>Slot</th><th>Bet $</th><th>Win $ (Enter to save)</th><th>Multi</th><th></th></tr>' + H.bonuses.map(function(b, i){
+      var done = b.win !== null && b.win !== undefined;
+      return '<tr class="' + (done ? 'open' : '') + '"><td>' + (i + 1) + '</td><td><input value="' + esc(b.slot) + '" onchange="ssHB(' + b.id + ',{slot:this.value})"></td><td style="width:100px"><input type="number" step="0.01" value="' + b.bet + '" onchange="ssHB(' + b.id + ',{bet:this.value})"></td>'
+        + '<td style="width:150px"><input type="number" step="0.01" min="0" value="' + (done ? b.win : '') + '" placeholder="not opened" onkeydown="if(event.key===\'Enter\')this.blur()" onchange="ssHB(' + b.id + ',{win:this.value===\'\'?null:this.value})"></td>'
+        + '<td>' + (done ? n2(b.win / b.bet) + '×' : '') + '</td><td style="white-space:nowrap"><button class="ss-mini" onclick="ssHB(' + b.id + ',{move:\'up\'})" title="Move up">↑</button> <button class="ss-mini" onclick="ssHB(' + b.id + ',{move:\'down\'})" title="Move down">↓</button> <button class="ss-mini" onclick="ssHBDel(' + b.id + ')" title="Remove">✕</button></td></tr>';
+    }).join('');
+  }
+  document.addEventListener('input', function(e){ if(e.target.id === 'ssGTotal') delete e.target.dataset.auto; });
+  window.ssHuntCreate = async function(){ var d = await act({ action: 'hunt_create', title: $('ssHTitle').value, start: $('ssHStart').value }); if(d) ssLoad(); };
+  window.ssHuntEdit = async function(){ var d = await act({ action: 'hunt_edit', title: $('ssHEditTitle').value, start: $('ssHEditStart').value }); if(d) ssLoad(); };
+  window.ssHuntEnd = async function(){ if(!await jmConfirm('Finish this hunt? It stays on the Live Room page as the last hunt.')) return; await act({ action: 'hunt_end' }); ssLoad(); };
+  window.ssHuntAdd = async function(){ var d = await act({ action: 'hunt_add', slot: $('ssHSlot').value, bet: $('ssHBet').value }); if(d){ $('ssHSlot').value = ''; $('ssHSlot').focus(); ssLoad(); } };
+  window.ssHB = async function(id, ch){ var d = await act(Object.assign({ action: 'hunt_bonus', id: id }, ch)); if(d) ssLoad(); };
+  window.ssHBDel = async function(id){ if(!await jmConfirm('Remove this bonus from the hunt?')) return; ssHB(id, { remove: true }); };
+  window.ssGuess = async function(a){
+    if(a === 'guess_settle' && !await jmConfirm('Pick the closest guess to ' + usd($('ssGTotal').value) + ' and pay them?')) return;
+    if(a === 'guess_open' && !await jmConfirm('Open guessing on Kick and Discord for ' + n2($('ssGPrize').value) + ' coins?')) return;
+    var d = await act({ action: a, prize: $('ssGPrize').value, total: $('ssGTotal').value }); if(d){ if(d.message && window.jmAlert) jmAlert(d.message); ssLoad(); }
+  };
+  /* schedule */
+  function nextMonday(){ var d = new Date(); d.setHours(0,0,0,0); var k = (8 - d.getDay()) % 7; if(d.getDay() === 1) k = 0; d.setDate(d.getDate() + k); return ymd(d); }   /* local date, not UTC (which is a day early east of UTC) */
+  function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function ssSchedUI(){
+    var sc = SS.d.schedule, raw = SS.d.schedule_raw || {};
+    try{ $('ssTz').textContent = 'your (' + Intl.DateTimeFormat().resolvedOptions().timeZone + ')'; }catch(e){}
+    if(!SS._sInit){ SS._sInit = 1; $('ssSStart').value = sc.start || nextMonday(); $('ssSNote').value = sc.note || ''; }
+    SS.sched = sc; ssSchedDays();
+    var p = $('ssPosterImg'); if(sc.poster){ p.src = API + sc.poster; p.style.display = ''; $('ssPosterDel').style.display = ''; } else { p.style.display = 'none'; $('ssPosterDel').style.display = 'none'; }
+  }
+  window.ssSchedDays = function(){
+    var sc = SS.sched || { days: [] }, start = $('ssSStart').value || nextMonday();
+    var keep = Array.from(document.querySelectorAll('#ssDays .ss-day')).map(readDay);
+    $('ssDays').innerHTML = Array.from({ length: 7 }, function(_, i){
+      var day = new Date(start + 'T00:00:00'); day.setDate(day.getDate() + i);
+      var d = keep[i] || sc.days[i] || {}, at = d.at ? new Date(d.at) : null, hm = at ? String(at.getHours()).padStart(2,'0') + ':' + String(at.getMinutes()).padStart(2,'0') : (d.hm || '');
+      var img = (sc.days[i] || {}).img;
+      return '<div class="ss-day' + (d.on ? '' : ' off') + '" data-i="' + i + '"><b>' + day.toLocaleDateString(undefined, { weekday: 'long' }) + '<small>' + day.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + '</small></b>'
+        + '<label class="bt-f sw" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" class="on"' + (d.on ? ' checked' : '') + ' onchange="this.closest(\'.ss-day\').classList.toggle(\'off\',!this.checked)"> On</label>'
+        + '<input type="time" class="hm" value="' + hm + '"><input class="tt" maxlength="60" placeholder="Title, e.g. $2K bonus hunt" value="' + esc(d.title || '') + '"><input class="nt" maxlength="140" placeholder="Note (optional)" value="' + esc(d.note || '') + '">'
+        + '<div class="ss-img">' + (img ? '<img src="' + API + img + '" alt="">' : '') + '<label class="ss-mini">' + (img ? 'Change' : '+ Picture') + '<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="ssImg(\'day' + i + '\',this)"></label>' + (img ? '<button class="ss-mini" onclick="ssImgDel(\'day' + i + '\')">✕</button>' : '') + '</div></div>';
+    }).join('');
+  };
+  function readDay(r){ return { on: r.querySelector('.on').checked, hm: r.querySelector('.hm').value, title: r.querySelector('.tt').value, note: r.querySelector('.nt').value }; }
+  window.ssSchedSave = async function(){
+    var start = $('ssSStart').value || nextMonday();
+    var days = Array.from(document.querySelectorAll('#ssDays .ss-day')).map(function(r, i){ var d = readDay(r), day = new Date(start + 'T00:00:00'); day.setDate(day.getDate() + i);
+      var at = null; if(d.hm){ var p = d.hm.split(':'); day.setHours(+p[0], +p[1], 0, 0); at = day.toISOString(); } return { on: d.on, at: at, title: d.title, note: d.note }; });
+    var d = await act({ action: 'sched_save', start: start, note: $('ssSNote').value, days: days }, $('ssSMsg'), 'Schedule saved. It shows on the home page and in the Live Room.');
+    if(d) ssLoad();
+  };
+  window.ssSchedPost = async function(){ if(!await jmConfirm('Post this week\'s schedule to Discord? (Save it first if you changed anything.)')) return; await act({ action: 'sched_post' }, $('ssSMsg')); };
+  /* shrink pictures in the browser before upload: max 1600 px wide, WebP, under ~850 KB */
+  function shrink(file, maxW){ return new Promise(function(res, rej){ var fr = new FileReader(); fr.onerror = rej; fr.onload = function(){ var im = new Image(); im.onerror = rej; im.onload = function(){
+    var s = Math.min(1, maxW / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); var q = .9, out = c.toDataURL('image/webp', q);
+    while(out.length > 850000 && q > .5){ q -= .08; out = c.toDataURL('image/webp', q); } if(out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/jpeg', .85); res(out); }; im.src = fr.result; }; fr.readAsDataURL(file); }); }
+  window.ssImg = async function(key, input){
+    var f = input.files && input.files[0]; if(!f) return;
+    $('ssSMsg').textContent = 'Uploading picture…';
+    try{ var data = await shrink(f, key === 'poster' ? 1600 : 1200); var d = await act({ action: 'sched_img', key: key, data: data }, $('ssSMsg'), 'Picture saved. Your other changes are kept; press Save schedule when done.'); if(d) await ssLoad(); }
+    catch(e){ $('ssSMsg').textContent = '⚠ Could not read that picture.'; }
+    input.value = '';
+  };
+  window.ssImgDel = async function(key){ if(!await jmConfirm('Remove this picture?')) return; await act({ action: 'sched_img', key: key, remove: true }, $('ssSMsg'), 'Picture removed.'); ssLoad(); };
+})();
+</script>
+
 </body>
 </html>
 <!-- INJECTED STYLES -->
