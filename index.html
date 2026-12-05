@@ -18329,6 +18329,9 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function txtCol(hex){ var h = hex.replace('#',''), r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16); return (r*299 + g*587 + b*114)/1000 > 150 ? '#1a1a1a' : '#ffffff'; }
   var WID = 0;
   function shade(hex, k){ var h = hex.replace('#',''), c = [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16); }); return '#' + c.map(function(v){ v = Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); return ('0' + Math.max(0, Math.min(255, v)).toString(16)).slice(-2); }).join(''); }
+  /* real width of a label in the wheel font (per 1px of font size), so it always fits between the rim and the hub */
+  var _mc = null;
+  function textW(t){ try{ _mc = _mc || document.createElement('canvas').getContext('2d'); _mc.font = '800 100px Poppins, sans-serif'; return _mc.measureText(t + ' ').width / 100; }catch(e){ return t.length * .64; } }
   function wheelSVG(slices){
     var id = 'ssw' + (++WID), tot = slices.reduce(function(s,x){ return s + x.w; }, 0) || 1, a0 = -Math.PI/2, R = 188, defs = '', out = '', seps = '';
     slices.forEach(function(s, i){
@@ -18339,7 +18342,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       out += slices.length === 1 ? '<circle class="sl" data-i="0" cx="200" cy="200" r="' + R + '" fill="url(#' + id + 'g0)"/>' : '<path class="sl" data-i="' + i + '" d="M200 200 L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+'Z" fill="url(#' + id + 'g' + i + ')"/>';
       if(slices.length > 1) seps += '<line x1="200" y1="200" x2="' + x0.toFixed(2) + '" y2="' + y0.toFixed(2) + '" stroke="url(#' + id + 'gold)" stroke-width="3"/>';
       /* labels sit against the rim and read inward, so long ones never reach the hub */
-      var mid = a0 + a/2, deg = mid*180/Math.PI, lab = s.t.length > 20 ? s.t.slice(0, 19) + '…' : s.t, fs = Math.max(9, Math.min(17, a * 64, 128 / (lab.length * .56)));
+      var mid = a0 + a/2, deg = mid*180/Math.PI, lab = s.t.length > 22 ? s.t.slice(0, 21) + '…' : s.t, fs = Math.max(7.5, Math.min(18, a * 64, 104 / textW(lab)));   /* 104 = rim to hub ring */
       var tx = (200 + 170*Math.cos(mid)).toFixed(1), ty = (200 + 170*Math.sin(mid)).toFixed(1), fc = txtCol(s.c);
       out += '<text x="'+tx+'" y="'+ty+'" transform="rotate('+deg.toFixed(2)+' '+tx+' '+ty+')" fill="'+fc+'" stroke="' + (fc === '#ffffff' ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.35)') + '" stroke-width="2.4" paint-order="stroke" font-family="Poppins,sans-serif" font-weight="800" font-size="'+fs.toFixed(1)+'" text-anchor="end" dominant-baseline="middle">'+esc(lab)+'</text>';
       a0 = a1;
