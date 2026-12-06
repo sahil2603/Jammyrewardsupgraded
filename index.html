@@ -624,7 +624,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
   .user-pill .up-name{display:none}
 }
 
-@media(max-width:1320px){
+@media(max-width:1420px){   /* Live Room made the bar wider: socials go first */
   .socials{display:none}
 }
 
@@ -5868,6 +5868,9 @@ img.dbl{flex:none;width:auto}
 @media(min-width:1101px) and (max-width:1799px){ .nav-in{gap:14px} .nav-links a{padding:8px 8px} .socials{gap:10px} }
 
 @media(min-width:1101px) and (max-width:1799px){ .nav-in>.brand>span{display:none} }
+/* the bar's contents can be wider than .wrap (1180px), esp. logged in with Live Room added: let the bar grow
+   to fit and stay centred instead of spilling out to the right */
+@media(min-width:1101px){ nav .wrap.nav-in{width:max-content;min-width:min(1180px,92vw);max-width:calc(100vw - 24px)} }
 </style>
 <style id="dbl-css">
 :root{--dbl-bg:#12141e;--dbl-card:#1b1d2a;--dbl-card2:#22253a;--dbl-line:rgba(255,255,255,.08);--dbl-blue:59,130,246;--dbl-mute:#a9adc6;--dbl-green:#4ade80}
