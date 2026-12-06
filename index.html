@@ -888,7 +888,15 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
 .adm-row-busy{opacity:.5;pointer-events:none;transition:opacity .15s}
 .adm-row-gone{opacity:0!important;height:0!important;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;overflow:hidden;transition:opacity .2s,height .28s .1s,margin .28s .1s,padding .28s .1s}
 .adm-btn-busy{cursor:progress!important}
-.adm-ro [data-admin-only],.adm-ro .rq-ctrl{display:none!important}
+.adm-ro [data-admin-only],.adm-ro .rq-ctrl:not(.rq-mod){display:none!important}
+[data-mod-only]{display:none}.adm-ro [data-mod-only]{display:block}
+.rq-ctrl.rq-mod{justify-content:flex-end}
+.mod-budget{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.3)}
+.mod-budget .mb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#dbeafe}
+.mod-budget .mb-top b{font:400 1.25rem 'Lilita One',sans-serif;color:#fbbf24}.mod-budget .mb-top small{font:500 .78rem 'Poppins';color:var(--faint)}
+.mod-budget .mb-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin:8px 0 6px;overflow:hidden}
+.mod-budget .mb-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,#fbbf24)}
+.mod-budget .mb-note{color:var(--faint);font-size:.76rem}
 .rq{position:relative;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);overflow:hidden;animation:rqIn .35s cubic-bezier(.16,1,.3,1) both}
 .rq::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:rgb(var(--acc,168,85,247))}
 
@@ -3993,6 +4001,7 @@ body.on-admin .hw-bat,body.on-admin .hw-web,body.on-admin .hw-spider,body.on-adm
 .adm-top h1{margin:0;font:700 1.55rem/1.15 'Poppins',sans-serif;letter-spacing:-.01em;color:var(--adm-tx)}
 .adm-top p{margin:4px 0 0;font-size:.86rem;color:var(--adm-mu)}
 .adm-date{font-size:.8rem;color:var(--adm-fa);padding:6px 12px;border:1px solid var(--adm-ln);border-radius:99px;white-space:nowrap}
+#admin .admin-tabs .admin-tab.adm-hide,#admin .admin-tabs .adm-grp.adm-hide{display:none!important}
 #admin .admin-tabs{display:flex!important;flex-direction:column;gap:2px;margin:0!important;padding:10px!important;position:sticky;top:92px;border:1px solid var(--adm-ln);border-radius:16px;background:var(--adm-s1);-webkit-mask-image:none!important;mask-image:none!important;overflow:visible}
 #admin .adm-grp{font:600 .66rem 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--adm-fa);padding:14px 10px 6px}
 #admin .adm-grp:first-child{padding-top:4px}
@@ -8137,8 +8146,8 @@ img.dbl{flex:none;width:auto}
           <button class="admin-tab" data-tab="adminHomeTab" onclick="switchAdminTab('adminHomeTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span class="al">Homepage &amp; alerts</span></button>
           <button class="admin-tab" data-tab="adminGamesTab" onclick="switchAdminTab('adminGamesTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="17.5" cy="13.8" r="1"/></svg><span>Games</span></button>
           <button class="admin-tab" data-tab="adminRanksTab" onclick="switchAdminTab('adminRanksTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><circle cx="16.5" cy="14" r="4.5"/><path d="M8 10.5C9 6 12 4 15 3.5M16.5 9.5C15.8 6.5 15.5 5 15 3.5"/></svg><span>Ranks</span></button>
-          <button class="admin-tab" data-tab="adminChallengesTab" onclick="switchAdminTab('adminChallengesTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Challenges</span></button>
-          <button class="admin-tab" data-tab="adminStreamTab" onclick="switchAdminTab('adminStreamTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 9.2v3.6l3.2-1.8z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Stream Studio</span></button>
+          <button class="admin-tab" data-tab="adminChallengesTab" onclick="switchAdminTab('adminChallengesTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Challenges</span></button>
+          <button class="admin-tab" data-tab="adminStreamTab" onclick="switchAdminTab('adminStreamTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 9.2v3.6l3.2-1.8z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Stream Studio</span></button>
           <button class="admin-tab" data-tab="adminPartnersTab" onclick="switchAdminTab('adminPartnersTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-5"/><path d="M3 12l4-4 3 2 4-3 3 2 4 3-4 4-3 3-3 1-4-4z"/></svg><span>Partners</span></button>
           <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
           <div class="adm-grp" data-admin-only>Bot &amp; settings</div>
@@ -8221,6 +8230,7 @@ img.dbl{flex:none;width:auto}
         </div>
         <!-- CHALLENGES TAB -->
         <div id="adminChallengesTab" class="admin-tab-panel" style="display:none">
+          <div class="mod-budget" data-mod-budget="prizes" hidden></div>
           <div class="bt-card" style="margin-bottom:14px">
             <h4>🎯 New challenge</h4>
             <p class="ag-note"><b>Jammmy Games</b> challenges are checked and paid the moment a player hits the target. <b>Slot</b> challenges (at a partner casino) need a screenshot from the player, which you approve below. The bot posts every new challenge and every winner in the Discord announcements channel.</p>
@@ -8274,6 +8284,7 @@ img.dbl{flex:none;width:auto}
           <!-- bingo -->
           <div class="ss-pane" id="ssBingoPane">
             <div class="bt-card" id="ssBingoNew">
+              <div class="mod-budget" data-mod-budget="prizes" hidden></div>
               <h4>🎱 New Slot Bingo game</h4>
               <p class="ag-note">Viewers take a free card on the Live Room page. Each card gets 24 random squares from your list plus a FREE centre. You tick squares here as they happen on stream; the first cards to finish win the prize straight to their balance.</p>
               <div class="ach-grid">
@@ -8310,8 +8321,9 @@ img.dbl{flex:none;width:auto}
                 <h4>🎯 Guess the win (Kick + Discord)</h4>
                 <p class="ag-note">Viewers guess the hunt's final total with <b>!guess</b> in Kick chat or in the Discord guess channel. The closest guess wins your prize (it comes out of Jammmy Bot's weekly budget).</p>
                 <div class="ss-msg" id="ssGStatus" style="margin:0 0 10px"></div>
-                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Prize<input id="ssGPrize" type="number" min="1" value="2000" style="width:110px"> coins</label><button class="bt-btn p" onclick="ssGuess('guess_open')">Open guessing</button><button class="bt-btn" onclick="ssGuess('guess_close')">Close guessing</button></div>
-                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Final total $<input id="ssGTotal" type="number" min="0" step="0.01" style="width:130px"></label><button class="bt-btn p" onclick="ssGuess('guess_settle')">Pick the winner &amp; pay</button></div>
+                <p class="ag-note" data-mod-only style="margin:0 0 8px">Paid guessing comes out of Jammmy's budget, so Jammmy or an admin opens it and picks the winner. You can close it.</p>
+                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px" data-admin-only>Prize<input id="ssGPrize" type="number" min="1" value="2000" style="width:110px"> coins</label><button class="bt-btn p" onclick="ssGuess('guess_open')" data-admin-only>Open guessing</button><button class="bt-btn" onclick="ssGuess('guess_close')">Close guessing</button></div>
+                <div class="ss-acts" data-admin-only><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Final total $<input id="ssGTotal" type="number" min="0" step="0.01" style="width:130px"></label><button class="bt-btn p" onclick="ssGuess('guess_settle')">Pick the winner &amp; pay</button></div>
               </div>
             </div>
           </div>
@@ -8476,6 +8488,7 @@ img.dbl{flex:none;width:auto}
 
         <!-- USERS TAB -->
         <div id="adminUsersTab" class="admin-tab-panel" style="display:none">
+          <div class="mod-budget" data-mod-budget="coins" hidden></div>
           <div class="bulk-card" data-admin-only>
             <div class="bulk-ico">🎁</div>
             <div class="bulk-txt"><b>Send coins to everyone</b><small>Every registered player gets the same amount, with your note in their activity.</small></div>
@@ -8606,7 +8619,7 @@ img.dbl{flex:none;width:auto}
               <button class="admin-btn-row-action" style="background:linear-gradient(135deg,#dc2626,#991b1b)" onclick="adminDeleteAllSlotRequests()" data-admin-only>🗑️ Delete All</button>
             </div>
           </div>
-          <div class="adm-ro-note">👀 View only. Jammmy or an admin marks results, awards coins and clears requests.</div>
+          <div class="adm-ro-note">Jammmy or an admin marks results and awards coins. You can delete a request with 🗑.</div>
           <div id="vsListBox" class="vsl" style="display:none"></div>
           <div id="adminSlotsList" class="rq-list">Loading…</div>
         </div>
@@ -8624,7 +8637,7 @@ img.dbl{flex:none;width:auto}
               <button class="admin-btn-row-action" style="background:linear-gradient(135deg,#dc2626,#991b1b)" onclick="adminDeleteAllBattleRequests()" data-admin-only>🗑️ Delete All</button>
             </div>
           </div>
-          <div class="adm-ro-note">👀 View only. Jammmy or an admin marks results, awards coins and clears requests.</div>
+          <div class="adm-ro-note">Jammmy or an admin marks results and awards coins. You can delete a request with 🗑.</div>
           <div id="adminBattlesList" class="rq-list">Loading…</div>
         </div>
 
@@ -8735,6 +8748,7 @@ img.dbl{flex:none;width:auto}
           <div class="adm-modal-card">
             <h3 id="coinModalTitle" style="margin:0 0 4px">Adjust coins</h3>
             <p id="coinModalSub" style="margin:0 0 16px;color:var(--faint);font-size:.86rem"></p>
+            <div id="coinModalBudget" class="ag-note" hidden style="margin:0 0 8px;color:#93c5fd"></div>
             <div class="coin-dir">
               <button type="button" data-dir="1" class="active" onclick="setCoinDir(1)">＋ Add</button>
               <button type="button" data-dir="-1" onclick="setCoinDir(-1)">－ Deduct</button>
@@ -12294,23 +12308,23 @@ async function loadAdminDashboard(){
   }
   denied.style.display = 'none';
   content.style.display = 'block';
-  /* Mods (not admins) get a trimmed panel: Verify Players, a read-only Users list and read-only
-     Slot/Battle request queues. The Worker enforces the same split (requireStaff vs requireAdmin),
-     so hiding the controls here is just UX -- a mod can't save, award or delete even if they try. */
+  /* Mods (not admins) get a trimmed panel: Verify Players, Users (add coins from a 500/week budget),
+     Slot/Battle requests (view + delete), Challenges and Stream Studio (500/week of prizes).
+     The Worker enforces all of it (requireStaff vs requireAdmin + budgets); hiding here is just UX. */
   _adminModOnly = !isAdminCached;
   content.classList.toggle('adm-ro', _adminModOnly);
-  var MOD_TABS = ['adminVerifyTab', 'adminUsersTab', 'adminSlotsTab', 'adminBattlesTab'];
+  var MOD_TABS = ['adminVerifyTab', 'adminUsersTab', 'adminSlotsTab', 'adminBattlesTab', 'adminChallengesTab', 'adminStreamTab'];
   document.querySelectorAll('.admin-tab').forEach(function(b){
-    b.style.display = (_adminModOnly && MOD_TABS.indexOf(b.dataset.tab) === -1) ? 'none' : '';
+    b.classList.toggle('adm-hide', _adminModOnly && MOD_TABS.indexOf(b.dataset.tab) === -1);   /* a class: the sidebar CSS forces display:flex!important */
   });
   var heading = document.getElementById('adminHeading');
   if(heading) heading.textContent = admGreeting(cu);
-  var sub = document.getElementById('adminSubhead'); if(sub) sub.textContent = _adminModOnly ? 'Verify players and handle requests.' : 'Players, payouts and requests in one place.';
+  var sub = document.getElementById('adminSubhead'); if(sub) sub.textContent = _adminModOnly ? 'Verify players, run stream games and challenges, and handle requests.' : 'Players, payouts and requests in one place.';
   var dt = document.getElementById('admDate'); if(dt) dt.textContent = new Date().toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short' });
   document.querySelectorAll('.admin-tabs .adm-grp').forEach(function(g){
     var n = g.nextElementSibling, any = false;
-    while(n && !n.classList.contains('adm-grp')){ if(n.style.display !== 'none') any = true; n = n.nextElementSibling; }
-    g.style.display = any ? '' : 'none';
+    while(n && !n.classList.contains('adm-grp')){ if(!n.classList.contains('adm-hide') && n.style.display !== 'none') any = true; n = n.nextElementSibling; }
+    g.classList.toggle('adm-hide', !any);
   });
   var syncBtn = document.getElementById('adminSyncWagersBtn');
   if(syncBtn) syncBtn.style.display = _adminModOnly ? 'none' : '';
@@ -12318,6 +12332,7 @@ async function loadAdminDashboard(){
   if(approvedFilter) approvedFilter.textContent = _adminModOnly ? 'Approved' : 'Approved (revoke)';
   if(_adminModOnly){
     switchAdminTab('adminVerifyTab');
+    modBudgetLoad();
     return;
   }
   loadAdminOverview(); /* also populates the pending-count badges on every other tab */
@@ -12325,6 +12340,26 @@ async function loadAdminDashboard(){
   loadAdminPushStats();
 }
 var _adminModOnly = false;
+/* mods: weekly budgets (coins they add by hand, and prizes for their challenges / bingo) */
+var _modBudget = null;
+function modBudgetPaint(b){
+  if(b && b.coins) _modBudget = b;
+  b = _modBudget;
+  document.querySelectorAll('[data-mod-budget]').forEach(function(el){
+    if(!_adminModOnly || !b){ el.hidden = true; return; }
+    var k = el.getAttribute('data-mod-budget'), x = b[k]; if(!x) return;
+    var pct = Math.min(100, x.limit ? x.used / x.limit * 100 : 0);
+    var resets = new Date(b.resets_at).toLocaleDateString(undefined, { weekday: 'long' });
+    el.hidden = false;
+    el.innerHTML = '<div class="mb-top"><span>' + (k === 'coins' ? '🪙 Your coin budget this week' : '🎯 Your prize budget this week') + '</span><b>' + Math.floor(x.left).toLocaleString() + ' <small>of ' + x.limit.toLocaleString() + ' left</small></b></div>'
+      + '<div class="mb-bar"><i style="width:' + pct + '%"></i></div>'
+      + '<small class="mb-note">' + (k === 'coins' ? 'For adding coins to players. You can\'t add to yourself or other staff, or take coins away.' : 'Shared by your challenges and bingo games: reward × winners while they run, then only what was won.') + ' Resets ' + resets + ' 00:00 UTC.</small>';
+  });
+}
+async function modBudgetLoad(){
+  if(!_adminModOnly) return;
+  try{ var r = await fetch(AUTH_API + '/api/admin/mod-budget', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('jammy_session_token') }, cache: 'no-store' }); var d = await r.json(); if(r.ok) modBudgetPaint(d); }catch(e){}
+}
 
 async function loadVaultForAdmin(){
   try{
@@ -12470,7 +12505,9 @@ async function loadAdminUsers(){
       var initial = u.username.charAt(0).toUpperCase();
       var glow = u.is_admin ? '251,191,36' : u.is_mod ? '96,165,250' : '129,140,248';
       var safeName = u.username.replace(/'/g,"\\'");
-      var actionsHtml = _adminModOnly ? '' : ('<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
+      var me = null; try{ me = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){}
+      var canGive = !(u.is_admin || u.is_mod) && !(me && String(me.discord_id) === String(u.discord_id));
+      var actionsHtml = _adminModOnly ? (canGive ? '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="admin-btn-row-action" onclick="adminAddCoinsPrompt(\''+u.discord_id+'\',\''+safeName+'\',1)">+ Add Coins</button></div>' : '') : ('<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
               + '<button class="admin-btn-row-action" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)" onclick="ufOpen(\''+u.discord_id+'\')">👤 Full profile</button>'
               + '<button class="admin-btn-row-action" onclick="adminAddCoinsPrompt(\''+u.discord_id+'\',\''+safeName+'\',1)">+ Add Coins</button>'
               + '<button class="admin-btn-row-action" style="background:linear-gradient(135deg,#dc2626,#991b1b)" onclick="adminAddCoinsPrompt(\''+u.discord_id+'\',\''+safeName+'\',-1)">− Deduct Coins</button>'
@@ -12511,6 +12548,10 @@ function adminAddCoinsPrompt(discordId, username, direction){
   document.getElementById('coinModalNote').value = '';
   document.getElementById('coinModalErr').textContent = '';
   document.getElementById('coinModalSub').textContent = 'Player: ' + username;
+  if(_adminModOnly) _coinModal.dir = 1;
+  var cd = document.querySelector('#coinModal .coin-dir'); if(cd) cd.style.display = _adminModOnly ? 'none' : '';
+  var mb = document.getElementById('coinModalBudget');
+  if(mb){ mb.hidden = !(_adminModOnly && _modBudget); if(_adminModOnly && _modBudget) mb.textContent = 'You can add up to ' + Math.floor(_modBudget.coins.left).toLocaleString() + ' more coins this week.'; }
   setCoinDir(_coinModal.dir);
   document.getElementById('coinModal').style.display = 'grid';
   setTimeout(function(){ document.getElementById('coinModalAmount').focus(); }, 60);
@@ -12545,7 +12586,7 @@ async function submitCoinModal(){
       body: JSON.stringify({ discord_id: _coinModal.id, amount: amt * _coinModal.dir, note: note })
     });
     var data = await res.json();
-    if(res.ok){ closeCoinModal(); if(document.getElementById('adminActiveTab').style.display === 'block') loadAdminActive(); else loadAdminUsers(); ufRefreshIfOpen(_coinModal.id); }
+    if(res.ok){ if(data.budget) modBudgetPaint(data.budget); closeCoinModal(); if(document.getElementById('adminActiveTab').style.display === 'block') loadAdminActive(); else loadAdminUsers(); ufRefreshIfOpen(_coinModal.id); }
     else { err.textContent = data.error || 'Failed to adjust coins.'; validateCoinModal(); }
   }catch(e){ console.error('Add coins failed:', e); err.textContent = 'Network error — try again.'; validateCoinModal(); }
 }
@@ -13599,6 +13640,7 @@ function rqPick(b){
 }
 function rqCtrl(kind, r, hasCoins){
   var P = kind === 'slot' ? 'slot' : 'battle';
+  if(_adminModOnly) return '<div class="rq-ctrl rq-mod"><div class="rq-actions"><button class="del" title="Delete request" onclick="'+(kind==='slot'?'adminDeleteSlotRequest':'adminDeleteBattleRequest')+'('+r.id+')">🗑 Delete</button></div></div>';
   var done = r.status === 'reviewed';
   return '<div class="rq-ctrl">'
     + rqResultSelect(P+'ProfitStatus_'+r.id, r.profit_status)
@@ -17448,6 +17490,7 @@ window.fruitSvg = function(key){
     achCostUpd();
     var d = await botFetch('/api/admin/challenges');
     if(d.error){ $('achList').textContent = d.error; return; }
+    if(d.budget) modBudgetPaint(d.budget);
     var P = d.pending || [];
     $('achPending').innerHTML = P.length ? P.map(function(p){
       return '<div class="bt-line" style="align-items:flex-start;gap:14px"><a href="' + p.proof + '" target="_blank" rel="noopener"><img src="' + p.proof + '" alt="screenshot" style="width:160px;border-radius:10px;display:block"></a>'
@@ -17457,7 +17500,7 @@ window.fruitSvg = function(key){
     var C = d.challenges || [];
     $('achList').innerHTML = C.length ? '<table class="ag-tbl"><tr><th>Challenge</th><th>Reward</th><th>Winners</th><th>Ends</th><th></th></tr>' + C.map(function(c){
       var live = c.status === 'active' && c.ends_at > Date.now();
-      return '<tr><td>' + esc(c.title) + '<br><small style="color:var(--faint)">' + (c.kind === 'slot' ? 'Slot · screenshot' : 'Jammmy Games · instant') + ' · by ' + esc(c.created_by || '') + '</small></td><td>' + n0(c.reward) + '</td><td>' + c.winners + ' / ' + c.max_winners + '</td><td>' + (live ? new Date(c.ends_at).toLocaleString() : '<span style="color:var(--faint)">Ended</span>') + '</td><td>' + (live ? '<button class="bt-btn" onclick="achEnd(' + c.id + ')">End now</button>' : '') + '</td></tr>';
+      return '<tr><td>' + esc(c.title) + '<br><small style="color:var(--faint)">' + (c.kind === 'slot' ? 'Slot · screenshot' : 'Jammmy Games · instant') + ' · by ' + esc(c.created_by || '') + '</small></td><td>' + n0(c.reward) + '</td><td>' + c.winners + ' / ' + c.max_winners + '</td><td>' + (live ? new Date(c.ends_at).toLocaleString() : '<span style="color:var(--faint)">Ended</span>') + '</td><td>' + (live && (!window._adminModOnly || c.mine) ? '<button class="bt-btn" onclick="achEnd(' + c.id + ')">End now</button>' : '') + '</td></tr>';
     }).join('') + '</table>' : '<div class="bt-msg">No challenges yet.</div>';
   };
   window.achCreate = async function(){
@@ -17467,7 +17510,7 @@ window.fruitSvg = function(key){
     if(d.error) return jmAlert(d.error);
     jmAlert('Challenge started: ' + d.challenge.title); $('achTitle').value = ''; achLoad();
   };
-  window.achEnd = async function(id){ if(!await jmConfirm('End this challenge now?')) return; await botFetch('/api/admin/challenges', { end: id }); achLoad(); };
+  window.achEnd = async function(id){ if(!await jmConfirm('End this challenge now?')) return; var d = await botFetch('/api/admin/challenges', { end: id }); if(d && d.error) jmAlert(d.error); achLoad(); };
   window.achReview = async function(cid, uid, ok){
     if(ok && !await jmConfirm('Approve this screenshot and pay the reward?')) return;
     var d = await botFetch('/api/admin/challenges', { review: { challenge_id: cid, user_id: uid, approve: ok } });
@@ -18532,7 +18575,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     window.__ssSound = true;
     if(!SS.wheel) SS.wheel = mkWheel($('ssAdmWheel'));
     var d = await call(); if(d.error){ $('ssWMsg').textContent = d.error; return; }
-    SS.d = d; ssWheelUI(); ssBingoUI(); ssHuntUI(); ssSchedUI();
+    SS.d = d; if(d.budget) modBudgetPaint(d.budget); ssWheelUI(); ssBingoUI(); ssHuntUI(); ssSchedUI();
   };
   async function act(body, msgEl, okText){
     var d = await call(body);
