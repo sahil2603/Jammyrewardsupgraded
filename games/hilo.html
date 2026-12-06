@@ -373,6 +373,7 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
   .game{height:var(--gh,auto);min-height:0}
   .game > .panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.14) transparent;padding:15px;gap:11px}
   .game > .table,.game > .stage{min-height:0!important;height:auto}
+  .game > .panel > *,.game > .panel .deal,.game > .panel .guess,.game > .panel #skipBtn,.game > .panel .rebet{flex-shrink:0}   /* the panel scrolls instead: never squash the Bet/Deal button on short laptop screens */
   .panel .deal{height:52px}
   .seg button{height:34px}
   .btn2{height:42px}
