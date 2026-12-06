@@ -24,12 +24,14 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{text-align:left;
 .mines{display:grid;grid-template-columns:repeat(5,44px);gap:6px;margin-top:8px}.mines i{height:44px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:#13204a}.mines i.m{background:#4c1d24}
 .cards{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cards span{min-width:44px;padding:8px 6px;border-radius:8px;background:#f8fbff;color:#0b2540;font-weight:700;text-align:center}.cards span.r{color:#dc2626}
 .note{color:var(--muted);font-size:.84rem}
+.keno{display:grid;grid-template-columns:repeat(8,minmax(0,44px));gap:6px;margin-top:8px}.keno i{height:40px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:700;background:#13204a;color:var(--muted)}
+.keno i.d{background:#1e3a8a;color:#e6f0ff}.keno i.p{box-shadow:inset 0 0 0 2px #c4b5fd;color:#e6f0ff}.keno i.h{background:#166534;color:#fff;box-shadow:inset 0 0 0 2px var(--ok)}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <h1>Seed checker</h1>
 <p class="lead">Check any Jammmy Games bet yourself. Paste the revealed server seed, your client seed and the nonce. This page works it out in your browser from scratch, and shows every step so you can repeat it with any SHA-256 / HMAC-SHA256 tool.</p>
 <div class="card"><div class="grid">
-  <label>Game<select id="game"><option value="mines">Mines</option><option value="plinko">Plinko</option><option value="hilo">HiLo</option><option value="blackjack">Blackjack</option></select></label>
+  <label>Game<select id="game"><option value="mines">Mines</option><option value="plinko">Plinko</option><option value="hilo">HiLo</option><option value="keno">Keno</option><option value="blackjack">Blackjack</option></select></label>
   <label>Nonce (bet number)<input id="nonce" type="number" min="0" value="1"></label>
   <label class="full">Server seed (revealed, unhashed)<input id="server" placeholder="64 characters, shown after you rotate your seed pair" spellcheck="false"></label>
   <label class="full">Server seed hash you were shown before playing (optional)<input id="hash" spellcheck="false"></label>
@@ -37,15 +39,23 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{text-align:left;
   <label id="pMines">Mines<input id="mines" type="number" min="1" max="24" value="3"></label>
   <label id="pRows" hidden>Rows<input id="rows" type="number" min="8" max="16" value="8"></label>
   <label id="pRisk" hidden>Risk<select id="risk"><option>low</option><option>medium</option><option>high</option></select></label>
+  <label id="pPicks" hidden>Your numbers (1–40, up to 10)<input id="picks" placeholder="e.g. 3, 11, 17, 25, 40" spellcheck="false"></label>
+  <label id="pKRisk" hidden>Risk<select id="krisk"><option value="low">Low</option><option value="classic" selected>Classic</option><option value="medium">Medium</option><option value="high">High</option></select></label>
 </div><button id="go" type="button">Check this bet</button></div>
 <div id="out"></div>
 <div class="card"><h2>How it works</h2>
 <p class="note">1. Before you play, you're shown <b>SHA-256(server seed)</b>. The seed itself stays secret, so the result is locked in but nobody can see it yet.<br>
 2. Each bet's random numbers come from <b>HMAC-SHA256(key = server seed, message = "client seed:nonce:round")</b>, round = 0, 1, 2… Each 32-byte result gives 8 numbers between 0 and 1 (4 bytes each: b0/256 + b1/256² + b2/256³ + b3/256⁴).<br>
-3. <b>Mines</b>: those numbers shuffle the 25 tiles (Fisher–Yates); the first tiles of the shuffle are the mines. <b>Plinko</b>: one number per row, under 0.5 = left, otherwise right. <b>HiLo</b>: card = floor(number × 52), one number per guess. <b>Blackjack</b>: the 6-deck shoe (312 cards) is shuffled with whole 32-bit numbers from the same HMAC.<br>
+3. <b>Mines</b>: those numbers shuffle the 25 tiles (Fisher–Yates); the first tiles of the shuffle are the mines. <b>Plinko</b>: one number per row, under 0.5 = left, otherwise right. <b>HiLo</b>: card = floor(number × 52), one number per guess. <b>Keno</b>: 10 numbers are drawn from 1–40 like balls from a machine; each number picks from the balls still left, ball = remaining[floor(number × how many are left)]. <b>Blackjack</b>: the 6-deck shoe (312 cards) is shuffled with whole 32-bit numbers from the same HMAC.<br>
 4. When you rotate your seed pair, the old server seed is revealed. Anyone can hash it and check it matches what you were shown, then recompute every bet made with it.<br>
 HiLo note: the first card on the table before you bet is just a random starting card (you can skip it for free); every card after you bet comes from the seeds.</p></div>
 <script>
+var KENO = {"classic":{"1":[0,3.96],"2":[0,1.9,4.5],"3":[0,1,3.1,10.4],"4":[0,0.8,1.8,5,22.5],"5":[0,0.25,1.4,4.1,16.5,36],"6":[0,0,1,3.68,7,16.5,40],"7":[0,0,0.47,3,4.5,14,31,60],"8":[0,0,0,2.2,4,13,22,55,70],"9":[0,0,0,1.55,3,8,15,44,60,85],"10":[0,0,0,1.4,2.25,4.5,8,17,50,80,100]},"low":{"1":[0.7,1.85],"2":[0,2,3.8],"3":[0,1.1,1.38,26],"4":[0,0,2.2,7.9,90],"5":[0,0,1.5,4.2,13,300],"6":[0,0,1.1,2,6.2,100,700],"7":[0,0,1.1,1.6,3.5,15,225,700],"8":[0,0,1.1,1.5,2,5.5,39,100,800],"9":[0,0,1.1,1.3,1.7,2.5,7.5,50,250,1000],"10":[0,0,1.1,1.2,1.3,1.8,3.5,13,50,250,1000]},"medium":{"1":[0.4,2.75],"2":[0,1.8,5.1],"3":[0,0,2.8,50],"4":[0,0,1.7,10,100],"5":[0,0,1.4,4,14,390],"6":[0,0,0,3,9,180,710],"7":[0,0,0,2,7,30,400,800],"8":[0,0,0,2,4,11,67,400,900],"9":[0,0,0,2,2.5,5,15,100,500,1000],"10":[0,0,0,1.6,2,4,7,26,100,500,1000]},"high":{"1":[0,3.96],"2":[0,0,17.1],"3":[0,0,0,81.5],"4":[0,0,0,10,259],"5":[0,0,0,4.5,48,450],"6":[0,0,0,0,11,350,710],"7":[0,0,0,0,7,90,400,800],"8":[0,0,0,0,5,20,270,600,900],"9":[0,0,0,0,4,11,56,500,800,1000],"10":[0,0,0,0,3.5,8,13,63,500,800,1000]}};
+function kenoDraw(floats) {
+  var pool = []; for (var i = 1; i <= 40; i++) pool.push(i);
+  var out = []; for (var k = 0; k < 10; k++) out.push(pool.splice(Math.floor(floats[k] * pool.length), 1)[0]);
+  return out;
+}
 var PLINKO = {"low":{"8":[6,2.5,1.2,0.8,0.6,0.8,1.2,2.5,6],"9":[5.2,2.7,1.6,0.9,0.7,0.7,0.9,1.6,2.7,5.2],"10":[9.2,3.9,2.2,1.1,0.7,0.6,0.7,1.1,2.2,3.9,9.2],"11":[8,4.6,2.3,1.4,0.8,0.7,0.7,0.8,1.4,2.3,4.6,8],"12":[9.8,5.1,2.7,1.6,1,0.8,0.6,0.8,1,1.6,2.7,5.1,9.8],"13":[8.8,4.8,2.7,1.8,1.2,0.9,0.7,0.7,0.9,1.2,1.8,2.7,4.8,8.8],"14":[6.9,4.2,2.9,1.9,1.4,1,0.8,0.7,0.8,1,1.4,1.9,2.9,4.2,6.9],"15":[15,7.8,4.5,2.9,1.7,1.1,0.8,0.7,0.7,0.8,1.1,1.7,2.9,4.5,7.8,15],"16":[17,9.2,5.3,3,2,1.4,1,0.7,0.6,0.7,1,1.4,2,3,5.3,9.2,17]},"medium":{"8":[14,3,1.3,0.6,0.5,0.6,1.3,3,14],"9":[22,4.1,1.6,0.7,0.6,0.6,0.7,1.6,4.1,22],"10":[22,5.9,2.2,1,0.6,0.6,0.6,1,2.2,5.9,22],"11":[19,7.3,2.7,1.3,0.8,0.6,0.6,0.8,1.3,2.7,7.3,19],"12":[33,9.5,3.5,1.6,0.9,0.7,0.6,0.7,0.9,1.6,3.5,9.5,33],"13":[45,12,4.7,2.1,1.1,0.8,0.6,0.6,0.8,1.1,2.1,4.7,12,45],"14":[57,18,6.3,2.7,1.4,0.9,0.7,0.5,0.7,0.9,1.4,2.7,6.3,18,57],"15":[88,25,8.6,3.8,1.9,1,0.7,0.6,0.6,0.7,1,1.9,3.8,8.6,25,88],"16":[110,33,11,4.7,2.2,1.2,0.8,0.7,0.6,0.7,0.8,1.2,2.2,4.7,11,33,110]},"high":{"8":[31,3.4,0.9,0.5,0.4,0.5,0.9,3.4,31],"9":[43,5.3,1.3,0.6,0.5,0.5,0.6,1.3,5.3,43],"10":[76,8.9,1.9,0.8,0.5,0.4,0.5,0.8,1.9,8.9,76],"11":[120,14,2.8,0.9,0.6,0.5,0.5,0.6,0.9,2.8,14,120],"12":[170,22,4.4,1.4,0.7,0.5,0.5,0.5,0.7,1.4,4.4,22,170],"13":[260,33,6.5,1.9,0.9,0.6,0.5,0.5,0.6,0.9,1.9,6.5,33,260],"14":[420,52,9.9,2.8,1.2,0.7,0.5,0.5,0.5,0.7,1.2,2.8,9.9,52,420],"15":[620,79,15,4.1,1.6,0.8,0.6,0.5,0.5,0.6,0.8,1.6,4.1,15,79,620],"16":[1000,110,23,5.8,2.2,1.1,0.7,0.5,0.5,0.5,0.7,1.1,2.2,5.8,23,110,1000]}}, PLINKO_MAXWIN = 100000;
 function minesLayout(floats, mines) {
   var a = []; for (var i = 0; i < 25; i++) a.push(i);
@@ -86,6 +96,16 @@ async function run(){
   } else if (g === 'plinko'){
     var rows = Math.max(8, Math.min(16, Math.floor(+$('rows').value || 8))), risk = $('risk').value, path = plinkoPath(f, rows), slot = path.reduce(function(a, b){ return a + b; }, 0);
     html += '<p class="note">Bounces: <b>' + path.map(function(x){ return x ? 'R' : 'L'; }).join(' ') + '</b><br>Landed in slot ' + slot + ' of ' + rows + ' → <b>' + PLINKO[risk][rows][slot] + '×</b></p>';
+  } else if (g === 'keno'){
+    var drawn = kenoDraw(f), kr = $('krisk').value, picks = [];
+    String($('picks').value).split(/[^0-9]+/).forEach(function(x){ var n = parseInt(x, 10); if (n >= 1 && n <= 40 && picks.indexOf(n) < 0) picks.push(n); });
+    picks = picks.slice(0, 10);
+    var hits = picks.filter(function(n){ return drawn.indexOf(n) >= 0; }), grid = '';
+    for (var b = 1; b <= 40; b++){ var isD = drawn.indexOf(b) >= 0, isP = picks.indexOf(b) >= 0; grid += '<i class="' + (isD && isP ? 'h' : isD ? 'd' : isP ? 'p' : '') + '">' + b + '</i>'; }
+    html += '<p class="note">Numbers drawn, in order: <b>' + drawn.join(', ') + '</b></p><div class="keno">' + grid + '</div>';
+    if (picks.length) html += '<p class="note" style="margin-top:10px">You picked ' + picks.length + ': ' + picks.join(', ') + '<br>Hits: <b>' + hits.length + '</b>' + (hits.length ? ' (' + hits.join(', ') + ')' : '') + ' → <b>' + KENO[kr][picks.length][hits.length] + '×</b> on ' + $('krisk').selectedOptions[0].textContent + '</p>';
+    else html += '<p class="note" style="margin-top:10px">Type the numbers you picked to see your hits and payout.</p>';
+    html += '<p class="note">Blue = drawn, outlined = your pick, green = a hit. The draw does not depend on your picks or risk, so it\'s the same whatever you chose.</p>';
   } else if (g === 'hilo'){
     html += '<p class="note">Cards after you bet, in order (one per guess or skip):</p><div class="cards">' + f.slice(0, 12).map(function(x){ return card(Math.floor(x * 52)); }).join('') + '</div>';
   } else {
@@ -97,8 +117,8 @@ async function run(){
   out.innerHTML = html + '</div>';
 }
 function $(id){ return document.getElementById(id); }
-function sync(){ var g = $('game').value; $('pMines').hidden = g !== 'mines'; $('pRows').hidden = $('pRisk').hidden = g !== 'plinko'; }
+function sync(){ var g = $('game').value; $('pMines').hidden = g !== 'mines'; $('pRows').hidden = $('pRisk').hidden = g !== 'plinko'; $('pPicks').hidden = $('pKRisk').hidden = g !== 'keno'; }
 $('game').onchange = sync; $('go').onclick = run;
-var q = new URLSearchParams(location.search); ['game','server','hash','client','nonce','mines','rows','risk'].forEach(function(k){ if (q.get(k) !== null) $(k).value = q.get(k); });
+var q = new URLSearchParams(location.search); ['game','server','hash','client','nonce','mines','rows','risk','picks','krisk'].forEach(function(k){ if (q.get(k) !== null) $(k).value = q.get(k); });
 sync(); if (q.get('server')) run();
 </script></main></body></html>
