@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jammmyrewards.com/">
 <meta property="og:title" content="JammmyRewards — Community Casino Rewards">
-<meta property="og:description" content="Now live on Double: 50% of Jammy's commission back and a $500 bi-weekly leaderboard. Also on Power.win and TreasureGG. Use code JAMMMY.">
+<meta property="og:description" content="Now live on Double: 50% of Jammy's commission back and a $500 bi-weekly leaderboard. Also on TreasureGG. Use code JAMMMY.">
 <meta property="og:image" content="https://jammmyrewards.com/og-share.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <!-- Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JammmyRewards — Community Casino Rewards">
-<meta name="twitter:description" content="Now live on Double: 50% of Jammy's commission back and a $500 bi-weekly leaderboard. Also on Power.win and TreasureGG. Use code JAMMMY.">
+<meta name="twitter:description" content="Now live on Double: 50% of Jammy's commission back and a $500 bi-weekly leaderboard. Also on TreasureGG. Use code JAMMMY.">
 <meta name="twitter:image" content="https://jammmyrewards.com/og-share.jpg?v=5">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5351,6 +5351,7 @@ body.on-admin #skyParticles{opacity:.18!important}
 .live-tag{color:#86efac;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35)}
 .hx-trust{flex-wrap:wrap;justify-content:center;row-gap:10px}
 .hx-partners.trio{grid-template-columns:1.12fr 1fr 1fr;max-width:1160px;align-items:stretch}
+.hx-partners.trio.pair{grid-template-columns:1fr 1fr;max-width:980px}
 .hx-partners.trio .hx-p{display:flex;flex-direction:column}
 .hx-partners.trio .hx-p-body{flex:1;display:flex;flex-direction:column}
 .hx-partners.trio .hx-p-btns{margin-top:auto}
@@ -5364,6 +5365,7 @@ body.on-admin #skyParticles{opacity:.18!important}
 @media(max-width:1040px){.hx-partners.trio{grid-template-columns:1fr 1fr;max-width:760px}.hx-partners.trio>.hx-p:first-child{grid-column:1/-1}}
 
 @media(max-width:640px){.hx-partners.trio{grid-template-columns:1fr}.hx-partners.trio>.hx-p:first-child{grid-column:auto}}
+@media(min-width:641px){.hx-partners.trio.pair{grid-template-columns:1fr 1fr;max-width:980px}.hx-partners.trio.pair>.hx-p:first-child{grid-column:auto}}
 
 @media(max-width:720px){.hx-partners.duo{grid-template-columns:1fr;max-width:520px}}
 .pt-chip{gap:9px}
@@ -6524,9 +6526,9 @@ img.dbl{flex:none;width:auto}
             <span class="hxl-ring" aria-hidden="true"></span><span class="hxl-glow" aria-hidden="true"></span>
             <div class="hxl-stage">
               <div class="hxl-s on" data-s="race">
-                <div class="hx-fc-top"><img src="powerwin.webp" alt="" class="hx-fc-pw"><span>Race ends in</span></div>
+                <div class="hx-fc-top"><img src="double.svg" alt="" class="hx-fc-pw hx-fc-dbl"><span>Race ends in</span></div>
                 <div class="hx-fc-cd" id="hxRaceCd"><b>--</b>d <b>--</b>h <b>--</b>m</div>
-                <div class="hx-fc-sub"><b>$750</b> prize pool</div>
+                <div class="hx-fc-sub"><b id="hxRacePool">$500</b> prize pool</div>
               </div>
               <div class="hxl-s" data-s="top3" aria-hidden="true">
                 <div class="hx-fc-top"><span class="hxl-live">LIVE</span><span>Top 3 now</span></div>
@@ -6573,7 +6575,6 @@ img.dbl{flex:none;width:auto}
           <div class="hx-trust">
             <span>Official partners</span>
             <a class="hx-trust-live hx-trust-dbl" onclick="ptGo('double')" title="Double: live now"><img class="dbl" src="double.svg" alt="Double"></a>
-            <a class="hx-trust-live" onclick="ptGo('powerwin')" title="Power.win"><img src="powerwin.webp" alt="Power.win" class="hx-trust-pw"></a>
             <a class="hx-trust-live" onclick="ptGo('treasuregg')" title="TreasureGG: live now"><img src="tgg-logo.webp" alt="TreasureGG" class="hx-trust-tgg"></a>
           </div>
         </div>
@@ -6728,14 +6729,13 @@ img.dbl{flex:none;width:auto}
         <span class="hx-kicker">Verified partners</span>
         <h2 class="hx-h2">Hand-picked <span class="hx-grad">casino partners</span></h2>
       </div>
-      <p class="hx-p-sub hx-rv"><b>Double</b>, <b>Power.win</b> and <b>TreasureGG</b> are all live. Sign up with code <b>JAMMMY</b> on any of them.</p>
+      <p class="hx-p-sub hx-rv"><b>Double</b> and <b>TreasureGG</b> are both live. Sign up with code <b>JAMMMY</b> on any of them.</p>
       <div class="dbl-banner hx-rv">
         <a class="dbl-banner-v dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener" aria-label="Sign up on Double with code JAMMMY: instant rakeback, weekly bonuses and a $500 bi-weekly leaderboard"><video muted loop playsinline preload="none" poster="double-banner.jpg" data-src="double-banner.mp4"></video></a>
         <button type="button" class="dbl-banner-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Use code:</span><b>JAMMMY</b><em>Tap to copy</em></button>
       </div>
-      <a class="pw-banner hx-rv" href="https://power.win/?aff=jammmy" target="_blank" rel="noopener" aria-label="Sign up on Power.win with code JAMMMY: 100% first deposit cash match and a $750 leaderboard every 2 weeks"><video muted loop playsinline preload="none" poster="powerwin-banner.jpg" data-src="powerwin-banner.mp4"></video></a>
       <a class="pw-banner tgg-banner hx-rv tgg-link" href="https://treasure.gg/r/jammmy" target="_blank" rel="noopener" aria-label="Sign up on TreasureGG with code JAMMMY: 10% lossback, VIP transfer and a $500 leaderboard every 2 weeks"><video muted loop playsinline preload="none" poster="treasuregg-banner.jpg" data-src="treasuregg-banner.mp4"></video></a>
-      <div class="hx-partners trio">
+      <div class="hx-partners trio pair">
         <article class="hx-p hx-p-dbl hx-rv hx-tilt" style="--c:59,130,246">
           <div class="hx-p-beam" aria-hidden="true"></div>
           <div class="hx-p-logo"><img class="dbl" src="double.svg" alt="Double"></div>
@@ -6753,23 +6753,6 @@ img.dbl{flex:none;width:auto}
             <div class="hx-p-btns">
               <button type="button" class="hx-btn hx-btn-p sm" onclick="ptGo('double')"><span>View all offers</span></button>
               <button type="button" class="hx-btn hx-btn-g sm" onclick="goToLeaderboard('double')"><span>Leaderboard</span></button>
-            </div>
-          </div>
-        </article>
-        <article class="hx-p hx-rv hx-tilt" style="--c:192,132,252">
-          <div class="hx-p-beam" aria-hidden="true"></div>
-          <div class="hx-p-logo"><img src="powerwin.webp" alt="Power.win"></div>
-          <div class="hx-p-body">
-            <div class="hx-p-name">Power.win <span class="hx-p-badge live">Live now</span></div>
-            <ul class="hx-p-feats">
-              <li><i>💰</i>100% First Deposit Cash Match</li>
-              <li><i>💵</i>Rakeback Activated</li>
-              <li><i>📉</i>High Roller Lossback</li>
-              <li><i>🏁</i>Weekly Live Races</li>
-            </ul>
-            <div class="hx-p-btns">
-              <button type="button" class="hx-btn hx-btn-p sm" onclick="ptGo('powerwin')"><span>View all offers</span></button>
-              <button type="button" class="hx-btn hx-btn-g sm" onclick="goToLeaderboard('powerwin')"><span>Leaderboard</span></button>
             </div>
           </div>
         </article>
@@ -7005,13 +6988,12 @@ img.dbl{flex:none;width:auto}
     <div class="lbx">
       <!-- header -->
       <div class="lbx-head">
-        <div class="lbx-kicker"><span class="lbx-live" id="lbxLivePill"><i></i><span id="lbxLiveTxt">LIVE</span></span><span id="lbxCasinoName">Power.win</span> wager leaderboard</div>
+        <div class="lbx-kicker"><span class="lbx-live" id="lbxLivePill"><i></i><span id="lbxLiveTxt">LIVE</span></span><span id="lbxCasinoName">Double</span> wager leaderboard</div>
         <h1 class="lbx-title">Climb the <span class="g">Leaderboard</span></h1>
         <p class="lbx-sub" id="lbxSub">Wager under code <b>JAMMMY</b>, climb the ranks and win a share of the prize pool. Updated live.</p>
         <div class="lbx-tabs" id="lbxTabs">
           <span class="lbx-tab-ind" id="lbxTabInd"></span>
-          <button class="lbt lbt-dbl" onclick="lbTab(this,'double')"><img src="double.svg" alt="Double" class="dbl"></button>
-          <button class="lbt active" onclick="lbTab(this,'powerwin')"><img src="powerwin.webp" alt="Power.win" class="pw"></button>
+          <button class="lbt lbt-dbl active" onclick="lbTab(this,'double')"><img src="double.svg" alt="Double" class="dbl"></button>
           <button class="lbt" onclick="lbTab(this,'treasuregg')"><img src="tgg-logo.webp" alt="TreasureGG" class="tgg"></button>
           <button class="lbt" onclick="lbTab(this,'jammmygames')"><span class="lbt-jg"><img src="jar-clean.webp" alt="">Jammmy Games</span></button>
         </div>
@@ -7022,20 +7004,14 @@ img.dbl{flex:none;width:auto}
         <div class="lb-hold" id="lbHold" role="status">
           <div class="lb-hold-ic" aria-hidden="true"><span><i></i><i></i></span></div>
           <h3>Leaderboard on hold</h3>
-          <div class="lb-hold-date">Deal review: <b>25 November</b></div>
-          <p>The Power.win leaderboard is on hold until 25 November while we review our deal with Power.win.</p>
+          <div class="lb-hold-date">Back soon</div>
+          <p>This leaderboard is paused for now.</p>
           <p>In the meantime, we're keeping an eye on player activity, especially those who keep supporting the community and wager actively. <strong>Active players will still be noticed and may receive direct tips and rewards from the team.</strong></p>
           <button type="button" class="lb-hold-btn" onclick="lbRace('previous')">See the last race's results</button>
         </div>
         <div class="lbx-notice" id="lbxNotice"></div>
         <details class="lbx-how" id="lbxHow">
           <summary><span class="lbx-how-ic" aria-hidden="true">?</span><span id="lbxHowT">How points work</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-          <div class="lbx-how-b" data-for="powerwin">
-            <p>Power.win ranks this leaderboard by <b>points</b>, not dollars. Games where the house keeps less (higher RTP) earn fewer points per dollar, so every game is fair to climb with:</p>
-            <p class="lbx-formula">Points = Bet × (100% − RTP) ÷ 4%<small>never more than 1 point per $1 bet</small></p>
-            <div class="lbx-how-t"><div><span>Blackjack <em>99.6% RTP</em></span><b>$100 bet = 10 pts</b></div><div><span>Roulette <em>97.3% RTP</em></span><b>$100 bet = 67.5 pts</b></div><div><span>Power.win Originals <em>99% RTP</em></span><b>$100 bet = 25 pts</b></div><div><span>Slots <em>96% RTP or lower</em></span><b>$100 bet = 100 pts</b></div></div>
-            <p class="lbx-how-s">For the Community Vault, 1 point counts as $1 wagered.</p>
-          </div>
           <div class="lbx-how-b" data-for="treasuregg" hidden>
             <p>TreasureGG ranks this leaderboard by <b>points</b> earned on the games the race counts (cases, house games and more), for players on code <b>JAMMMY</b>. Games earn points at different rates, so the most wagered isn't always first. The dates and prize split come straight from TreasureGG.</p>
             <p>The top 10 split <b>$500</b>. Winners claim their prize by opening a ticket in our Discord.</p>
@@ -7080,7 +7056,7 @@ img.dbl{flex:none;width:auto}
           <small id="lbxPaidN">Top 10 paid</small>
         </div>
         <div class="lbx-tile lbx-cd">
-          <span class="lbx-lbl"><span id="lb-cd-label">POWER.WIN</span> <span id="lbxCdWord">LEADERBOARD ENDS IN</span></span>
+          <span class="lbx-lbl"><span id="lb-cd-label">DOUBLE</span> <span id="lbxCdWord">LEADERBOARD ENDS IN</span></span>
           <div class="lbx-segs">
             <div><b id="lbxD">--</b><small>days</small></div><i>:</i>
             <div><b id="lbxH">--</b><small>hrs</small></div><i>:</i>
@@ -7095,8 +7071,7 @@ img.dbl{flex:none;width:auto}
           <span class="lbx-lbl">USE CODE</span>
           <button class="lbx-code" onclick="copy(this.querySelector('b'),'JAMMMY')"><b>JAMMMY</b><span>Copy</span></button>
           <button type="button" class="lbx-jgplay" onclick="nav('games')">Play Jammmy Games</button>
-          <a id="lbJoinPowerwin" class="lbx-join" href="https://power.win/?aff=jammmy" target="_blank" rel="noopener"><img src="powerwin.webp" alt="" aria-hidden="true">Join Power.win <span aria-hidden="true">↗</span></a>
-          <a id="lbJoinDouble" class="lbx-join dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener" style="display:none"><img src="double-x2.svg" alt="" aria-hidden="true">Join Double <span aria-hidden="true">↗</span></a>
+          <a id="lbJoinDouble" class="lbx-join dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener"><img src="double-x2.svg" alt="" aria-hidden="true">Join Double <span aria-hidden="true">↗</span></a>
           <a id="lbJoinTreasure" class="lbx-join tgg-link" href="https://treasure.gg/r/jammmy" target="_blank" rel="noopener" style="display:none"><img src="tgg-coin.webp" alt="" aria-hidden="true">Join TreasureGG <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -7127,13 +7102,13 @@ img.dbl{flex:none;width:auto}
         <details class="lbx-tc" id="lbTerms">
           <summary><span>📜 Leaderboard terms &amp; conditions</span><i aria-hidden="true">＋</i></summary>
           <ol>
-            <li><b>Who can take part.</b> Only wagers on <span class="lbx-site">Power.win</span> made under code <b>JAMMMY</b> during the race count. You must be 18 or older and allowed to gamble where you live.</li>
+            <li><b>Who can take part.</b> Only wagers on <span class="lbx-site">Double</span> made under code <b>JAMMMY</b> during the race count. You must be 18 or older and allowed to gamble where you live.</li>
             <li><b>One account per person.</b> Using more than one account, or playing on someone else's, gets every account involved disqualified.</li>
             <li><b>Wager abuse.</b> If we find wager abuse, we hold every right to reject or withhold the rewards. This includes, but isn't limited to: bets placed only to farm wager with almost no risk, betting both sides or hedging between accounts, working with other players, bots or scripts, and exploiting bugs or promotions. Decisions are made by the Jammmy team and are final.</li>
-            <li><b>Claiming your prize.</b> Prizes are not sent automatically. Winners must open a ticket in our <a href="https://discord.gg/jammmy" target="_blank" rel="noopener">Discord</a> within <b>7 days</b> of the race ending, with their <span class="lbx-site">Power.win</span> username and finishing place. Prizes not claimed within 7 days are void.</li>
-            <li><b>Proving it's you.</b> We may ask you to show that the <span class="lbx-site">Power.win</span> account is yours, for example a screenshot while logged in. If you play with a hidden (incognito) name, you must be able to prove which account is yours to be paid.</li>
-            <li><b>Final standings.</b> The final places come from <span class="lbx-site">Power.win</span>'s own figures when the race ends. The live board on this page is for guidance and can be a few minutes behind.</li>
-            <li><b>Changes.</b> We can change, pause or end the leaderboard, its prizes or these terms at any time. <span class="lbx-site">Power.win</span>'s own terms apply to all play on <span class="lbx-site">Power.win</span>.</li>
+            <li><b>Claiming your prize.</b> Prizes are not sent automatically. Winners must open a ticket in our <a href="https://discord.gg/jammmy" target="_blank" rel="noopener">Discord</a> within <b>7 days</b> of the race ending, with their <span class="lbx-site">Double</span> username and finishing place. Prizes not claimed within 7 days are void.</li>
+            <li><b>Proving it's you.</b> We may ask you to show that the <span class="lbx-site">Double</span> account is yours, for example a screenshot while logged in. If you play with a hidden (incognito) name, you must be able to prove which account is yours to be paid.</li>
+            <li><b>Final standings.</b> The final places come from <span class="lbx-site">Double</span>'s own figures when the race ends. The live board on this page is for guidance and can be a few minutes behind.</li>
+            <li><b>Changes.</b> We can change, pause or end the leaderboard, its prizes or these terms at any time. <span class="lbx-site">Double</span>'s own terms apply to all play on <span class="lbx-site">Double</span>.</li>
             <li><b>Play responsibly.</b> Only gamble what you can afford to lose. If gambling stops being fun, take a break and reach out for support.</li>
           </ol>
         </details>
@@ -7144,169 +7119,11 @@ img.dbl{flex:none;width:auto}
 .lb-full-list{max-width:900px;margin:26px auto 0;padding:0 20px;overflow:hidden;max-height:0;transition:max-height .5s ease;}
 </style>
 
-  <!-- NEW: POWER.WIN SHOWCASE -->
+  <!-- PARTNERS (page id "new"): Double, TreasureGG, admin-added partners -->
   <section class="page" id="new">
     <div class="pwx">
       <div class="pwx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pt-switch" id="ptSwitch"></div>
-
-      <!-- HERO -->
-      <header class="pwx-hero" id="pt-sec-powerwin">
-        <span class="pwx-pill"><span class="pwx-live"></span>Official partner · Live now</span>
-        <div class="pwx-logo-wrap">
-          <div class="pwx-ring" aria-hidden="true"></div>
-          <img src="powerwin.webp" alt="Power.win" class="pwx-logo">
-        </div>
-        <h1 class="pwx-h1">The most <span class="pwx-grad">rewarding</span><br>gambling site</h1>
-        <p class="pwx-lead">Real cash matched on your first deposit, rakeback on every bet and weekly races. All unlocked with one code.</p>
-        <div class="pwx-cta-row">
-          <button type="button" class="pwx-code" onclick="pwxCopy(this)" aria-label="Copy code JAMMMY">
-            <span class="pwx-code-l">Code</span><b>JAMMMY</b><span class="pwx-code-c">Copy</span>
-          </button>
-          <a class="pwx-go" href="https://power.win/?aff=jammmy" target="_blank" rel="noopener">Sign up on Power.win <span>→</span></a>
-        </div>
-      </header>
-
-      <!-- OFFER 1: cash match with unlock track -->
-      <article class="pwx-card pwx-feature pwx-rv" style="--a:192,132,252">
-        <div class="pwx-card-glow" aria-hidden="true"></div>
-        <div class="pwx-feat-top">
-          <div class="pwx-ico">💰</div>
-          <div>
-            <span class="pwx-tag">Welcome offer</span>
-            <h2>100% First Deposit Cash Match</h2>
-            <p class="pwx-green">Real cash. Not bonus money.</p>
-          </div>
-        </div>
-        <p class="pwx-p">Get 100% of your first deposit matched as cash, unlocked progressively as you play.</p>
-        <div class="pwx-track" aria-label="Unlock progress: every 1.5x wagered unlocks 5%, 30x unlocks 100%">
-          <div class="pwx-track-bar"><i></i></div>
-          <div class="pwx-track-marks">
-            <span style="left:0">0×</span><span style="left:25%">7.5×</span><span style="left:50%">15×</span><span style="left:75%">22.5×</span><span style="left:100%">30×</span>
-          </div>
-          <div class="pwx-track-pct"><b data-pwx-to="100">0</b>% unlocked</div>
-        </div>
-        <div class="pwx-bullets">
-          <div><b>1.5×</b><span>Every 1.5× wagered unlocks 5% of your bonus</span></div>
-          <div><b>30×</b><span>30× wagered = 100% unlocked</span></div>
-        </div>
-      </article>
-
-      <!-- OFFER 2 -->
-      <article class="pwx-card pwx-roller pwx-rv" style="--a:244,114,182">
-        <div class="pwx-card-glow" aria-hidden="true"></div>
-        <div class="pwx-roller-num"><b>25</b><span>%</span><em>Session<br>Lossback</em></div>
-        <div class="pwx-roller-txt">
-          <span class="pwx-tag pink">Code JAMMMY high rollers only</span>
-          <h2>25% Session Lossback</h2>
-          <p class="pwx-p">If you make a deposit of <b>$1,000</b>, we can offer you 25% Lossback for that session, exclusively arranged for you.</p>
-        </div>
-      </article>
-
-      <!-- MORE WAYS -->
-      <div class="pwx-sec pwx-rv"><span>Always on</span><h3>More ways to win</h3></div>
-      <div class="pwx-mini">
-        <div class="pwx-m pwx-rv" style="--a:96,165,250"><div class="pwx-m-ico">💵</div><b>Rakeback</b><p>Activated automatically. Earn back a share of every wager, all the time.</p></div>
-        <div class="pwx-m pwx-rv" style="--a:248,113,113"><div class="pwx-m-ico">📉</div><b>Everyday Lossback</b><p>For every player, not just high rollers: a share of net losses back, session after session.</p></div>
-        <div class="pwx-m pwx-rv" style="--a:251,191,36"><div class="pwx-m-ico">⚡</div><b>Cashboost</b><p>A boost drops after every 5th deposit.</p></div>
-        <div class="pwx-m pwx-rv" style="--a:74,222,128"><div class="pwx-m-ico">📅</div><b>Weekly Bonus</b><p>A fresh bonus lands every week just for playing.</p></div>
-        <div class="pwx-m pwx-rv" style="--a:192,132,252"><div class="pwx-m-ico">👑</div><b>VIP Bonus</b><p>The more you play, the bigger the perks that unlock.</p></div>
-      </div>
-
-      <!-- BI-WEEKLY LEADERBOARD (while the leaderboard is on hold, a short note shows instead) -->
-      <div class="pwx-lb-holdnote pwx-rv" role="status"><span class="pwx-lb-holdic" aria-hidden="true"><i></i><i></i></span><div><b>Bi-weekly leaderboard on hold</b><p>The Power.win leaderboard is on hold until 25 November while we review our deal. <a href="#leaderboards" onclick="event.preventDefault();goToLeaderboard('powerwin')">Last race's results →</a></p></div></div>
-      <article class="pwx-card pwx-lb pwx-rv" style="--a:251,191,36" onclick="goToLeaderboard('powerwin')">
-        <div class="pwx-card-glow" aria-hidden="true"></div>
-        <div class="pwx-lb-main">
-          <span class="pwx-tag gold">Bi-weekly leaderboard</span>
-          <div class="pwx-lb-amt">$750</div>
-          <p class="pwx-lb-sub">Top 10 Power.win wagerers split <b>$750</b> every two weeks. Wager under code <b>JAMMMY</b> to get on the board.</p>
-          <div class="pwx-lb-cd"><span class="pwx-live"></span>Ends in <b id="pwxLbCd">--d --h --m</b></div>
-          <button type="button" class="pwx-lb-btn" onclick="event.stopPropagation();goToLeaderboard('powerwin')">View leaderboard <span>→</span></button>
-        </div>
-        <ol class="pwx-prize pwx-lb-list">
-          <li class="g1"><span>🥇 1st</span><b>$225</b></li><li><span>6th</span><b>$45</b></li>
-          <li class="g2"><span>🥈 2nd</span><b>$150</b></li><li><span>7th</span><b>$35</b></li>
-          <li class="g3"><span>🥉 3rd</span><b>$100</b></li><li><span>8th</span><b>$25</b></li>
-          <li><span>4th</span><b>$75</b></li><li><span>9th</span><b>$20</b></li>
-          <li><span>5th</span><b>$55</b></li><li><span>10th</span><b>$20</b></li>
-        </ol>
-      </article>
-
-      <!-- RACES (static: Power.win's own site-wide races, as listed on power.win/races) -->
-      <div class="prc-banner pwx-rv">
-        <div class="prc-flag" aria-hidden="true"></div>
-        <div class="prc-flag l" aria-hidden="true"></div>
-        <div class="prc-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="prc-kick"><i></i>Live races on Power.win</span>
-        <h3 class="prc-banner-title"><b>Races</b><span>Daily · Weekly · Monthly</span></h3>
-        <p>Power.win's own site-wide races, paid in USDT. Current prize pools below.</p>
-      </div>
-      <div class="prc-grid">
-        <article class="prc prc-daily pwx-rv" data-race="daily">
-          <div class="prc-glow" aria-hidden="true"></div>
-          <div class="prc-hero">
-            <div class="prc-flag" aria-hidden="true"></div>
-            <div class="prc-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="prc-kick"><i></i>Resets daily · 00:00 UTC</span>
-            <h4 class="prc-title"><b>$70</b><span>Daily race</span></h4>
-            <div class="prc-cd" data-ends="daily" aria-label="Time left in this race">
-              <div><b data-u="d">--</b><small>Day</small></div><div><b data-u="h">--</b><small>Hour</small></div><div><b data-u="m">--</b><small>Min</small></div><div><b data-u="s">--</b><small>Sec</small></div>
-            </div>
-          </div>
-          <ol class="prc-list"><li class="r1"><span class="prc-pl"><i>🥇</i>1st</span><b>15<small>USDT</small></b></li><li class="r2"><span class="prc-pl"><i>🥈</i>2nd</span><b>12<small>USDT</small></b></li><li class="r3"><span class="prc-pl"><i>🥉</i>3rd</span><b>10<small>USDT</small></b></li><li class="r4"><span class="prc-pl"><i></i>4th</span><b>8<small>USDT</small></b></li><li class="r5"><span class="prc-pl"><i></i>5th</span><b>5<small>USDT</small></b></li></ol>
-          <div class="prc-foot"><span>+ more places paid</span><a href="https://power.win/races" target="_blank" rel="noopener">Live standings ↗</a></div>
-        </article>
-        <article class="prc prc-weekly pwx-rv" data-race="weekly">
-          <div class="prc-glow" aria-hidden="true"></div>
-          <div class="prc-hero">
-            <div class="prc-flag" aria-hidden="true"></div>
-            <div class="prc-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="prc-kick"><i></i>Resets Mondays · 00:00 UTC</span>
-            <h4 class="prc-title"><b>$1,075</b><span>Weekly race</span></h4>
-            <div class="prc-cd" data-ends="weekly" aria-label="Time left in this race">
-              <div><b data-u="d">--</b><small>Day</small></div><div><b data-u="h">--</b><small>Hour</small></div><div><b data-u="m">--</b><small>Min</small></div><div><b data-u="s">--</b><small>Sec</small></div>
-            </div>
-          </div>
-          <ol class="prc-list"><li class="r1"><span class="prc-pl"><i>🥇</i>1st</span><b>250<small>USDT</small></b></li><li class="r2"><span class="prc-pl"><i>🥈</i>2nd</span><b>175<small>USDT</small></b></li><li class="r3"><span class="prc-pl"><i>🥉</i>3rd</span><b>150<small>USDT</small></b></li><li class="r4"><span class="prc-pl"><i></i>4th</span><b>125<small>USDT</small></b></li><li class="r5"><span class="prc-pl"><i></i>5th</span><b>100<small>USDT</small></b></li></ol>
-          <div class="prc-foot"><span>+ more places paid</span><a href="https://power.win/races" target="_blank" rel="noopener">Live standings ↗</a></div>
-        </article>
-        <article class="prc prc-monthly pwx-rv" data-race="monthly">
-          <div class="prc-glow" aria-hidden="true"></div>
-          <div class="prc-hero">
-            <div class="prc-flag" aria-hidden="true"></div>
-            <div class="prc-speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <span class="prc-kick"><i></i>Resets on the 1st · 00:00 UTC</span>
-            <h4 class="prc-title"><b>$5,290</b><span>Monthly race</span></h4>
-            <div class="prc-cd" data-ends="monthly" aria-label="Time left in this race">
-              <div><b data-u="d">--</b><small>Day</small></div><div><b data-u="h">--</b><small>Hour</small></div><div><b data-u="m">--</b><small>Min</small></div><div><b data-u="s">--</b><small>Sec</small></div>
-            </div>
-          </div>
-          <ol class="prc-list"><li class="r1"><span class="prc-pl"><i>🥇</i>1st</span><b>1,000<small>USDT</small></b></li><li class="r2"><span class="prc-pl"><i>🥈</i>2nd</span><b>750<small>USDT</small></b></li><li class="r3"><span class="prc-pl"><i>🥉</i>3rd</span><b>600<small>USDT</small></b></li><li class="r4"><span class="prc-pl"><i></i>4th</span><b>450<small>USDT</small></b></li><li class="r5"><span class="prc-pl"><i></i>5th</span><b>350<small>USDT</small></b></li></ol>
-          <div class="prc-foot"><span>+ more places paid</span><a href="https://power.win/races" target="_blank" rel="noopener">Live standings ↗</a></div>
-        </article>
-      </div>
-
-      <!-- BOUNTY -->
-      <article class="pwx-card pwx-bounty pwx-rv" style="--a:74,222,128">
-        <div class="pwx-card-glow" aria-hidden="true"></div>
-        <div class="pwx-bounty-amt"><small>You get</small><b>$1,000</b></div>
-        <div class="pwx-bounty-txt">
-          <span class="pwx-tag green">High roller referral bounty</span>
-          <p class="pwx-p">Bring in a high roller under code <b class="pk">JAMMMY</b> who wagers <b>$500,000</b> in any 30-day window, with a minimum deposit of <b>$10,000</b>, and you get <b class="gr">$1,000</b>.</p>
-          <a href="https://discord.gg/jammmy" target="_blank" rel="noopener" class="pwx-bounty-cta">Message Jammmy on Discord →</a>
-        </div>
-      </article>
-
-      <!-- HOW TO -->
-      <div class="pwx-sec pwx-rv"><span>Takes two minutes</span><h3>How to get started</h3></div>
-      <div class="pwx-steps">
-        <div class="pwx-step pwx-rv"><i>1</i><b>Sign up</b><p>Create your account through <a href="https://power.win/?aff=jammmy" target="_blank" rel="noopener">our Power.win link</a>.</p></div>
-        <div class="pwx-step pwx-rv"><i>2</i><b>Use code JAMMMY</b><p>Make sure the code is on your account so every perk above applies.</p></div>
-        <div class="pwx-step pwx-rv"><i>3</i><b>Verify on your Profile</b><p>Link your Power.win username here to show up on the leaderboard and claim rewards.</p></div>
-      </div>
-
-      <p class="pwx-fine">Poker and extremely low-risk, low-variance bets excluded.</p>
 
       <!-- LIVE partner: TreasureGG (#partners/treasuregg) -->
       <section class="tgx pt-view" id="pt-sec-treasuregg" aria-label="TreasureGG, live partner">
@@ -7575,17 +7392,7 @@ img.dbl{flex:none;width:auto}
 
           <section class="gd-sec" id="gdLink">
             <h2>Link your accounts</h2>
-            <div class="gd-tabs" role="tablist"><button class="on" data-l="dbl" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button><button data-l="pw">Power.win</button><button data-l="p2">TreasureGG</button><button data-l="kick">Kick</button><button data-l="dc">Discord</button></div>
-            <div class="gd-link" data-l="pw" hidden>
-              <div class="gd-wv"><div>
-              <ol class="gd-steps sm">
-                <li>Sign up on <a href="https://power.win/?aff=jammmy" target="_blank" rel="noopener">Power.win</a> with code <b>JAMMMY</b> and place a bet, so your name shows up on our leaderboard.</li>
-                <li>On jammmyrewards.com open <b>Profile</b> → <b>Your Casino Accounts</b> → Power.win and pick your username from the list.</li>
-                <li>An admin checks it against your Discord. Once it says <b>Approved</b>, your wagering counts for the vault, leaderboards and ranks.</li>
-              </ol>
-              <p class="gd-note">Changed your Power.win username? Tell an admin your new one so your wagering keeps counting.</p>
-              </div><figure class="gd-vid"><div class="gd-phone"><video muted loop playsinline preload="none" poster="guide-link-powerwin.jpg" data-src="guide-link-powerwin.mp4" aria-label="Linking your Power.win account"></video><button type="button" class="gd-vplay" aria-label="Play video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div><figcaption>Linking your Power.win account</figcaption></figure></div>
-            </div>
+            <div class="gd-tabs" role="tablist"><button class="on" data-l="dbl" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button><button data-l="p2">TreasureGG</button><button data-l="kick">Kick</button><button data-l="dc">Discord</button></div>
             <div class="gd-link" data-l="dbl">
               <ol class="gd-steps sm">
                 <li>Sign up on <a class="dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Double</a> with code <b>JAMMMY</b>.</li>
@@ -7640,7 +7447,7 @@ img.dbl{flex:none;width:auto}
           <section class="gd-sec" id="gdCash">
             <h2>Cash out</h2>
             <div class="gd-two">
-              <div class="gd-box"><b id="gdMinP">2,000 coins</b><span>as Power.win balance</span></div>
+              <div class="gd-box"><b id="gdMinP">2,000 coins</b><span>as Double or TreasureGG balance</span></div>
               <div class="gd-box"><b id="gdMinC">10,000 coins</b><span>as crypto (BSC, ETH or SOL)</span></div>
             </div>
             <div class="gd-wv"><div>
@@ -7665,7 +7472,7 @@ img.dbl{flex:none;width:auto}
     <div class="vault-page-wrap">
       <div class="vp-hero">
         <h1 class="vp-title">Jammmy <span class="vv">Community Vault</span></h1>
-        <p class="vp-desc">Every dollar wagered on Power.win under code <b>JAMMMY</b> adds 0.1 coins to the vault. When it hits the goal, verified players get their share paid out automatically.</p>
+        <p class="vp-desc">Every dollar wagered on our partners under code <b>JAMMMY</b> adds 0.1 coins to the vault. When it hits the goal, verified players get their share paid out automatically.</p>
       </div>
 
       <!-- MAIN: big card + mascot panel exactly like his site -->
@@ -7739,7 +7546,6 @@ img.dbl{flex:none;width:auto}
           <button class="vpp-tab" data-casino="verified">✓ Verified</button>
           <button class="vpp-tab" data-casino="unclaimed">Not claimed yet</button>
           <button class="vpp-tab" data-casino="double" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button>
-          <button class="vpp-tab" data-casino="powerwin">Power.win</button>
           <button class="vpp-tab" data-casino="treasuregg">TreasureGG</button>
         </div>
         <div class="vpp-col-head">
@@ -7756,7 +7562,7 @@ img.dbl{flex:none;width:auto}
       <section class="vp-how-sec reveal" aria-labelledby="vpHowH">
         <h3 id="vpHowH">How the vault works</h3>
           <div class="vp-how">
-          <div><i>1</i><b>Wager under JAMMMY</b><span>On Power.win. Every $10 wagered adds 1 coin to the vault.</span></div>
+          <div><i>1</i><b>Wager under JAMMMY</b><span>On Double or TreasureGG. Every $10 wagered adds 1 coin to the vault.</span></div>
           <div><i>2</i><b>Claim your username</b><span>On your Profile. Jammmy verifies it's you.</span></div>
           <div><i>3</i><b>Vault fills → you get paid</b><span>At the goal, every verified player gets their share automatically.</span></div>
           <div><i>4</i><b>Not claimed yet?</b><span>Your coins wait in the vault. Claim any time and they're paid at the next payout.</span></div>
@@ -7846,8 +7652,7 @@ img.dbl{flex:none;width:auto}
             <button id="pfRedeemLocked" class="pf-btn-locked" style="display:none" disabled></button>
             <div id="pfRedeemForm" style="display:none">
               <div class="rdx-seg">
-                <button type="button" class="pf-redeem-method" data-method="double" onclick="setRedeemMethod('double')" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button>
-                <button type="button" class="pf-redeem-method active" data-method="powerwin" onclick="setRedeemMethod('powerwin')">Power.win</button>
+                <button type="button" class="pf-redeem-method active" data-method="double" onclick="setRedeemMethod('double')" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button>
                 <button type="button" class="pf-redeem-method" data-method="treasuregg" onclick="setRedeemMethod('treasuregg')">TreasureGG</button>
                 <button type="button" class="pf-redeem-method" data-method="crypto" onclick="setRedeemMethod('crypto')">Crypto</button>
               </div>
@@ -7875,7 +7680,7 @@ img.dbl{flex:none;width:auto}
                 <input type="file" id="pfDepositFile" accept="image/*" onchange="pickDepositProof(this)">
                 <img id="pfDepositPreview" class="rdx-thumb" alt="" style="display:none">
                 <span class="rdx-up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-                <span class="rdx-up-t"><b id="pfDepositName">Upload deposit screenshot</b><small><span id="pfDepositCasino">Power.win</span> deposits, last 7 days &middot; must be over <span id="pfRedeemUsdNeed">$0.00</span></small></span>
+                <span class="rdx-up-t"><b id="pfDepositName">Upload deposit screenshot</b><small><span id="pfDepositCasino">Double</span> deposits, last 7 days &middot; must be over <span id="pfRedeemUsdNeed">$0.00</span></small></span>
               </label>
               <label class="rdx-chk"><input type="checkbox" id="pfDepositConfirm" onchange="updateRedeemEligibilityNote()"><span>My deposits in the last 7 days are more than this redemption</span></label>
 
@@ -8226,7 +8031,7 @@ img.dbl{flex:none;width:auto}
         <div id="adminPartnersTab" class="admin-tab-panel" style="display:none">
           <div class="bt-card">
             <h4>🤝 Partners page</h4>
-            <p class="ag-note">Power.win keeps its own section. Add every other partner here: it shows up as a tab on the Partners page right after you save. One offer per line: <b>Title | text | tag</b> (tag is optional, e.g. NEW).</p>
+            <p class="ag-note">Double and TreasureGG have their own sections. Add every other partner here: it shows up as a tab on the Partners page right after you save. One offer per line: <b>Title | text | tag</b> (tag is optional, e.g. NEW).</p>
             <div id="aptList"></div>
             <div class="bt-row" style="justify-content:space-between"><button class="bt-btn" onclick="aptAdd()">+ Add a partner</button><span id="aptMsg" class="bt-msg" style="margin:0"></span><button class="bt-btn p" onclick="aptSave()">💾 Save partners</button></div>
           </div>
@@ -8516,7 +8321,7 @@ img.dbl{flex:none;width:auto}
             <div class="rq-right"><span class="rq-count" id="actCount"></span></div>
           </div>
           <div class="act-help">
-            <span><b>🎰 Slot requests</b></span><span><b>⚔️ Battle requests</b></span><span><b>🎁 Free 5 claims</b></span><span><b>🌐 Site visits</b> days they visited (and total page views)</span><span><b>💰 Wagered</b> on Power.win in this period, verified accounts</span>
+            <span><b>🎰 Slot requests</b></span><span><b>⚔️ Battle requests</b></span><span><b>🎁 Free 5 claims</b></span><span><b>🌐 Site visits</b> days they visited (and total page views)</span><span><b>💰 Wagered</b> on Double in this period, verified accounts</span>
             <em>Score: slot or battle request ×4 · free-coins claim ×2 · day visiting the site ×3 · +1 per $100 wagered. Visits count once per day, so refreshing the site doesn't boost anyone.</em>
           </div>
           <div id="adminActiveList" class="act-list"></div>
@@ -8815,7 +8620,6 @@ img.dbl{flex:none;width:auto}
       <h4>Partners</h4>
       <div class="foot-partners">
         <a class="foot-partner-row" onclick="ptGo('double')"><img loading="lazy" class="dbl" src="double.svg" alt="Double"></a>
-        <a class="foot-partner-row" onclick="ptGo('powerwin')"><img loading="lazy" class="foot-partner-logo" src="powerwin.webp" alt="Power.win" style="height:38px;margin-top:-6px"></a>
         <a class="foot-partner-row" onclick="ptGo('treasuregg')"><img loading="lazy" class="tgg" src="tgg-logo.webp" alt="TreasureGG"></a>
 
 
@@ -9066,7 +8870,7 @@ document.addEventListener('touchstart', function(){}, {passive:true});
 /* ============================================================
    LEADERBOARD
 ============================================================ */
-var CURRENT_LB_CASINO = 'powerwin';
+var CURRENT_LB_CASINO = 'double';   /* Power.win retired 7 Dec 2026 */
 var _lastLbWagers = []; /* raw wager data for the currently-displayed leaderboard, used by the Share on X button for real top-3 names + amounts */
 /* Snapshot each podium's originally-configured static prize text ($200/$100/$50 etc, set
    directly in the HTML) once, before any live rendering touches it — so when switching to
@@ -9098,6 +8902,7 @@ function lbPrizeTable(casino){
    on the same leaderboard regardless of which was clicked). Plain named function instead,
    no attribute-string quote gymnastics needed. */
 function goToLeaderboard(casino){
+  if(casino === 'powerwin') casino = 'double';   /* Power.win retired 7 Dec 2026 */
   nav('leaderboards');
   var btn = document.querySelector('.lbt[onclick*="\'' + casino + '\'"]');
   lbTab(btn, casino);
@@ -9351,7 +9156,6 @@ function lbRace(r){
   var sub = document.getElementById('lbxSub'); if(sub) sub.innerHTML = prev ? 'Final standings of the last leaderboard. Wager under code <b>JAMMMY</b> to get on the current one.' : 'Wager under code <b>JAMMMY</b>, climb the ranks and win a share of the prize pool. Updated live.';
   var lb = document.getElementById('leaderboards'); if(lb) lb.classList.toggle('lbx-prev', prev);
   _realPeriodOverride = null;
-  if(prev){ var pv = powerwinRaces(Date.now()).previous; _realPeriodOverride = { start: pv.start, end: pv.end }; }
   lbcd2();
   loadLeaderboard(CURRENT_LB_CASINO);
 }
@@ -9537,7 +9341,8 @@ function lbxUpdateMore(total){
 function lbxShowAll(){ _lbxShowAll = !_lbxShowAll; lbxDraw(); }
 function lbxFilter(){ lbxDraw(); }
 setTimeout(lbxMoveInd, 60);
-loadLeaderboard('powerwin');
+/* open on Double once every leaderboard script below has loaded (they wrap lbTab) */
+document.addEventListener('DOMContentLoaded', function(){ var b = document.querySelector('.lbt[onclick*="\'double\'"]'); lbTab(b, 'double'); });
 
 
 /* ============================================================
@@ -9727,7 +9532,7 @@ function fmtCoins(n){
 
 /* includes former partners (RustMafia, DegenCity...) so OLD records (past claims/redemptions) still show a proper name */
 var CASINO_DISPLAY_NAMES = {double:'Double', upgrader:'Upgrader', rustmagic:'RustMagic', rustmafia:'RustMafia', degencity:'DegenCity', powerwin:'Power.win', rbxwin:'RBXWIN', treasuregg:'TreasureGG'};
-var KNOWN_CASINOS_DISPLAY_LIST = ['double', 'powerwin', 'treasuregg'];
+var KNOWN_CASINOS_DISPLAY_LIST = ['double', 'treasuregg'];
 var _vaultPlayersData = [];
 var _vaultPlayerCasinoFilter = '';
 
@@ -9815,7 +9620,7 @@ function renderUnclaimedCard(data){
   var byCasino = {};
   KNOWN_CASINOS_DISPLAY_LIST.forEach(function(c){ byCasino[c] = { wagered: 0, players: 0 }; });
   (data.wagers || []).forEach(function(w){
-    if(w.status === 'approved') return;
+    if(w.status === 'approved' || w.casino === 'powerwin') return;   /* Power.win retired: nothing left to claim there */
     if(!byCasino[w.casino]) byCasino[w.casino] = { wagered: 0, players: 0 };
     byCasino[w.casino].wagered += w.wager;
     byCasino[w.casino].players++;
@@ -11264,6 +11069,7 @@ function renderProfile(data){
   var CASINO_GLOW = {degencity:'244,114,182', double:'59,130,246', powerwin:'192,132,252', treasuregg:'245,180,40'};
   var html = '';
   Object.keys(KNOWN_CASINOS_DISPLAY).forEach(function(key){
+    if(key === 'powerwin') return;   /* retired 7 Dec 2026: past wagers still count, nothing new to link */
     if(key === 'double' && !(window.DOUBLE && DOUBLE.live) && !linksByStatus[key]){
       html += '<div class="pcc-card" style="--pcc-glow:59,130,246"><div class="pcc-card-top"></div><div style="padding:18px 20px">'
         + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px"><img class="dbl-inline" src="double.svg" alt="Double" style="height:16px"><em class="soon-tag">Opens soon</em></div>'
@@ -11652,7 +11458,7 @@ function updateNetworkOptions(){
   networkSel.innerHTML = networks.map(function(n){ return '<option value="'+n+'">'+n+'</option>'; }).join('');
 }
 
-var _pfRedeemMethod = 'powerwin';
+var _pfRedeemMethod = 'double';
 var _pfVerified = {};
 var PLATFORM_LABELS = {double:'Double', powerwin:'Power.win', treasuregg:'TreasureGG'};
 var _redeemMinCrypto = 10000, _redeemMinPlatform = 2000, _redeemBalance = 0;
@@ -11854,8 +11660,8 @@ var BOT_FIELDS = [
     ['dc_live_ping','text','Ping when live','e.g. @everyone, @here, <@&ROLE_ID> or leave empty.'],['dc_live_claim_coins','num','Coins on the "Claim" button when live'],['dc_live_claim_min','num','Minutes the live claim stays open'],
     ['dc_chat_on','bool','Coins for chatting in Discord'],['dc_chat_coins','num','Coins per reward'],['dc_chat_per_coin','num','Counted messages per reward'],['dc_chat_cooldown','num','Seconds between counted messages'],['dc_chat_min_chars','num','Minimum message length'],['dc_chat_cap','num','Max chat coins per person per day'],
     ['dc_ignore_channels','text','Channel IDs that don\'t count','Comma separated, e.g. a spam or bot-commands channel.'],
-    ['dc_invite_on','bool','Invite rewards'],['dc_invite_coins','num','Coins per invited friend','Paid when the invited friend gets their Power.win account verified. Same device/network = no reward.'],
-    ['dc_verified_role','text','"Verified Power.win" role ID','Given automatically to verified players. Leave empty to skip.'],
+    ['dc_invite_on','bool','Invite rewards'],['dc_invite_coins','num','Coins per invited friend','Paid when the invited friend gets a casino account verified. Same device/network = no reward.'],
+    ['dc_verified_role','text','"Verified player" role ID','Given automatically to verified players. Leave empty to skip.'],
     ['dc_level_roles','text','Activity roles','messages:roleID pairs, e.g. 100:123…,500:456…,2000:789…']]],
   ['Code drops', [['code_drop_amount','num','Coins per code winner'],['code_drop_winners','num','Winners per code'],['code_drop_minutes','num','Minutes a code stays valid']]]
 ];
@@ -15379,8 +15185,8 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
   };
   setTimeout(function(){ var t = document.getElementById('hxKickText'); if(t && /Checking/.test(t.textContent)) window.hxKick(null); }, 8000);
   function hxKickRace(){
-    var el = document.getElementById('hxRaceCd'); if(!el || typeof currentPowerwinPeriod !== 'function') return;
-    var ms = Math.max(0, currentPowerwinPeriod().end - Date.now());
+    var el = document.getElementById('hxRaceCd'); if(!el || !window._hxRaceEnd) return;   /* Double race end, from its board */
+    var ms = Math.max(0, window._hxRaceEnd - Date.now());
     var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
     el.innerHTML = '<b>' + d + '</b>d <b>' + String(h).padStart(2, '0') + '</b>h <b>' + String(m).padStart(2, '0') + '</b>m';
   }
@@ -15467,7 +15273,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     card.addEventListener('mouseleave', function(){ paused = false; card.classList.remove('paused'); start(); });
     window.hxLiveClick = function(){
       var k = card.getAttribute('data-scene') || 'race';
-      if(k === 'race' || k === 'top3') return goToLeaderboard('powerwin');
+      if(k === 'race' || k === 'top3') return goToLeaderboard('double');
       if(k === 'given' || k === 'reward' || k === 'signup') return nav('loyalty');
     };
     function renderTop(){
@@ -15496,8 +15302,12 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     }
     function loadTop(){
       if(typeof LB_PROXY_URL === 'undefined') return;
-      fetch(LB_PROXY_URL + '?casino=powerwin').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      fetch(LB_PROXY_URL + '?casino=double').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
         if(!d || d.waiting || !Array.isArray(d.wagers)) return;
+        var m = d.meta || {}, end = Date.parse(m.endDate || '');
+        if(end){ window._hxRaceEnd = end; hxKickRace(); }
+        var rw = m.leaderboard && m.leaderboard.leaderboardRewards, pool = (rw || []).reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0);
+        var pe = document.getElementById('hxRacePool'); if(pe && pool > 0 && Math.abs(pool - 500) > 5) pe.textContent = '$' + Math.round(pool).toLocaleString();
         top3 = d.wagers.filter(function(w){ return Number(w.wager) > 0; }).slice(0, 3); renderTop();
         dots(avail(), avail().indexOf(card.getAttribute('data-scene') || 'race'));
       }).catch(function(){});
@@ -15505,7 +15315,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     card.setAttribute('data-scene', 'race');
     dots(avail(), 0);
     /* wait for the page to settle before the extra requests */
-    setTimeout(function(){ loadFeed(); loadTop(); }, 1500);
+    setTimeout(function(){ loadFeed(); loadTop(); }, 400);
     setInterval(loadFeed, 90000); setInterval(loadTop, 180000);
     start();
   })();
@@ -16487,7 +16297,7 @@ window.fruitSvg = function(key){
     ['📣', 'Announcements', 'Write a message once, post it to Kick chat and the Discord announcements channel.', null],
     ['🔴', 'Live alert + live claim', 'When Jammy goes live the bot posts in Discord with a <b>Claim</b> button for free coins.', 'dc_on'],
     ['💜', 'Coins for chatting in Discord', 'Active members get a few coins a day for real messages (spam doesn’t count).', 'dc_chat_on'],
-    ['👋', 'Invite rewards', 'Members get coins when a friend they invited gets their Power.win account verified.', 'dc_invite_on'],
+    ['👋', 'Invite rewards', 'Members get coins when a friend they invited gets a casino account verified.', 'dc_invite_on'],
     ['🏅', 'Automatic roles', 'Verified role, activity roles and fruit rank roles are given automatically (role IDs in settings and in Admin → Ranks).', null],
     ['✉️', 'DMs', 'Players get a Discord DM when their redemption is paid or their slot gets played.', 'dc_dm_on'],
     ['🎉', 'Giveaways', 'Staff type <code>/giveaway</code> in Discord: coins, minutes and number of winners.', null]
@@ -17138,16 +16948,16 @@ window.fruitSvg = function(key){
     function on(k){ return CUR === k ? ' on' : ''; }
     sw.innerHTML = '<div class="pt-h">Partners</div>'
       + '<button type="button" class="pt-chip' + on('double') + '" data-k="double"><img class="dbl" src="double.svg" alt="Double"><em class="live-tag">Live</em></button>'
-      + '<button type="button" class="pt-chip' + on('powerwin') + '" data-k="powerwin"><img src="powerwin.webp" alt="Power.win"><em class="live-tag">Live</em></button>'
+      + '<button type="button" class="pt-chip' + on('treasuregg') + '" data-k="treasuregg"><img class="tgg" src="tgg-logo.webp" alt="TreasureGG"><em class="live-tag">Live</em></button>'
       + P.map(function(p){ return '<button type="button" class="pt-chip' + on(p.key) + '" data-k="' + esc(p.key) + '">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : esc(p.name)) + '</button>'; }).join('');
     sw.querySelectorAll('.pt-chip').forEach(function(b){ b.onclick = function(){ ptShow(b.dataset.k); }; });
   }
   /* show one partner's view (no history change) */
   window.ptView = function(k){
     var root = document.querySelector('#new .pwx'), box = document.getElementById('ptOther'); if(!root) return;
-    k = k || 'double';
+    k = k || 'double'; if(k === 'powerwin') k = 'double';   /* Power.win retired: old links land on Double */
     var p = P.filter(function(x){ return x.key === k; })[0];
-    if(k !== 'powerwin' && k !== 'double' && !p){ window._ptWant = k; k = 'double'; } else window._ptWant = null;   /* admin partners may still be loading */
+    if(k !== 'double' && !p){ window._ptWant = k; k = 'double'; } else window._ptWant = null;   /* admin partners may still be loading */
     CUR = k; paintSwitch();
     if(p){
       root.setAttribute('data-pt', 'other');
@@ -17157,11 +16967,11 @@ window.fruitSvg = function(key){
         + (p.offers.length ? '<div class="pt-offers">' + p.offers.map(function(o){ return '<div class="pt-card">' + (o.tag ? '<span class="tag">' + esc(o.tag) + '</span>' : '') + '<h3>' + esc(o.title) + '</h3><p>' + esc(o.text) + '</p></div>'; }).join('') + '</div>' : '<div class="pt-empty">Offers coming soon.</div>');
     } else {
       root.setAttribute('data-pt', k);
-      if(k === 'powerwin' && typeof pwxInit === 'function') setTimeout(pwxInit, 30);
     }
   };
   /* chips, and links from anywhere on the site: open that partner's own page */
   window.ptShow = window.ptGo = function(k){
+    if(k === 'powerwin') k = 'double';
     if(typeof nav === 'function') nav(k && k !== 'double' ? 'new/' + k : 'new');
   };
   async function load(){ try{ var r = await fetch(AUTH_API + '/api/partners'); var d = await r.json(); P = d.partners || []; }catch(e){ P = []; } paintSwitch(); if(window._ptWant) ptView(window._ptWant); }
@@ -17348,7 +17158,7 @@ window.fruitSvg = function(key){
       site: [
         ['🎁', 'Daily claim', 'Claim free coins once every 24 hours on your Profile.', n(g.daily_base) + ' coins a day' + (top ? ', up to ' + n(top.daily) + ' with your rank' : ''), true],
         ['🏦', 'Community Vault', 'Wager on a partner casino under code JAMMMY with a linked account. Your share of the vault pays out automatically.', n(g.vault_coins_per_usd) + ' coins per $1 wagered', true],
-        ['🏆', 'Leaderboards', 'Climb the Power.win race and the monthly Jammmy Games leaderboard.', 'Cash and coin prizes', true],
+        ['🏆', 'Leaderboards', 'Climb the Double and TreasureGG races and the monthly Jammmy Games leaderboard.', 'Cash and coin prizes', true],
         ['🎯', 'Challenges', 'Hit the target multiplier on the Games page, or on a slot at a partner casino.', 'Coins per challenge', true],
         ['🍒', 'Fruit Ranks', 'Each new rank pays coins once and raises your daily claim.', r.length ? 'From ' + n(r[0].reward) + ' to ' + n(top.reward) + ' coins' : 'Coins per rank', r.length > 0],
         ['🔑', 'Code drops', 'Jammy posts a code on Kick or Discord. The first players to enter it on your Profile win.', n(cd.amount) + ' coins · first ' + n(cd.winners), true]
@@ -18077,7 +17887,7 @@ function tggRaceEnd(kind, now){
     window.ptView = function(k){
       if(k === 'treasuregg'){
         var root = document.querySelector('#new .pwx'); if(!root) return;
-        _pv('powerwin');   /* repaints the chips */
+        _pv('double');   /* repaints the chips */
         root.setAttribute('data-pt', 'treasuregg');
         document.querySelectorAll('#ptSwitch .pt-chip').forEach(function(c){ c.classList.toggle('on', c.dataset.k === 'treasuregg'); });
         tick(); setTimeout(arm, 30); return;
@@ -18087,7 +17897,7 @@ function tggRaceEnd(kind, now){
   }
   function addChip(){
     var sw = document.getElementById('ptSwitch'); if(!sw || sw.querySelector('[data-k="treasuregg"]')) return;
-    var pw = sw.querySelector('[data-k="powerwin"]'); if(!pw) return;
+    var pw = sw.querySelector('[data-k="double"]'); if(!pw) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'pt-chip'; b.dataset.k = 'treasuregg';
     b.innerHTML = '<img class="tgg" src="tgg-logo.webp" alt="TreasureGG"><em class="live-tag">Live</em>';
     b.onclick = function(){ ptShow('treasuregg'); };
@@ -18745,6 +18555,23 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 })();
 </script>
 
+<script>
+/* Power.win retired (7 Dec 2026): old links/tabs land on Double, and the leaderboard terms name
+   whichever partner is selected. Runs last, so it wraps every other lbTab wrapper. */
+(function(){
+  var _t = window.lbTab;
+  if(!_t) return;
+  window.lbTab = lbTab = function(btn, casino){
+    if(casino === 'powerwin'){ casino = 'double'; btn = document.querySelector('.lbt[onclick*="\'double\'"]'); }
+    var nm = { double: 'Double', treasuregg: 'TreasureGG', jammmygames: 'Jammmy Games' }[casino] || 'Double';
+    document.querySelectorAll('.lbx-site').forEach(function(el){ el.textContent = nm; });
+    return _t(btn, casino);
+  };
+  /* the tab highlight is measured while the page is hidden on first load: re-measure when it opens */
+  var _nav = window.nav;
+  if(_nav) window.nav = nav = function(){ var r = _nav.apply(this, arguments); if(typeof lbxMoveInd === 'function'){ setTimeout(lbxMoveInd, 60); setTimeout(lbxMoveInd, 400); } return r; };
+})();
+</script>
 </body>
 </html>
 <script>
