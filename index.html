@@ -6400,11 +6400,63 @@ img.dbl{flex:none;width:auto}
 #leaderboards.lbx-soon #lbxInfo,#leaderboards.lbx-soon #lbxPodium,#leaderboards.lbx-soon #lb-full-list,#leaderboards.lbx-soon #lbxHow,#leaderboards.lbx-soon #lbxNotice,#leaderboards.lbx-soon .lbx-dates,#leaderboards.lbx-soon #lbxRaceTog,#leaderboards.lbx-soon #lbHold,#leaderboards.lbx-soon #lbTerms{display:none!important}
 #lbSoon{display:none;max-width:680px;margin:26px auto 10px;padding:34px 28px;border-radius:24px;text-align:center;background:#0d0e13;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.35)}
 #leaderboards.lbx-soon #lbSoon{display:block}
-#lbSoon img{width:min(300px,70%);height:auto;margin:0 auto 18px;display:block}
+#lbSoon{overflow:hidden}
 #lbSoon h3{margin:0 0 8px;font:400 1.9rem/1.1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#fff}
 #lbSoon p{margin:0 auto 20px;max-width:48ch;color:#a7a9b8;line-height:1.6}
 #leaderboards #lbSoon a.swx-go{display:inline-flex;background:linear-gradient(135deg,#ff5a12,#ff8a3d)!important;color:#160700!important;-webkit-text-fill-color:#160700}
 #leaderboards.lbx-soon #lbxLivePill{display:none}
+</style>
+<style id="swoobz-banner-css">
+/* Swoobz's own animated "use code JAMMMY" banner (from their streamer kit); still frame on Safari */
+.swz-vban{position:relative;display:block;max-width:900px;margin:6px auto 22px;aspect-ratio:1284/200;border-radius:clamp(6px,1vw,12px);overflow:hidden;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));transition:transform .25s}
+.swz-vban:hover{transform:translateY(-3px)}
+.swz-vban:focus-visible{outline:3px solid #ffd2b8;outline-offset:3px}
+.swz-vban img,.swz-vban video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.swz-vban video{opacity:0;transition:opacity .25s}.swz-vban.vid video{opacity:1}.swz-vban.vid img{opacity:0}
+@media(prefers-reduced-motion:reduce){.swz-vban{transition:none}.swz-vban:hover{transform:none}}
+/* Partners page: dice art behind the hero, guild banner */
+.swx-hero{background:linear-gradient(90deg,#0d0e13 0%,#0d0e13 30%,rgba(13,14,19,.55) 62%,rgba(13,14,19,.2) 100%),url(swoobz-dice.webp) right center/auto 100% no-repeat,#0d0e13;text-align:left;padding:48px clamp(22px,4vw,52px) 52px}
+.swx-hero .swx-logo{margin:24px 0 22px;width:min(420px,80%)}
+.swx-hero .swx-h1,.swx-hero .swx-lead{margin-left:0}
+.swx-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.swx-code{display:inline-flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border:0;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font:600 .85rem 'Poppins',sans-serif;cursor:pointer}
+.swx-code b{font:400 1.25rem/1 'Anton',Impact,sans-serif;letter-spacing:.06em}
+.swx-code span:last-child{padding:5px 10px;border-radius:999px;background:rgba(255,90,18,.18);color:#ffb48c;font-size:.75rem}
+.swx-code.ok span:last-child{background:rgba(74,222,128,.18);color:#86efac}
+.swx-code:focus-visible{outline:3px solid #ffd2b8;outline-offset:3px}
+.swx-guild{margin-top:22px;padding:26px 28px;border-radius:22px;background:rgba(13,14,19,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.swx-guild h2{margin:0 0 6px;font:400 1.6rem/1.1 'Anton',Impact,sans-serif;text-transform:uppercase}
+.swx-guild p{margin:0 0 18px;color:#a7a9b8;line-height:1.55;max-width:64ch}
+.swx-gv{position:relative;display:block;aspect-ratio:1284/200;border-radius:10px;overflow:hidden}
+.swx-gv img,.swx-gv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.swx-gv video{opacity:0;transition:opacity .25s}.swx-gv.vid video{opacity:1}.swx-gv.vid img{opacity:0}
+@media(max-width:820px){.swx-hero{background:linear-gradient(180deg,rgba(13,14,19,.15),#0d0e13 58%),url(swoobz-dice.webp) center top/cover no-repeat,#0d0e13;padding-top:150px}}
+.swx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.swx-stats>div{padding:22px;border-radius:20px;background:#0d0e13;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.swx-stats b{display:block;font:400 clamp(2.4rem,5vw,3.4rem)/1 'Anton',Impact,sans-serif;color:#fff}
+.swx-stats>div:nth-child(2) b{color:#ff5a12}
+.swx-stats span{display:block;margin-top:8px;color:#a7a9b8;font-size:.9rem;line-height:1.5}
+.swx-info{margin:22px auto 0;max-width:899px;aspect-ratio:899/140!important}
+.swx-card{margin-top:22px;padding:26px 28px;border-radius:22px;background:#0d0e13;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.swx-card h2{margin:0;font:400 1.6rem/1.1 'Anton',Impact,sans-serif;text-transform:uppercase}
+.swx-card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.swx-card>p{margin:6px 0 16px;color:#a7a9b8;line-height:1.55;max-width:70ch}.swx-card p b{color:#fff}
+.swx-tbl{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);margin-bottom:18px}
+.swx-tr{display:grid;grid-template-columns:1.3fr .8fr 1fr 1fr;gap:10px;padding:13px 18px;border-top:1px solid rgba(255,255,255,.06);font-variant-numeric:tabular-nums}
+.swx-tr span:not(:first-child){text-align:right}
+.swx-th{border-top:0;background:rgba(255,255,255,.04);font-size:.78rem;font-weight:700;color:#a7a9b8}
+.swx-top{background:linear-gradient(90deg,rgba(255,90,18,.16),transparent)}.swx-top b{color:#ff8a3d}
+.swx-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.swx-two .swx-card{margin-top:22px}
+.swx-card .swx-big{margin-bottom:6px}
+.swx-terms{margin:0 0 14px;display:grid;gap:0}
+.swx-terms div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px dashed rgba(255,255,255,.1);font-size:.9rem}
+.swx-terms dt{color:#a7a9b8}.swx-terms dd{margin:0;text-align:right;font-weight:600}
+.swx-small{margin:0;color:#8a8c9a;font-size:.8rem}.swx-small a,.swx-orig a{color:#ffb48c}
+.swx-orig{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.12)}
+.swx-orig h3{margin:0 0 6px;font:400 1.15rem/1.1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#ff8a3d}
+.swx-orig p{margin:0;color:#a7a9b8;font-size:.9rem;line-height:1.55}
+@media(max-width:820px){.swx-stats,.swx-two{grid-template-columns:1fr}.swx-tr{padding:12px 14px;font-size:.9rem}.swx-th{font-size:.68rem}}
+#lbSoon .lbs-art{display:block;width:calc(100% + 56px);max-width:none;height:auto;margin:-34px -28px 22px;border-radius:24px 24px 0 0}
 </style>
 </head>
 <body>
@@ -6644,7 +6696,7 @@ img.dbl{flex:none;width:auto}
             <span>Official partners</span>
             <a class="hx-trust-live hx-trust-dbl" onclick="ptGo('double')" title="Double: live now"><img class="dbl" src="double.svg" alt="Double"></a>
             <a class="hx-trust-live" onclick="ptGo('treasuregg')" title="TreasureGG: live now"><img src="tgg-logo.webp" alt="TreasureGG" class="hx-trust-tgg"></a>
-            <a class="hx-trust-live" onclick="ptGo('swoobz')" title="Swoobz: live now"><img src="swoobz-logo.webp" alt="Swoobz" class="hx-trust-swz"></a>
+            <a class="hx-trust-live" onclick="ptGo('swoobz')" title="Swoobz: live now"><img src="swoobz-logo.svg" alt="Swoobz" class="hx-trust-swz"></a>
           </div>
         </div>
       </div>
@@ -6798,11 +6850,15 @@ img.dbl{flex:none;width:auto}
         <span class="hx-kicker">Verified partners</span>
         <h2 class="hx-h2">Hand-picked <span class="hx-grad">casino partners</span></h2>
       </div>
-      <p class="hx-p-sub hx-rv"><b>Double</b>, <b>TreasureGG</b> and <b>Swoobz</b> are all live. Sign up with code <b>JAMMMY</b>, or through Jammy's link on Swoobz.</p>
+      <p class="hx-p-sub hx-rv"><b>Double</b>, <b>TreasureGG</b> and <b>Swoobz</b> are all live. Sign up with code <b>JAMMMY</b> on any of them.</p>
       <div class="dbl-banner hx-rv">
         <a class="dbl-banner-v dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener" aria-label="Sign up on Double with code JAMMMY: instant rakeback, weekly bonuses and a $500 bi-weekly leaderboard"><video muted loop playsinline preload="none" poster="double-banner.jpg" data-src="double-banner.mp4"></video></a>
         <button type="button" class="dbl-banner-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Use code:</span><b>JAMMMY</b><em>Tap to copy</em></button>
       </div>
+<a class="swz-vban hx-rv swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener" aria-label="Swoobz: use code JAMMMY. Sign up on Swoobz">
+        <img src="swoobz-banner.webp" width="1284" height="200" alt="">
+        <video muted loop playsinline preload="none" aria-hidden="true" data-src="swoobz-banner.webm"></video>
+      </a>
       <a class="pw-banner tgg-banner hx-rv tgg-link" href="https://treasure.gg/r/jammmy" target="_blank" rel="noopener" aria-label="Sign up on TreasureGG with code JAMMMY: 10% lossback, VIP transfer and a $500 leaderboard every 2 weeks"><video muted loop playsinline preload="none" poster="treasuregg-banner.jpg" data-src="treasuregg-banner.mp4"></video></a>
       <div class="hx-partners trio">
         <article class="hx-p hx-p-dbl hx-rv hx-tilt" style="--c:59,130,246">
@@ -6845,18 +6901,18 @@ img.dbl{flex:none;width:auto}
         </article>
         <article class="hx-p hx-rv hx-tilt" style="--c:255,90,18">
           <div class="hx-p-beam" aria-hidden="true"></div>
-          <div class="hx-p-logo"><img class="swz" src="swoobz-logo.webp" alt="Swoobz"></div>
+          <div class="hx-p-logo"><img class="swz" src="swoobz-logo.svg" alt="Swoobz"></div>
           <div class="hx-p-body">
             <div class="hx-p-name">Swoobz <span class="hx-p-badge live">Live now</span></div>
             <ul class="hx-p-feats">
-              <li><i>🛟</i>12% Lossback for 30 Days</li>
-              <li><i>🎁</i>10 USDC Free Bet on a 10 USDC Deposit</li>
-              <li><i>⚽</i>Sports &amp; Casino</li>
+              <li><i>🎁</i>100% Welcome Match up to 1,000 USDC</li>
+              <li><i>⬆️</i>48 Tier Upgrades up to Architect</li>
+              <li><i>⚽</i>Casino, Sports &amp; Predictions</li>
               <li><i>🏆</i>Leaderboard Coming Soon</li>
             </ul>
             <div class="hx-p-btns">
               <button type="button" class="hx-btn hx-btn-p sm" onclick="ptGo('swoobz')"><span>View all offers</span></button>
-              <a class="hx-btn hx-btn-g sm swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener"><span>Sign up</span></a>
+              <a class="hx-btn hx-btn-g sm swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener"><span>Code JAMMMY</span></a>
             </div>
           </div>
         </article>
@@ -7081,7 +7137,7 @@ img.dbl{flex:none;width:auto}
           <span class="lbx-tab-ind" id="lbxTabInd"></span>
           <button class="lbt lbt-dbl active" onclick="lbTab(this,'double')"><img src="double.svg" alt="Double" class="dbl"></button>
           <button class="lbt" onclick="lbTab(this,'treasuregg')"><img src="tgg-logo.webp" alt="TreasureGG" class="tgg"></button>
-          <button class="lbt" onclick="lbTab(this,'swoobz')"><img src="swoobz-logo.webp" alt="Swoobz" class="swz"><span class="lbt-soon">Soon</span></button>
+          <button class="lbt" onclick="lbTab(this,'swoobz')"><img src="swoobz-logo.svg" alt="Swoobz" class="swz"><span class="lbt-soon">Soon</span></button>
           <button class="lbt" onclick="lbTab(this,'jammmygames')"><span class="lbt-jg"><img src="jar-clean.webp" alt="">Jammmy Games</span></button>
         </div>
         <div class="lbx-race-tog" id="lbxRaceTog" role="tablist" aria-label="Which race">
@@ -7098,9 +7154,9 @@ img.dbl{flex:none;width:auto}
         </div>
         <div class="lbx-notice" id="lbxNotice"></div>
         <div id="lbSoon" role="status">
-          <img src="swoobz-logo.webp" width="1280" height="212" alt="Swoobz">
+          <img class="lbs-art" src="swoobz-header.webp" width="1500" height="500" alt="Swoobz: where communities come to play">
           <h3>Leaderboard coming soon</h3>
-          <p>Jammy's Swoobz leaderboard is on the way. Sign up through Jammy's link now: 12% lossback for 30 days and a free 10 USDC bet on a 10 USDC deposit.</p>
+          <p>Jammy's Swoobz leaderboard is on the way. Sign up with code JAMMMY now for a 100% welcome match up to 1,000 USDC and a shot at one of 48 tier upgrades.</p>
           <a class="swx-go swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener">Sign up on Swoobz <span aria-hidden="true">↗</span></a>
         </div>
         <details class="lbx-how" id="lbxHow">
@@ -7324,50 +7380,93 @@ img.dbl{flex:none;width:auto}
         <header class="swx-hero">
           <span class="swx-pill"><i></i>Official partner · Live now</span>
           <div class="swx-logo" aria-label="Swoobz" role="img">
-            <img src="swoobz-logo.webp" width="1280" height="212" alt="">
+            <img src="swoobz-logo.svg" width="1280" height="212" alt="">
             <video class="swx-v swx-v-intro" muted playsinline preload="none" aria-hidden="true" data-src="swoobz-intro.webm"></video>
             <video class="swx-v swx-v-loop" muted playsinline loop preload="none" aria-hidden="true" data-src="swoobz-loop.webm"></video>
           </div>
-          <h1 class="swx-h1">Sports and casino, with your losses <em>coming back</em></h1>
-          <p class="swx-lead">Join Swoobz through Jammy's link for <b>12% lossback for 30 days</b> and a <b>free 10 USDC bet</b> when you deposit 10 USDC.</p>
-          <a class="swx-go swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener">Sign up on Swoobz <span aria-hidden="true">↗</span></a>
+          <h1 class="swx-h1">Where communities come to <em>play</em></h1>
+          <p class="swx-lead">Casino, sports and prediction markets on one account. Sign up with code <b>JAMMMY</b> for a <b>100% welcome match up to 1,000 USDC</b>, plus a shot at one of <b>48 tier upgrades</b> kept for Jammy's community.</p>
+          <div class="swx-acts">
+            <a class="swx-go swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener">Sign up on Swoobz <span aria-hidden="true">↗</span></a>
+            <button type="button" class="swx-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Code</span><b>JAMMMY</b><span>Copy</span></button>
+          </div>
         </header>
 
-        <div class="swx-promo">
-          <div class="swx-promo-l">
-            <div class="swx-big"><b>12%</b><span>Lossback</span></div>
-            <p class="swx-promo-h">30 days of lossback on your play.</p>
-            <ul class="swx-rules">
-              <li>Activate the promotion on Swoobz first. Only a deposit made after you activate counts.</li>
-              <li>Winnings from the free bet need to be wagered 6× on sports or 12× on casino within 30 days.</li>
-              <li>While a promotion is active, withdrawals are closed. They open again once wagering is done or the promotion ends.</li>
-            </ul>
+        <div class="swx-stats">
+          <div><b>48</b><span>tier upgrades for Jammy's community, up to Architect</span></div>
+          <div><b>100%</b><span>welcome match on your first deposit, up to 1,000 USDC</span></div>
+          <div><b>Always on</b><span>wallet connect campaign, open to every player on code JAMMMY</span></div>
+        </div>
+
+        <a class="swx-gv swx-info swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener" aria-label="Swoobz: casino, sports and prediction markets, plus Swoobz Originals. Join guild JAMMMY">
+          <img src="swoobz-info.webp" width="899" height="140" alt="">
+          <video muted loop playsinline preload="none" aria-hidden="true" data-src="swoobz-info.webm"></video>
+        </a>
+
+        <div class="swx-card">
+          <div class="swx-card-h"><h2>Tier upgrades</h2><span class="swx-soon">48 spots</span></div>
+          <p>Get an upgrade and you start at that tier for 30 days. After that you keep it if your own Ownership Points reach it; otherwise you move to the tier your play has earned.</p>
+          <div class="swx-tbl" role="table" aria-label="Tier upgrades">
+            <div class="swx-tr swx-th" role="row"><span role="columnheader">Tier</span><span role="columnheader">Spots</span><span role="columnheader">Rakeback</span><span role="columnheader">Lossback</span></div>
+            <div class="swx-tr swx-top" role="row"><span role="cell"><b>Architect</b></span><span role="cell">5</span><span role="cell">+4%</span><span role="cell">12%</span></div>
+            <div class="swx-tr" role="row"><span role="cell"><b>Builder</b></span><span role="cell">6</span><span role="cell">+2%</span><span role="cell">8%</span></div>
+            <div class="swx-tr" role="row"><span role="cell"><b>Holder</b></span><span role="cell">12</span><span role="cell">+1%</span><span role="cell">5%</span></div>
+            <div class="swx-tr" role="row"><span role="cell"><b>Member</b></span><span role="cell">25</span><span role="cell">+0.5%</span><span role="cell">2%</span></div>
           </div>
-          <div class="swx-promo-r">
-            <div class="swx-usdc"><b>10</b><span>USDC</span></div>
-            <p class="swx-usdc-l">Free bet</p>
-            <ol class="swx-track" aria-label="How to get the free bet">
-              <li><i></i><span>Activate</span></li>
-              <li><i></i><span>Deposit 10 USDC</span></li>
-              <li><i></i><span>Free bet</span></li>
-            </ol>
+          <ul class="swx-rules">
+            <li>Rakeback is extra Ownership Points on every bet.</li>
+            <li>Lossback is paid weekly in USDC on net losses, and starts after Season 0.</li>
+            <li>Every tier also opens daily, weekly and monthly boxes, which grow with play. Boxes are launching soon.</li>
+            <li>The upgrade needs a verified account. No deposit needed.</li>
+          </ul>
+        </div>
+
+        <div class="swx-two">
+          <div class="swx-card">
+            <div class="swx-big"><b>100%</b><span>Welcome match</span></div>
+            <p>On your first deposit, up to <b>1,000 USDC</b>.</p>
+            <dl class="swx-terms">
+              <div><dt>Minimum deposit</dt><dd>20 USDC</dd></div>
+              <div><dt>Wagering</dt><dd>10× sports (odds 1.50+) or 20× casino</dd></div>
+              <div><dt>Largest casino bet</dt><dd>10 USDC</dd></div>
+              <div><dt>Max cash-out</dt><dd>10× the bonus</dd></div>
+              <div><dt>Time limit</dt><dd>30 days</dd></div>
+            </dl>
+            <p class="swx-small">Wagering counts on deposit plus bonus. <a href="https://swoobz.com/legal/promotions/welcome-match" target="_blank" rel="noopener">Full terms on Swoobz</a></p>
           </div>
+          <div class="swx-card">
+            <div class="swx-big"><b>Wallet</b><span>Connect campaign</span></div>
+            <p>Every player who joins with code JAMMMY can take part in the wallet connect campaign at any time, with no extra conditions. It's Swoobz's thank-you for linking a wallet.</p>
+            <div class="swx-orig">
+              <h3>Swoobz Originals</h3>
+              <p>Pulse, Vault and Bonanza, plus Strikeline and Assay, alongside the full casino, sportsbook and prediction markets.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="swx-guild">
+          <h2>Join guild JAMMMY</h2>
+          <p>Swoobz Guilds team players up for the season raid: pick a side and raid the season boss together, with every settled bet landing as damage. Join Jammy's guild with code JAMMMY.</p>
+          <a class="swx-gv swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener" aria-label="Join guild JAMMMY on Swoobz">
+            <img src="swoobz-guild.webp" width="1284" height="200" alt="">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-src="swoobz-guild.webm"></video>
+          </a>
         </div>
 
         <div class="swx-lb">
           <div>
             <h2>Jammy's Swoobz leaderboard</h2>
-            <p>A leaderboard for players who join through Jammy's link is on the way. Sign up now and your play is ready to count.</p>
+            <p>A leaderboard for players on code JAMMMY is on the way. Sign up now and your play is ready to count.</p>
           </div>
           <span class="swx-soon">Coming soon</span>
         </div>
 
         <ol class="swx-steps">
-          <li><b>Sign up</b><span>Create your account through <a class="swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener">Jammy's Swoobz link</a>.</span></li>
-          <li><b>Activate the promotion</b><span>Open Promotions on Swoobz and press Activate before you deposit.</span></li>
-          <li><b>Deposit 10 USDC</b><span>Your 10 USDC free bet unlocks, and your 12% lossback runs for 30 days.</span></li>
+          <li><b>Sign up with code JAMMMY</b><span>Create your account through <a class="swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener">Jammy's Swoobz link</a> so the code is applied.</span></li>
+          <li><b>Verify your account</b><span>A verified account is all a tier upgrade needs, while the spots last.</span></li>
+          <li><b>Make your first deposit</b><span>Deposit 20 USDC or more for the 100% welcome match. Boxes open after a first deposit of at least EUR 10.</span></li>
         </ol>
-        <p class="swx-fine">18+ only. Play responsibly. Swoobz's own terms apply to every offer on Swoobz.</p>
+        <p class="swx-fine">18+ only. Play responsibly. Players under a responsible-gambling or care hold receive no boxes. Offers follow the live terms on swoobz.com.</p>
       </section>
       <!-- COMING SOON partner: its own view (#partners/double) -->
       <!-- Partner: Double (#partners, opens first) -->
@@ -8764,7 +8863,7 @@ img.dbl{flex:none;width:auto}
       <div class="foot-partners">
         <a class="foot-partner-row" onclick="ptGo('double')"><img loading="lazy" class="dbl" src="double.svg" alt="Double"></a>
         <a class="foot-partner-row" onclick="ptGo('treasuregg')"><img loading="lazy" class="tgg" src="tgg-logo.webp" alt="TreasureGG"></a>
-        <a class="foot-partner-row" onclick="ptGo('swoobz')"><img loading="lazy" class="swz" src="swoobz-logo.webp" alt="Swoobz" style="height:14px;width:auto"></a>
+        <a class="foot-partner-row" onclick="ptGo('swoobz')"><img loading="lazy" class="swz" src="swoobz-logo.svg" alt="Swoobz" style="height:14px;width:auto"></a>
 
 
       </div>
@@ -17093,7 +17192,7 @@ window.fruitSvg = function(key){
     sw.innerHTML = '<div class="pt-h">Partners</div>'
       + '<button type="button" class="pt-chip' + on('double') + '" data-k="double"><img class="dbl" src="double.svg" alt="Double"><em class="live-tag">Live</em></button>'
       + '<button type="button" class="pt-chip' + on('treasuregg') + '" data-k="treasuregg"><img class="tgg" src="tgg-logo.webp" alt="TreasureGG"><em class="live-tag">Live</em></button>'
-      + '<button type="button" class="pt-chip' + on('swoobz') + '" data-k="swoobz"><img class="swz" src="swoobz-logo.webp" alt="Swoobz"><em class="live-tag">Live</em></button>'
+      + '<button type="button" class="pt-chip' + on('swoobz') + '" data-k="swoobz"><img class="swz" src="swoobz-logo.svg" alt="Swoobz"><em class="live-tag">Live</em></button>'
       + P.map(function(p){ return '<button type="button" class="pt-chip' + on(p.key) + '" data-k="' + esc(p.key) + '">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : esc(p.name)) + '</button>'; }).join('');
     sw.querySelectorAll('.pt-chip').forEach(function(b){ b.onclick = function(){ ptShow(b.dataset.k); }; });
   }
@@ -18761,6 +18860,19 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     if(c !== 'swoobz') return _g(c);
     nav('leaderboards'); setTimeout(function(){ lbTab(document.querySelector('.lbt[onclick*="swoobz"]'), 'swoobz'); }, 60);
   };
+})();
+</script>
+<script>
+/* Swoobz kit videos (home banner, guild banner, banner logo): play while on screen. Safari keeps the still frame (no see-through WebM) */
+(function(){
+  var ua = navigator.userAgent, safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/.test(ua);
+  if(safari || !('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var box = e.target, v = box.querySelector('video'); if(!v) return;
+    if(e.isIntersecting){ if(!v.src) v.src = v.dataset.src; var p = v.play(); if(p && p.then) p.then(function(){ box.classList.add('vid'); }).catch(function(){}); }
+    else v.pause();
+  }); }, { threshold: .2 });
+  document.querySelectorAll('.swz-vban, .swx-gv').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
