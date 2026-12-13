@@ -3467,6 +3467,120 @@ html body #lbxInfo.lbx-off{display:none!important}
 .asx-pl{display:inline-block;font:700 .64rem 'Poppins';letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-right:6px;vertical-align:1px}
 .asx-pl.youtube{background:#ff0033;color:#fff}.asx-pl.instagram{background:#d6249f;color:#fff}.asx-pl.x{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3)}
 @media(max-width:700px){.asx-p{grid-template-columns:72px minmax(0,1fr)}.asx-th{width:72px}.asx-ctl{grid-column:1/-1;justify-content:flex-start}}
+/* ===== Stream Studio 2: wheel pegs/banner, stage, ticker, giveaway reel, predictions, polls, coin rain ===== */
+.ssw .peg{fill:url(#sswPeg);stroke:#78350f;stroke-width:.8}
+.ssw.spinning .ssw-ptr{animation:none}
+.ssw .ssw-ptr.kick{animation:sswKick .16s cubic-bezier(.2,.9,.3,1)}
+@keyframes sswKick{0%{transform:rotate(0)}35%{transform:rotate(-22deg)}100%{transform:rotate(0)}}
+.ssw-ban{position:absolute;left:50%;top:50%;z-index:5;translate:-50% -50%;min-width:58%;max-width:92%;padding:14px 22px 16px;border-radius:20px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,var(--bc,#ef4444),color-mix(in srgb,var(--bc,#ef4444) 55%,#000));border:3px solid #fde68a;box-shadow:0 20px 50px -10px rgba(0,0,0,.7),0 0 0 6px rgba(0,0,0,.25);
+  font:400 clamp(1.3rem,3.6vw,2.2rem)/1.1 'Lilita One',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.35);pointer-events:none;animation:sswBan .6s cubic-bezier(.2,1.5,.4,1) both}
+.ssw-ban small{display:block;font:700 .7rem 'Poppins';letter-spacing:.16em;opacity:.85;margin-bottom:4px;text-shadow:none}
+.ssw-ban.out{animation:sswBanOut .4s ease forwards}
+@keyframes sswBan{from{opacity:0;transform:scale(.4) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes sswBanOut{to{opacity:0;transform:scale(.85)}}
+/* stage */
+#live .lr-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-radius:24px;overflow:hidden;margin-bottom:16px;border:1px solid rgba(255,255,255,.09);background:#050d09}
+#live .lr-stage.on{border-color:rgba(239,68,68,.55);box-shadow:0 0 0 1px rgba(239,68,68,.25),0 24px 60px -30px rgba(239,68,68,.6)}
+#live .lr-stage .bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(90deg,rgba(18,58,40,.95),rgba(10,34,24,.95));flex-wrap:wrap}
+#live .lr-stage.on .bar{background:linear-gradient(90deg,#7f1d1d,#3b0a0a)}
+#live .lr-stage .dot{width:10px;height:10px;border-radius:50%;background:#6b7280;flex:none}
+#live .lr-stage.on .dot{background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:lrDot 1.6s infinite}
+@keyframes lrDot{70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+#live .lr-stage .bar b{font:400 1.2rem 'Lilita One',sans-serif;color:#fff;letter-spacing:.02em}
+#live .lr-stage .bar span{color:#d6e6dc;font-size:.86rem}
+#live .lr-stage .bar button{margin-left:auto;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 14px;font:600 .8rem 'Poppins';cursor:pointer}
+#live .lr-stage .vid{position:relative;aspect-ratio:16/9;background:#000;width:min(100%,calc(58vh * 16 / 9));margin:0 auto}
+#live .lr-stage .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#live .lr-stage.min .vid{display:none}
+/* ticker */
+#live .lr-tick{position:relative;overflow:hidden;margin-bottom:16px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);height:38px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#live .lr-tick .tr{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:34px;white-space:nowrap;padding-left:100%;animation:lrTick var(--dur,40s) linear infinite}
+#live .lr-tick .tr span{color:#e7f3ec;font:500 .86rem 'Poppins'}
+#live .lr-tick .tr b{color:#fde68a;font-weight:700}
+#live .lr-tick:hover .tr{animation-play-state:paused}
+@keyframes lrTick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){#live .lr-tick .tr{animation:none;padding-left:16px}}
+/* giveaway */
+#live .lr-gwtop{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#live .lr-reel{position:relative;height:150px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,#1d4d36,#06140e);border:1px solid rgba(255,255,255,.1);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#live .lr-reel .trk,#adminStreamTab .lr-reel .trk{position:absolute;left:0;top:15px;display:flex;gap:10px;will-change:transform}
+.lr-reel .it{flex:none;width:118px;height:120px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#24563f,#123323);border:2px solid rgba(255,255,255,.12);color:#fff;font:600 .8rem 'Poppins';text-align:center;padding:6px}
+.lr-reel .it i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:400 1.4rem 'Lilita One',sans-serif;font-style:normal;color:#fff;background:var(--ac,#ef4444);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.lr-reel .it.win{border-color:#fde68a;background:linear-gradient(180deg,#b45309,#78350f);box-shadow:0 0 0 3px rgba(253,230,138,.35),0 0 40px rgba(253,230,138,.55);transform:scale(1.06);transition:transform .3s}
+.lr-reel .mark{position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:linear-gradient(#fde68a,#f59e0b);border-radius:4px;z-index:2;box-shadow:0 0 14px #fbbf24}
+.lr-reel .mark::before,.lr-reel .mark::after{content:'';position:absolute;left:50%;translate:-50% 0;border:9px solid transparent}
+.lr-reel .mark::before{top:0;border-top-color:#fde68a}.lr-reel .mark::after{bottom:0;border-bottom-color:#fde68a}
+#adminStreamTab .lr-reel{position:relative;height:150px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,#1d4d36,#06140e);margin:10px 0}
+#live .lr-gwwin{margin-top:14px;text-align:center;font:400 clamp(1.4rem,3.5vw,2.2rem) 'Lilita One',sans-serif;color:#fde68a}
+#live .lr-gwwin small{display:block;font:600 .74rem 'Poppins';letter-spacing:.14em;color:#b7cfc1}
+#live .lr-names{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#live .lr-names span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:#cfe3d7;font-size:.76rem}
+#live .lr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#live .lr-ok{color:#86efac;font-weight:600;font-size:.9rem}
+/* prediction */
+#live .lr-q{margin:0 0 14px;font:400 1.4rem/1.2 'Lilita One',sans-serif;color:#fff}
+#live .lr-sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#live .lr-side{position:relative;overflow:hidden;border-radius:16px;padding:14px;border:2px solid transparent;background:rgba(255,255,255,.05);cursor:pointer;text-align:left;color:#fff;font:inherit}
+#live .lr-side.a{--sc:#3b82f6}#live .lr-side.b{--sc:#ec4899}
+#live .lr-side .fill{position:absolute;left:0;bottom:0;height:5px;background:var(--sc);transition:width .6s}
+#live .lr-side b{display:block;font:400 1.25rem 'Lilita One',sans-serif}
+#live .lr-side small{display:block;color:#cfe3d7;font-size:.78rem;margin-top:4px}
+#live .lr-side em{position:absolute;right:12px;top:12px;font:700 .8rem 'Poppins';font-style:normal;color:var(--sc)}
+#live .lr-side.pick{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 18%,transparent)}
+#live .lr-side.won{border-color:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+#live .lr-side.lost{opacity:.5}
+#live .lr-side:disabled{cursor:default}
+#live .lr-stake{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:12px}
+#live .lr-stake input{width:110px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 .9rem 'Poppins'}
+#live .lr-stake button.q{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;font:600 .8rem 'Poppins';cursor:pointer}
+#live .lr-mine{margin-top:12px;text-align:center;color:#fde68a;font-weight:600;font-size:.9rem}
+/* poll */
+#live .lr-opts{display:flex;flex-direction:column;gap:8px}
+#live .lr-opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:2px solid transparent;color:#fff;font:600 .92rem 'Poppins';cursor:pointer;text-align:left}
+#live .lr-opt .bg{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(74,222,128,.28),rgba(74,222,128,.12));transition:width .6s;z-index:0}
+#live .lr-opt>*:not(.bg){position:relative;z-index:1}
+#live .lr-opt .n{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);font:700 .8rem 'Poppins';flex:none}
+#live .lr-opt .p{margin-left:auto;font:700 .9rem 'Poppins'}
+#live .lr-opt.mine{border-color:#4ade80}
+#live .lr-opt.lead .p{color:#fde68a}
+#live .lr-opt:disabled{cursor:default}
+/* coin rain */
+.lr-rain{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+.lr-rain .c{position:absolute;top:-60px;width:var(--s,40px);height:var(--s,40px);animation:lrFall var(--d,3s) linear var(--dl,0s) infinite;opacity:.95}
+@keyframes lrFall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r,360deg))}}
+.lr-rain .grab{pointer-events:auto;position:absolute;left:50%;bottom:9vh;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;cursor:pointer;border-radius:26px;padding:16px 30px;
+  background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;box-shadow:0 18px 40px -10px rgba(245,158,11,.8),0 0 0 6px rgba(0,0,0,.25);font:400 1.6rem 'Lilita One',sans-serif;animation:lrGrab 1s ease-in-out infinite alternate}
+.lr-rain .grab small{font:700 .74rem 'Poppins';letter-spacing:.08em}
+.lr-rain .grab:disabled{animation:none;filter:grayscale(.4);cursor:default}
+@keyframes lrGrab{to{transform:scale(1.07)}}
+@media(max-width:700px){.lr-rain .grab{bottom:110px;padding:14px 24px;font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){.lr-rain .c{display:none}.lr-rain .grab{animation:none}}
+/* bingo: any size + stamp */
+#live .lr-bingo div.just{animation:lrStamp .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lrStamp{0%{transform:scale(1.7) rotate(-12deg);opacity:.2}60%{transform:scale(.94) rotate(2deg);opacity:1}100%{transform:scale(1.02)}}
+#live .lr-bingo.s3{max-width:380px}#live .lr-bingo.s3 div{font-size:clamp(.7rem,1.8vw,.86rem)}
+#live .lr-bingo.s4{max-width:460px}
+/* hunt progress */
+#live .lr-hprog{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:0 0 14px}
+#live .lr-hprog i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#fde68a);border-radius:999px;transition:width .6s}
+/* admin */
+#adminStreamTab #ssRows .ss-row{grid-template-columns:38px minmax(0,1fr) 80px 34px 34px}
+#adminStreamTab .ss-row .m{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);cursor:pointer;font-size:.9rem;opacity:.5}
+#adminStreamTab .ss-row .m.on{opacity:1;background:rgba(168,85,247,.3);border-color:#a855f7}
+#adminStreamTab .ss-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#adminStreamTab .ss-chips button{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#dbe7f6;font:600 .78rem 'Poppins';cursor:pointer}
+#adminStreamTab .ss-chips button:hover{border-color:#e0f2fe;color:#fff}
+#adminStreamTab .ss-big{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#adminStreamTab .ss-big .bt-btn{min-height:46px;font-size:.92rem}
+#adminStreamTab .ss-ent{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;margin-top:8px}
+#adminStreamTab .ss-ent span{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 11px;border-radius:999px;background:rgba(255,255,255,.06);font-size:.78rem;color:#dbe7f6}
+#adminStreamTab .ss-ent span.out{opacity:.4;text-decoration:line-through}
+#adminStreamTab .ss-ent span em{font-style:normal;font-size:.66rem;opacity:.6}
+#adminStreamTab .ss-ent button{border:0;background:rgba(255,255,255,.1);color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:.7rem}
+#adminStreamTab .ss-bars div{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:linear-gradient(90deg,rgba(74,222,128,.25) var(--p,0%),rgba(255,255,255,.04) var(--p,0%))}
 </style>
 <style>
 
@@ -8123,10 +8237,29 @@ img.dbl{flex:none;width:auto}
   <section class="page" id="live">
     <div class="lr-wrap">
       <div class="lr-head">
-        <div><h1>Live <span>Room</span></h1><p>Play along while Jammy streams: watch the wheel, fill your bingo card and follow the bonus hunt as it happens.</p></div>
+        <div><h1>Live <span>Room</span></h1><p>Play along while Jammy streams: spin with the wheel, fill your bingo card, join giveaways, predict and vote, and grab the coin rain.</p></div>
         <a class="lr-kick" href="https://kick.com/jammmyslots" target="_blank" rel="noopener"><i></i>Watch on Kick</a>
       </div>
+      <div class="lr-stage min" id="lrStage">
+        <div class="bar"><i class="dot"></i><b id="lrStageT">Offline</b><span id="lrStageS">Checking the stream…</span><button type="button" id="lrStageBtn" onclick="lrStageToggle()" hidden>Hide stream</button></div>
+        <div class="vid" id="lrStageVid"></div>
+      </div>
+      <div class="lr-tick" id="lrTick" hidden><div class="tr" id="lrTickTr"></div></div>
       <div class="lr-grid">
+        <div class="lr-card full" id="lrGwCard" hidden>
+          <h2>🎁 <span id="lrGwTitle">Giveaway</span> <span class="lr-pill" id="lrGwPill">OPEN</span></h2>
+          <div id="lrGw"></div>
+        </div>
+        <div class="lr-card" id="lrPredCard" hidden>
+          <h2>🔮 Prediction <span class="lr-pill" id="lrPredPill">OPEN</span></h2>
+          <p class="lr-sub">Back a side with your coins. If you're right, you share the other side's coins.</p>
+          <div id="lrPred"></div>
+        </div>
+        <div class="lr-card" id="lrPollCard" hidden>
+          <h2>📊 Poll <span class="lr-pill" id="lrPollPill">OPEN</span></h2>
+          <p class="lr-sub">Tap to vote, or type <b>!vote 1</b> in Kick chat. You can change your vote until it closes.</p>
+          <div id="lrPoll"></div>
+        </div>
         <div class="lr-card" id="lrWheelCard">
           <h2>🎡 <span id="lrWTitle">Challenge Wheel</span> <span class="lr-pill" id="lrWPill">WHEEL</span></h2>
           <p class="lr-sub">Jammy spins it on stream. The slice it lands on is what happens next.</p>
@@ -8351,6 +8484,10 @@ img.dbl{flex:none;width:auto}
             <button data-ss="bingo" onclick="ssPane('bingo')">🎱 Slot Bingo</button>
             <button data-ss="hunt" onclick="ssPane('hunt')">🎯 Bonus Hunt</button>
             <button data-ss="sched" onclick="ssPane('sched')">📅 Schedule</button>
+            <button data-ss="gw" onclick="ssPane('gw')">🎁 Giveaway</button>
+            <button data-ss="pred" onclick="ssPane('pred')">🔮 Predict</button>
+            <button data-ss="poll" onclick="ssPane('poll')">📊 Poll</button>
+            <button data-ss="rain" onclick="ssPane('rain')" data-admin-only>🌧️ Coin rain</button>
             <a class="bt-btn" style="margin-left:auto;text-decoration:none" href="#live" onclick="nav('live');return false">Open the Live Room ↗</a>
           </div>
           <!-- wheel -->
@@ -8376,15 +8513,114 @@ img.dbl{flex:none;width:auto}
               </div>
             </div>
           </div>
+          <!-- giveaway -->
+          <div class="ss-pane" id="ssGwPane">
+            <div class="bt-card" id="ssGwNew">
+              <h4>🎁 New giveaway</h4>
+              <p class="ag-note">Viewers join with <b>!join</b> in Kick chat and/or a Join button on the Live Room. When you roll, the reel spins on everyone's screen and lands on the same winner.</p>
+              <div class="ach-grid">
+                <label class="bt-f c4">Title<input id="ssGwTitle" maxlength="60" placeholder="e.g. 1,000 coin Christmas giveaway"></label>
+                <label class="bt-f">Prize (coins)<input id="ssGwPrize" type="number" min="0" value="1000"></label>
+                <label class="bt-f c12" style="flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center">
+                  <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwKick" checked> !join in Kick chat</span>
+                  <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwSite" checked> Join button on the site</span>
+                  <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwLink"> Linked Kick accounts only (so coins can be paid)</span>
+                </label>
+                <label class="bt-f c12">Or paste names, one per line <span style="opacity:.6">(optional: no coins for names without a site account)</span><textarea id="ssGwList" rows="3"></textarea></label>
+              </div>
+              <p class="ag-note" data-mod-only>Mods can run giveaways with a 0-coin prize (a shout-out or a prize sorted by hand).</p>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssGwSay" checked> Announce in Kick chat</label><span class="grow"></span><button class="bt-btn p" onclick="ssGwCreate()">Start giveaway</button></div>
+              <div class="ss-msg" id="ssGwMsg"></div>
+            </div>
+            <div class="bt-card" id="ssGwRun" style="display:none">
+              <div class="ss-acts" style="margin:0 0 6px"><h4 style="margin:0" id="ssGwRunT"></h4><span class="grow"></span><span class="ss-msg" id="ssGwInfo" style="margin:0"></span></div>
+              <div class="lr-reel" id="ssGwReel"><div class="mark"></div><div class="trk"></div></div>
+              <div class="ss-big">
+                <button class="bt-btn" id="ssGwCloseBtn" onclick="ssGwAct('gw_close')">🔒 Close entries</button>
+                <button class="bt-btn p" id="ssGwRollBtn" onclick="ssGwRoll()">🎰 ROLL</button>
+                <button class="bt-btn" id="ssGwRerollBtn" onclick="ssGwRoll(true)">↻ Reroll</button>
+                <button class="bt-btn g" id="ssGwPayBtn" onclick="ssGwPay()">✓ Confirm winner &amp; pay</button>
+                <span class="grow"></span>
+                <button class="bt-btn" onclick="ssGwEnd()">End</button>
+              </div>
+              <div class="ss-msg" id="ssGwRunMsg"></div>
+              <h4 style="margin:14px 0 0">Entries <span id="ssGwN" class="ag-note" style="margin:0"></span></h4>
+              <div class="ss-ent" id="ssGwEnt"></div>
+            </div>
+          </div>
+          <!-- prediction -->
+          <div class="ss-pane" id="ssPredPane">
+            <div class="bt-card" id="ssPredNew">
+              <h4>🔮 New prediction</h4>
+              <p class="ag-note">Viewers stake their own coins on a side. When you settle it, the winning side shares the losing side's coins (by stake). Nothing is created or kept, and if nobody picked the winning side, everyone gets refunded.</p>
+              <div class="ss-chips" id="ssPredQuick"></div>
+              <div class="ach-grid">
+                <label class="bt-f c12">Question<input id="ssPredQ" maxlength="120" placeholder="Will this bonus pay over 100×?"></label>
+                <label class="bt-f c4">Side A<input id="ssPredA" maxlength="40" value="Yes"></label>
+                <label class="bt-f c4">Side B<input id="ssPredB" maxlength="40" value="No"></label>
+                <label class="bt-f">Max stake<input id="ssPredMax" type="number" min="10" value="1000"></label>
+              </div>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssPredSay" checked> Announce in Kick chat</label><span class="grow"></span><button class="bt-btn p" onclick="ssPredCreate()">Start prediction</button></div>
+              <div class="ss-msg" id="ssPredMsg"></div>
+            </div>
+            <div class="bt-card" id="ssPredRun" style="display:none">
+              <h4 id="ssPredRunQ" style="margin-top:0"></h4>
+              <div class="ss-bars" id="ssPredBars"></div>
+              <div class="ss-big">
+                <button class="bt-btn" id="ssPredLock" onclick="ssPredAct('pred_lock')">🔒 Lock (no more stakes)</button>
+                <button class="bt-btn g" id="ssPredWinA" onclick="ssPredAct('pred_resolve','a')"></button>
+                <button class="bt-btn g" id="ssPredWinB" onclick="ssPredAct('pred_resolve','b')"></button>
+                <span class="grow"></span>
+                <button class="bt-btn" onclick="ssPredAct('pred_refund')">Refund everyone</button>
+              </div>
+              <div class="ss-msg" id="ssPredRunMsg"></div>
+            </div>
+          </div>
+          <!-- poll -->
+          <div class="ss-pane" id="ssPollPane">
+            <div class="bt-card" id="ssPollNew">
+              <h4>📊 New poll</h4>
+              <div class="ss-chips" id="ssPollQuick"></div>
+              <div class="ach-grid">
+                <label class="bt-f c12">Question<input id="ssPollQ" maxlength="120" placeholder="Which slot next?"></label>
+                <label class="bt-f c12">Options, one per line (2 to 6)<textarea id="ssPollO" rows="4"></textarea></label>
+              </div>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssPollSay" checked> Announce in Kick chat</label><span class="grow"></span><button class="bt-btn p" onclick="ssPollCreate()">Start poll</button></div>
+              <div class="ss-msg" id="ssPollMsg"></div>
+            </div>
+            <div class="bt-card" id="ssPollRun" style="display:none">
+              <h4 id="ssPollRunQ" style="margin-top:0"></h4>
+              <div class="ss-bars" id="ssPollBars"></div>
+              <div class="ss-big"><button class="bt-btn p" onclick="ssPollClose()">Close poll</button><button class="bt-btn" onclick="ssPollToWheel()">🎡 Put the options on the wheel</button></div>
+            </div>
+          </div>
+          <!-- coin rain -->
+          <div class="ss-pane" id="ssRainPane">
+            <div class="bt-card">
+              <h4>🌧️ Coin rain</h4>
+              <p class="ag-note">Coins rain down on everyone watching the Live Room. The first viewers to tap <b>Grab</b> get the coins. Comes straight out of Jammmy's coins, so admins only.</p>
+              <div class="ss-chips" id="ssRainQuick"></div>
+              <div class="ach-grid">
+                <label class="bt-f">Coins each<input id="ssRainEach" type="number" min="1" value="50"></label>
+                <label class="bt-f">How many people<input id="ssRainMax" type="number" min="1" max="1000" value="20"></label>
+                <label class="bt-f">Seconds<input id="ssRainSecs" type="number" min="10" max="120" value="30"></label>
+              </div>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssRainSay" checked> Announce in Kick chat</label><span id="ssRainCost" class="ach-cost"></span><span class="grow"></span><button class="bt-btn p" data-admin-only onclick="ssRainStart()">Make it rain</button></div>
+              <div class="ss-msg" id="ssRainMsg"></div>
+            </div>
+          </div>
           <!-- bingo -->
           <div class="ss-pane" id="ssBingoPane">
             <div class="bt-card" id="ssBingoNew">
               <div class="mod-budget" data-mod-budget="prizes" hidden></div>
               <h4>🎱 New Slot Bingo game</h4>
-              <p class="ag-note">Viewers take a free card on the Live Room page. Each card gets 24 random squares from your list plus a FREE centre. You tick squares here as they happen on stream; the first cards to finish win the prize straight to their balance.</p>
+              <p class="ag-note">Viewers take a free card on the Live Room page. Each card gets random squares from your list (24 on a 5×5 card with a FREE centre, 8 on a 3×3). You tick squares here as they happen on stream; the first cards to finish win the prize straight to their balance.</p>
               <div class="ach-grid">
                 <label class="bt-f c4">Title <span style="opacity:.6">(optional)</span><input id="ssBTitle" maxlength="60" placeholder="e.g. Friday bonus hunt bingo"></label>
-                <label class="bt-f c4">Win with<select id="ssBPattern"><option value="line">One full line</option><option value="two">Two lines</option><option value="full">The whole card</option></select></label>
+                <label class="bt-f">Card size<select id="ssBSize" onchange="ssBCount()"><option value="5">5 × 5</option><option value="4">4 × 4</option><option value="3">3 × 3 (quick)</option></select></label>
+                <label class="bt-f c4">Win with<select id="ssBPattern"><option value="line">One full line</option><option value="two">Two lines</option><option value="corners">The four corners</option><option value="x">An X (both diagonals)</option><option value="full">The whole card</option></select></label>
+                <label class="bt-f sw" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="ssBFree" checked onchange="ssBCount()"> Free centre square</label>
+                <div class="c12"><span class="ag-note" style="margin:0">Ready-made cards:</span><div class="ss-chips" id="ssBReady"></div></div>
                 <label class="bt-f">Prize each (coins)<input id="ssBPrize" type="number" min="1" value="1000"></label>
                 <label class="bt-f">Winners<input id="ssBWinners" type="number" min="1" max="100" value="3"></label>
                 <label class="bt-f c12"><span>Squares, one per line <b id="ssBCount" style="color:#e0f2fe"></b></span><textarea id="ssBSquares" rows="9" style="resize:vertical"></textarea></label>
@@ -10237,6 +10473,7 @@ async function initKickStream(){
         statusDot.style.boxShadow=live?'0 0 8px rgba(74,222,128,.6)':'none';
       }
       if(statusText)statusText.textContent=live?('Live · '+d.livestream.viewer_count+' watching'):'Offline';
+      window.__kickLive = !!live; window.__kickViewers = live ? d.livestream.viewer_count : 0;
       if(window.hxKick) hxKick(!!live, live ? d.livestream.viewer_count : 0);
       if(kickBtn&&live){kickBtn.textContent='JOIN LIVE ↗';kickBtn.style.background='#4ade80';kickBtn.style.color='#0a2012';}
       /* The nav pill used to be permanently hardcoded to "Not Live" with nothing ever
@@ -18522,7 +18759,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     return '<svg viewBox="-22 -22 444 444" aria-hidden="true"><defs>' + defs + '</defs>'
       + '<circle cx="200" cy="208" r="214" fill="rgba(0,0,0,.4)" filter="url(#' + id + 'sh)"/>'
       + '<circle cx="200" cy="200" r="216" fill="url(#' + id + 'gold)"/><circle cx="200" cy="200" r="210" fill="#5b1d0b"/><circle cx="200" cy="200" r="196" fill="url(#' + id + 'gold)"/><circle cx="200" cy="200" r="191" fill="#3b0f06"/>'
-      + '<g class="ssw-rot">' + out + seps + '</g>'
+      + '<g class="ssw-rot">' + out + seps + pegSVG(slices) + '</g>'
       + '<circle cx="200" cy="200" r="188" fill="url(#' + id + 'vig)" pointer-events="none"/>'
       + '<path d="M40 165 A162 162 0 0 1 360 165 Q200 225 40 165Z" fill="url(#' + id + 'gloss)" pointer-events="none"/>'
       + '<g class="bulbs">' + bulbs + '</g>'
@@ -18549,7 +18786,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var g = w.el.querySelector('.ssw-rot'); w.spinning = true; w.el.classList.add('spinning'); w.el.classList.remove('won');
     g.style.transition = 'none'; g.style.transform = 'rotate(' + w.rot + 'deg)'; void g.getBoundingClientRect();
     g.style.transition = 'transform ' + ms + 'ms cubic-bezier(.12,.62,.08,1)'; g.style.transform = 'rotate(' + rot + 'deg)';
-    w.rot = rot; ticks(ms);
+    w.rot = rot; pegWatch(w, slices, ms);
     return new Promise(function(res){ setTimeout(function(){ w.spinning = false; w.el.classList.remove('spinning'); var p = w.el.querySelector('.sl[data-i="' + idx + '"]'); if(p){ p.classList.add('win'); w.el.classList.add('won'); w.winIdx = idx; w.winAt = Date.now(); clearTimeout(w.winT); w.winT = setTimeout(function(){ w.el.classList.remove('won'); }, 8000); } res(); }, ms + 80); });
   }
   var AC = null;
@@ -18598,20 +18835,21 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       try{ var r = await fetch(API + '/api/stream/state'); if(r.ok){ LR.st = await r.json(); lrRender(); } }catch(e){}
       LR.busy = false;
     }
-    var st = LR.st, active = st && ((st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000));
-    LR.timer = setTimeout(lrPoll, document.hidden ? 30000 : active ? 4000 : 8000);
+    var st = LR.st, active = st && ((st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000) || (st.giveaway && st.giveaway.status !== 'done') || (st.prediction && st.prediction.status === 'open') || (st.poll && st.poll.status === 'open') || (st.rain && st.now < st.rain.ends_at + 5000));
+    LR.timer = setTimeout(lrPoll, document.hidden ? 30000 : (st && st.rain && st.now < st.rain.ends_at + 3000) ? 1500 : active ? 3000 : 8000);
   }
   window.lrStart = function(){ if(!LR.wheel) LR.wheel = mkWheel($('lrWheel')); if(!LR.timer) lrPoll(); };
   if(onLive()) lrStart();   /* opened straight on #live: the page was shown before this script loaded */
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && onLive()) lrPoll(); });
   function lrRender(){
     var st = LR.st; if(!st) return;
+    lrExtras(st);
     /* wheel */
     var W = st.wheel; $('lrWTitle').textContent = W.title || 'Challenge Wheel';
     var L = W.last, fresh = L && (!LR.lastSpin || L.id !== LR.lastSpin) && st.now - L.at < 30000;
     if(fresh && !LR.wheel.spinning){
       LR.lastSpin = L.id; $('lrWRes').innerHTML = '<small>Spinning…</small>&nbsp;'; $('lrWPill').textContent = 'SPINNING'; $('lrWPill').classList.add('live');
-      spinWheel(LR.wheel, L.slices, L.idx, L.id, 5600).then(function(){ var r = $('lrWRes'); r.innerHTML = '<small>The wheel says</small>' + esc(L.label); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); $('lrWPill').textContent = 'WHEEL'; $('lrWPill').classList.remove('live'); confetti(); setTimeout(function(){ if(LR.st) drawWheel(LR.wheel, LR.st.wheel.slices); }, 4000); });
+      spinWheel(LR.wheel, L.slices, L.idx, L.id, 5600).then(function(){ banner(LR.wheel, L.slices, L.idx, L.label); var r = $('lrWRes'); r.innerHTML = '<small>The wheel says</small>' + esc(L.label); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); $('lrWPill').textContent = 'WHEEL'; $('lrWPill').classList.remove('live'); confetti(); setTimeout(function(){ if(LR.st) drawWheel(LR.wheel, LR.st.wheel.slices); }, 4000); });
     } else if(!LR.wheel.spinning){
       if(L && LR.lastSpin === null){ LR.lastSpin = L.id; $('lrWRes').innerHTML = '<small>Last spin</small>' + esc(L.label); }
       if(JSON.stringify(LR.wheel.slices) !== JSON.stringify(W.slices)) drawWheel(LR.wheel, W.slices);
@@ -18637,16 +18875,17 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var bp = $('lrBPill'), on = B.status === 'active';
     bp.textContent = on ? 'LIVE' : 'FINISHED'; bp.classList.toggle('live', on);
     if(LR.cardGame !== B.id){ LR.card = null; LR.cardGame = B.id; if(tok()) await lrCard(false); }
-    var called = new Set(B.called), pat = { line: 'one full line', two: 'two lines', full: 'the whole card' }[B.pattern];
+    var called = new Set(B.called), pat = { line: 'one full line', two: 'two lines', corners: 'the four corners', x: 'an X across the card', full: 'the whole card' }[B.pattern], bz = B.size || 5;
     var head = '<div class="lr-bhead"><span class="lr-chip">🏆 <b>' + n2(B.prize) + '</b> coins each</span><span class="lr-chip">Win with ' + pat + '</span><span class="lr-chip">' + B.winners.length + ' / ' + B.max_winners + ' winners</span><span class="lr-chip">' + B.players + ' playing</span></div>';
     if(LR.card && !LR.card.won_at && B.winners.length !== LR._wl){ LR._wl = B.winners.length; await lrCard(false); }
     var body;
     if(!LR.card){
-      body = on ? '<div class="lr-empty"><b>' + esc(B.title || 'Slot Bingo is live!') + '</b>Your card gets 24 random slot moments. Free to play.<br><br><button class="lr-btn red" onclick="lrTakeCard(this)">' + (tok() ? '🎱 Get my free card' : 'Log in with Discord to play') + '</button></div>'
+      body = on ? '<div class="lr-empty"><b>' + esc(B.title || 'Slot Bingo is live!') + '</b>Your card gets ' + (bz * bz - (B.free === 0 ? 0 : (bz % 2))) + ' random slot moments. Free to play.<br><br><button class="lr-btn red" onclick="lrTakeCard(this)">' + (tok() ? '🎱 Get my free card' : 'Log in with Discord to play') + '</button></div>'
         : '<div class="lr-empty"><b>This game has finished</b>Look out for the next one on stream.</div>';
     } else {
       var just = B.called.slice(-1)[0];
-      body = '<div class="lr-bingo">' + LR.card.cells.map(function(ci){
+      var cz = Math.round(Math.sqrt(LR.card.cells.length)) || 5;
+      body = '<div class="lr-bingo s' + cz + '" style="grid-template-columns:repeat(' + cz + ',minmax(0,1fr))">' + LR.card.cells.map(function(ci){
         if(ci === -1) return '<div class="free">FREE</div>';
         return '<div class="' + (called.has(ci) ? 'on' : '') + (ci === just && LR.prevCalled.indexOf(ci) < 0 ? ' just' : '') + '">' + esc(B.squares[ci]) + '</div>'; }).join('') + '</div>'
         + (LR.card.won_at ? '<div class="lr-won">🎉 BINGO! +' + n2(LR.card.prize) + ' coins</div>' : '');
@@ -18676,7 +18915,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var done = b.win !== null && b.win !== undefined, x = done ? b.win / b.bet : null;
       return '<tr class="' + (done ? 'done' : (next && next.id === b.id ? 'next' : '')) + '"><td>' + (i + 1) + '</td><td>' + esc(b.slot) + '</td><td>' + usd(b.bet) + '</td><td>' + (done ? usd(b.win) : (next && next.id === b.id && on ? 'Opening next' : '')) + '</td><td class="x' + (x !== null ? (x >= 100 ? ' big' : x < 20 ? ' low' : '') : '') + '">' + (x !== null ? n2(x) + '×' : '') + '</td></tr>';
     }).join('');
-    $('lrHunt').innerHTML = guess + stats + (H.bonuses.length ? '<div class="lr-huntwrap"><table class="lr-hunt"><tr><th>#</th><th>Slot</th><th>Bet</th><th>Win</th><th>Multi</th></tr>' + rows + '</table></div>' : '<div class="lr-empty">Bonuses appear here as Jammy collects them.</div>');
+    $('lrHunt').innerHTML = guess + '<div class="lr-hprog" title="' + S.opened + ' of ' + S.count + ' opened"><i style="width:' + (S.count ? Math.round(S.opened / S.count * 100) : 0) + '%"></i></div>' + stats + (H.bonuses.length ? '<div class="lr-huntwrap"><table class="lr-hunt"><tr><th>#</th><th>Slot</th><th>Bet</th><th>Win</th><th>Multi</th></tr>' + rows + '</table></div>' : '<div class="lr-empty">Bonuses appear here as Jammy collects them.</div>');
   }
   /* home page strip */
   async function homeSched(){
@@ -18685,16 +18924,244 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(homeSched, 1500); }); else setTimeout(homeSched, 1500);
 
+  /* ===================== Stream Studio 2 ===================== */
+  var WHEEL_READY = [
+    { name: 'Bonus Buy Wheel', slices: [['$50 bonus buy','#3b82f6'],['$100 bonus buy','#ef4444'],['$250 bonus buy','#a855f7',.5],['Super bonus buy','#f59e0b',.6],['Double it','#22c55e',.5],['Skip, next slot','#64748b',.8],['Chat picks the buy','#ec4899'],['$25 bonus buy','#14b8a6']] },
+    { name: 'Slot Picker', slices: [['Le Bandit','#ef4444'],['Sweet Bonanza 1000','#ec4899'],['Gates of Olympus 1000','#f59e0b'],['Wanted Dead or a Wild','#78350f'],['Sugar Rush 1000','#f472b6'],['Big Bass Bonanza','#0ea5e9'],['Dog House Megaways','#a16207'],['Starlight Princess','#a855f7'],['Fruit Party','#22c55e'],['Chaos Crew 2','#64748b'],['Hand of Anubis','#b45309'],['RIP City','#991b1b'],['Duel at Dawn','#d97706'],['Mental','#4b5563'],['Fire in the Hole','#ea580c'],['San Quentin','#334155'],['Zeus vs Hades','#2563eb'],['Wild West Gold','#ca8a04'],['Madame Destiny','#7c3aed'],['Book of Dead','#a3a3a3']] },
+    { name: 'Punishment Wheel', slices: [['Min bet for 10 spins','#64748b'],['Bonus buys only','#ef4444'],['Chat picks the slot','#ec4899'],['Max bet x5','#f59e0b',.5],['No bonus buys for 15 min','#334155'],['Play a slot you hate','#78350f'],['Sing for chat','#a855f7',.6],['Free pass','#22c55e',.4]] },
+    { name: 'Christmas Wheel', slices: [['🎄 $100 bonus buy','#16a34a'],['🎅 Coin drop for chat','#dc2626'],['❄️ 10 spins at max bet','#0ea5e9'],['🎁 Giveaway roll','#b91c1c'],['⛄ Chat picks the slot','#e2e8f0'],['🔔 $250 bonus buy','#15803d',.5],['🍪 Double or nothing','#d97706'],['🦌 Christmas slot only','#7f1d1d']] },
+    { name: 'Blackjack Wheel', slices: [['1 hand $50','#16a34a'],['1 hand $100','#15803d'],['3 hands $25','#0ea5e9'],['Double down only','#f59e0b',.6],['21+3 side bet','#a855f7'],['Perfect Pairs side bet','#ec4899'],['All in hand','#dc2626',.3],['Skip blackjack','#64748b']] },
+    { name: 'Coin Giveaway Wheel', slices: [['100 coins','#64748b'],['250 coins','#3b82f6'],['500 coins','#22c55e'],['1,000 coins','#f59e0b',.5],['2,500 coins','#ef4444',.2],['Spin again','#a855f7',.6]] }
+  ].map(function(p){ return { name: p.name, ready: true, slices: p.slices.map(function(s){ return { t: s[0], c: s[1], w: s[2] || 1 }; }) }; });
+  var BINGO_READY = {
+    'Big wins': ['100× hit','250× hit','500× hit','1,000×+ win','Max multiplier lands','Big win screen','Mega win screen','Epic win screen','Win over $500','Win over $1,000','Retrigger','5 scatters','4 scatters','Full screen of one symbol','Bonus pays over 50×','Two 100× in a row','Sticky wilds','Tumble chain of 5+','x10 multiplier','x100 multiplier','Bonus in 10 spins','Jammy celebrates','Chat spams "W"','New personal record','Hunt total over start'],
+    'Pragmatic': ['Gates of Olympus','Sweet Bonanza','Sugar Rush','Starlight Princess','Big Bass Bonanza','Dog House','Fruit Party','Zeus vs Hades','Wild West Gold','Madame Destiny','Tumble chain of 5+','x500 multiplier orb','Retrigger','4 scatters','Super bonus buy','Bonus under 10×','100× hit','Lollipop bomb','Zeus multiplier','Max win screen','Money fish','Wild in the bonus','Pragmatic drops win','Ante bet on','Free spins in base game'],
+    'Hacksaw': ['Le Bandit','Wanted Dead or a Wild','Chaos Crew','Hand of Anubis','RIP City','Duel at Dawn','Stack \'em','Cubes 2','Le Pharaoh','Dork Unit','Rainbow bonus','Golden squares','Duel feature','Dead or alive bonus','Gold coin','Bonus hunt slot','100× hit','Super bonus','Bonus under 20×','Retrigger','Max win','Xtra feature','4 scatters','Multiplier over x50','Bonus buy'],
+    'Christmas': ['Christmas slot played','Santa symbol lands','Snow feature','Gift bonus','Jammy says "Merry Christmas"','Christmas song in chat','Reindeer wild','100× hit','250× hit','Retrigger','Bonus buy','Super bonus buy','Coin drop for chat','Giveaway rolled','Wheel spun','Dead bonus','Big win screen','4 scatters','Chat spams 🎄','Jammy dances','New slot','Blackjack hand','Hunt opened','x10 multiplier','Balance under $100']
+  };
+  /* pegs on the rim + the pointer clicks against them while it spins (synced to the real rotation) */
+  function pegSVG(slices){
+    var tot = slices.reduce(function(s,x){ return s + x.w; }, 0) || 1, a = -Math.PI/2, out = '';
+    if(slices.length < 2) return '';
+    slices.forEach(function(s){ out += '<circle class="peg" cx="' + (200 + 184*Math.cos(a)).toFixed(1) + '" cy="' + (200 + 184*Math.sin(a)).toFixed(1) + '" r="4.2" fill="#fde68a" stroke="#78350f" stroke-width="1"/>'; a += s.w / tot * Math.PI * 2; });
+    return out;
+  }
+  function pegAngles(slices){ var tot = slices.reduce(function(s,x){ return s + x.w; }, 0) || 1, a = 0, r = []; slices.forEach(function(s){ r.push(a); a += s.w / tot * 360; }); return r; }
+  function rotNow(g){ var m = getComputedStyle(g).transform; if(!m || m === 'none') return 0; var v = m.match(/matrix\(([^)]+)\)/); if(!v) return 0; var p = v[1].split(',').map(Number); return Math.atan2(p[1], p[0]) * 180 / Math.PI; }
+  var _ac2 = null;
+  function click(k){
+    if(!window.__ssSound) return;
+    try{ _ac2 = _ac2 || new (window.AudioContext || window.webkitAudioContext)(); var t = _ac2.currentTime, o = _ac2.createOscillator(), g = _ac2.createGain();
+      o.type = 'square'; o.frequency.value = 1700 - (k || 0) * 600; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .003); g.gain.exponentialRampToValueAtTime(.0001, t + .04);
+      o.connect(g).connect(_ac2.destination); o.start(t); o.stop(t + .05); }catch(e){}
+  }
+  function pegWatch(w, slices, ms){
+    var g = w.el.querySelector('.ssw-rot'), ptr = w.el.querySelector('.ssw-ptr'), pegs = pegAngles(slices);
+    if(!g || !ptr || slices.length < 2) return;
+    var last = rotNow(g), acc = 0, t0 = performance.now(), lastKick = 0;
+    (function f(now){
+      if(!w.spinning) return;
+      var r = rotNow(g), d = r - last; if(d < -180) d += 360; if(d > 180) d -= 360; last = r;
+      var before = acc; acc += d;
+      /* a peg at angle p (clockwise from the top) passes the pointer when (p + rotation) crosses a multiple of 360 */
+      var hit = false; for(var i = 0; i < pegs.length && !hit; i++){ if(Math.floor((pegs[i] + acc) / 360) !== Math.floor((pegs[i] + before) / 360)) hit = true; }
+      if(hit && now - lastKick > 35){ lastKick = now; ptr.classList.remove('kick'); void ptr.getBoundingClientRect(); ptr.classList.add('kick'); click(Math.min(1, (now - t0) / ms)); }
+      requestAnimationFrame(f);
+    })(t0);
+  }
+  function banner(w, slices, idx, label){
+    var old = w.el.querySelector('.ssw-ban'); if(old) old.remove();
+    var b = document.createElement('div'); b.className = 'ssw-ban'; b.style.setProperty('--bc', (slices[idx] && slices[idx].c) || '#ef4444');
+    b.innerHTML = '<small>THE WHEEL SAYS</small>' + esc(label); w.el.appendChild(b);
+    setTimeout(function(){ b.classList.add('out'); setTimeout(function(){ b.remove(); }, 450); }, 4200);
+  }
+
+  /* ---------- Live Room: stage (Kick player), ticker, giveaway, prediction, poll, coin rain ---------- */
+  var X = { me: null, meAt: 0, gwAnim: null, gwSeen: null, rainId: null, live: null, stageHidden: false };
+  try{ X.stageHidden = localStorage.getItem('lr_stage_min') === '1'; }catch(e){}
+  var _hk = window.hxKick;
+  window.hxKick = function(live, viewers){ if(_hk) _hk.apply(this, arguments); X.live = live; X.viewers = viewers; lrStage(); };
+  window.lrStageToggle = function(){ X.stageHidden = !X.stageHidden; try{ localStorage.setItem('lr_stage_min', X.stageHidden ? '1' : '0'); }catch(e){} lrStage(); };
+  function nextStream(){
+    var sc = LR.st && LR.st.schedule; if(!sc || !sc.days) return null;
+    var now = Date.now(), best = null;
+    sc.days.forEach(function(d){ if(d.on && d.at){ var t = Date.parse(d.at); if(t > now - 3 * 3600000 && (!best || t < best.t)) best = { t: t, title: d.title }; } });
+    return best;
+  }
+  function lrStage(){
+    var el = $('lrStage'); if(!el) return;
+    if(X.live == null && window.__kickLive != null){ X.live = window.__kickLive; X.viewers = window.__kickViewers; }
+    var on = X.live === true, vid = $('lrStageVid'), btn = $('lrStageBtn');
+    el.classList.toggle('on', on); el.classList.toggle('min', !on || X.stageHidden);
+    btn.hidden = !on; btn.textContent = X.stageHidden ? 'Show stream' : 'Hide stream';
+    if(on){
+      $('lrStageT').textContent = 'Jammy is LIVE';
+      $('lrStageS').textContent = X.viewers ? Number(X.viewers).toLocaleString() + ' watching on Kick' : 'Watch and play along right here';
+      if(!X.stageHidden && onLive() && !vid.firstChild) vid.innerHTML = '<iframe src="https://player.kick.com/jammmyslots?autoplay=true&muted=true" title="Jammy live on Kick" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+      if((X.stageHidden || !onLive()) && vid.firstChild) vid.innerHTML = '';
+    } else {
+      if(vid.firstChild) vid.innerHTML = '';
+      var n = nextStream();
+      $('lrStageT').textContent = 'Offline';
+      if(n){ var ms = n.t - Date.now(); $('lrStageS').textContent = ms > 0 ? 'Next stream in ' + dur(ms) + (n.title ? ' · ' + n.title : '') : 'Starting any minute' + (n.title ? ' · ' + n.title : ''); }
+      else $('lrStageS').textContent = X.live === false ? 'Follow on Kick to get a ping when Jammy goes live' : 'Checking the stream…';
+    }
+  }
+  function dur(ms){ var m = Math.max(1, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + (m % 60) + 'm' : m + 'm'; }
+  function lrTicker(st){
+    var it = [];
+    if(st.wheel && st.wheel.last) it.push('🎡 The wheel landed on <b>' + esc(st.wheel.last.label) + '</b>');
+    if(st.giveaway && st.giveaway.roll && st.giveaway.paid) it.push('🎁 <b>' + esc(st.giveaway.roll.winner) + '</b> won ' + (st.giveaway.prize ? n2(st.giveaway.prize) + ' coins' : esc(st.giveaway.title)));
+    else if(st.giveaway && st.giveaway.status === 'open') it.push('🎁 Giveaway open: <b>' + st.giveaway.entries + '</b> entered so far');
+    if(st.bingo && st.bingo.winners) st.bingo.winners.slice(-3).forEach(function(w){ it.push('🎱 <b>' + esc(w.name) + '</b> got BINGO, +' + n2(w.prize) + ' coins'); });
+    if(st.prediction && st.prediction.status === 'resolved') it.push('🔮 Prediction: <b>' + esc(st.prediction.outcome === 'a' ? st.prediction.a : st.prediction.b) + '</b> won');
+    if(st.prediction && st.prediction.status === 'open') it.push('🔮 ' + esc(st.prediction.question) + ' <b>Pick a side</b>');
+    if(st.poll){ var c = st.poll.counts, m = Math.max.apply(null, c); if(m > 0) it.push('📊 ' + esc(st.poll.question) + ' <b>' + esc(st.poll.options[c.indexOf(m)]) + '</b> leads'); }
+    if(st.hunt && st.hunt.stats && st.hunt.stats.best) it.push('🎯 Best bonus so far: <b>' + esc(st.hunt.stats.best.slot) + ' ' + n2(st.hunt.stats.best.x) + '×</b>');
+    if(st.rain && st.rain.claimed) it.push('🌧️ Coin rain: <b>' + st.rain.claimed + '</b> viewers grabbed ' + n2(st.rain.each) + ' coins');
+    var box = $('lrTick'); if(!box) return;
+    if(!it.length){ box.hidden = true; return; }
+    var html = it.map(function(t){ return '<span>' + t + '</span>'; }).join('');
+    if(box.dataset.h !== html){ box.dataset.h = html; $('lrTickTr').innerHTML = html; box.style.setProperty('--dur', Math.max(20, it.length * 9) + 's'); }
+    box.hidden = false;
+  }
+  async function loadMe(force){
+    if(!tok()) return null;
+    if(!force && X.me && Date.now() - X.meAt < 15000) return X.me;
+    try{ var r = await fetch(API + '/api/stream/act', { headers: { Authorization: 'Bearer ' + tok() } }); if(r.ok){ X.me = await r.json(); X.meAt = Date.now(); } }catch(e){}
+    return X.me;
+  }
+  async function act2(body){
+    if(!tok()){ if(window.startDiscordLogin) startDiscordLogin(); return null; }
+    try{ var r = await fetch(API + '/api/stream/act', { method: 'POST', headers: { Authorization: 'Bearer ' + tok(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); var d = await r.json();
+      if(d.error){ if(window.jmAlert) jmAlert(d.error); return null; } return d; }catch(e){ if(window.jmAlert) jmAlert('Network error, try again.'); return null; }
+  }
+  function setBal(v){ if(v == null) return; try{ var u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); if(u){ u.coin_balance = v; localStorage.setItem('jammy_user', JSON.stringify(u)); } }catch(e){} if(typeof updateUserUI === 'function'){ try{ updateUserUI(); }catch(e){} } }
+  var ACS = ['#ef4444','#f59e0b','#22c55e','#3b82f6','#a855f7','#ec4899','#14b8a6','#f97316'];
+  function reelHTML(names, win){ return names.map(function(n, i){ var c = ACS[(n.charCodeAt(0) + i) % ACS.length]; return '<div class="it' + (i === win ? ' w' : '') + '"><i style="--ac:' + c + '">' + esc((n || '?').charAt(0).toUpperCase()) + '</i>' + esc(n) + '</div>'; }).join(''); }
+  /* roll the reel so card `win` stops under the marker; everyone gets the same small offset from the roll number */
+  function reelRoll(box, roll, animate){
+    var trk = box.querySelector('.trk'); if(!trk) return Promise.resolve();
+    trk.innerHTML = reelHTML(roll.reel, roll.win);
+    var W = 128, view = box.clientWidth || 600, jit = (((roll.n * 7919 + (roll.at || 0)) % 1000) / 1000 - .5) * W * .6;
+    var target = -(roll.win * W + W / 2 - view / 2 + jit);
+    var done = function(){ var c = trk.children[roll.win]; if(c) c.classList.add('win'); };
+    if(!animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){ trk.style.transition = 'none'; trk.style.transform = 'translateX(' + target + 'px)'; done(); return Promise.resolve(); }
+    trk.style.transition = 'none'; trk.style.transform = 'translateX(0)'; void trk.getBoundingClientRect();
+    var ms = 7000; trk.style.transition = 'transform ' + ms + 'ms cubic-bezier(.08,.6,.12,1)'; trk.style.transform = 'translateX(' + target + 'px)';
+    /* click as each card passes the marker */
+    var t0 = performance.now(), lastI = -1;
+    (function f(now){ var m = (trk.style.transform && getComputedStyle(trk).transform) || ''; var v = /matrix\(([^)]+)\)/.exec(m); var x = v ? Number(v[1].split(',')[4]) : 0;
+      var i = Math.floor((view / 2 - x) / W); if(i !== lastI){ lastI = i; click(Math.min(1, (now - t0) / ms)); } if(now - t0 < ms) requestAnimationFrame(f); })(t0);
+    return new Promise(function(res){ setTimeout(function(){ done(); res(); }, ms + 80); });
+  }
+  window.__reelRoll = reelRoll;
+  async function lrGiveaway(G){
+    var card = $('lrGwCard'); if(!card) return;
+    if(!G){ card.hidden = true; return; }
+    card.hidden = false; $('lrGwTitle').textContent = G.title || 'Giveaway';
+    var pill = $('lrGwPill'), st = G.status;
+    pill.textContent = st === 'open' ? 'OPEN' : st === 'closed' ? 'ENTRIES CLOSED' : st === 'rolled' ? 'ROLLING' : 'WINNER'; pill.classList.toggle('live', st === 'open' || st === 'rolled');
+    var me = await loadMe(); var joined = me && me.gw && me.gw.id === G.id && me.gw.joined;
+    var how = [];
+    if(G.src_kick) how.push('type <b>!join</b> in Kick chat'); if(G.src_site) how.push('tap Join below');
+    var top = '<div class="lr-gwtop">' + (G.prize ? '<span class="lr-chip">🏆 <b>' + n2(G.prize) + '</b> coins</span>' : '') + '<span class="lr-chip"><b>' + G.entries + '</b> entered</span>' + (G.need_link ? '<span class="lr-chip">Linked Kick accounts only</span>' : '') + '</div>';
+    var box = $('lrGw');
+    var key = G.id + ':' + (G.roll ? G.roll.n + ':' + G.paid : 0);
+    if(G.roll){
+      if(X.gwSeen === key) return;   /* already showing this roll */
+      X.gwSeen = key;
+      box.innerHTML = top + '<div class="lr-reel" id="lrReel"><div class="mark"></div><div class="trk"></div></div><div class="lr-gwwin" id="lrGwWin"></div>';
+      var fresh = LR.st && LR.st.now - G.roll.at < 15000;
+      await reelRoll($('lrReel'), G.roll, fresh);
+      $('lrGwWin').innerHTML = '<small>' + (G.paid ? 'WINNER' : 'THE REEL PICKED') + '</small>🎉 ' + esc(G.roll.winner) + (G.prize && G.paid ? ' wins ' + n2(G.prize) + ' coins!' : '');
+      if(fresh) confetti();
+      return;
+    }
+    if(X.gwSeen === key + ':' + G.entries + ':' + st + ':' + !!joined) return;
+    X.gwSeen = key + ':' + G.entries + ':' + st + ':' + !!joined;
+    var btn = st !== 'open' ? '<p class="lr-sub" style="text-align:center;margin:10px 0 0">Entries are closed. The roll is coming up on stream.</p>'
+      : joined ? '<div class="lr-row"><span class="lr-ok">✓ You\'re in! Good luck.</span></div>'
+      : G.src_site ? '<div class="lr-row"><button class="lr-btn red" onclick="lrJoin(this)">' + (tok() ? '🎁 Join the giveaway' : 'Log in with Discord to join') + '</button></div>' : '';
+    box.innerHTML = top + '<p class="lr-sub" style="margin:0">To enter, ' + how.join(' or ') + '. One entry each.</p>' + btn
+      + (G.recent.length ? '<div class="lr-names">' + G.recent.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + (G.entries > G.recent.length ? '<span>+' + (G.entries - G.recent.length) + ' more</span>' : '') + '</div>' : '');
+  }
+  window.lrJoin = async function(btn){ btn.disabled = true; var d = await act2({ do: 'join' }); if(d){ X.me = null; X.gwSeen = null; await loadMe(true); lrRender(); } else btn.disabled = false; };
+  var _stake = 100;
+  async function lrPred(P){
+    var card = $('lrPredCard'); if(!card) return;
+    if(!P){ card.hidden = true; return; }
+    card.hidden = false;
+    var pill = $('lrPredPill'), st = P.status; pill.textContent = st === 'open' ? 'OPEN' : st === 'locked' ? 'LOCKED' : st === 'resolved' ? 'RESULT' : st === 'refunded' ? 'REFUNDED' : 'SETTLING'; pill.classList.toggle('live', st === 'open');
+    var me = await loadMe(), bet = me && me.pred && me.pred.id === P.id ? me.pred.bet : null;
+    var A = P.totals.a.s, B = P.totals.b.s, T = A + B;
+    var side = function(k, name, t){ var pct = T ? Math.round(t.s / T * 100) : 50, odds = t.s ? (T / t.s) : null;
+      var cls = 'lr-side ' + k + (bet && bet.side === k ? ' pick' : '') + (st === 'resolved' ? (P.outcome === k ? ' won' : ' lost') : '');
+      return '<button type="button" class="' + cls + '" ' + (st !== 'open' || bet ? 'disabled' : '') + ' onclick="lrPredict(\'' + k + '\')"><em>' + pct + '%</em><b>' + esc(name) + '</b><small>' + n2(t.s) + ' coins · ' + t.n + ' players' + (odds ? ' · pays ' + odds.toFixed(2) + '×' : '') + '</small><span class="fill" style="width:' + pct + '%"></span></button>'; };
+    var html = '<p class="lr-q">' + esc(P.question) + '</p><div class="lr-sides">' + side('a', P.a, P.totals.a) + side('b', P.b, P.totals.b) + '</div>';
+    if(st === 'open' && !bet) html += '<div class="lr-stake"><input type="number" id="lrStake" min="10" max="' + P.max_bet + '" value="' + Math.min(_stake, P.max_bet) + '" aria-label="Your stake in coins" oninput="lrStakeSet(this.value)">' + [50, 100, 250, 500].filter(function(v){ return v <= P.max_bet; }).map(function(v){ return '<button type="button" class="q" onclick="lrStakeSet(' + v + ',1)">' + v + '</button>'; }).join('') + '<button type="button" class="q" onclick="lrStakeSet(' + P.max_bet + ',1)">Max</button></div><p class="lr-sub" style="text-align:center;margin:8px 0 0">' + (tok() ? 'Pick a side above to stake. 10 to ' + n2(P.max_bet) + ' coins.' : 'Log in with Discord to play.') + '</p>';
+    if(bet) html += '<div class="lr-mine">' + (bet.payout != null ? (bet.payout > 0 ? (st === 'refunded' ? '↩ Refunded ' : '🎉 You won ') + n2(bet.payout) + ' coins' : 'You staked ' + n2(bet.amount) + ' on ' + esc(bet.side === 'a' ? P.a : P.b) + '. Better luck next time!') : 'Your stake: ' + n2(bet.amount) + ' coins on ' + esc(bet.side === 'a' ? P.a : P.b)) + '</div>';
+    if(st === 'resolved' && P.top.length) html += '<div class="lr-names" style="justify-content:center">' + P.top.map(function(t){ return '<span>🏆 ' + esc(t.name) + ' +' + n2(t.payout) + '</span>'; }).join('') + '</div>';
+    if(st === 'locked') html += '<p class="lr-sub" style="text-align:center;margin:10px 0 0">Stakes are locked. Result coming up on stream!</p>';
+    $('lrPred').innerHTML = html;
+  }
+  window.lrStakeSet = function(v, sync){ _stake = Math.max(10, Math.floor(Number(v) || 10)); if(sync){ var i = $('lrStake'); if(i) i.value = _stake; } };
+  window.lrPredict = async function(side){
+    if(!tok()){ if(window.startDiscordLogin) startDiscordLogin(); return; }
+    var P = LR.st && LR.st.prediction; if(!P) return;
+    var amt = Math.floor(Number(($('lrStake') || {}).value) || _stake);
+    if(!await jmConfirm('Stake ' + n2(amt) + ' coins on "' + (side === 'a' ? P.a : P.b) + '"? You can\'t change it after.')) return;
+    var d = await act2({ do: 'predict', side: side, amount: amt }); if(d){ setBal(d.balance); X.me = null; await loadMe(true); lrPred(P); }
+  };
+  async function lrPollUI(Q){
+    var card = $('lrPollCard'); if(!card) return;
+    if(!Q){ card.hidden = true; return; }
+    card.hidden = false; var open = Q.status === 'open'; $('lrPollPill').textContent = open ? 'OPEN' : 'CLOSED'; $('lrPollPill').classList.toggle('live', open);
+    var me = await loadMe(), mine = me && me.poll && me.poll.id === Q.id ? me.poll.vote : null;
+    var tot = Q.counts.reduce(function(a, b){ return a + b; }, 0), mx = Math.max.apply(null, Q.counts);
+    $('lrPoll').innerHTML = '<p class="lr-q">' + esc(Q.question) + '</p><div class="lr-opts">' + Q.options.map(function(o, i){ var p = tot ? Math.round(Q.counts[i] / tot * 100) : 0;
+      return '<button type="button" class="lr-opt' + (mine === i ? ' mine' : '') + (mx > 0 && Q.counts[i] === mx ? ' lead' : '') + '" ' + (open ? '' : 'disabled') + ' onclick="lrVote(' + i + ')"><span class="bg" style="width:' + p + '%"></span><span class="n">' + (i + 1) + '</span><span>' + esc(o) + '</span><span class="p">' + p + '%</span></button>'; }).join('') + '</div>'
+      + '<p class="lr-sub" style="text-align:center;margin:10px 0 0">' + tot + ' vote' + (tot === 1 ? '' : 's') + (open ? '' : ' · final result') + '</p>';
+  }
+  window.lrVote = async function(i){ var d = await act2({ do: 'vote', opt: i }); if(d){ if(X.me && X.me.poll) X.me.poll.vote = i; lrRefresh(); } };
+  function lrRefresh(){ setTimeout(function(){ try{ fetch(API + '/api/stream/state?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(s){ LR.st = s; lrRender(); }); }catch(e){} }, 3200); }
+  function lrRain(R){
+    var el = document.querySelector('.lr-rain'), now = Date.now() + ((LR.st && LR.st.now) ? (LR.st.now - LR._recv) : 0);
+    var active = R && now >= R.starts_at - 3000 && now <= R.ends_at && R.claimed < R.max && onLive();
+    if(!active){ if(el){ el.remove(); clearInterval(X.rainT); } return; }
+    if(!el || X.rainId !== R.id){
+      if(el) el.remove(); X.rainId = R.id;
+      el = document.createElement('div'); el.className = 'lr-rain'; var coins = '';
+      for(var i = 0; i < 26; i++) coins += '<img class="c" src="jammmy-coin.webp" alt="" style="left:' + (Math.random() * 96) + '%;--s:' + (26 + Math.random() * 30) + 'px;--d:' + (2.2 + Math.random() * 2.4) + 's;--dl:' + (-Math.random() * 4) + 's;--r:' + (Math.random() > .5 ? '' : '-') + (200 + Math.random() * 400) + 'deg">';
+      el.innerHTML = coins + '<button type="button" class="grab" onclick="lrGrab(this)"><span>Grab ' + n2(R.each) + ' coins</span><small id="lrRainLeft"></small></button>';
+      document.body.appendChild(el);
+      clearInterval(X.rainT); X.rainT = setInterval(function(){ var s = LR.st && LR.st.rain; if(!s){ return; } var n2_ = Date.now() + (LR.st.now - LR._recv); var l = $('lrRainLeft'); if(l) l.textContent = Math.max(0, s.max - s.claimed) + ' left · ' + Math.max(0, Math.ceil((s.ends_at - n2_) / 1000)) + 's'; if(n2_ > s.ends_at){ var e = document.querySelector('.lr-rain'); if(e) e.remove(); clearInterval(X.rainT); } }, 500);
+    }
+    if(X.me && X.me.rain && X.me.rain.id === R.id && X.me.rain.claimed){ var g = el.querySelector('.grab'); g.disabled = true; g.firstChild.textContent = '✓ Got them!'; }
+  }
+  window.lrGrab = async function(btn){
+    if(!tok()){ if(window.startDiscordLogin) startDiscordLogin(); return; }
+    btn.disabled = true; var d = await act2({ do: 'rain' });
+    if(d && (d.paid || d.already)){ btn.firstChild.textContent = d.paid ? '+' + n2(d.paid) + ' coins!' : '✓ Got them!'; setBal(d.balance); if(d.paid){ confetti(); if(window.jmReward) jmReward({ amount: d.paid, label: 'Coin rain' }); } X.me = null; }
+    else { btn.firstChild.textContent = 'All grabbed!'; }
+    setTimeout(function(){ var e = document.querySelector('.lr-rain'); if(e) e.remove(); }, 1800);
+  };
+  function lrExtras(st){
+    LR._recv = Date.now();
+    lrStage(); lrTicker(st); lrGiveaway(st.giveaway); lrPred(st.prediction); lrPollUI(st.poll); lrRain(st.rain);
+  }
+
   /* ---------- admin: Stream Studio ---------- */
   var SS = { d: null, wheel: null, pane: 'wheel', busy: false };
   function call(body){ return (typeof botFetch === 'function') ? botFetch('/api/admin/stream', body) : Promise.resolve({ error: 'not ready' }); }
   window.ssPane = function(p){ SS.pane = p; document.querySelectorAll('#adminStreamTab .ss-seg button').forEach(function(b){ b.classList.toggle('on', b.dataset.ss === p); });
-    ['wheel','bingo','hunt','sched'].forEach(function(k){ $('ss' + k.charAt(0).toUpperCase() + k.slice(1) + 'Pane').classList.toggle('on', k === p); }); };
+    ['wheel','bingo','hunt','sched','gw','pred','poll','rain'].forEach(function(k){ $('ss' + k.charAt(0).toUpperCase() + k.slice(1) + 'Pane').classList.toggle('on', k === p); });
+    if(p === 'gw' && SS.d){ SS.gwKey = null; ss2UI(); } };
   window.ssLoad = async function(){
     window.__ssSound = true;
     if(!SS.wheel) SS.wheel = mkWheel($('ssAdmWheel'));
     var d = await call(); if(d.error){ $('ssWMsg').textContent = d.error; return; }
-    SS.d = d; if(d.budget) modBudgetPaint(d.budget); ssWheelUI(); ssBingoUI(); ssHuntUI(); ssSchedUI();
+    SS.d = d; if(d.budget) modBudgetPaint(d.budget); ssWheelUI(); ssBingoUI(); ssHuntUI(); ssSchedUI(); ss2Quick(); ss2UI();
   };
   async function act(body, msgEl, okText){
     var d = await call(body);
@@ -18703,12 +19170,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     return d;
   }
   /* wheel */
-  function rowsToSlices(){ return Array.from(document.querySelectorAll('#ssRows .ss-row')).map(function(r){ return { t: r.querySelector('.t').value.trim(), c: r.querySelector('.c').value, w: Number(r.querySelector('.w').value) || 1 }; }).filter(function(s){ return s.t; }); }
-  function rowHTML(s, i){ return '<div class="ss-row"><input type="color" class="c" value="' + (s.c || COLORS[i % COLORS.length]) + '"><input class="t" maxlength="60" value="' + esc(s.t || '') + '" placeholder="e.g. $100 bonus buy"><input class="w" type="number" min="0.1" step="0.1" value="' + (s.w || 1) + '" title="Weight"><button class="ss-x" onclick="this.parentNode.remove();ssPreview()" title="Remove">✕</button></div>'; }
+  function rowsToSlices(){ return Array.from(document.querySelectorAll('#ssRows .ss-row')).map(function(r){ var o = { t: r.querySelector('.t').value.trim(), c: r.querySelector('.c').value, w: Number(r.querySelector('.w').value) || 1 }; var m = r.querySelector('.m'); if(m && m.classList.contains('on')) o.m = 1; return o; }).filter(function(s){ return s.t; }); }
+  function rowHTML(s, i){ return '<div class="ss-row"><input type="color" class="c" value="' + (s.c || COLORS[i % COLORS.length]) + '"><input class="t" maxlength="60" value="' + esc(s.t || '') + '" placeholder="e.g. $100 bonus buy"><input class="w" type="number" min="0.1" step="0.1" value="' + (s.w || 1) + '" title="Weight"><button class="m' + (s.m ? ' on' : '') + '" type="button" onclick="this.classList.toggle(\'on\')" title="Mystery: viewers see ❓ until the wheel lands on it">❓</button><button class="ss-x" onclick="this.parentNode.remove();ssPreview()" title="Remove">✕</button></div>'; }
   function ssWheelUI(){
     var W = SS.d.wheel; $('ssWTitle').value = W.title || ''; $('ssWRemove').checked = !!W.remove;
     $('ssRows').innerHTML = W.slices.map(rowHTML).join(''); drawWheel(SS.wheel, W.slices);
-    $('ssPreset').innerHTML = (SS.d.presets || []).length ? SS.d.presets.map(function(p, i){ return '<option value="' + i + '">' + esc(p.name) + ' (' + p.slices.length + ' slices)</option>'; }).join('') : '<option value="">No presets yet</option>';
+    $('ssPreset').innerHTML = '<optgroup label="Ready-made">' + WHEEL_READY.map(function(p, i){ return '<option value="r' + i + '">' + esc(p.name) + ' (' + p.slices.length + ')</option>'; }).join('') + '</optgroup>'
+      + '<optgroup label="Your presets">' + ((SS.d.presets || []).length ? SS.d.presets.map(function(p, i){ return '<option value="' + i + '">' + esc(p.name) + ' (' + p.slices.length + ' slices)</option>'; }).join('') : '<option value="" disabled>None saved yet</option>') + '</optgroup>';
     $('ssHist').innerHTML = (W.history || []).map(function(h){ return '<div><b>' + esc(h.label) + '</b><span>' + new Date(h.at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '</span></div>'; }).join('') || '<div><span>No spins yet</span></div>';
   }
   window.ssPreview = function(){ if(!SS.wheel.spinning){ var s = rowsToSlices(); if(s.length) drawWheel(SS.wheel, s); } };
@@ -18717,20 +19185,24 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   window.ssSaveWheel = async function(){ var d = await act({ action: 'wheel_save', title: $('ssWTitle').value, remove: $('ssWRemove').checked, slices: rowsToSlices() }, $('ssWMsg'), 'Wheel saved. Viewers see it in the Live Room.'); if(d) ssLoad(); };
   window.ssSpin = async function(){
     if(SS.wheel.spinning) return;
-    var cur = JSON.stringify(rowsToSlices()), saved = JSON.stringify(SS.d.wheel.slices.map(function(s){ return { t: s.t, c: s.c, w: s.w }; }));
+    var cur = JSON.stringify(rowsToSlices()), saved = JSON.stringify(SS.d.wheel.slices.map(function(s){ var o = { t: s.t, c: s.c, w: s.w }; if(s.m) o.m = 1; return o; }));
     if(cur !== saved){ if(!await jmConfirm('Save your slice changes before spinning?')) return; var sv = await act({ action: 'wheel_save', title: $('ssWTitle').value, remove: $('ssWRemove').checked, slices: rowsToSlices() }, $('ssWMsg')); if(!sv) return; }
     $('ssSpinBtn').disabled = true; $('ssAdmRes').innerHTML = '<small>Spinning…</small>&nbsp;';
     var d = await act({ action: 'wheel_spin', kick: $('ssSpinKick').checked }, $('ssWMsg'));
     if(!d){ $('ssSpinBtn').disabled = false; $('ssAdmRes').textContent = ''; return; }
     await spinWheel(SS.wheel, d.spin.slices, d.spin.idx, d.spin.id, 5600);
+    banner(SS.wheel, d.spin.slices, d.spin.idx, d.spin.label);
     var r = $('ssAdmRes'); r.innerHTML = '<small>The wheel says</small>' + esc(d.spin.label); r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); confetti();
     $('ssSpinBtn').disabled = false; setTimeout(ssLoad, 2500);
   };
   window.ssSavePreset = async function(){ var d = await act({ action: 'preset_save', name: $('ssPresetName').value, slices: rowsToSlices() }, $('ssWMsg'), 'Preset saved.'); if(d){ $('ssPresetName').value = ''; ssLoad(); } };
-  window.ssLoadPreset = function(){ var p = (SS.d.presets || [])[$('ssPreset').value]; if(!p) return; $('ssRows').innerHTML = p.slices.map(rowHTML).join(''); ssPreview(); $('ssWMsg').textContent = 'Loaded "' + p.name + '". Press Save wheel to use it.'; };
-  window.ssDelPreset = async function(){ var p = (SS.d.presets || [])[$('ssPreset').value]; if(!p || !await jmConfirm('Delete the preset "' + p.name + '"?')) return; await act({ action: 'preset_delete', name: p.name }, $('ssWMsg'), 'Preset deleted.'); ssLoad(); };
+  window.ssLoadPreset = function(){ var v = $('ssPreset').value, p = v.charAt(0) === 'r' ? WHEEL_READY[v.slice(1)] : (SS.d.presets || [])[v]; if(!p) return; if(p.ready) $('ssWTitle').value = p.name; $('ssRows').innerHTML = p.slices.map(rowHTML).join(''); ssPreview(); $('ssWMsg').textContent = 'Loaded "' + p.name + '". Press Save wheel to use it.'; };
+  window.ssDelPreset = async function(){ if($('ssPreset').value.charAt(0) === 'r'){ $('ssWMsg').textContent = 'Ready-made wheels can\'t be deleted.'; return; } var p = (SS.d.presets || [])[$('ssPreset').value]; if(!p || !await jmConfirm('Delete the preset "' + p.name + '"?')) return; await act({ action: 'preset_delete', name: p.name }, $('ssWMsg'), 'Preset deleted.'); ssLoad(); };
   /* bingo */
-  function ssBCount(){ var n = new Set($('ssBSquares').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean)).size; $('ssBCount').textContent = '(' + n + (n < 24 ? ', need at least 24' : '') + ')';
+  function ssBNeed(){ var z = Number(($('ssBSize') || {}).value) || 5, f = z % 2 === 1 && $('ssBFree') && $('ssBFree').checked ? 1 : 0; if($('ssBFree')) $('ssBFree').disabled = z % 2 === 0; return z * z - f; }
+  window.ssBCount = ssBCount;
+  function ssBCount(){ var n = new Set($('ssBSquares').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean)).size, need = ssBNeed(); $('ssBCount').textContent = '(' + n + (n < need ? ', need at least ' + need : '') + ')';
+    var rb = $('ssBReady'); if(rb && !rb.dataset.ok){ rb.dataset.ok = 1; rb.innerHTML = Object.keys(BINGO_READY).map(function(k){ return '<button type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>'; }).join(''); rb.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; $('ssBSquares').value = BINGO_READY[b.dataset.k].join('\n'); if(!$('ssBTitle').value) $('ssBTitle').value = b.dataset.k + ' Bingo'; ssBCount(); }); }
     var c = (Number($('ssBPrize').value) || 0) * (Number($('ssBWinners').value) || 0); $('ssBCost').innerHTML = '<small>Most it can pay</small><b>' + n2(c) + ' coins<i>≈ $' + (c / 100).toFixed(2) + '</i></b>'; }
   function ssBingoUI(){
     var B = SS.d.bingo, run = B && B.status === 'active';
@@ -18753,10 +19225,93 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   window.ssBingoStart = async function(){
     var sq = $('ssBSquares').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
     if(!await jmConfirm('Start Slot Bingo? Up to ' + n2((Number($('ssBPrize').value) || 0) * (Number($('ssBWinners').value) || 0)) + ' coins can be paid out.')) return;
-    var d = await act({ action: 'bingo_create', title: $('ssBTitle').value, pattern: $('ssBPattern').value, prize: $('ssBPrize').value, max_winners: $('ssBWinners').value, squares: sq, announce: $('ssBDc').checked, kick: $('ssBKick').checked });
+    var d = await act({ action: 'bingo_create', title: $('ssBTitle').value, pattern: $('ssBPattern').value, size: Number($('ssBSize').value), free: $('ssBFree').checked, prize: $('ssBPrize').value, max_winners: $('ssBWinners').value, squares: sq, announce: $('ssBDc').checked, kick: $('ssBKick').checked });
     if(d) ssLoad();
   };
   window.ssBingoEnd = async function(){ if(!await jmConfirm('End this bingo game? Nobody else can win it.')) return; await act({ action: 'bingo_end' }); ssLoad(); };
+  /* ---------- admin: giveaway, prediction, poll, coin rain ---------- */
+  function ss2UI(){
+    var d = SS.d; if(!d) return;
+    /* giveaway */
+    var G = d.giveaway, run = G && G.status !== 'done';
+    $('ssGwNew').style.display = run ? 'none' : ''; $('ssGwRun').style.display = run ? '' : 'none';
+    if(run){
+      $('ssGwRunT').textContent = '🎁 ' + (G.title || 'Giveaway') + (G.prize ? ' · ' + n2(G.prize) + ' coins' : '');
+      $('ssGwInfo').textContent = G.status === 'open' ? 'Entries open' : G.status === 'closed' ? 'Entries closed' : 'Winner picked';
+      $('ssGwCloseBtn').textContent = G.status === 'open' ? '🔒 Close entries' : '🔓 Reopen entries';
+      $('ssGwCloseBtn').disabled = !!G.roll; $('ssGwRollBtn').hidden = !!G.roll; $('ssGwRerollBtn').hidden = !G.roll; $('ssGwPayBtn').hidden = !G.roll;
+      $('ssGwPayBtn').textContent = G.prize ? '✓ Confirm winner & pay ' + n2(G.prize) : '✓ Confirm winner';
+      var key = G.id + ':' + (G.roll ? G.roll.n : 0);
+      if(SS.gwKey !== key){ SS.gwKey = key; var box = $('ssGwReel'); if(G.roll) window.__reelRoll(box, G.roll, false); else box.querySelector('.trk').innerHTML = ''; }
+      ssGwEntries();
+    }
+    /* prediction */
+    var P = d.prediction, prun = P && (P.status === 'open' || P.status === 'locked');
+    $('ssPredNew').style.display = prun ? 'none' : ''; $('ssPredRun').style.display = prun ? '' : 'none';
+    if(prun){
+      var A = P.totals.a.s, B = P.totals.b.s, T = A + B || 1;
+      $('ssPredRunQ').textContent = '🔮 ' + P.question + (P.status === 'locked' ? ' (locked)' : '');
+      $('ssPredBars').innerHTML = [['a', P.a, P.totals.a], ['b', P.b, P.totals.b]].map(function(x){ return '<div style="--p:' + Math.round(x[2].s / T * 100) + '%"><b>' + esc(x[1]) + '</b><span>' + n2(x[2].s) + ' coins · ' + x[2].n + ' players</span></div>'; }).join('');
+      $('ssPredLock').disabled = P.status !== 'open';
+      $('ssPredWinA').textContent = '✓ ' + P.a + ' won'; $('ssPredWinB').textContent = '✓ ' + P.b + ' won';
+    }
+    /* poll */
+    var Q = d.poll, qrun = Q && Q.status === 'open';
+    $('ssPollNew').style.display = qrun ? 'none' : ''; $('ssPollRun').style.display = qrun ? '' : 'none';
+    if(qrun){ var tot = Q.counts.reduce(function(a, b){ return a + b; }, 0) || 1;
+      $('ssPollRunQ').textContent = '📊 ' + Q.question;
+      $('ssPollBars').innerHTML = Q.options.map(function(o, i){ return '<div style="--p:' + Math.round(Q.counts[i] / tot * 100) + '%"><b>' + (i + 1) + '. ' + esc(o) + '</b><span>' + Q.counts[i] + ' votes</span></div>'; }).join(''); }
+    /* rain */
+    var R = d.rain; $('ssRainMsg').textContent = R ? (Date.now() < R.ends_at ? '🌧️ Raining now: ' + R.claimed + ' / ' + R.max + ' grabbed' : 'Last rain: ' + R.claimed + ' / ' + R.max + ' viewers grabbed ' + n2(R.each) + ' coins') : '';
+    ssRainCost();
+  }
+  function quick(id, list, fn){ var el = $(id); if(!el || el.dataset.ok) return; el.dataset.ok = 1; el.innerHTML = list.map(function(x, i){ return '<button type="button" data-i="' + i + '">' + esc(x[0]) + '</button>'; }).join(''); el.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) fn(list[b.dataset.i]); }); }
+  function ss2Quick(){
+    quick('ssPredQuick', [['Over 100×?', 'Will this bonus pay over 100×?', 'Yes', 'No'], ['Hunt profit?', 'Will the hunt finish above the start?', 'Yes', 'No'], ['Bonus in 50 spins?', 'Bonus in the next 50 spins?', 'Yes', 'No'], ['Win or lose BJ hand', 'Will Jammy win this blackjack hand?', 'Win', 'Lose'], ['Best bonus over 500×?', 'Will the best bonus in this hunt pay 500×+?', 'Yes', 'No']],
+      function(x){ $('ssPredQ').value = x[1]; $('ssPredA').value = x[2]; $('ssPredB').value = x[3]; });
+    quick('ssPollQuick', [['Next slot?', 'Which slot next?', 'Le Bandit\nGates of Olympus 1000\nSweet Bonanza 1000\nWanted Dead or a Wild'], ['Bonus buy size?', 'How big should the next bonus buy be?', '$50\n$100\n$250'], ['Next game?', 'What do we play next?', 'Slots\nBlackjack\nBonus hunt\nJammmy Games'], ['Stream length?', 'How long should the stream go tonight?', '2 hours\n4 hours\nAll night']],
+      function(x){ $('ssPollQ').value = x[1]; $('ssPollO').value = x[2]; });
+    quick('ssRainQuick', [['Small: 20 × 25', 25, 20], ['Medium: 30 × 50', 50, 30], ['Big: 50 × 100', 100, 50], ['Huge: 100 × 100', 100, 100]],
+      function(x){ $('ssRainEach').value = x[1]; $('ssRainMax').value = x[2]; ssRainCost(); });
+  }
+  function ssRainCost(){ var c = (Number($('ssRainEach').value) || 0) * (Number($('ssRainMax').value) || 0); $('ssRainCost').innerHTML = '<small>Most it can pay</small><b>' + n2(c) + ' coins<i>≈ $' + (c / 100).toFixed(2) + '</i></b>'; }
+  document.addEventListener('input', function(e){ if(e.target.id === 'ssRainEach' || e.target.id === 'ssRainMax') ssRainCost(); });
+  async function ssGwEntries(){
+    var d = await call({ action: 'gw_entries' }); if(!d || !d.entries) return;
+    $('ssGwN').textContent = '(' + d.entries.filter(function(e){ return !e.out; }).length + ')';
+    $('ssGwEnt').innerHTML = d.entries.map(function(e){ return '<span class="' + (e.out ? 'out' : '') + '" title="' + esc(e.src) + (e.uid ? ', has a site account' : ', no site account') + '">' + esc(e.name || '?') + ' <em>' + (e.src === 'kick' ? 'KICK' : e.src === 'site' ? 'SITE' : 'LIST') + (e.uid ? '' : ' · no acct') + '</em><button type="button" onclick="ssGwOut(\'' + esc(e.k) + '\')" title="Remove">✕</button></span>'; }).join('') || '<span>No entries yet</span>';
+  }
+  window.ssGwOut = async function(k){ await act({ action: 'gw_kick_out', k: k }); ssGwEntries(); };
+  window.ssGwCreate = async function(){
+    var list = $('ssGwList').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    var d = await act({ action: 'gw_create', title: $('ssGwTitle').value, prize: Number($('ssGwPrize').value) || 0, src_kick: $('ssGwKick').checked, src_site: $('ssGwSite').checked, need_link: $('ssGwLink').checked, list: list, kick: $('ssGwSay').checked }, $('ssGwMsg'), 'Giveaway started. It shows on the Live Room.');
+    if(d){ $('ssGwList').value = ''; ssLoad(); }
+  };
+  window.ssGwAct = async function(a){ var G = SS.d.giveaway; if(a === 'gw_close' && G && G.status === 'closed') a = 'gw_open'; var d = await act({ action: a, kick: true }, $('ssGwRunMsg')); if(d) ssLoad(); };
+  window.ssGwRoll = async function(re){
+    if(re && !await jmConfirm('Reroll? The current winner is taken out and a new one is picked.')) return;
+    $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = true; $('ssGwRunMsg').textContent = 'Rolling…';
+    var d = await act({ action: 'gw_roll' }, $('ssGwRunMsg'));
+    if(!d){ $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = false; return; }
+    var st = await call(); if(st && !st.error){ SS.d = st; var G = st.giveaway; SS.gwKey = G.id + ':' + G.roll.n;
+      $('ssGwRollBtn').hidden = true; $('ssGwRerollBtn').hidden = true; $('ssGwPayBtn').hidden = true;
+      await window.__reelRoll($('ssGwReel'), G.roll, true); confetti();
+      $('ssGwRunMsg').textContent = '🎉 ' + d.winner + (d.linked ? '' : ' (no site account, so coins can\'t be sent)') + '. Confirm to pay and announce, or reroll if they\'re not here.'; }
+    $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = false; ss2UI();
+  };
+  window.ssGwPay = async function(){ var G = SS.d.giveaway; if(!await jmConfirm(G.prize ? 'Pay ' + n2(G.prize) + ' coins to the winner and announce it?' : 'Confirm the winner and announce it?')) return; var d = await act({ action: 'gw_pay', kick: true, discord: true }, $('ssGwRunMsg')); if(d) ssLoad(); };
+  window.ssGwEnd = async function(){ if(!await jmConfirm('End this giveaway without paying anyone?')) return; await act({ action: 'gw_end' }); ssLoad(); };
+  window.ssPredCreate = async function(){ var d = await act({ action: 'pred_create', question: $('ssPredQ').value, a: $('ssPredA').value, b: $('ssPredB').value, max_bet: Number($('ssPredMax').value) || 1000, kick: $('ssPredSay').checked }, $('ssPredMsg'), 'Prediction is live.'); if(d){ $('ssPredQ').value = ''; ssLoad(); } };
+  window.ssPredAct = async function(a, o){
+    var P = SS.d.prediction; if(!P) return;
+    var q = a === 'pred_lock' ? 'Lock stakes? Nobody can join after this.' : a === 'pred_refund' ? 'Refund every stake?' : 'Settle it: "' + (o === 'a' ? P.a : P.b) + '" won? The winners get paid now. This can\'t be undone.';
+    if(!await jmConfirm(q)) return;
+    var d = await act({ action: a, outcome: o, kick: true }, $('ssPredRunMsg'), 'Done.'); if(d) ssLoad();
+  };
+  window.ssPollCreate = async function(){ var d = await act({ action: 'poll_create', question: $('ssPollQ').value, options: $('ssPollO').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean), kick: $('ssPollSay').checked }, $('ssPollMsg'), 'Poll is live.'); if(d){ $('ssPollQ').value = ''; $('ssPollO').value = ''; ssLoad(); } };
+  window.ssPollClose = async function(){ var d = await act({ action: 'poll_close', kick: true }); if(d) ssLoad(); };
+  window.ssPollToWheel = function(){ var Q = SS.d.poll; if(!Q) return; $('ssRows').innerHTML = Q.options.map(function(o, i){ return rowHTML({ t: o, w: 1 + (Q.counts[i] || 0) }, i); }).join(''); ssPane('wheel'); ssPreview(); $('ssWMsg').textContent = 'Poll options loaded: each gets 1 + its votes as weight. Press Save wheel to use it.'; };
+  window.ssRainStart = async function(){ var c = (Number($('ssRainEach').value) || 0) * (Number($('ssRainMax').value) || 0); if(!await jmConfirm('Make it rain? Up to ' + n2(c) + ' coins can be grabbed.')) return; var d = await act({ action: 'rain_start', each: Number($('ssRainEach').value), max: Number($('ssRainMax').value), secs: Number($('ssRainSecs').value), kick: $('ssRainSay').checked }, $('ssRainMsg')); if(d) setTimeout(ssLoad, 4000); };
   /* hunt */
   function ssHuntUI(){
     var H = SS.d.hunt, run = H && H.status === 'active';
