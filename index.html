@@ -3356,6 +3356,117 @@ html body #lbxInfo.lbx-off{display:none!important}
 #gmPlay.is-slots #gmFrame{margin:4px auto 0;min-height:0;border-radius:20px;background:#2a0b45;
   box-shadow:0 0 0 2px #ffcf55,0 0 0 5px rgba(232,63,160,.55),0 0 0 6px rgba(0,0,0,.35),0 0 50px 4px rgba(232,63,160,.28),0 30px 70px -30px rgba(0,0,0,.9)}
 @media (max-width:700px){#gmPlay.is-slots #gmFrame{border-radius:16px;box-shadow:0 0 0 2px #ffcf55,0 0 0 4px rgba(232,63,160,.55),0 0 30px 2px rgba(232,63,160,.25)}}
+/* top bar: the Socials link made it one item longer, so tighten it on laptop widths */
+@media(min-width:1101px) and (max-width:1540px){html.xmas .xm-cd .xm-cd-t{display:none!important}}
+@media(min-width:1101px) and (max-width:1200px){html.xmas .xm-cd{display:none!important}.nav-links a{padding:8px 5px!important;font-size:.82rem!important}}
+@media(min-width:1101px) and (max-width:1340px){.nav-links a{padding:8px 6px!important;font-size:.84rem!important}.nav-in{gap:10px!important}}
+/* ===== Socials page (#socials) ===== */
+#socials .sx-wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
+#socials .sx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-bottom:24px}
+#socials .sx-head h1{margin:0;font:400 clamp(2.6rem,6.4vw,4.4rem)/.95 'Lilita One',sans-serif;color:#fff}
+#socials .sx-head p{margin:10px 0 0;color:#d6e6dc;font-size:1.02rem;max-width:560px;line-height:1.55}
+#socials .sx-head p b{color:#fde68a;white-space:nowrap}
+#socials .sx-head .coin-icon{width:18px;height:18px;vertical-align:-3px}
+#socials .sx-how{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;counter-reset:sx}
+#socials .sx-how li{counter-increment:sx;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#cfe3d7;font-size:.84rem}
+#socials .sx-how li::before{content:counter(sx);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red,#ff4d5e);color:#fff;font:400 .9rem 'Lilita One',sans-serif}
+#socials .sx-how b{color:#fff;font-weight:600}
+#socials .sx-acc{padding:20px;border-radius:24px;background:linear-gradient(180deg,rgba(18,58,40,.9),rgba(10,34,24,.94));border:1px solid rgba(255,255,255,.09);margin-bottom:26px}
+#socials .sx-acc h2{margin:0;font:400 1.5rem 'Lilita One',sans-serif;color:#fff}
+#socials .sx-acc-sub{margin:4px 0 14px;color:#b7cfc1;font-size:.88rem}
+#socials .sx-acc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){#socials .sx-acc-grid{grid-template-columns:1fr}}
+#socials .sx-a{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);min-width:0}
+#socials .sx-a-top{display:flex;align-items:center;gap:10px;min-width:0}
+#socials .sx-a-top b{color:#fff;font-weight:600;font-size:.95rem}
+#socials .sx-a-top small{display:block;color:#9fbcab;font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#socials .sx-a-top .ok{margin-left:auto;flex:none;font:700 .7rem 'Poppins';letter-spacing:.04em;color:#052e16;background:#4ade80;border-radius:999px;padding:4px 9px}
+#socials .sx-a form{display:flex;gap:6px}
+#socials .sx-a input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:500 .88rem 'Poppins'}
+#socials .sx-a input:focus{outline:2px solid rgba(255,255,255,.5);outline-offset:1px}
+#socials .sx-a button{border:0;cursor:pointer;border-radius:12px;padding:10px 14px;background:#fff;color:#0b2a1c;font:700 .84rem 'Poppins'}
+#socials .sx-a button:disabled{opacity:.6;cursor:wait}
+#socials .sx-a .msg{min-height:1em;margin:0;font-size:.78rem;color:#fca5a5}
+#socials .sx-a .msg.good{color:#86efac}
+#socials .sx-a .chg{background:none;border:0;padding:0;color:#9fbcab;font:500 .78rem 'Poppins';text-decoration:underline;cursor:pointer;align-self:flex-start}
+#socials .sx-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+#socials .sx-ic svg{width:20px;height:20px}
+#socials .sx-ic.youtube{background:#ff0033;color:#fff}
+#socials .sx-ic.instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff}
+#socials .sx-ic.x{background:#000;color:#fff;border:1px solid rgba(255,255,255,.25)}
+#socials .sx-login{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);color:#d6e6dc;font-size:.92rem}
+#socials .sx-login button{border:0;cursor:pointer;border-radius:999px;padding:11px 18px;background:#5865f2;color:#fff;font:700 .88rem 'Poppins'}
+#socials .sx-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#socials .sx-filters{display:flex;gap:6px;flex-wrap:wrap}
+#socials .sx-filters button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#d6e6dc;border-radius:999px;padding:8px 15px;font:600 .84rem 'Poppins';cursor:pointer}
+#socials .sx-filters button.on{background:#fff;color:#0b2a1c;border-color:#fff}
+#socials .sx-ended{display:inline-flex;align-items:center;gap:8px;color:#b7cfc1;font-size:.84rem;cursor:pointer}
+#socials .sx-ended input{width:16px;height:16px;accent-color:#ff4d5e}
+#socials .sx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+#socials .sx-p{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(18,58,40,.94),rgba(9,30,21,.97));border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px -26px rgba(0,0,0,.8);min-width:0}
+#socials .sx-p.done{border-color:rgba(74,222,128,.45)}
+#socials .sx-p.ended{opacity:.62}
+#socials .sx-media{position:relative;display:block;aspect-ratio:16/9;background:#06140e;overflow:hidden}
+#socials .sx-media .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.55)}
+#socials .sx-media .fg{position:relative;width:100%;height:100%;object-fit:contain}
+#socials .sx-media.youtube .fg{object-fit:cover}
+#socials .sx-media.text{display:flex;align-items:center;padding:20px 22px;background:linear-gradient(135deg,#0d0f12,#1b2026)}
+#socials .sx-media.text q{quotes:none;color:#fff;font:500 1.02rem/1.45 'Poppins';display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#socials .sx-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font:600 .74rem 'Poppins';backdrop-filter:blur(6px)}
+#socials .sx-badge .sx-ic{width:22px;height:22px;border-radius:7px}
+#socials .sx-badge .sx-ic svg{width:13px;height:13px}
+#socials .sx-coins{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:linear-gradient(180deg,#fde68a,#f59e0b);color:#451a03;font:400 .95rem 'Lilita One',sans-serif}
+#socials .sx-coins img{width:16px;height:16px}
+#socials .sx-body{display:flex;flex-direction:column;gap:8px;padding:16px 16px 18px;flex:1}
+#socials .sx-meta{display:flex;justify-content:space-between;gap:10px;color:#9fbcab;font-size:.76rem}
+#socials .sx-meta .end{color:#fde68a;font-weight:600}
+#socials .sx-p.ended .sx-meta .end{color:#9fbcab}
+#socials .sx-title{margin:0;color:#fff;font:600 .98rem/1.4 'Poppins';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+#socials .sx-req{margin:0;color:#cfe3d7;font-size:.8rem}
+#socials .sx-req b{color:#fff}
+#socials .sx-btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+#socials .sx-btns a,#socials .sx-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:13px;font:700 .86rem 'Poppins';cursor:pointer;text-decoration:none}
+#socials .sx-btns a{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14)}
+#socials .sx-btns button{border:0;background:var(--red,#ff4d5e);color:#fff;box-shadow:0 10px 22px -12px rgba(255,77,94,.9)}
+#socials .sx-btns button.alt{background:#fff;color:#0b2a1c;box-shadow:none}
+#socials .sx-btns button.got{background:rgba(74,222,128,.16);color:#86efac;box-shadow:none;cursor:default}
+#socials .sx-btns button:disabled:not(.got){opacity:.65;cursor:wait}
+#socials .sx-btns a:focus-visible,#socials .sx-btns button:focus-visible,#socials .sx-filters button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#socials .sx-msg{margin:0;min-height:1.1em;font-size:.78rem;color:#fca5a5}
+#socials .sx-msg.good{color:#86efac}
+#socials .sx-empty{grid-column:1/-1;padding:44px 18px;text-align:center;border-radius:22px;border:1px dashed rgba(255,255,255,.16);color:#b7cfc1}
+#socials .sx-empty b{display:block;font:400 1.4rem 'Lilita One',sans-serif;color:#fff;margin-bottom:6px}
+#socials .sx-skel{height:340px;border-radius:22px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sxSk 1.3s linear infinite}
+@keyframes sxSk{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#socials .sx-skel{animation:none}}
+#socials .sx-fine{margin:22px 0 0;color:#8fae9d;font-size:.78rem;line-height:1.55;max-width:760px}
+/* Admin → Socials */
+.asx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+@media(max-width:900px){.asx-top{grid-template-columns:1fr}}
+.asx-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.asx-f{grid-template-columns:1fr}}
+.asx-f label{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--muted)}
+.asx-f input{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;font:500 .88rem 'Poppins'}
+.asx-chk{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:.84rem;color:#e5e7eb;cursor:pointer}
+.asx-chk input{width:16px;height:16px;accent-color:#4ade80}
+.asx-posts{display:flex;flex-direction:column;gap:8px}
+.asx-p{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.asx-p.on{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.05)}
+.asx-th{width:96px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#0b1410;display:grid;place-items:center;color:#9ca3af;font-size:.7rem;text-align:center}
+.asx-th img{width:100%;height:100%;object-fit:cover}
+.asx-t{min-width:0}
+.asx-t b{display:block;font-size:.86rem;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asx-t small{display:block;font-size:.74rem;color:var(--muted);margin-top:3px}
+.asx-t small a{color:#93c5fd}
+.asx-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.asx-ctl input{width:64px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;font:500 .82rem 'Poppins'}
+.asx-ctl label{display:flex;align-items:center;gap:4px;font-size:.72rem;color:var(--muted)}
+.asx-sw{position:relative;width:44px;height:24px;border-radius:99px;border:0;background:rgba(255,255,255,.16);cursor:pointer;flex:none}
+.asx-sw::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.asx-sw.on{background:#22c55e}.asx-sw.on::after{transform:translateX(20px)}
+.asx-pl{display:inline-block;font:700 .64rem 'Poppins';letter-spacing:.06em;padding:2px 7px;border-radius:99px;margin-right:6px;vertical-align:1px}
+.asx-pl.youtube{background:#ff0033;color:#fff}.asx-pl.instagram{background:#d6249f;color:#fff}.asx-pl.x{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3)}
+@media(max-width:700px){.asx-p{grid-template-columns:72px minmax(0,1fr)}.asx-th{width:72px}.asx-ctl{grid-column:1/-1;justify-content:flex-start}}
 </style>
 <style>
 
@@ -6553,6 +6664,7 @@ img.dbl{flex:none;width:auto}
       <a data-page="ranks">Ranks</a>
       <a data-page="games">Games</a>
       <a data-page="live">Live Room</a>
+      <a data-page="socials">Socials</a>
       <a data-page="vault">Vault</a>
       <a data-page="reviews">Reviews</a>
       <a data-page="loyalty">Guide</a>
@@ -8039,6 +8151,39 @@ img.dbl{flex:none;width:auto}
       </div>
     </div>
   </section>
+  <section class="page" id="socials">
+    <div class="sx-wrap">
+      <header class="sx-head">
+        <div>
+          <h1>Socials</h1>
+          <p>Like and comment on Jammy's latest posts. Every post you comment on pays <b><img src="jammmy-coin.webp" alt="" class="coin-icon"> <span id="sxCoinsEach">5</span> Jammmy Coins</b>, once per post.</p>
+        </div>
+        <ol class="sx-how" aria-label="How it works">
+          <li><b>Link</b> your account below</li>
+          <li><b>Like + comment</b> on a post</li>
+          <li><b>Check</b> and get your coins</li>
+        </ol>
+      </header>
+
+      <section class="sx-acc" aria-labelledby="sxAccH">
+        <h2 id="sxAccH">Your accounts</h2>
+        <p class="sx-acc-sub" id="sxAccSub">We find your comment by your username, so link the account you comment from.</p>
+        <div class="sx-acc-grid" id="sxAcc"></div>
+      </section>
+
+      <div class="sx-bar">
+        <div class="sx-filters" role="tablist" aria-label="Filter posts">
+          <button type="button" class="on" data-f="all">All</button>
+          <button type="button" data-f="youtube">YouTube</button>
+          <button type="button" data-f="instagram">Instagram</button>
+          <button type="button" data-f="x">X</button>
+        </div>
+        <label class="sx-ended"><input type="checkbox" id="sxShowEnded"> Show ended</label>
+      </div>
+      <div class="sx-grid" id="sxGrid" aria-live="polite"></div>
+      <p class="sx-fine">Only comments can be checked: YouTube, Instagram and X don't show who liked a post, so the like is on trust. Comments must stay up. Spam, copy-paste comments or deleting your comment after claiming can get your coins removed.</p>
+    </div>
+  </section>
   <section class="page" id="admin">
     <div class="wrap" style="max-width:1100px;margin:0 auto;padding:60px 20px 100px">
       <div id="adminDenied" style="display:none;text-align:center;padding:80px 20px">
@@ -8069,6 +8214,7 @@ img.dbl{flex:none;width:auto}
           <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
           <div class="adm-grp" data-admin-only>Bot &amp; settings</div>
           <button class="admin-tab" data-tab="adminBotTab" onclick="switchAdminTab('adminBotTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg><span class="al">Jammmy Bot</span></button>
+          <button class="admin-tab" data-tab="adminSocialTab" onclick="switchAdminTab('adminSocialTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="al">Socials</span></button>
           <button class="admin-tab" data-tab="adminMaintTab" onclick="switchAdminTab('adminMaintTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Maintenance</span></button>
           <div class="adm-grp">Reports</div>
           <button class="admin-tab" data-tab="adminAnalyticsTab" onclick="switchAdminTab('adminAnalyticsTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg><span class="al">Analytics</span></button>
@@ -8166,6 +8312,38 @@ img.dbl{flex:none;width:auto}
           </div>
           <div class="bt-card" style="margin-bottom:14px"><h4>📸 Screenshots to check</h4><div id="achPending">Loading&hellip;</div></div>
           <div class="bt-card"><h4>📋 Challenges</h4><div id="achList">Loading&hellip;</div></div>
+        </div>
+        <div id="adminSocialTab" class="admin-tab-panel" style="display:none">
+          <div class="asx-top">
+            <div class="bt-card">
+              <h4>🔌 Connections</h4>
+              <div id="asxConn"><div class="bt-line"><span>Loading…</span></div></div>
+              <div class="bt-row"><button type="button" class="bt-btn p" id="asxFetchBtn" onclick="asxFetch()">Fetch new posts now</button><span class="ag-note" id="asxLast" style="margin:0"></span></div>
+            </div>
+            <div class="bt-card">
+              <h4>⚙️ Settings</h4>
+              <div class="asx-f">
+                <label>YouTube channel<input type="text" id="asxYt" placeholder="@jammmyslots or UC…" autocomplete="off"></label>
+                <label>X username<input type="text" id="asxX" placeholder="jammmyslots" autocomplete="off"></label>
+                <label>Coins per comment<input type="number" id="asxCoins" min="1" max="1000" step="1"></label>
+                <label>Days a post pays<input type="number" id="asxDays" min="1" max="30" step="1"></label>
+              </div>
+              <label class="asx-chk"><input type="checkbox" id="asxAuto"> Switch new posts on automatically (otherwise you pick them below)</label>
+              <p class="ag-note">Instagram uses the account the IG_TOKEN secret belongs to, so there's nothing to type for it.</p>
+              <div class="bt-row"><button type="button" class="bt-btn g" onclick="asxSave(this)">Save settings</button><span class="ag-note" id="asxSaveMsg" style="margin:0"></span></div>
+            </div>
+          </div>
+          <div class="bt-card" style="margin-top:14px">
+            <h4>📰 Jammy's posts</h4>
+            <p class="ag-note" style="margin:-4px 0 12px">Switch on the ones that pay. Players only see switched-on posts.</p>
+            <div id="asxPosts" class="asx-posts"></div>
+          </div>
+          <div class="bt-card" style="margin-top:14px">
+            <h4>🔗 Linked accounts</h4>
+            <p class="ag-note">If someone linked a handle that isn't theirs, remove it here. They can link the right one straight away.</p>
+            <div class="bt-row"><input type="text" id="asxLinkQ" placeholder="Search a handle or Discord name" style="flex:1;min-width:200px" onkeydown="if(event.key==='Enter')asxLinks()"><button type="button" class="bt-btn" onclick="asxLinks()">Search</button></div>
+            <div id="asxLinkList" style="margin-top:10px"></div>
+          </div>
         </div>
         <div id="adminStreamTab" class="admin-tab-panel" style="display:none">
           <div class="ss-seg" role="tablist">
@@ -8711,6 +8889,7 @@ img.dbl{flex:none;width:auto}
       <a onclick="nav('new')">Partners</a>
       <a onclick="nav('ranks')">Fruit Ranks</a>
       <a onclick="nav('games')">Jammmy Games</a>
+      <a onclick="nav('socials')">Socials</a>
       <a onclick="nav('vault')">Community Vault</a>
       <a onclick="nav('reviews')">Reviews</a>
       <a onclick="nav('loyalty')">Guide</a>
@@ -8803,6 +8982,7 @@ function showPage(id){
   if(id==='loyalty' && window.gdShow) gdShow();
   if(id==='admin') loadAdminDashboard();
   if(id==='live' && window.lrStart) lrStart();
+  if(id==='socials' && window.sxShow) sxShow();
   if(id==='requestslot') loadRequestSlotPage();
   if(id==='requestbattle') loadRequestBattlePage();
   if(id==='home') loadHomeActivePlayers();
@@ -9252,6 +9432,23 @@ function renderPrevWaiting(meta){
     + '<button type="button" onclick="lbRace(\'current\')">See the live leaderboard →</button></div>';
   lbcd2();
 }
+/* Double between races: last race finished, the next one isn't posted yet. Its final standings
+   are under "Previous"; the current tab says the next one is coming. */
+function renderBetween(meta){
+  setTimeout(lbxSetState, 0);
+  _realPeriodOverride = null; _lbxAll = []; _lastLbWagers = []; if(typeof lbxUpdateMore === 'function') lbxUpdateMore(0);
+  var pod = document.getElementById('lbxPodium'); if(pod) pod.classList.add('lbx-hide');
+  var head = document.getElementById('lbxHeadRow'); if(head) head.style.display = 'none';
+  var cd = document.getElementById('lbxInfo'); if(cd) cd.classList.add('lbx-off');
+  var nt = document.getElementById('lbxNotice'); if(nt) nt.style.display = 'none';
+  setTimeout(function(){ var lt = document.getElementById('lbxLiveTxt'); if(lt) lt.textContent = 'SOON'; }, 20);
+  var ended = meta.lastEnd ? new Date(meta.lastEnd).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' }) : '';
+  var rows = document.getElementById('lbFullRows');
+  if(rows) rows.innerHTML = '<div class="lbx-wait"><div class="lbx-wait-flag" aria-hidden="true">🏁</div>'
+    + '<h4>The next leaderboard starts soon</h4>'
+    + '<p>The last leaderboard' + (ended ? ' ended on <b>' + ended + '</b>' : ' has ended') + '. Its winners are under Previous, and the new one shows up here as soon as it starts. Keep wagering under code <b>JAMMMY</b>.</p>'
+    + '<button type="button" onclick="lbRace(\'previous\')">See the final results →</button></div>';
+}
 function lbRace(r){
   if(LB_RACE === r) return;
   LB_RACE = r;
@@ -9311,6 +9508,7 @@ async function loadLeaderboard(casino){
       cnote.innerHTML = casino === 'double' && data.meta && data.meta.source === 'race' ? '<b>Prizes are paid by Double</b> straight to your Double account when the race ends. Wager abuse voids all rewards.' : cnote.dataset.base; }
     lbxSetNotice(data.meta || {});
     if(data.waiting){ renderPrevWaiting(data.meta || {}); return; }
+    if(LB_RACE !== 'previous' && data.meta && data.meta.between){ renderBetween(data.meta); return; }
     if(podiumEl) podiumEl.classList.remove('lbx-hide');
     _realPeriodOverride = (data.meta && data.meta.startDate && data.meta.endDate)
       ? { start: new Date(data.meta.startDate), end: new Date(data.meta.endDate) }
@@ -11735,6 +11933,7 @@ function switchAdminTab(tabId){
   if(tabId==='adminAuditTab') loadAuditLog(true);
   if(tabId==='adminSecurityTab') loadAdminSecurity();
   if(tabId==='adminBotTab') loadBotAdmin();
+  if(tabId==='adminSocialTab' && window.asxLoad) asxLoad();
   if(tabId==='adminGamesTab'){ agLoad(); if(window.gfOpen) gfOpen(); }
   if(tabId==='adminRanksTab') arkLoad();
   if(tabId==='adminPartnersTab') aptLoad();
@@ -18736,6 +18935,239 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     else v.pause();
   }); }, { threshold: .2 });
   document.querySelectorAll('.swz-vban, .swx-gv').forEach(function(el){ io.observe(el); });
+})();
+</script>
+<script>
+/* ===== Socials page: Jammy's posts that pay coins for a comment (worker: /api/social/*) ===== */
+(function(){
+  var S = { posts: [], links: {}, claimed: {}, logged: false, filter: 'all', ended: false, now: Date.now(), skew: 0, loaded: false, timer: null };
+  var NAMES = { youtube: 'YouTube', instagram: 'Instagram', x: 'X' };
+  var ICONS = {
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2-2C19 5 12 5 12 5s-7 0-9 .5a3 3 0 0 0-2 2C1 9.5 1 12 1 12s0 2.5.5 4.5a3 3 0 0 0 2 2C5 19 12 19 12 19s7 0 9-.5a3 3 0 0 0 2-2c.5-2 .5-4.5.5-4.5s0-2.5-.5-4.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h3l-7 8 8 12h-6l-5-7-5 7H3l8-9L2 2h6l4 6zm-1 18h2L7 4H5z"/></svg>'
+  };
+  var HINT = { youtube: '@yourchannel', instagram: 'your_username', x: '@yourname' };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function tok(){ return localStorage.getItem('jammy_session_token'); }
+  function hdr(json){ var h = {}; var t = tok(); if(t) h.Authorization = 'Bearer ' + t; if(json) h['Content-Type'] = 'application/json'; return h; }
+  function now(){ return Date.now() + S.skew; }
+  function left(ms){
+    if(ms <= 0) return 'Ended';
+    var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+    return 'Ends in ' + (d ? d + 'd ' + h + 'h' : h ? h + 'h ' + mm + 'm' : Math.max(1, mm) + 'm');
+  }
+  function ago(t){ var d = new Date(t); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }
+
+  function paintAccounts(){
+    var box = document.getElementById('sxAcc'); if(!box) return;
+    if(!S.logged){
+      box.innerHTML = '<div class="sx-login" style="grid-column:1/-1"><span>Log in with Discord to link your accounts and earn coins.</span><button type="button" onclick="startDiscordLogin()">Log in with Discord</button></div>';
+      return;
+    }
+    box.innerHTML = ['youtube', 'instagram', 'x'].map(function(p){
+      var l = S.links[p], editing = !l || S['edit_' + p];
+      return '<div class="sx-a" data-p="' + p + '">'
+        + '<div class="sx-a-top"><span class="sx-ic ' + p + '">' + ICONS[p] + '</span><div style="min-width:0"><b>' + NAMES[p] + '</b><small>' + (l ? esc(l.handle) : 'Not linked yet') + '</small></div>' + (l ? '<span class="ok">LINKED</span>' : '') + '</div>'
+        + (editing
+          ? '<form onsubmit="return sxLink(event,\'' + p + '\')"><input type="text" name="h" autocomplete="off" spellcheck="false" placeholder="' + HINT[p] + '" aria-label="Your ' + NAMES[p] + ' username" value="' + (l ? esc(l.handle) : '') + '"><button type="submit">' + (l ? 'Save' : 'Link') + '</button></form><p class="msg" role="status"></p>'
+          : '<button type="button" class="chg" onclick="sxEdit(\'' + p + '\')">Change</button>')
+        + '</div>';
+    }).join('');
+  }
+  function card(p){
+    var end = p.ends_at && p.ends_at <= now(), got = !!S.claimed[p.key];
+    var media;
+    if(p.thumb){
+      media = '<a class="sx-media ' + p.platform + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open the post on ' + NAMES[p.platform] + '">'
+        + (p.platform !== 'youtube' ? '<img class="bg" src="' + esc(p.thumb) + '" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">' : '')
+        + '<img class="fg" src="' + esc(p.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+    } else {
+      media = '<a class="sx-media text" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open the post on ' + NAMES[p.platform] + '"><q>' + esc(p.title || 'New post') + '</q>';
+    }
+    media += '<span class="sx-badge"><span class="sx-ic ' + p.platform + '">' + ICONS[p.platform] + '</span>' + NAMES[p.platform] + '</span>'
+      + '<span class="sx-coins"><img src="jammmy-coin.webp" alt="">+' + p.coins + '</span></a>';
+    var btn;
+    if(got) btn = '<button type="button" class="got" disabled>✓ ' + p.coins + ' coins earned</button>';
+    else if(end) btn = '<button type="button" class="got" disabled style="color:#9fbcab">Ended</button>';
+    else if(!S.logged) btn = '<button type="button" class="alt" onclick="startDiscordLogin()">Log in to earn ' + p.coins + '</button>';
+    else if(!S.links[p.platform]) btn = '<button type="button" class="alt" onclick="sxFocusLink(\'' + p.platform + '\')">Link ' + NAMES[p.platform] + ' first</button>';
+    else btn = '<button type="button" onclick="sxClaim(this,\'' + esc(p.key) + '\')">Check my comment</button>';
+    var req = p.platform === 'x' ? 'Like and <b>reply</b>' : 'Like and <b>comment</b>';
+    return '<article class="sx-p' + (got ? ' done' : '') + (end ? ' ended' : '') + '" data-key="' + esc(p.key) + '">' + media
+      + '<div class="sx-body"><div class="sx-meta"><span>Posted ' + ago(p.posted_at) + '</span><span class="end" data-end="' + (p.ends_at || 0) + '">' + left((p.ends_at || 0) - now()) + '</span></div>'
+      + (p.thumb ? '<h3 class="sx-title">' + esc(p.title || NAMES[p.platform] + ' post') + '</h3>' : '')
+      + '<p class="sx-req">Required: ' + req + '</p>'
+      + '<div class="sx-btns"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">View post</a>' + btn + '</div>'
+      + '<p class="sx-msg" role="status"></p></div></article>';
+  }
+  function paintPosts(){
+    var g = document.getElementById('sxGrid'); if(!g) return;
+    if(!S.loaded){ g.innerHTML = '<div class="sx-skel"></div><div class="sx-skel"></div><div class="sx-skel"></div>'; return; }
+    var t = now();
+    var list = S.posts.filter(function(p){ return (S.filter === 'all' || p.platform === S.filter) && (S.ended || !(p.ends_at && p.ends_at <= t)); });
+    if(!list.length){
+      var anyEnded = S.posts.some(function(p){ return p.ends_at && p.ends_at <= t && (S.filter === 'all' || p.platform === S.filter); });
+      g.innerHTML = '<div class="sx-empty"><b>No posts paying coins right now</b>New ones show up here when Jammy posts. Follow him so you don\'t miss them.' + (anyEnded && !S.ended ? '<br><button type="button" class="sx-a-chg" style="margin-top:12px;border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;font:600 .86rem Poppins" onclick="document.getElementById(\'sxShowEnded\').click()">Show ended posts</button>' : '') + '</div>';
+      return;
+    }
+    g.innerHTML = list.map(card).join('');
+  }
+  function tick(){
+    document.querySelectorAll('#sxGrid .end[data-end]').forEach(function(el){ var e = Number(el.dataset.end); if(e) el.textContent = left(e - now()); });
+  }
+  async function load(){
+    try{
+      var r = await fetch(AUTH_API + '/api/social/posts', { headers: hdr(), cache: 'no-store' });
+      var d = await r.json();
+      if(!r.ok) throw new Error(d.error || r.status);
+      S.posts = d.posts || []; S.links = d.links || {}; S.logged = !!d.logged_in; S.skew = (d.now || Date.now()) - Date.now();
+      S.claimed = {}; (d.claimed || []).forEach(function(k){ S.claimed[k] = 1; });
+      var each = S.posts.length ? S.posts[0].coins : 5; var ce = document.getElementById('sxCoinsEach'); if(ce) ce.textContent = each;
+    }catch(e){ S.posts = []; }
+    S.loaded = true; paintAccounts(); paintPosts();
+  }
+  window.sxShow = function(){
+    paintAccounts(); paintPosts(); load();
+    clearInterval(S.timer); S.timer = setInterval(function(){ var pg = document.getElementById('socials'); if(!pg || !pg.classList.contains('show')){ clearInterval(S.timer); return; } tick(); }, 30000);
+  };
+  window.sxEdit = function(p){ S['edit_' + p] = true; paintAccounts(); var i = document.querySelector('.sx-a[data-p="' + p + '"] input'); if(i){ i.focus(); i.select(); } };
+  window.sxFocusLink = function(p){
+    var box = document.querySelector('.sx-a[data-p="' + p + '"]'); if(!box) return;
+    box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    var i = box.querySelector('input'); if(i) setTimeout(function(){ i.focus(); }, 300);
+  };
+  window.sxLink = function(ev, p){
+    ev.preventDefault();
+    var f = ev.target, inp = f.querySelector('input'), b = f.querySelector('button'), m = f.parentNode.querySelector('.msg');
+    var v = inp.value.trim(); if(!v){ m.className = 'msg'; m.textContent = 'Type your ' + NAMES[p] + ' username.'; inp.focus(); return false; }
+    b.disabled = true; m.className = 'msg'; m.textContent = '';
+    fetch(AUTH_API + '/api/social/link', { method: 'POST', headers: hdr(true), body: JSON.stringify({ platform: p, handle: v }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        b.disabled = false;
+        if(!x.ok || !x.d.ok){ m.textContent = x.d.error || 'Couldn\'t link that. Try again.'; return; }
+        S.links[p] = { handle: x.d.handle, linked_at: Date.now() }; S['edit_' + p] = false;
+        paintAccounts(); paintPosts();
+      }).catch(function(){ b.disabled = false; m.textContent = 'Network error, try again.'; });
+    return false;
+  };
+  window.sxClaim = function(btn, key){
+    var art = btn.closest('.sx-p'), m = art.querySelector('.sx-msg'), label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Checking…'; m.className = 'sx-msg'; m.textContent = '';
+    fetch(AUTH_API + '/api/social/claim', { method: 'POST', headers: hdr(true), body: JSON.stringify({ key: key }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        var d = x.d || {};
+        if(d.ok && (d.paid || d.already)){
+          S.claimed[key] = 1;
+          if(d.paid){
+            var before = null, u = null; try{ u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); before = u ? Number(u.coin_balance) : null; }catch(e){}
+            if(d.balance != null && u){ u.coin_balance = d.balance; try{ localStorage.setItem('jammy_user', JSON.stringify(u)); }catch(e){} }
+            if(window.jmReward) jmReward({ amount: d.paid, label: 'Comment reward', from: (before != null && isFinite(before)) ? before : null, to: d.balance != null ? Number(d.balance) : null });
+          }
+          paintPosts(); return;
+        }
+        btn.disabled = false; btn.textContent = label;
+        if(d.need_link){ sxFocusLink(d.need_link); }
+        m.textContent = d.error || 'Something went wrong, try again.';
+        if(d.wait){ btn.disabled = true; var w = d.wait; var iv = setInterval(function(){ w--; btn.textContent = 'Check again in ' + w + 's'; if(w <= 0){ clearInterval(iv); btn.disabled = false; btn.textContent = label; } }, 1000); }
+      }).catch(function(){ btn.disabled = false; btn.textContent = label; m.textContent = 'Network error, try again.'; });
+  };
+  document.addEventListener('click', function(e){
+    var f = e.target.closest('#socials .sx-filters button'); if(!f) return;
+    S.filter = f.dataset.f;
+    document.querySelectorAll('#socials .sx-filters button').forEach(function(b){ var on = b === f; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    paintPosts();
+  });
+  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'sxShowEnded'){ S.ended = e.target.checked; paintPosts(); } });
+  if(location.hash.replace('#', '') === 'socials') setTimeout(function(){ if(window.sxShow) sxShow(); }, 50);
+})();
+</script>
+<script>
+/* ===== Admin → Socials ===== */
+(function(){
+  var A = null;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function H(j){ var h = { Authorization: 'Bearer ' + (localStorage.getItem('jammy_session_token') || '') }; if(j) h['Content-Type'] = 'application/json'; return h; }
+  function post(body){ return fetch(AUTH_API + '/api/admin/social', { method: 'POST', headers: H(true), body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
+  var NM = { youtube: 'YouTube', instagram: 'Instagram', x: 'X' };
+  function when(t){ if(!t) return '—'; var d = new Date(t); return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  function paint(){
+    var d = A; if(!d) return;
+    var sec = d.secrets || {}, c = d.cfg || {}, last = d.last_fetch, lr = (last && last.result) || {};
+    function st(p, needCfg){
+      var r = lr[p];
+      if(!sec[p] && p !== 'youtube') return '<b class="bt-no">needs the ' + (p === 'x' ? 'X_BEARER' : 'IG_TOKEN') + ' secret</b>';
+      if(needCfg) return '<b class="bt-warn">' + needCfg + '</b>';
+      if(r && r.error) return '<b class="bt-no" title="' + esc(r.error) + '">error: ' + esc(r.error.slice(0, 60)) + '</b>';
+      if(p === 'youtube' && !sec.youtube) return '<b class="bt-warn">posts only (add YT_API_KEY to check comments)</b>';
+      return '<b class="bt-ok">● connected</b>';
+    }
+    document.getElementById('asxConn').innerHTML =
+      '<div class="bt-line"><span>YouTube</span>' + st('youtube', c.yt_channel ? '' : 'set the channel →') + '</div>'
+      + '<div class="bt-line"><span>Instagram</span>' + st('instagram', '') + '</div>'
+      + '<div class="bt-line"><span>X</span>' + st('x', c.x_user ? '' : 'set the username →') + '</div>'
+      + '<div class="bt-line"><span>Players linked</span><b>' + ['youtube', 'instagram', 'x'].map(function(p){ return NM[p] + ' ' + ((d.links || {})[p] || 0); }).join(' · ') + '</b></div>';
+    document.getElementById('asxLast').textContent = last ? 'Last fetch ' + when(last.at) + '. New posts are also fetched every 15 min.' : 'Not fetched yet.';
+    var f = function(id, v){ var el = document.getElementById(id); if(el && document.activeElement !== el) el.value = v; };
+    f('asxYt', c.yt_channel || ''); f('asxX', c.x_user || ''); f('asxCoins', c.coins || 5); f('asxDays', c.days || 3);
+    document.getElementById('asxAuto').checked = !!c.auto_on;
+    var now = d.now || Date.now();
+    var box = document.getElementById('asxPosts');
+    if(!(d.posts || []).length){ box.innerHTML = '<p class="ag-note">No posts yet. Set the accounts above, add the secrets, then press "Fetch new posts now".</p>'; return; }
+    box.innerHTML = d.posts.map(function(p){
+      var live = p.active && p.ends_at > now, endTxt = p.active ? (p.ends_at > now ? 'pays until ' + when(p.ends_at) : 'ended ' + when(p.ends_at)) : 'off';
+      return '<div class="asx-p' + (live ? ' on' : '') + '" data-k="' + esc(p.key) + '">'
+        + '<div class="asx-th">' + (p.thumb ? '<img src="' + esc(p.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : esc(NM[p.platform]) + ' post') + '</div>'
+        + '<div class="asx-t"><b><span class="asx-pl ' + p.platform + '">' + NM[p.platform].toUpperCase() + '</span>' + esc(p.title || '(no caption)') + '</b>'
+        + '<small>Posted ' + when(p.posted_at) + ' · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">open</a> · ' + endTxt + ' · <b style="display:inline;color:#fde68a">' + (p.claims || 0) + '</b> claimed (' + (p.paid || 0) + ' coins)</small></div>'
+        + '<div class="asx-ctl"><label>Coins <input type="number" min="1" max="1000" value="' + p.coins + '" data-f="coins"></label><label>Days <input type="number" min="1" max="30" step="1" placeholder="' + (c.days || 3) + '" data-f="days"></label>'
+        + '<button type="button" class="bt-btn" onclick="asxPost(this,false)">Save</button>'
+        + '<button type="button" class="asx-sw' + (p.active ? ' on' : '') + '" role="switch" aria-checked="' + (p.active ? 'true' : 'false') + '" aria-label="Pays coins" onclick="asxPost(this,true)"></button></div></div>';
+    }).join('');
+  }
+  window.asxLoad = function(){
+    return fetch(AUTH_API + '/api/admin/social', { headers: H() }).then(function(r){ return r.json(); }).then(function(d){ if(d && !d.error){ A = d; paint(); } else document.getElementById('asxConn').innerHTML = '<div class="bt-line"><span>' + esc((d && d.error) || 'Couldn\'t load') + '</span></div>'; }).catch(function(){});
+  };
+  window.asxFetch = function(){
+    var b = document.getElementById('asxFetchBtn'); b.disabled = true; b.textContent = 'Fetching…';
+    post({ action: 'fetch' }).then(function(r){
+      b.disabled = false; b.textContent = 'Fetch new posts now';
+      var res = (r && r.result) || {}, bad = Object.keys(res).filter(function(k){ return res[k].error; });
+      if(bad.length) alert(bad.map(function(k){ return NM[k] + ': ' + res[k].error; }).join('\n'));
+      asxLoad();
+    }).catch(function(){ b.disabled = false; b.textContent = 'Fetch new posts now'; });
+  };
+  window.asxSave = function(btn){
+    var m = document.getElementById('asxSaveMsg'); btn.disabled = true; m.textContent = '';
+    post({ action: 'cfg', yt_channel: document.getElementById('asxYt').value.trim(), x_user: document.getElementById('asxX').value.trim(), coins: Number(document.getElementById('asxCoins').value), days: Number(document.getElementById('asxDays').value), auto_on: document.getElementById('asxAuto').checked })
+      .then(function(r){ btn.disabled = false; if(r.error){ m.style.color = '#f87171'; m.textContent = r.error; return; } m.style.color = '#4ade80'; m.textContent = 'Saved'; asxLoad(); })
+      .catch(function(){ btn.disabled = false; m.textContent = 'Network error'; });
+  };
+  window.asxPost = function(el, toggle){
+    var row = el.closest('.asx-p'), key = row.dataset.k, body = { action: 'post', key: key };
+    var coins = row.querySelector('[data-f=coins]').value, days = row.querySelector('[data-f=days]').value;
+    if(coins) body.coins = Number(coins);
+    if(days) body.days = Number(days);
+    if(toggle) body.active = !el.classList.contains('on');
+    el.disabled = true;
+    post(body).then(function(r){ el.disabled = false; if(r.error) alert(r.error); asxLoad(); }).catch(function(){ el.disabled = false; });
+  };
+  window.asxLinks = function(){
+    var box = document.getElementById('asxLinkList'); box.innerHTML = '<p class="ag-note">Searching…</p>';
+    post({ action: 'links', q: document.getElementById('asxLinkQ').value.trim() }).then(function(r){
+      var L = (r && r.links) || [];
+      box.innerHTML = L.length ? L.map(function(l){
+        return '<div class="bt-line"><span><b style="color:#fff">' + esc(l.handle) + '</b> · ' + NM[l.platform] + ' · ' + esc(l.username || l.user_id) + '</span><button type="button" class="bt-btn" onclick="asxUnlink(this,\'' + esc(l.user_id) + '\',\'' + esc(l.platform) + '\')">Remove</button></div>';
+      }).join('') : '<p class="ag-note">No linked accounts match.</p>';
+    });
+  };
+  window.asxUnlink = function(btn, uid, p){
+    if(!confirm('Remove this ' + NM[p] + ' link? The player can link again right away.')) return;
+    btn.disabled = true;
+    post({ action: 'unlink', user_id: uid, platform: p }).then(function(){ asxLinks(); asxLoad(); });
+  };
 })();
 </script>
 </body>
