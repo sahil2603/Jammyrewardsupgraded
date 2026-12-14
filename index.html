@@ -8387,8 +8387,8 @@ img.dbl{flex:none;width:auto}
           </div>
           <div class="bt-card" style="margin-bottom:14px">
             <h4>🎮 Jammmy Games</h4>
-            <p class="ag-note">Switch each game on for players, set its max bet, and the most a player can lose in one day across all games (resets 00:00 UTC = 5:30 AM IST). 100 coins = $1. Admins can always play to test, even when a game is off.</p>
-            <div class="bt-row"><label class="bt-f" style="flex:0 0 220px">Daily loss cap per player (coins)<input type="number" id="agCap" min="0" step="100"></label><button class="bt-btn p" onclick="agSaveCap()">Save cap</button><span id="agCapMsg" class="bt-msg" style="margin:0"></span></div>
+            <p class="ag-note">Switch each game on for players, set its max bet, and the most a player can bet and lose in one day across all games (both reset 00:00 UTC = 5:30 AM IST; 0 = no cap). 100 coins = $1. Admins can always play to test, even when a game is off.</p>
+            <div class="bt-row"><label class="bt-f" style="flex:0 0 220px">Daily wager cap per player (coins)<input type="number" id="agWCap" min="0" step="100"></label><label class="bt-f" style="flex:0 0 220px">Daily loss cap per player (coins)<input type="number" id="agCap" min="0" step="100"></label><button class="bt-btn p" onclick="agSaveCap()">Save caps</button><span id="agCapMsg" class="bt-msg" style="margin:0"></span></div>
           </div>
           <div class="ag-grid" id="agGames">Loading&hellip;</div>
           <div class="bt-card" style="margin-top:14px">
@@ -16734,7 +16734,7 @@ window.fruitSvg = function(key){
     var d = await call('/api/admin/games-settings');
     if(d.error){ $('agGames').textContent = d.error; return; }
     var S = d.settings, st = {}; (d.stats || []).forEach(function(x){ st[x.game] = x; });
-    $('agCap').value = S.daily_loss_cap;
+    $('agCap').value = S.daily_loss_cap; $('agWCap').value = S.daily_wager_cap != null ? S.daily_wager_cap : 10000;
     $('agPageOn').checked = !S.page_off; $('agPageMsg').value = S.page_msg || '';
     $('agPageMsgOut').textContent = S.page_off ? 'Off: players see your message.' : 'On: players can play.';
     $('agGames').innerHTML = Object.keys(NAMES).map(function(k){
@@ -16754,8 +16754,8 @@ window.fruitSvg = function(key){
     agLoad();
   };
   window.agSaveCap = async function(){
-    var d = await call('/api/admin/games-settings', { daily_loss_cap: $('agCap').value });
-    $('agCapMsg').textContent = d.error ? d.error : 'Saved: ' + n0(d.settings.daily_loss_cap) + ' coins a day';
+    var d = await call('/api/admin/games-settings', { daily_loss_cap: $('agCap').value, daily_wager_cap: $('agWCap').value });
+    $('agCapMsg').textContent = d.error ? d.error : 'Saved: bet up to ' + n0(d.settings.daily_wager_cap) + ', lose up to ' + n0(d.settings.daily_loss_cap) + ' coins a day';
   };
   function agMonths(){
     var sel = $('agLbMonth'); if(sel.options.length) return;
