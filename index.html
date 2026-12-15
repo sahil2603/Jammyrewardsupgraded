@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JammmyRewards | Jammmy's Casino Rewards, Leaderboards & Code JAMMMY</title>
-<meta name="description" content="JammmyRewards is the official rewards site of Kick streamer Jammmy. Use code JAMMMY for exclusive casino bonuses, leaderboards, fruit ranks, Jammmy Coins, games and giveaways.">
+<meta name="description" content="JammmyRewards is the official rewards site of Kick streamer Jammmy. Use code JAMMMY for exclusive casino bonuses, leaderboards, Jammmy Ranks, Jammmy Coins, games and giveaways.">
 <link rel="canonical" href="https://jammmyrewards.com/">
 <meta name="theme-color" content="#0a0613">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jammmyrewards.com/#website","url":"https://jammmyrewards.com/","name":"JammmyRewards","alternateName":["Jammmy Rewards","Jammy Rewards","JammmySlots"],"description":"Official rewards site of Kick streamer Jammmy: casino bonuses with code JAMMMY, leaderboards, ranks and giveaways.","inLanguage":"en","publisher":{"@id":"https://jammmyrewards.com/#org"}},{"@type":"Organization","@id":"https://jammmyrewards.com/#org","name":"JammmyRewards","url":"https://jammmyrewards.com/","logo":"https://jammmyrewards.com/favicon-512.png","sameAs":["https://kick.com/jammmyslots","https://youtube.com/@jammmyslots","https://x.com/jammmyslots","https://www.instagram.com/code_jammmy","https://discord.gg/jammmy"]}]}</script>
@@ -3439,6 +3439,8 @@ html body #lbxInfo.lbx-off{display:none!important}
 #socials .sx-skel{height:340px;border-radius:22px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sxSk 1.3s linear infinite}
 @keyframes sxSk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#socials .sx-skel{animation:none}}
+#socials .sx-h2{margin:34px 0 14px;font:400 1.6rem 'Lilita One',sans-serif;color:#fff}
+#socials .sx-p.plain .sx-btns a{flex:1}
 #socials .sx-fine{margin:22px 0 0;color:#8fae9d;font-size:.78rem;line-height:1.55;max-width:760px}
 /* Admin → Socials */
 .asx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
@@ -7267,13 +7269,13 @@ img.dbl{flex:none;width:auto}
   </section>
 
 
-  <!-- FRUIT RANKS -->
+  <!-- JAMMMY RANKS -->
   <section class="page" id="ranks">
     <div class="rk-page rx">
       <div class="rx-float" id="rxFloat" aria-hidden="true"></div>
       <header class="rk-head rk3-head">
         <div class="rk3-copy">
-          <h1 class="rk-h1 rk3-h1">Fruit Ranks</h1>
+          <h1 class="rk-h1 rk3-h1">Jammmy Ranks</h1>
           <p class="rk-sub">Every dollar you wager with us counts: partner casinos under code <b>JAMMMY</b> and Jammmy Games. Climb from Lemon to Dragon Fruit for coins, a bigger daily claim and your fruit role on Discord.</p>
           <p class="rx-since" id="rxSince" hidden></p>
         </div>
@@ -7709,7 +7711,7 @@ img.dbl{flex:none;width:auto}
           <a href="javascript:void(0)" data-go="gdEarn">Earn coins</a>
           <a href="javascript:void(0)" data-go="gdLink">Link your accounts</a>
           <a href="javascript:void(0)" data-go="gdGames">Jammmy Games</a>
-          <a href="javascript:void(0)" data-go="gdRanks">Fruit Ranks</a>
+          <a href="javascript:void(0)" data-go="gdRanks">Jammmy Ranks</a>
           <a href="javascript:void(0)" data-go="gdCash">Cash out</a>
           <a href="javascript:void(0)" data-go="gdFaq">Questions</a>
         </nav>
@@ -7754,7 +7756,7 @@ img.dbl{flex:none;width:auto}
               <ol class="gd-steps sm">
                 <li>Join <a href="https://discord.gg/jammmy" target="_blank" rel="noopener">Jammy's Discord</a> with the same Discord account you log in with here. That's the link, nothing else to do.</li>
                 <li>Chat to earn coins, press <b>Claim</b> when Jammy goes live, and type your guess in the guesses channel during guess-the-win.</li>
-                <li>Roles come automatically: verified casino account, activity levels and your fruit rank.</li>
+                <li>Roles come automatically: verified casino account, activity levels and your Jammmy rank.</li>
               </ol>
             </div>
           </section>
@@ -7773,7 +7775,7 @@ img.dbl{flex:none;width:auto}
           </section>
 
           <section class="gd-sec" id="gdRanks">
-            <h2>Fruit Ranks</h2>
+            <h2>Jammmy Ranks</h2>
             <p class="gd-p">Your rank comes from everything you wager: partner casinos plus Jammmy Games (100 coins wagered = $1). Each rank pays coins once, raises your daily claim and gives you the Discord role.</p>
             <div><div>
             <div class="gd-ranks" id="gdRanks2"></div>
@@ -8289,7 +8291,7 @@ img.dbl{flex:none;width:auto}
       <header class="sx-head">
         <div>
           <h1>Socials</h1>
-          <p>Like and comment on Jammy's latest posts. Every post you comment on pays <b><img src="jammmy-coin.webp" alt="" class="coin-icon"> <span id="sxCoinsEach">5</span> Jammmy Coins</b>, once per post.</p>
+          <p>Like and comment on Jammy's new posts. Every new post pays <b><img src="jammmy-coin.webp" alt="" class="coin-icon"> <span id="sxCoinsEach">5</span> Jammmy Coins</b> for 3 days after it goes up, once per post.</p>
         </div>
         <ol class="sx-how" aria-label="How it works">
           <li><b>Link</b> your account below</li>
@@ -8311,9 +8313,10 @@ img.dbl{flex:none;width:auto}
           <button type="button" data-f="instagram">Instagram</button>
           <button type="button" data-f="x">X</button>
         </div>
-        <label class="sx-ended"><input type="checkbox" id="sxShowEnded"> Show ended</label>
       </div>
       <div class="sx-grid" id="sxGrid" aria-live="polite"></div>
+      <h2 class="sx-h2" id="sxLatestH" hidden>Latest from Jammy</h2>
+      <div class="sx-grid" id="sxGrid2"></div>
       <p class="sx-fine">Only comments can be checked: YouTube, Instagram and X don't show who liked a post, so the like is on trust. Comments must stay up. Spam, copy-paste comments or deleting your comment after claiming can get your coins removed.</p>
     </div>
   </section>
@@ -8407,7 +8410,7 @@ img.dbl{flex:none;width:auto}
         <!-- RANKS TAB -->
         <div id="adminRanksTab" class="admin-tab-panel" style="display:none">
           <div class="bt-card">
-            <h4>🍒 Fruit ranks</h4>
+            <h4>🍒 Jammmy Ranks</h4>
             <p class="ag-note">A player's rank comes from everything they've wagered: verified partner accounts plus Jammmy Games (100 coins wagered = $1). Reaching a rank pays its coins once, sets their daily claim, and the Discord bot gives the role (paste the role ID from Discord). Ranks update about every 10 minutes.</p>
             <div class="bt-row"><label class="bt-f sw"><input type="checkbox" id="arkOn"> Ranks on</label><button class="bt-btn" onclick="arkSync()">Update everyone's rank now</button><span id="arkMsg" class="bt-msg" style="margin:0"></span></div>
             <div class="bt-row" style="margin-top:8px"><span id="arkStart" class="bt-msg" style="margin:0"></span><button class="bt-btn" id="arkRestart" onclick="arkRestart()">Restart counting from now</button></div>
@@ -8459,16 +8462,16 @@ img.dbl{flex:none;width:auto}
                 <label>YouTube channel<input type="text" id="asxYt" placeholder="@jammmyslots or UC…" autocomplete="off"></label>
                 <label>X username<input type="text" id="asxX" placeholder="jammmyslots" autocomplete="off"></label>
                 <label>Coins per comment<input type="number" id="asxCoins" min="1" max="1000" step="1"></label>
-                <label>Days a post pays<input type="number" id="asxDays" min="1" max="30" step="1"></label>
+                <label>Days a post pays (from when it was posted)<input type="number" id="asxDays" min="1" max="30" step="1"></label>
               </div>
-              <label class="asx-chk"><input type="checkbox" id="asxAuto"> Switch new posts on automatically (otherwise you pick them below)</label>
+              <label class="asx-chk"><input type="checkbox" id="asxAuto"> New posts pay coins automatically (untick to pick them by hand below)</label>
               <p class="ag-note">Instagram uses the account the IG_TOKEN secret belongs to, so there's nothing to type for it.</p>
               <div class="bt-row"><button type="button" class="bt-btn g" onclick="asxSave(this)">Save settings</button><span class="ag-note" id="asxSaveMsg" style="margin:0"></span></div>
             </div>
           </div>
           <div class="bt-card" style="margin-top:14px">
             <h4>📰 Jammy's posts</h4>
-            <p class="ag-note" style="margin:-4px 0 12px">Switch on the ones that pay. Players only see switched-on posts.</p>
+            <p class="ag-note" style="margin:-4px 0 12px">New posts pay coins automatically for the set number of days after they were posted, then stay on the Socials page as normal posts. Use the switch to stop a post paying early, or to make an older one pay again.</p>
             <div id="asxPosts" class="asx-posts"></div>
           </div>
           <div class="bt-card" style="margin-top:14px">
@@ -9123,7 +9126,7 @@ img.dbl{flex:none;width:auto}
       <a onclick="nav('home')">Home</a>
       <a onclick="nav('leaderboards')">Leaderboards</a>
       <a onclick="nav('new')">Partners</a>
-      <a onclick="nav('ranks')">Fruit Ranks</a>
+      <a onclick="nav('ranks')">Jammmy Ranks</a>
       <a onclick="nav('games')">Jammmy Games</a>
       <a onclick="nav('socials')">Socials</a>
       <a onclick="nav('vault')">Community Vault</a>
@@ -12505,7 +12508,7 @@ async function loadAdminQuick(){
     q.innerHTML = '<div class="adm-sec">Switches</div><div class="adm-qrow">'
       + pill(m.on, 'Maintenance', m.on ? 'On: site closed' : 'Off: site open', 'adminMaintTab', !m.on)
       + pill(m.games_off, 'Games page', m.games_off ? 'Off for players' : 'Open', 'adminGamesTab', !m.games_off)
-      + pill(rk.enabled, 'Fruit ranks', rk.enabled ? 'Counting' : 'Not started', 'adminRanksTab', !!rk.enabled)
+      + pill(rk.enabled, 'Jammmy Ranks', rk.enabled ? 'Counting' : 'Not started', 'adminRanksTab', !!rk.enabled)
       + '</div>';
   }catch(e){}
 }
@@ -16496,7 +16499,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
 })();
 </script>
 <script>
-/* Fruit rank art: glossy, shaded fruits (96×96). The gradients live once in #frDefs at the top of
+/* Jammmy rank art: glossy, shaded fruits (96×96). The gradients live once in #frDefs at the top of
    the page, so every copy of a fruit (ranks page, nav pill, profile) shares them. */
 window.FRUIT_SVG = {
   cherry: '<svg viewBox="0 0 96 96" aria-hidden="true">'
@@ -16552,7 +16555,7 @@ window.fruitSvg = function(key){
   return (window.FRUIT_SVG[key] || window.FRUIT_SVG.none);
 };
 </script>
-<script>/* ================= FRUIT RANKS page + nav badge ================= */
+<script>/* ================= JAMMMY RANKS page + nav badge ================= */
 (function(){
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -16843,7 +16846,7 @@ window.fruitSvg = function(key){
     ['🔴', 'Live alert + live claim', 'When Jammy goes live the bot posts in Discord with a <b>Claim</b> button for free coins.', 'dc_on'],
     ['💜', 'Coins for chatting in Discord', 'Active members get a few coins a day for real messages (spam doesn’t count).', 'dc_chat_on'],
     ['👋', 'Invite rewards', 'Members get coins when a friend they invited gets a casino account verified.', 'dc_invite_on'],
-    ['🏅', 'Automatic roles', 'Verified role, activity roles and fruit rank roles are given automatically (role IDs in settings and in Admin → Ranks).', null],
+    ['🏅', 'Automatic roles', 'Verified role, activity roles and Jammmy rank roles are given automatically (role IDs in settings and in Admin → Ranks).', null],
     ['✉️', 'DMs', 'Players get a Discord DM when their redemption is paid or their slot gets played.', 'dc_dm_on'],
     ['🎉', 'Giveaways', 'Staff type <code>/giveaway</code> in Discord: coins, minutes and number of winners.', null]
   ];
@@ -17412,7 +17415,7 @@ window.fruitSvg = function(key){
     out += sec('Accounts', '<div class="uf-kv">'
       + '<div><span>Casino accounts</span>' + casinos + '</div>'
       + '<div><span>Kick</span>' + (a.kick ? '<b>' + e(a.kick.kick_username) + '</b> · linked ' + when(a.kick.linked_at).split(',')[0] : 'not linked') + '</div>'
-      + '<div><span>Fruit rank</span>' + (rk && rk.rank_key ? '<b>' + e(rk.rank_key) + '</b> · ' + usd(rk.wager_usd) + ' counted' : 'no rank yet' + (rk ? ' · ' + usd(rk.wager_usd) + ' counted' : '')) + '</div>'
+      + '<div><span>Jammmy rank</span>' + (rk && rk.rank_key ? '<b>' + e(rk.rank_key) + '</b> · ' + usd(rk.wager_usd) + ' counted' : 'no rank yet' + (rk ? ' · ' + usd(rk.wager_usd) + ' counted' : '')) + '</div>'
       + '<div><span>Jammmy Games leaderboard (this month)</span>' + (lb ? (lb.staff ? 'staff, not ranked' : '<b>#' + lb.place + '</b> · ' + c(lb.wagered) + ' counted' + (lb.prize ? ' · prize ' + c(lb.prize) : '')) : 'not on the board') + '</div>'
       + '<div><span>Daily claim</span>' + (u.last_daily_claim_at ? 'last ' + when(u.last_daily_claim_at) : 'never claimed') + (u.streak ? ' · ' + u.streak + '-day streak' : '') + '</div>'
       + '<div><span>Discord</span>' + (cm.discord ? (Number(cm.discord.counted) || 0).toLocaleString() + ' counted messages · ' + c(cm.discord.coins) + ' coins' : 'no tracked activity') + '</div>'
@@ -17705,7 +17708,7 @@ window.fruitSvg = function(key){
         ['🏦', 'Community Vault', 'Wager on a partner casino under code JAMMMY with a linked account. Your share of the vault pays out automatically.', n(g.vault_coins_per_usd) + ' coins per $1 wagered', true],
         ['🏆', 'Leaderboards', 'Climb the Double race and the monthly Jammmy Games leaderboard.', 'Cash and coin prizes', true],
         ['🎯', 'Challenges', 'Hit the target multiplier on the Games page, or on a slot at a partner casino.', 'Coins per challenge', true],
-        ['🍒', 'Fruit Ranks', 'Each new rank pays coins once and raises your daily claim.', r.length ? 'From ' + n(r[0].reward) + ' to ' + n(top.reward) + ' coins' : 'Coins per rank', r.length > 0],
+        ['🍒', 'Jammmy Ranks', 'Each new rank pays coins once and raises your daily claim.', r.length ? 'From ' + n(r[0].reward) + ' to ' + n(top.reward) + ' coins' : 'Coins per rank', r.length > 0],
         ['🔑', 'Code drops', 'Jammy posts a code on Kick or Discord. The first players to enter it on your Profile win.', n(cd.amount) + ' coins · first ' + n(cd.winners), true]
       ],
       kick: [
@@ -19531,7 +19534,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     }).join('');
   }
   function card(p){
-    var end = p.ends_at && p.ends_at <= now(), got = !!S.claimed[p.key];
+    var end = !p.pays || (p.ends_at && p.ends_at <= now()), got = !!S.claimed[p.key];
     var media;
     if(p.thumb){
       media = '<a class="sx-media ' + p.platform + '" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open the post on ' + NAMES[p.platform] + '">'
@@ -19541,32 +19544,30 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       media = '<a class="sx-media text" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="Open the post on ' + NAMES[p.platform] + '"><q>' + esc(p.title || 'New post') + '</q>';
     }
     media += '<span class="sx-badge"><span class="sx-ic ' + p.platform + '">' + ICONS[p.platform] + '</span>' + NAMES[p.platform] + '</span>'
-      + '<span class="sx-coins"><img src="jammmy-coin.webp" alt="">+' + p.coins + '</span></a>';
+      + (end && !got ? '' : '<span class="sx-coins"><img src="jammmy-coin.webp" alt="">+' + p.coins + '</span>') + '</a>';
     var btn;
     if(got) btn = '<button type="button" class="got" disabled>✓ ' + p.coins + ' coins earned</button>';
-    else if(end) btn = '<button type="button" class="got" disabled style="color:#9fbcab">Ended</button>';
+    else if(end) btn = '';
     else if(!S.logged) btn = '<button type="button" class="alt" onclick="startDiscordLogin()">Log in to earn ' + p.coins + '</button>';
     else if(!S.links[p.platform]) btn = '<button type="button" class="alt" onclick="sxFocusLink(\'' + p.platform + '\')">Link ' + NAMES[p.platform] + ' first</button>';
     else btn = '<button type="button" onclick="sxClaim(this,\'' + esc(p.key) + '\')">Check my comment</button>';
     var req = p.platform === 'x' ? 'Like and <b>reply</b>' : 'Like and <b>comment</b>';
-    return '<article class="sx-p' + (got ? ' done' : '') + (end ? ' ended' : '') + '" data-key="' + esc(p.key) + '">' + media
-      + '<div class="sx-body"><div class="sx-meta"><span>Posted ' + ago(p.posted_at) + '</span><span class="end" data-end="' + (p.ends_at || 0) + '">' + left((p.ends_at || 0) - now()) + '</span></div>'
+    return '<article class="sx-p' + (got ? ' done' : '') + (end && !got ? ' plain' : '') + '" data-key="' + esc(p.key) + '">' + media
+      + '<div class="sx-body"><div class="sx-meta"><span>Posted ' + ago(p.posted_at) + '</span>' + (end ? (p.paid_before && !got ? '<span>Coins ended</span>' : '') : '<span class="end" data-end="' + (p.ends_at || 0) + '">' + left((p.ends_at || 0) - now()) + '</span>') + '</div>'
       + (p.thumb ? '<h3 class="sx-title">' + esc(p.title || NAMES[p.platform] + ' post') + '</h3>' : '')
-      + '<p class="sx-req">Required: ' + req + '</p>'
+      + (end ? '' : '<p class="sx-req">Required: ' + req + '</p>')
       + '<div class="sx-btns"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">View post</a>' + btn + '</div>'
       + '<p class="sx-msg" role="status"></p></div></article>';
   }
   function paintPosts(){
-    var g = document.getElementById('sxGrid'); if(!g) return;
+    var g = document.getElementById('sxGrid'), g2 = document.getElementById('sxGrid2'), h2 = document.getElementById('sxLatestH'); if(!g) return;
     if(!S.loaded){ g.innerHTML = '<div class="sx-skel"></div><div class="sx-skel"></div><div class="sx-skel"></div>'; return; }
-    var t = now();
-    var list = S.posts.filter(function(p){ return (S.filter === 'all' || p.platform === S.filter) && (S.ended || !(p.ends_at && p.ends_at <= t)); });
-    if(!list.length){
-      var anyEnded = S.posts.some(function(p){ return p.ends_at && p.ends_at <= t && (S.filter === 'all' || p.platform === S.filter); });
-      g.innerHTML = '<div class="sx-empty"><b>No posts paying coins right now</b>New ones show up here when Jammy posts. Follow him so you don\'t miss them.' + (anyEnded && !S.ended ? '<br><button type="button" class="sx-a-chg" style="margin-top:12px;border:0;background:none;color:#fff;text-decoration:underline;cursor:pointer;font:600 .86rem Poppins" onclick="document.getElementById(\'sxShowEnded\').click()">Show ended posts</button>' : '') + '</div>';
-      return;
-    }
-    g.innerHTML = list.map(card).join('');
+    var t = now(), mine = function(p){ return S.filter === 'all' || p.platform === S.filter; };
+    var paying = S.posts.filter(function(p){ return mine(p) && p.pays && p.ends_at > t; });
+    /* everything else stays on the page as a normal post: older than 3 days, or already claimed */
+    var rest = S.posts.filter(function(p){ return mine(p) && !(p.pays && p.ends_at > t); });
+    g.innerHTML = paying.length ? paying.map(card).join('') : '<div class="sx-empty"><b>No posts paying coins right now</b>Every new post Jammy makes pays coins for 3 days. Follow him so you don\'t miss the next one.</div>';
+    if(g2){ g2.innerHTML = rest.map(card).join(''); h2.hidden = !rest.length; }
   }
   function tick(){
     document.querySelectorAll('#sxGrid .end[data-end]').forEach(function(el){ var e = Number(el.dataset.end); if(e) el.textContent = left(e - now()); });
@@ -19664,7 +19665,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       + '<div class="bt-line"><span>Instagram</span>' + st('instagram', '') + '</div>'
       + '<div class="bt-line"><span>X</span>' + st('x', c.x_user ? '' : 'set the username →') + '</div>'
       + '<div class="bt-line"><span>Players linked</span><b>' + ['youtube', 'instagram', 'x'].map(function(p){ return NM[p] + ' ' + ((d.links || {})[p] || 0); }).join(' · ') + '</b></div>';
-    document.getElementById('asxLast').textContent = last ? 'Last fetch ' + when(last.at) + '. New posts are also fetched every 15 min.' : 'Not fetched yet.';
+    document.getElementById('asxLast').textContent = last ? 'Last fetch ' + when(last.at) + '. New posts are fetched automatically every 12 hours.' : 'Not fetched yet.';
     var f = function(id, v){ var el = document.getElementById(id); if(el && document.activeElement !== el) el.value = v; };
     f('asxYt', c.yt_channel || ''); f('asxX', c.x_user || ''); f('asxCoins', c.coins || 5); f('asxDays', c.days || 3);
     document.getElementById('asxAuto').checked = !!c.auto_on;
