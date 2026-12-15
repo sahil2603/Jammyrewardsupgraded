@@ -3388,6 +3388,9 @@ html body #lbxInfo.lbx-off{display:none!important}
 #socials .sx-a button:disabled{opacity:.6;cursor:wait}
 #socials .sx-a .msg{min-height:1em;margin:0;font-size:.78rem;color:#fca5a5}
 #socials .sx-a .msg.good{color:#86efac}
+#socials .sx-a .sx-chg{display:flex;align-items:baseline;gap:10px}
+#socials .sx-a .sx-chg small{color:#7f9e8c;font:500 .72rem 'Poppins'}
+#socials .sx-a .sx-left{display:block;margin-top:4px;color:#7f9e8c;font:500 .72rem 'Poppins'}
 #socials .sx-a .chg{background:none;border:0;padding:0;color:#9fbcab;font:500 .78rem 'Poppins';text-decoration:underline;cursor:pointer;align-self:flex-start}
 #socials .sx-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
 #socials .sx-ic svg{width:20px;height:20px}
@@ -19525,11 +19528,14 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     }
     box.innerHTML = ['youtube', 'instagram', 'x'].map(function(p){
       var l = S.links[p], editing = !l || S['edit_' + p];
+      var cl = l && l.changes_left != null ? l.changes_left : 99;   /* 99 = no limit shown (admins, or an older worker) */
       return '<div class="sx-a" data-p="' + p + '">'
         + '<div class="sx-a-top"><span class="sx-ic ' + p + '">' + ICONS[p] + '</span><div style="min-width:0"><b>' + NAMES[p] + '</b><small>' + (l ? esc(l.handle) : 'Not linked yet') + '</small></div>' + (l ? '<span class="ok">LINKED</span>' : '') + '</div>'
         + (editing
-          ? '<form onsubmit="return sxLink(event,\'' + p + '\')"><input type="text" name="h" autocomplete="off" spellcheck="false" placeholder="' + HINT[p] + '" aria-label="Your ' + NAMES[p] + ' username" value="' + (l ? esc(l.handle) : '') + '"><button type="submit">' + (l ? 'Save' : 'Link') + '</button></form><p class="msg" role="status"></p>'
-          : '<button type="button" class="chg" onclick="sxEdit(\'' + p + '\')">Change</button>')
+          ? '<form onsubmit="return sxLink(event,\'' + p + '\')"><input type="text" name="h" autocomplete="off" spellcheck="false" placeholder="' + HINT[p] + '" aria-label="Your ' + NAMES[p] + ' username" value="' + (l ? esc(l.handle) : '') + '"><button type="submit">' + (l ? 'Save' : 'Link') + '</button></form>' + (l ? (cl < 99 ? '<small class="sx-left">Saving a new account uses 1 of your ' + cl + ' ' + (cl === 1 ? 'change' : 'changes') + '.</small>' : '') : '<small class="sx-left">Use the account you comment from. You can only change it twice.</small>') + '<p class="msg" role="status"></p>'
+          : (cl > 0
+            ? '<div class="sx-chg"><button type="button" class="chg" onclick="sxEdit(\'' + p + '\')">Change</button>' + (cl >= 99 ? '' : '<small>' + cl + (cl === 1 ? ' change' : ' changes') + ' left</small>') + '</div>'
+            : '<small class="sx-left">Changes used up. Ask a mod to change it.</small>'))
         + '</div>';
     }).join('');
   }
@@ -19603,7 +19609,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       .then(function(x){
         b.disabled = false;
         if(!x.ok || !x.d.ok){ m.textContent = x.d.error || 'Couldn\'t link that. Try again.'; return; }
-        S.links[p] = { handle: x.d.handle, linked_at: Date.now() }; S['edit_' + p] = false;
+        S.links[p] = { handle: x.d.handle, linked_at: Date.now(), changes_left: x.d.changes_left != null ? x.d.changes_left : 2 }; S['edit_' + p] = false;
         paintAccounts(); paintPosts();
       }).catch(function(){ b.disabled = false; m.textContent = 'Network error, try again.'; });
     return false;
