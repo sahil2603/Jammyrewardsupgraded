@@ -2978,9 +2978,43 @@ html.lenis{scroll-behavior:auto!important}
 .rq-glass::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 68% 38%,var(--rq-tint),transparent 70%)}
 .rq-glass.slot{--rq-tint:rgba(236,72,153,.32)}
 .rq-glass.battle{--rq-tint:rgba(56,189,248,.28)}
-.rq-glass::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:32%;transform:skewX(-18deg);pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:rsxSweep 4.5s ease-in-out infinite}
-.rq-glass .rq-ic{position:absolute;width:54%;height:auto;right:3%;top:2%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));animation:rqBob 4s ease-in-out infinite}
+/* Dec 2026 motion: pointer tilt + glare, slow light rays, the icon hops (slot) or clashes (battle) and sends out a glass ring */
+@property --mx{syntax:'<percentage>';inherits:false;initial-value:30%}
+@property --my{syntax:'<percentage>';inherits:false;initial-value:20%}
+.rq-glass{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.rq-glass.tilt{transition:transform .12s linear}
+.rq-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.26),rgba(255,255,255,.06) 28%,transparent 55%);
+  animation:rqGlare 9s ease-in-out infinite}
+.rq-glass.tilt::after{animation:none}
+@keyframes rqGlare{0%,100%{--mx:22%;--my:14%}50%{--mx:78%;--my:70%}}
+.rq-glass .rq-icw{position:absolute;width:54%;aspect-ratio:1;right:3%;top:2%;animation:rqFloat 6s ease-in-out infinite}
+.rq-glass .rq-ic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.rq-glass.slot .rq-ic{transform-origin:50% 92%;animation:rqHop 3.4s cubic-bezier(.3,.7,.4,1) infinite}
+.rq-glass.battle .rq-ic{transform-origin:50% 55%;animation:rqClash 3.4s cubic-bezier(.3,.7,.4,1) infinite}
+.rq-rays{position:absolute;inset:-38%;border-radius:50%;opacity:.5;animation:rqSpin 22s linear infinite;
+  -webkit-mask-image:radial-gradient(closest-side,#000 18%,transparent 72%);mask-image:radial-gradient(closest-side,#000 18%,transparent 72%)}
+.rq-glass.slot .rq-rays{background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.55) 0 7deg,transparent 7deg 22deg,rgba(244,114,182,.5) 22deg 29deg,transparent 29deg 45deg)}
+.rq-glass.battle .rq-rays{background:repeating-conic-gradient(from 0deg,rgba(186,230,253,.55) 0 6deg,transparent 6deg 24deg,rgba(244,114,182,.42) 24deg 30deg,transparent 30deg 45deg)}
+.rq-ring{position:absolute;left:12%;top:12%;width:76%;height:76%;border-radius:50%;opacity:0;pointer-events:none;
+  border:2px solid rgba(255,255,255,.7);box-shadow:0 0 18px rgba(255,255,255,.35),inset 0 0 18px rgba(255,255,255,.2);animation:rqRing 3.4s ease-out infinite}
+.rq-ring.r2{animation-delay:.22s;border-width:1px}
+.rq-glass.slot .rq-ring{top:22%;border-color:rgba(253,230,138,.85)}
+.rq-glass.battle .rq-ring{border-color:rgba(186,230,253,.85)}
+.rq-flash{position:absolute;left:30%;top:28%;width:40%;height:40%;border-radius:50%;opacity:0;pointer-events:none;z-index:2;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(186,230,253,.5) 45%,transparent);mix-blend-mode:screen;animation:rqFlash 3.4s ease-out infinite}
+.rq-glass .rq-t b{background-size:100% 220%;animation:rqShimmer 5s ease-in-out infinite}
+.rq-glass .rq-go svg{animation:rqNudge 3.4s ease-in-out infinite}
+@keyframes rqFloat{50%{transform:translateY(-3.5%)}}
+@keyframes rqSpin{to{transform:rotate(360deg)}}
+@keyframes rqHop{0%,30%{transform:none}37%{transform:scale(1.07,.9)}47%{transform:translateY(-11%) scale(.95,1.06) rotate(-3deg)}57%{transform:scale(1.07,.92)}64%{transform:scale(.98,1.02)}70%,100%{transform:none}}
+@keyframes rqClash{0%,32%{transform:none}40%{transform:scale(.9) rotate(-4deg)}47%{transform:scale(1.12) rotate(2deg)}55%{transform:scale(.97)}62%,100%{transform:none}}
+@keyframes rqRing{0%,55%{transform:scale(.4);opacity:0}57%{opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.rq-glass.battle .rq-ring{animation-name:rqRingB}
+@keyframes rqRingB{0%,45%{transform:scale(.35);opacity:0}47%{opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes rqFlash{0%,44%{opacity:0;transform:scale(.4)}47%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes rqShimmer{0%,100%{background-position:50% 0%}50%{background-position:50% 100%}}
+@keyframes rqNudge{0%,30%,70%,100%{transform:none}45%{transform:translateX(18%)}}
 .rq-glass .rq-t{position:absolute;left:8%;bottom:9%;display:flex;flex-direction:column;line-height:1}
 .rq-glass .rq-t small{font:600 6.2cqw 'Poppins',sans-serif;color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .rq-glass .rq-t b{font:400 17cqw 'Lilita One',sans-serif;margin-top:1cqw;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
@@ -2990,8 +3024,7 @@ html.lenis{scroll-behavior:auto!important}
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 24px -4px var(--rq-tint)}
 .rq-glass .rq-go svg{width:44%;height:44%}
 .rsx-login-ic img,.rbx-login-ic img{width:64px;height:64px;display:block;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
-@keyframes rqBob{50%{transform:translateY(-3%) rotate(-2deg)}}
-@media (prefers-reduced-motion:reduce){.rq-glass::after,.rq-glass .rq-ic{animation:none}}
+@media (prefers-reduced-motion:reduce){.rq-glass,.rq-glass::after,.rq-glass .rq-icw,.rq-glass .rq-ic,.rq-rays,.rq-ring,.rq-flash,.rq-glass .rq-t b,.rq-glass .rq-go svg{animation:none!important;transition:none!important}.rq-ring,.rq-flash{display:none}}
 .rsx-login h3{margin:8px 0 4px}
 .rsx-login p{color:#c4b5fd;margin:0 0 12px}
 .rsx-mine{margin-top:26px}
@@ -8181,7 +8214,6 @@ img.dbl{flex:none;width:auto}
     <div class="rsx">
       <!-- Hero: purple/gold jackpot stage with a live coin shower off the reels -->
       <div class="rsx-hero">
-        <canvas id="rsCoins" class="rsx-fx" aria-hidden="true"></canvas>
         <div class="rsx-hero-in">
           <div class="rsx-copy">
             <span class="rsx-eyebrow"><span class="rsx-dot"></span> Your pick, spun live</span>
@@ -8196,7 +8228,7 @@ img.dbl{flex:none;width:auto}
           <div class="rsx-art" id="rsArt">
             <div class="rsx-art-glow"></div>
             <div class="rq-glass slot" aria-hidden="true">
-              <img class="rq-ic" src="req-slot-icon-lg.webp?v=1" alt="">
+              <span class="rq-icw"><span class="rq-rays"></span><span class="rq-ring"></span><span class="rq-ring r2"></span><img class="rq-ic" src="req-slot-icon-lg.webp?v=1" alt=""></span>
               <div class="rq-t"><small>Request a</small><b>Slot</b></div>
               <span class="rq-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
@@ -8252,7 +8284,6 @@ img.dbl{flex:none;width:auto}
       <!-- Hero: electric-blue arena with live sparks off the crossed swords -->
       <div class="rbx-hero">
         <div class="rbx-burst" aria-hidden="true"></div>
-        <canvas id="rbSparks" class="rbx-sparks" aria-hidden="true"></canvas>
         <div class="rbx-hero-in">
           <div class="rbx-copy">
             <span class="rbx-eyebrow"><span class="rbx-dot"></span> Played live on Kick</span>
@@ -8267,7 +8298,7 @@ img.dbl{flex:none;width:auto}
           <div class="rbx-art" id="rbArt">
             <div class="rbx-art-glow"></div>
             <div class="rq-glass battle" aria-hidden="true">
-              <img class="rq-ic" src="req-battle-icon-lg.webp?v=1" alt="">
+              <span class="rq-icw"><span class="rq-rays"></span><span class="rq-ring"></span><span class="rq-ring r2"></span><span class="rq-flash"></span><img class="rq-ic" src="req-battle-icon-lg.webp?v=1" alt=""></span>
               <div class="rq-t"><small>Request a</small><b>Battle</b></div>
               <span class="rq-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
@@ -19958,6 +19989,30 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     }).catch(function(){});
   }
   if(document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', function(){ setTimeout(load, 300); });
+})();
+</script>
+<script>
+/* Request a Slot / Battle: glass card tilts toward the pointer and the glare follows it (mouse/trackpad only) */
+(function(){
+  if(!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.rq-glass').forEach(function(card){
+    var art = card.parentNode, raf = 0, ev = null;
+    function apply(){
+      raf = 0; if(!ev) return;
+      var r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y));
+      card.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }
+    art.addEventListener('pointerenter', function(){ card.classList.add('tilt'); });
+    art.addEventListener('pointermove', function(e){ ev = e; if(!raf) raf = requestAnimationFrame(apply); });
+    art.addEventListener('pointerleave', function(){
+      ev = null; card.classList.remove('tilt');
+      ['--rx','--ry','--mx','--my'].forEach(function(k){ card.style.removeProperty(k); });
+    });
+  });
 })();
 </script>
 </body>
