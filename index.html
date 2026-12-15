@@ -5695,6 +5695,25 @@ body.on-admin #skyParticles{opacity:.18!important}
 
 @keyframes gfIn{from{opacity:0;transform:translateX(-10px) scale(.96)}}
 .gf-note{margin:10px 0 0!important}
+#admin .cg-card::before{background:radial-gradient(closest-side,rgba(251,191,36,.10),transparent 70%)}
+#admin #cgCard .gf-big b.cg-amber{color:#fcd34d;text-shadow:0 0 28px rgba(251,191,36,.3)}
+#admin #cgCard .gf-stats b.up{color:#4ade80}#admin #cgCard .gf-stats b.dn{color:#f87171}
+.cg-src button.on{background:linear-gradient(180deg,rgba(251,191,36,.22),rgba(251,191,36,.08));box-shadow:inset 0 0 0 1px rgba(251,191,36,.35)}
+.cg-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 10px;font:600 .76rem 'Poppins',sans-serif;color:#a3b6d3}
+.cg-legend span{display:inline-flex;align-items:center;gap:7px}
+.cg-legend i{width:16px;height:3px;border-radius:3px;display:inline-block}
+.cg-legend i.a,.cg-tip i.a{background:#fbbf24}.cg-legend i.g,.cg-tip i.g{background:#4ade80}.cg-tip i.w{background:rgba(226,232,240,.5)}
+#cgCard .cg-legend .cg-pct{display:block;margin-left:auto;font-weight:500;color:#8fa6c6}
+#admin #cgCard .cg-pct b.up{color:#4ade80}#admin #cgCard .cg-pct b.dn{color:#f87171}
+.cg-tip small{display:block;margin-bottom:5px;color:#8fa6c6}
+.cg-tip div{display:flex;align-items:center;gap:7px;margin-top:3px}
+#admin #cgCard .cg-tip div b{display:inline;font-size:.86rem;margin-left:auto;padding-left:14px;color:#e2e8f0}
+#admin #cgCard .cg-tip div b.up{color:#4ade80}#admin #cgCard .cg-tip div b.dn{color:#f87171}
+.cg-tip i{width:10px;height:3px;border-radius:3px;display:inline-block}
+.cg-types{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.cg-types span{display:inline-flex;gap:6px;padding:5px 10px;border-radius:99px;font:600 .74rem 'Poppins',sans-serif;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.16);color:#c9b98f}
+#admin #cgCard .cg-types b{color:#fde68a;font-variant-numeric:tabular-nums}#admin #cgCard .cg-types b.dn{color:#fca5a5}
+@media(max-width:700px){.cg-src{overflow-x:auto;max-width:100%}#cgCard .cg-legend .cg-pct{margin-left:0;width:100%}}
 
 @media(max-width:700px){.gf-top{gap:12px}.gf-delta{position:absolute;right:0;top:0;margin:0}.gf-big b{font-size:2rem}.gf-stats{margin-left:0;gap:16px;width:100%;justify-content:space-between}.gf-chart{height:230px}.gf-games{overflow-x:auto;max-width:100%;scrollbar-width:none}}
 @media (prefers-reduced-motion:reduce){.gf-live i{animation:none}
@@ -8530,6 +8549,28 @@ img.dbl{flex:none;width:auto}
             <div class="gf-chart" id="gfChart"><canvas id="gfCv" aria-label="Running total from Jammmy's side over time"></canvas><div class="gf-tip" id="gfTip"></div><div class="gf-empty" id="gfEmpty">No finished rounds in this range yet.</div></div>
             <div class="gf-feed" id="gfFeed" aria-live="polite"></div>
             <p class="ag-note gf-note">Coins players bet minus coins paid back to them. Above the line is good for Jammmy, below is in the players' favour. Updates by itself every few seconds while this page is open.</p>
+          </div>
+          <div class="bt-card gf-card cg-card" id="cgCard" style="margin-bottom:14px">
+            <div class="gf-head">
+              <div class="gf-title"><h4>Coins handed out vs games</h4></div>
+              <div class="gf-ctrl">
+                <div class="gf-seg" id="cgRange" aria-label="Time range"><button data-r="7d">7D</button><button data-r="30d">30D</button><button data-r="all" class="on">All</button></div>
+                <div class="gf-seg cg-src" id="cgSrc" aria-label="Who handed the coins out"><button data-c="jammmy" class="on" aria-pressed="true">Jammmy &amp; mods</button><button data-c="bot" class="on" aria-pressed="true">Bot</button><button data-c="site" aria-pressed="false">Daily, socials &amp; ranks</button><button data-c="wagers" aria-pressed="false">Wagers &amp; vault</button></div>
+              </div>
+            </div>
+            <div class="gf-top">
+              <div class="gf-big"><b id="cgGiven" class="cg-amber">0</b><span>coins handed out <em id="cgUsd"></em></span></div>
+              <div class="gf-stats">
+                <div><span>Won back by games</span><b id="cgGames">0</b></div>
+                <div><span>After games</span><b id="cgNet">0</b></div>
+                <div><span>Players hold now</span><b id="cgHeld">0</b></div>
+                <div><span>Cashed out</span><b id="cgRed">0</b></div>
+              </div>
+            </div>
+            <div class="cg-legend"><span><i class="a"></i>Handed out</span><span><i class="g"></i>After games</span><span class="cg-pct" id="cgPct"></span></div>
+            <div class="gf-chart" id="cgChart"><canvas id="cgCv" aria-label="Coins handed out and what is left after games, over time"></canvas><div class="gf-tip cg-tip" id="cgTip"></div><div class="gf-empty" id="cgEmpty">No coins handed out in this range yet.</div></div>
+            <div class="cg-types" id="cgTypes"></div>
+            <p class="ag-note gf-note">Gold: coins the chosen sources gave players (cash-outs aren't counted). Green: the same minus what Jammmy Games won back. When green is under gold, games have taken back part of what was handed out; over gold means players won more in games than they bet. "Players hold now" and "Cashed out" are for everyone, whatever you pick above.</p>
           </div>
           <div class="bt-card" style="margin-bottom:14px">
             <h4>🚧 Games page</h4>
@@ -20013,6 +20054,144 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       ['--rx','--ry','--mx','--my'].forEach(function(k){ card.style.removeProperty(k); });
     });
   });
+})();
+</script>
+<script>
+/* Admin → Games: coins handed out (Jammmy & mods, the bot, site rewards, wagers) vs what Jammmy Games won back. */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var TYPE_NAMES = { admin_add: 'Added by Jammmy & mods', slot_request_reward: 'Slot request rewards', battle_request_reward: 'Battle request rewards',
+    stream_giveaway: 'Stream giveaways', stream_rain: 'Coin rain', stream_bingo: 'Bingo', stream_predict: 'Predictions', challenge: 'Challenges',
+    games_lb_prize: 'Games leaderboard prizes', bot_reward: 'Jammmy Bot', daily_claim: 'Daily claims', social: 'Socials', rank_reward: 'Rank rewards',
+    wager_approved: 'Wager claims', wager_revoked: 'Wager claims taken back', vault_distribution: 'Vault' };
+  var S = { range: 'all', cats: { jammmy: true, bot: true, site: false, wagers: false }, d: null, series: [], gen: 0, hover: -1, loadedAt: 0 };
+  var cv, ctx, W = 0, H = 0, DPR = 1, raf = 0, pollT = 0;
+  function n2(v){ return (Math.round(v * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
+  function signed(v){ return (v > 0 ? '+' : v < 0 ? '−' : '') + n2(Math.abs(v)); }
+  function compact(v){ var a = Math.abs(v), s = v < 0 ? '−' : ''; return s + (a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e4 ? Math.round(a / 1e3) + 'K' : a >= 1e3 ? (a / 1e3).toFixed(1) + 'K' : Math.round(a)); }
+  function usd(v){ return (v < 0 ? '−' : '') + '$' + (Math.abs(v) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function visible(){ var p = $('adminGamesTab'); return !!(p && p.style.display !== 'none' && document.body.classList.contains('on-admin') && !document.hidden); }
+
+  async function load(){
+    var g = ++S.gen;
+    var d = await botFetch('/api/admin/coins-given?range=' + S.range);
+    if (g !== S.gen) return;
+    if (!d || d.error) { $('cgEmpty').textContent = (d && d.error) || 'Could not load.'; $('cgEmpty').style.display = 'grid'; return; }
+    S.d = d; S.loadedAt = Date.now(); build();
+  }
+  /* point = [t, handed out (chosen sources), games won back, after games] */
+  function build(){
+    var d = S.d; if (!d) return;
+    var idx = { jammmy: 1, bot: 2, site: 3, wagers: 4 };
+    S.series = d.points.map(function(p){
+      var given = 0; for (var k in S.cats) if (S.cats[k]) given += p[idx[k]];
+      return [p[0], given, p[5], given - p[5]];
+    });
+    var last = S.series[S.series.length - 1] || [0, 0, 0, 0];
+    var given = last[1], games = last[2], after = last[3];
+    $('cgGiven').textContent = n2(given); $('cgUsd').textContent = '≈ ' + usd(given);
+    var gb = $('cgGames'); gb.textContent = signed(games); gb.className = games > 0 ? 'up' : games < 0 ? 'dn' : '';
+    $('cgNet').textContent = n2(after);
+    $('cgHeld').textContent = n2(d.held); $('cgRed').textContent = n2(d.redeemed);
+    var pct = $('cgPct');
+    if (given > 0 && games) pct.innerHTML = games > 0
+      ? 'Games won back <b class="up">' + (games / given * 100).toFixed(1) + '%</b> of what was handed out'
+      : 'Games paid out <b class="dn">' + (-games / given * 100).toFixed(1) + '%</b> more on top of what was handed out';
+    else pct.textContent = '';
+    var on = Object.keys(S.cats).filter(function(k){ return S.cats[k]; });
+    $('cgTypes').innerHTML = (d.types || []).filter(function(t){ return on.indexOf(t.cat) >= 0 && t.sum; }).map(function(t){
+      return '<span>' + esc(TYPE_NAMES[t.type] || t.type.replace(/_/g, ' ')) + ' <b' + (t.sum < 0 ? ' class="dn"' : '') + '>' + compact(t.sum) + '</b></span>';
+    }).join('');
+    $('cgEmpty').textContent = on.length ? 'No coins handed out in this range yet.' : 'Pick at least one source above.';
+    $('cgEmpty').style.display = (!on.length || (!given && !games)) ? 'grid' : 'none';
+    kick();
+  }
+  function size(){
+    var box = $('cgChart'); if (!box || !cv) return;
+    DPR = Math.min(2, window.devicePixelRatio || 1); W = box.clientWidth; H = box.clientHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; draw(); }); }
+  function niceStep(r){ var p = Math.pow(10, Math.floor(Math.log10(Math.max(r, 1e-9)))), m = r / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; }
+  function fmtT(ms, span){ var d = new Date(ms); return span <= 2 * 86400e3 ? d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : d.toLocaleDateString([], { month: 'short', day: 'numeric' }); }
+  function draw(){
+    if (!ctx) return; if (!W) size(); if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    var pts = S.series; if (pts.length < 2) return;
+    var L = 8, R = 58, T = 16, B = 24, cw = W - L - R, ch = H - T - B;
+    var mn = 0, mx = 0; pts.forEach(function(p){ mn = Math.min(mn, p[1], p[3]); mx = Math.max(mx, p[1], p[3]); });
+    var span = Math.max(mx - mn, 10), yMin = mn - (mn < 0 ? span * .1 : 0), yMax = mx + span * .12;
+    var x0 = pts[0][0], x1 = Math.max(pts[pts.length - 1][0], x0 + 1);
+    var X = function(v){ return L + (v - x0) / (x1 - x0) * cw; }, Y = function(v){ return T + (yMax - v) / (yMax - yMin) * ch; };
+    ctx.font = '500 11px Poppins, sans-serif'; ctx.textBaseline = 'middle';
+    var step = niceStep((yMax - yMin) / 4);
+    for (var gv = Math.ceil(yMin / step) * step; gv <= yMax; gv += step) {
+      var gy = Y(gv);
+      ctx.strokeStyle = Math.abs(gv) < step / 1e6 ? 'rgba(226,232,240,.22)' : 'rgba(190,220,255,.06)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(L, gy); ctx.lineTo(L + cw, gy); ctx.stroke();
+      ctx.fillStyle = 'rgba(160,185,215,.55)'; ctx.textAlign = 'left'; ctx.fillText(Math.abs(gv) < step / 1e6 ? '0' : compact(gv), L + cw + 10, gy);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(160,185,215,.5)';
+    var nx = W < 520 ? 2 : 4; for (var i = 0; i <= nx; i++) { var tx = x0 + (x1 - x0) * i / nx; ctx.fillText(fmtT(tx, x1 - x0), Math.max(L + 24, Math.min(L + cw - 24, X(tx))), H - 7); }
+    var A = pts.map(function(p){ return [X(p[0]), Y(p[1])]; }), G = pts.map(function(p){ return [X(p[0]), Y(p[3])]; });
+    /* band between the two lines: green where games won coins back, red where games paid out extra */
+    for (var j = 1; j < pts.length; j++) {
+      var won = (pts[j][2] + pts[j - 1][2]) / 2 >= 0;
+      ctx.beginPath(); ctx.moveTo(A[j - 1][0], A[j - 1][1]); ctx.lineTo(A[j][0], A[j][1]); ctx.lineTo(G[j][0], G[j][1]); ctx.lineTo(G[j - 1][0], G[j - 1][1]); ctx.closePath();
+      ctx.fillStyle = won ? 'rgba(74,222,128,.16)' : 'rgba(248,113,113,.18)'; ctx.fill();
+    }
+    /* soft fill under "handed out" */
+    var gr = ctx.createLinearGradient(0, T, 0, T + ch); gr.addColorStop(0, 'rgba(251,191,36,.10)'); gr.addColorStop(1, 'rgba(251,191,36,0)');
+    ctx.beginPath(); A.forEach(function(p, k){ k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.lineTo(A[A.length - 1][0], Y(Math.max(yMin, 0))); ctx.lineTo(A[0][0], Y(Math.max(yMin, 0))); ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+    function line(P, col, glow, w, dash){
+      ctx.save(); ctx.beginPath(); P.forEach(function(p, k){ k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.shadowColor = glow; ctx.shadowBlur = 12;
+      if (dash) ctx.setLineDash(dash); ctx.stroke(); ctx.restore();
+    }
+    line(A, '#fbbf24', 'rgba(251,191,36,.6)', 2.4);
+    line(G, '#4ade80', 'rgba(74,222,128,.6)', 2.4);
+    [[A, '251,191,36'], [G, '74,222,128']].forEach(function(o){ var e = o[0][o[0].length - 1];
+      ctx.beginPath(); ctx.arc(e[0], e[1], 4.5, 0, Math.PI * 2); ctx.fillStyle = 'rgb(' + o[1] + ')'; ctx.fill();
+      ctx.beginPath(); ctx.arc(e[0], e[1], 1.8, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); });
+    var tip = $('cgTip');
+    if (S.hover >= 0 && S.hover < pts.length) {
+      var h = pts[S.hover], hx = A[S.hover][0];
+      ctx.strokeStyle = 'rgba(226,232,240,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx, T); ctx.lineTo(hx, T + ch); ctx.stroke();
+      [A[S.hover], G[S.hover]].forEach(function(p){ ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); });
+      tip.innerHTML = '<small>' + new Date(h[0]).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + '</small>'
+        + '<div><i class="a"></i>Handed out <b>' + n2(h[1]) + '</b></div>'
+        + '<div><i class="w"></i>Games won back <b class="' + (h[2] >= 0 ? 'up' : 'dn') + '">' + signed(h[2]) + '</b></div>'
+        + '<div><i class="g"></i>After games <b>' + n2(h[3]) + '</b></div>';
+      tip.style.opacity = 1; var tw = tip.offsetWidth;
+      tip.style.left = Math.max(6, Math.min(W - tw - 6, hx + 14)) + 'px'; tip.style.top = Math.max(6, Math.min(H - 110, Math.min(A[S.hover][1], G[S.hover][1]) - 40)) + 'px';
+    } else tip.style.opacity = 0;
+    S._x = [x0, x1, L, cw];
+  }
+  function onMove(ev){
+    if (!S._x || !S.series.length) return;
+    var r = cv.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, a = S._x;
+    var tm = a[0] + (x - a[2]) / a[3] * (a[1] - a[0]), best = 0, bd = Infinity;
+    S.series.forEach(function(p, i){ var dd = Math.abs(p[0] - tm); if (dd < bd) { bd = dd; best = i; } });
+    S.hover = best; kick();
+  }
+  function poll(){
+    clearTimeout(pollT);
+    if (visible() && Date.now() - S.loadedAt > 60000) load();
+    pollT = setTimeout(poll, 15000);
+  }
+  function init(){
+    cv = $('cgCv'); if (!cv || cv._cg) return; cv._cg = 1; ctx = cv.getContext('2d');
+    size();
+    if (window.ResizeObserver) new ResizeObserver(function(){ size(); kick(); }).observe($('cgChart'));
+    cv.addEventListener('mousemove', onMove); cv.addEventListener('touchmove', onMove, { passive: true }); cv.addEventListener('touchstart', onMove, { passive: true });
+    cv.addEventListener('mouseleave', function(){ S.hover = -1; kick(); }); cv.addEventListener('touchend', function(){ setTimeout(function(){ S.hover = -1; kick(); }, 1500); });
+    $('cgRange').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); S.range = b.dataset.r; load(); });
+    $('cgSrc').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; S.cats[b.dataset.c] = !S.cats[b.dataset.c]; b.classList.toggle('on', S.cats[b.dataset.c]); b.setAttribute('aria-pressed', S.cats[b.dataset.c]); build(); });
+  }
+  window.cgOpen = function(){ init(); size(); load(); poll(); };
+  var prev = window.gfOpen;   /* opens together with the games chart when the Games tab opens */
+  window.gfOpen = function(){ if (prev) prev.apply(this, arguments); window.cgOpen(); };
 })();
 </script>
 </body>
