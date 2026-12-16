@@ -2979,15 +2979,15 @@ html.lenis{scroll-behavior:auto!important}
 .rq-glass.slot{--rq-tint:rgba(236,72,153,.32)}
 .rq-glass.battle{--rq-tint:rgba(56,189,248,.28)}
 /* Dec 2026 motion: pointer tilt + glare, slow light rays, the icon hops (slot) or clashes (battle) and sends out a glass ring */
-@property --mx{syntax:'<percentage>';inherits:false;initial-value:30%}
-@property --my{syntax:'<percentage>';inherits:false;initial-value:20%}
+@property --rq-mx{syntax:'<percentage>';inherits:false;initial-value:30%}
+@property --rq-my{syntax:'<percentage>';inherits:false;initial-value:20%}
 .rq-glass{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
 .rq-glass.tilt{transition:transform .12s linear}
 .rq-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
-  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.26),rgba(255,255,255,.06) 28%,transparent 55%);
+  background:radial-gradient(circle at var(--rq-mx) var(--rq-my),rgba(255,255,255,.26),rgba(255,255,255,.06) 28%,transparent 55%);
   animation:rqGlare 9s ease-in-out infinite}
 .rq-glass.tilt::after{animation:none}
-@keyframes rqGlare{0%,100%{--mx:22%;--my:14%}50%{--mx:78%;--my:70%}}
+@keyframes rqGlare{0%,100%{--rq-mx:22%;--rq-my:14%}50%{--rq-mx:78%;--rq-my:70%}}
 .rq-glass .rq-icw{position:absolute;width:54%;aspect-ratio:1;right:3%;top:2%;animation:rqFloat 6s ease-in-out infinite}
 .rq-glass .rq-ic{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
 .rq-glass.slot .rq-ic{transform-origin:50% 92%;animation:rqHop 3.4s cubic-bezier(.3,.7,.4,1) infinite}
@@ -20055,14 +20055,14 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       x = Math.max(0, Math.min(1, x)); y = Math.max(0, Math.min(1, y));
       card.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
       card.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
-      card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      card.style.setProperty('--rq-mx', (x * 100).toFixed(1) + '%');
+      card.style.setProperty('--rq-my', (y * 100).toFixed(1) + '%');
     }
     art.addEventListener('pointerenter', function(){ card.classList.add('tilt'); });
     art.addEventListener('pointermove', function(e){ ev = e; if(!raf) raf = requestAnimationFrame(apply); });
     art.addEventListener('pointerleave', function(){
       ev = null; card.classList.remove('tilt');
-      ['--rx','--ry','--mx','--my'].forEach(function(k){ card.style.removeProperty(k); });
+      ['--rx','--ry','--rq-mx','--rq-my'].forEach(function(k){ card.style.removeProperty(k); });
     });
   });
 })();
