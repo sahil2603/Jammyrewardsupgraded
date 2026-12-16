@@ -158,6 +158,10 @@ nav{position:sticky;top:0;z-index:62;transform:translateZ(0);
 .nav-links{display:flex;gap:2px;margin:0 auto;flex-wrap:nowrap;position:relative}
 .mob-only-link{display:none}
 .nav-links a{position:relative;padding:8px 11px;border-radius:9px;font-weight:500;font-size:.88rem;color:var(--muted);cursor:pointer;transition:.2s;white-space:nowrap}
+/* Dec 2026: no blinking text caret on plain page text (shows when a browser's caret browsing / F7 is on); typing fields keep theirs */
+body{caret-color:transparent}
+input,textarea,select,[contenteditable]:not([contenteditable="false"]){caret-color:auto}
+.nav-links a,.nav-links button,nav .logo{-webkit-user-select:none;user-select:none}
 .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
 .nav-links a.active{color:var(--neon-purple);text-shadow:0 0 14px rgba(192,132,252,.5)}
 .nav-indicator{position:absolute;bottom:2px;height:2px;border-radius:2px;
