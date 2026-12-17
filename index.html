@@ -20127,9 +20127,21 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   async function lrPoll(){
     clearTimeout(LR.timer);
     if(!onLive()){ LR.timer = 0; lrStudioOff(); return; }
+    /* show the last state this device saw right away, so nobody stares at "Loading…" while the fresh one arrives */
+    /* (a moment later: opened straight on #live, this runs while the page script is still starting up) */
+    if(!LR.st && !LR.cacheTried){ LR.cacheTried = true; setTimeout(function(){ if(LR.st) return; try{ var c = JSON.parse(localStorage.getItem('lr_state_v1') || 'null'); if(c && c.st && Date.now() - c.at < 15 * 60000){ LR.st = c.st; lrRender(); } }catch(e){} }, 40); }
     if(!document.hidden && !LR.busy){
       LR.busy = true;
-      try{ var r = await fetch(API + '/api/stream/state'); if(r.ok){ LR.st = await r.json(); lrRender(); } }catch(e){}
+      /* never wait on one request forever: a hung request used to block every refresh after it */
+      var ac = window.AbortController ? new AbortController() : null, abortT = ac ? setTimeout(function(){ ac.abort(); }, 12000) : 0;
+      try{
+        var r = await fetch(API + '/api/stream/state', ac ? { signal: ac.signal } : {});
+        if(r.ok){
+          LR.st = await r.json(); lrRender();
+          if(Date.now() - (LR.savedAt || 0) > 10000){ LR.savedAt = Date.now(); try{ localStorage.setItem('lr_state_v1', JSON.stringify({ at: Date.now(), st: LR.st })); }catch(e){} }
+        }
+      }catch(e){}
+      clearTimeout(abortT);
       LR.busy = false;
     }
     var st = LR.st, active = st && ((st.trivia && st.trivia.status === 'open') || (st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000) || (st.giveaway && st.giveaway.status !== 'done') || (st.prediction && st.prediction.status === 'open') || (st.poll && st.poll.status === 'open') || (st.rain && st.now < st.rain.ends_at + 5000));
