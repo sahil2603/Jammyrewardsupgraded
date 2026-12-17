@@ -6884,6 +6884,70 @@ img.dbl{flex:none;width:auto}
 @media(max-width:900px){.lr-head-r{align-items:stretch;width:100%}.lrwk{justify-content:space-between}.lrwk .d{flex:1;width:auto}#live .lr-head{flex-direction:column;align-items:stretch}}
 @media(max-width:640px){.lrx-bar{flex-direction:column;padding:12px}.lrx-tn{width:100%}.lrx-btns{grid-template-columns:repeat(4,minmax(0,1fr))}.lrx-b{font-size:.66rem;padding:9px 2px}.lrx-panel{margin:0 10px 12px}.lrwk{gap:3px;padding:5px}.lrwk .d small{font-size:.56rem}}
 
+
+/* ===== Live Room: bubble-candy frame (Dec 2026), no more OBS window ===== */
+#lrStudio.lrs3{--cj:linear-gradient(120deg,#ff5fa2,#e83fd8 16%,#a78bfa 32%,#60a5fa 48%,#4ade80 64%,#facc15 80%,#f6a65a 92%,#ff5fa2);
+  position:relative;overflow:visible;border:0;border-radius:38px;padding:7px;background:var(--cj);background-size:200% 200%;animation:lrcFlow 12s linear infinite;
+  box-shadow:0 0 0 3px rgba(255,255,255,.35),0 30px 70px -26px rgba(232,63,216,.65),0 10px 40px -20px rgba(96,165,250,.6)}
+@keyframes lrcFlow{to{background-position:200% 0}}
+#lrStudio.lrs3::before{content:"";position:absolute;top:7px;left:7px;right:7px;bottom:7px;height:auto;width:auto;border-radius:32px;background:radial-gradient(80% 50% at 50% 0%,rgba(232,63,216,.22),transparent 70%),linear-gradient(180deg,#2a1736,#1a1224 40%,#140f1c);z-index:0}
+#lrStudio.lrs3 .lrx-bar{background:transparent!important;box-shadow:none!important;border:0!important;position:relative;top:auto;backdrop-filter:none}
+#lrStudio.lrs3::after{content:"";position:absolute;left:7%;right:62%;top:1px;height:5px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85) 30%,rgba(255,255,255,0));filter:blur(.5px);pointer-events:none;z-index:4}
+#lrStudio.lrs3 > *{position:relative;z-index:1}
+#lrStudio.lrs3 > .lrc-bub{position:absolute;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.25) 22%,var(--bc,rgba(232,63,216,.55)) 60%,rgba(255,255,255,.15) 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 6px 16px -6px rgba(0,0,0,.5);animation:lrcBob 5s ease-in-out infinite}
+.lrc-bub.b1{width:46px;height:46px;left:-16px;top:70px;--bc:rgba(255,95,162,.7)}
+.lrc-bub.b2{width:26px;height:26px;left:-6px;top:128px;--bc:rgba(250,204,21,.75);animation-delay:-1.2s}
+.lrc-bub.b3{width:54px;height:54px;right:-20px;top:42%;--bc:rgba(96,165,250,.7);animation-delay:-2.4s}
+.lrc-bub.b4{width:30px;height:30px;right:-8px;top:calc(42% + 62px);--bc:rgba(74,222,128,.7);animation-delay:-3.1s}
+.lrc-bub.b5{width:36px;height:36px;left:22%;bottom:-16px;--bc:rgba(167,139,250,.75);animation-delay:-.6s}
+@keyframes lrcBob{50%{transform:translateY(-9px) scale(1.04)}}
+/* title row */
+#lrStudio.lrs3 .lrs-top{background:transparent;border:0;padding:16px 22px 6px;gap:12px}
+#lrStudio.lrs3 .lrs-dots{display:none}
+#lrStudio.lrs3 .lrs-name{display:flex;align-items:center;gap:8px;font:400 1.55rem/1 'Lilita One',sans-serif;letter-spacing:.02em}
+#lrStudio.lrs3 .lrs-name img{width:38px;height:38px;filter:drop-shadow(0 4px 8px rgba(232,63,216,.5));animation:lrcBob 4s ease-in-out infinite}
+#lrStudio.lrs3 .lrs-name .cw{background:var(--cj);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lrcFlow 8s linear infinite}
+#lrStudio.lrs3 .lrs-name .cw2{font-size:.8rem;padding:4px 9px;border-radius:99px;background:#fff;color:#e83fd8;box-shadow:0 4px 0 #f9a8d4;letter-spacing:.06em}
+#lrStudio.lrs3 .lrs-scene{border:0;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:600 .78rem 'Poppins';color:#f5d0fe}
+#lrStudio.lrs3 .lrs-scene::before{content:"🍬 ";}
+#lrStudio.lrs3 .lrs-meta span{border-radius:99px!important}
+#lrStudio.lrs3 .lrs-meta .live{background:linear-gradient(135deg,#ff4d6d,#e11d48)!important;box-shadow:0 4px 0 #9f1239,0 8px 18px -6px rgba(225,29,72,.8)}
+/* screen: a glossy candy window */
+#lrStudio.lrs3 .lrs-prog{background:transparent;padding:8px 18px 0}
+#lrStudio.lrs3 .lrs-lbl{display:none}
+#lrStudio.lrs3 .lrs-lbl.on{display:inline-flex;top:20px;left:30px;border-radius:99px;background:linear-gradient(135deg,#ff4d6d,#e11d48);box-shadow:0 4px 0 #9f1239}
+#lrStudio.lrs3 .lrs-screen{border-radius:26px;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 0 0 9px rgba(232,63,216,.35),0 22px 44px -18px rgba(0,0,0,.8)}
+#lrStudio.lrs3 .lrs-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 28%);z-index:3}
+/* glossy candy buttons */
+#lrStudio.lrs3 .lrx-bar{padding:20px 18px 16px}
+#lrStudio.lrs3 .lrx-tn{border-radius:22px;border:0;background:linear-gradient(160deg,#ff8ac4,#e83fd8 60%,#a21caf);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 5px 0 #86198f,0 12px 22px -10px rgba(232,63,216,.8)}
+#lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(160deg,#6b5b80,#4b3d5e);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #2e2440}
+#lrStudio.lrs3 .lrx-tn small{color:#fff}
+#lrStudio.lrs3 .lrx-b{border-radius:20px;border:0;color:#fff;background:linear-gradient(160deg,var(--b1,#8b5cf6),var(--b2,#6d28d9));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 5px 0 var(--b3,#4c1d95),0 12px 20px -12px rgba(0,0,0,.7);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#lrStudio.lrs3 .lrx-b::before{content:"";position:absolute;left:12%;right:12%;top:4px;height:30%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));pointer-events:none}
+#lrStudio.lrs3 .lrx-b:nth-child(1){--b1:#ff7eb6;--b2:#e83fd8;--b3:#a21caf}
+#lrStudio.lrs3 .lrx-b:nth-child(2){--b1:#c4b5fd;--b2:#8b5cf6;--b3:#5b21b6}
+#lrStudio.lrs3 .lrx-b:nth-child(3){--b1:#fda4af;--b2:#f43f5e;--b3:#9f1239}
+#lrStudio.lrs3 .lrx-b:nth-child(4){--b1:#86efac;--b2:#22c55e;--b3:#15803d}
+#lrStudio.lrs3 .lrx-b:nth-child(5){--b1:#93c5fd;--b2:#3b82f6;--b3:#1d4ed8}
+#lrStudio.lrs3 .lrx-b:nth-child(6){--b1:#fde68a;--b2:#f59e0b;--b3:#b45309}
+#lrStudio.lrs3 .lrx-b:nth-child(7){--b1:#67e8f9;--b2:#06b6d4;--b3:#0e7490}
+#lrStudio.lrs3 .lrx-b:nth-child(8){--b1:#fdba74;--b2:#f97316;--b3:#c2410c}
+#lrStudio.lrs3 .lrx-b:hover{transform:translateY(-3px)}
+#lrStudio.lrs3 .lrx-b:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 2px 0 var(--b3,#4c1d95)}
+#lrStudio.lrs3 .lrx-b.dim{filter:saturate(.35) brightness(.8);color:#fff}
+#lrStudio.lrs3 .lrx-b.dim .ic{opacity:.8;filter:none}
+#lrStudio.lrs3 .lrx-b.on{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 2px 0 var(--b3),0 0 0 3px #fff,0 0 22px var(--b2);filter:none}
+#lrStudio.lrs3 .lrx-b.on::after{background:#fff;border:0;bottom:-17px}
+#lrStudio.lrs3 .lrx-b .dot{border:2px solid #fff;width:11px;height:11px}
+#lrStudio.lrs3 .lrx-b.live{border:0}
+/* panel: a white-rimmed candy card */
+#lrStudio.lrs3 .lrx-panel{margin:4px 18px 18px;border-radius:26px;border:0;box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(232,63,216,.3),0 24px 50px -30px rgba(0,0,0,.9)}
+#lrStudio.lrs3 .lrx-x{border:0;background:#fff;color:#c026d3;box-shadow:0 3px 0 #f0abfc}
+/* bottom strip, rounded into the frame */
+#lrStudio.lrs3 .lrs-cmdtick{margin:0 18px 16px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border:0}
+@media(max-width:640px){#lrStudio.lrs3{border-radius:30px;padding:5px}#lrStudio.lrs3::before{top:5px;left:5px;right:5px;bottom:5px;border-radius:26px}#lrStudio.lrs3 .lrs-prog{padding:6px 10px 0}#lrStudio.lrs3 .lrs-screen{border-radius:18px}#lrStudio.lrs3 .lrx-bar{padding:16px 10px 12px}#lrStudio.lrs3 .lrx-panel{margin:4px 10px 14px}#lrStudio.lrs3 .lrs-cmdtick{margin:0 10px 12px}.lrc-bub.b1,.lrc-bub.b3{transform:scale(.7)}#lrStudio.lrs3 .lrs-name{font-size:1.25rem}}
+
 /* ===== Live Room: spend your coins (Dec 2026) ===== */
 #live .lsh{background:linear-gradient(160deg,rgba(232,63,216,.10),rgba(29,25,37,.97) 45%)!important;border-color:rgba(232,63,216,.25)!important}
 #live .lsh h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -9155,9 +9219,8 @@ img.dbl{flex:none;width:auto}
       <!-- the studio: one big screen, a feature dock under it, and one panel that opens/closes -->
       <div class="lrs lrs3" id="lrStudio">
         <div class="lrs-top">
-          <span class="lrs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <b class="lrs-name"><img src="jammmy-logo.webp" alt="">JAMMMY <span>STUDIO</span></b>
-          <span class="lrs-scene">Scene: <b id="lrScene">Connecting</b></span>
+          <b class="lrs-name"><img src="jammmy-logo.webp" alt=""><span class="cw">Jammmy</span><span class="cw2">TV</span></b>
+          <span class="lrs-scene"><b id="lrScene">Connecting</b></span>
           <span class="grow"></span>
           <span class="lrs-meta" id="lrMeta"></span>
         </div>
@@ -9232,6 +9295,7 @@ img.dbl{flex:none;width:auto}
           </div>
         </div>
         <div class="lrs-cmdtick" aria-label="Kick chat commands"><div class="tr" id="lrCmdTick"></div></div>
+        <span class="lrc-bub b1"></span><span class="lrc-bub b2"></span><span class="lrc-bub b3"></span><span class="lrc-bub b4"></span><span class="lrc-bub b5"></span>
       </div>
 
       <div class="lr-tick" id="lrTick" hidden><div class="tr" id="lrTickTr"></div></div>
@@ -20236,7 +20300,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function lrRender(){
     var st = LR.st; if(!st) return;
     if(window.lrShopPaint) try{ lrShopPaint(st.shop); }catch(e){}
-    setTimeout(function(){ try{ lrWeekPaint(st.schedule); lrTonight(); lrxAuto(st); lrxPaint(); }catch(e){} }, 0);
+    setTimeout(function(){ [function(){ lrWeekPaint(st.schedule); }, lrTonight, function(){ lrxAuto(st); }, lrxPaint].forEach(function(f){ try{ f(); }catch(e){ console.warn('live room part failed', e && e.stack); } }); }, 0);
     var FX = lrFeatures(st), F = FX.f, keys = Object.keys(F), cur = FX.cur;
     LR.fx = FX;
     lrExtras(st);
