@@ -6806,6 +6806,88 @@ img.dbl{flex:none;width:auto}
 #lrChat{background:#0f0e13}
 #lrChat iframe{flex:1;width:100%;min-height:0;border:0;background:#0f0e13}
 
+
+/* ===== Live Room: spend your coins (Dec 2026) ===== */
+#live .lsh{background:linear-gradient(160deg,rgba(232,63,216,.10),rgba(29,25,37,.97) 45%)!important;border-color:rgba(232,63,216,.25)!important}
+#live .lsh h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lsh-bal{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:700 .82rem 'Poppins';padding:6px 12px;border-radius:99px;background:rgba(253,230,138,.1);border:1px solid rgba(253,230,138,.3);color:#fde68a}
+.lsh-bal img{width:18px;height:18px}
+.lsh-lead{margin:2px 0 16px;font:500 .86rem/1.5 'Poppins';color:#b9b2c9}
+.lsh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lsh-item{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);min-width:0}
+.lsh-item header{display:flex;align-items:center;gap:12px}
+.lsh-item header .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;background:rgba(232,63,216,.16)}
+.lsh-item.prio header .ic{background:rgba(250,204,21,.15)}
+.lsh-item header b{display:block;font:700 1rem 'Poppins';color:#fff}
+.lsh-item header small{display:block;font:500 .76rem 'Poppins';color:#a59fb4}
+.lsh-item header .price{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;font:800 .9rem 'Poppins';font-style:normal;color:#fde68a;padding:6px 11px;border-radius:99px;background:rgba(253,230,138,.1);border:1px solid rgba(253,230,138,.28)}
+.lsh-item header .price img{width:17px;height:17px}
+.lsh-now{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.28);font:500 .82rem/1.4 'Poppins';color:#d1fae5;min-width:0}
+.lsh-now:empty{display:none}
+.lsh-now .eq{flex:none;display:flex;align-items:flex-end;gap:2px;height:16px}
+.lsh-now .eq i{width:3px;border-radius:2px;background:#4ade80;animation:lshEq 1s ease-in-out infinite}
+.lsh-now .eq i:nth-child(2){animation-delay:-.3s}.lsh-now .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes lshEq{0%,100%{height:4px}50%{height:16px}}
+.lsh-now b{color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsh-now small{color:#86efac;white-space:nowrap}
+.lsh-q{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.lsh-q:empty{display:none}
+.lsh-q li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;font:500 .8rem 'Poppins';color:#e2dcef}
+.lsh-q li span:first-child{font:700 .72rem 'Poppins';color:#a59fb4;text-align:center}
+.lsh-q li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsh-q li small{color:#a59fb4;white-space:nowrap}
+.lsh-q li.mine b{color:#f0abfc}
+.lsh-q .hd{display:block;font:700 .68rem 'Poppins';letter-spacing:.1em;text-transform:uppercase;color:#a59fb4;margin:2px 0 1px}
+.lsh-now .np{flex:none;font:700 .66rem 'Poppins';letter-spacing:.08em;text-transform:uppercase;color:#86efac}
+.lsh-q .more{display:block;font:500 .74rem 'Poppins';color:#a59fb4;padding-left:30px}
+.lsh-empty{font:500 .8rem/1.5 'Poppins';color:#a59fb4}
+.lsh-form{display:flex;gap:8px}
+.lsh-form input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:11px 13px;font:500 .86rem 'Poppins';outline:none}
+.lsh-form input:focus{border-color:#e83fd8}
+.lsh-btn{flex:none;border:0;border-radius:12px;padding:11px 16px;font:800 .84rem 'Poppins';cursor:pointer;background:linear-gradient(135deg,#e83fd8,#8b5cf6);color:#fff;box-shadow:0 10px 24px -14px rgba(232,63,216,.9);transition:transform .12s,filter .2s}
+.lsh-btn:hover{filter:brightness(1.1)}.lsh-btn:active{transform:scale(.97)}
+.lsh-btn:disabled{opacity:.5;cursor:default;filter:none}
+.lsh-item.prio .lsh-btn{background:linear-gradient(135deg,#facc15,#f59e0b);color:#3b2600;box-shadow:0 10px 24px -14px rgba(250,204,21,.9)}
+.lsh-btn.wide{width:100%}
+.lsh-btn.d{background:#5865f2;box-shadow:none}
+.lsh-state{padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font:500 .84rem/1.5 'Poppins';color:#e2dcef}
+.lsh-state b{color:#fff}
+.lsh-state.ok{background:rgba(250,204,21,.08);border-color:rgba(250,204,21,.3)}
+.lsh-off{font:500 .82rem/1.5 'Poppins';color:#a59fb4;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12)}
+.lsh-msg{font:600 .8rem/1.4 'Poppins'}
+.lsh-msg:empty{display:none}
+.lsh-msg.ok{color:#86efac}.lsh-msg.err{color:#fca5a5}
+.lsh-chat{margin-top:auto;font:500 .74rem 'Poppins';color:#8f889e}
+.lsh-chat code{font:700 .74rem ui-monospace,Menlo,monospace;color:#86efac}
+@media(max-width:760px){.lsh-grid{grid-template-columns:minmax(0,1fr)}}
+/* Stream Studio → Songs */
+.sg-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sg-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.sg-row.now{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35)}
+.sg-row .n{font:800 .8rem 'Poppins';color:var(--faint);text-align:center}
+.sg-row .t{min-width:0}
+.sg-row .t b{display:block;font-size:.9rem;color:#fff;overflow-wrap:anywhere}
+.sg-row .t small{display:block;font-size:.74rem;color:var(--faint);margin-top:2px}
+.sg-row .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sg-row .a .bt-btn{padding:7px 10px;font-size:.76rem}
+.sg-row .a a.bt-btn{text-decoration:none}
+.sg-empty{padding:18px;text-align:center;color:var(--faint);font-size:.86rem}
+.sg-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.sg-set input[type=number]{width:100%}
+@media(max-width:700px){.sg-row{grid-template-columns:24px minmax(0,1fr)}.sg-row .a{grid-column:1/-1;justify-content:flex-start}.sg-set{grid-template-columns:1fr}}
+/* Request a slot: priority */
+.rsx-prio{display:flex;gap:12px;align-items:flex-start;margin:4px 0 14px;padding:13px 14px;border-radius:14px;cursor:pointer;background:rgba(250,204,21,.06);border:1px solid rgba(250,204,21,.25);transition:background .2s,border-color .2s}
+.rsx-prio:hover{background:rgba(250,204,21,.1)}
+.rsx-prio input{margin-top:3px;width:18px;height:18px;accent-color:#facc15;flex:none}
+.rsx-prio b{display:block;color:#fde68a;font-size:.92rem}
+.rsx-prio small{display:block;color:var(--faint,#a59fb4);font-size:.78rem;line-height:1.45;margin-top:2px}
+.rsx-prio.on{background:rgba(250,204,21,.13);border-color:rgba(250,204,21,.55)}
+.rsx-bump{margin-top:10px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:11px;padding:10px 14px;font:800 .84rem 'Poppins';cursor:pointer;background:linear-gradient(135deg,#facc15,#f59e0b);color:#3b2600}
+.rsx-bump:disabled{opacity:.55;cursor:default}
+.rsx-pos{display:inline-block;margin-top:6px;font-size:.84rem;color:#fde68a;font-weight:600}
+.rq-prio{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:2px;font:800 .66rem 'Poppins';letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,#facc15,#f59e0b);color:#3b2600}
+.rq-prio.ref{background:rgba(255,255,255,.08);color:var(--faint)}
+
 /* ===== Live Room panels + commands, friendlier (Dec 2026) ===== */
 .ldk{background:var(--st-bg2);min-width:0;display:flex;flex-direction:column}
 .ldk-h{display:flex;align-items:center;gap:9px;padding:14px 16px 0;font:700 .9rem/1.2 'Poppins',sans-serif;color:#fff}
@@ -8843,7 +8925,9 @@ img.dbl{flex:none;width:auto}
             <div id="rsLock" class="rsx-lock" hidden>
               <div class="rsx-lock-ic">⏳</div>
               <div><b>Your request is in the queue</b>
-                <p>You suggested <span id="rsLockSlot">a slot</span>. You can send a new one once Jammmy responds to it.</p></div>
+                <p>You suggested <span id="rsLockSlot">a slot</span>. You can send a new one once Jammmy responds to it.</p>
+                <span class="rsx-pos" id="rsLockPos" hidden></span>
+                <div><button type="button" class="rsx-bump" id="rsBumpBtn" hidden onclick="rsBump()">⚡ Bump it to the front · <span id="rsBumpPrice">250</span> coins</button></div></div>
             </div>
             <div class="rsx-sec">
               <div class="rsx-sec-h"><span class="rsx-num">01</span> Which slot?</div>
@@ -8856,6 +8940,7 @@ img.dbl{flex:none;width:auto}
               <div class="rsx-sec-h"><span class="rsx-num">02</span> Why this one? <span class="rsx-opt">optional</span></div>
               <textarea class="rsx-input" id="rsNote" placeholder="Heard it's been paying well, cool bonus feature, etc." maxlength="500" rows="3" style="resize:vertical"></textarea>
             </div>
+            <label class="rsx-prio" id="rsPrioBox" hidden><input type="checkbox" id="rsPrio" onchange="rsPrioSync()"><span><b>⚡ Put it at the front of the queue · <span id="rsPrioPrice">250</span> coins</b><small>Jammmy plays priority requests before everyone else's. If he doesn't get to play it, you get your coins back.</small></span></label>
             <button class="rsx-submit" onclick="submitSlotRequest()" id="rsSubmitBtn">🎰 Suggest This Slot</button>
             <div id="rsResult" style="margin-top:12px;font-size:.9rem;text-align:center"></div>
           </div>
@@ -9024,6 +9109,26 @@ img.dbl{flex:none;width:auto}
 
       <!-- pop-up activities: any time Jammmy is live -->
       <div class="lr-grid">
+        <div class="lr-card full lsh" id="lrShopCard" hidden>
+          <h2>🛒 Spend your coins <span class="lsh-bal" id="lshBal" hidden></span></h2>
+          <p class="lsh-lead">Use your Jammmy Coins on the stream. If something doesn't happen, you get your coins back.</p>
+          <div class="lsh-grid">
+            <section class="lsh-item" id="lshSong">
+              <header><span class="ic">🎵</span><div><b>Song request</b><small>Jammmy plays them in order</small></div><em class="price" id="lshSongPrice">100</em></header>
+              <div class="lsh-now" id="lshNow"></div>
+              <ol class="lsh-q" id="lshQueue"></ol>
+              <div id="lshSongBody"></div>
+              <div class="lsh-msg" id="lshSongMsg"></div>
+              <div class="lsh-chat">or type <code>!song name</code> in Kick chat</div>
+            </section>
+            <section class="lsh-item prio" id="lshPrio">
+              <header><span class="ic">⚡</span><div><b>Jump the slot queue</b><small>Your slot request goes to the front</small></div><em class="price" id="lshPrioPrice">250</em></header>
+              <div id="lshPrioBody"></div>
+              <div class="lsh-msg" id="lshPrioMsg"></div>
+              <div class="lsh-chat">or type <code>!prio slot name</code> in Kick chat</div>
+            </section>
+          </div>
+        </div>
         <div class="lr-card full" id="lrGwCard" hidden>
           <h2>🎁 <span id="lrGwTitle">Giveaway</span> <span class="lr-pill" id="lrGwPill">OPEN</span></h2>
           <div id="lrGw"></div>
@@ -9302,6 +9407,7 @@ img.dbl{flex:none;width:auto}
             <button data-ss="pred" onclick="ssPane('pred')">🔮 Predict</button>
             <button data-ss="poll" onclick="ssPane('poll')">📊 Poll</button>
             <button data-ss="rain" onclick="ssPane('rain')">🌧️ Coin rain</button>
+            <button data-ss="songs" onclick="ssPane('songs')">🎵 Songs</button>
             <a class="bt-btn" style="margin-left:auto;text-decoration:none" href="#live" onclick="nav('live');return false">Open the Live Room ↗</a>
           </div>
           <!-- wheel -->
@@ -9410,6 +9516,39 @@ img.dbl{flex:none;width:auto}
             </div>
           </div>
           <!-- coin rain -->
+          <div class="ss-pane" id="ssSongsPane">
+            <div class="bt-card">
+              <h4>🎵 Song requests <span id="ssSgCount" class="tv-count"></span></h4>
+              <p class="ag-note">Viewers pay coins to request a song (<b>!song</b> in Kick chat, or the Live Room). Play them in order: press <b>Play</b> when it starts and Jammmy Bot says "Now playing…" in chat. <b>Skip</b> gives the viewer their coins back.</p>
+              <div id="ssSgList" class="sg-list"><div class="sg-empty">Loading&hellip;</div></div>
+              <div class="bt-row"><label class="bt-f sw"><input type="checkbox" id="ssSgSay" checked> Say it in Kick chat</label><span class="grow"></span><span id="ssSgSpent" style="font-size:.8rem;color:var(--faint)"></span></div>
+              <div class="ss-msg" id="ssSgMsg"></div>
+            </div>
+            <div class="bt-card">
+              <h4>⚡ Priority slot requests</h4>
+              <p class="ag-note">Viewers paid to put these first. They're at the top of <b>Slot requests</b>. Deleting one, or saving it as "Didn't get played", refunds the viewer.</p>
+              <div id="ssSgPrio"></div>
+              <div class="bt-row"><button class="bt-btn" onclick="switchAdminTab('adminSlotsTab')">Open Slot requests →</button></div>
+            </div>
+            <div class="bt-card" data-admin-only>
+              <h4>⚙️ Shop settings</h4>
+              <div class="sg-set">
+                <label class="bt-f sw"><input type="checkbox" id="sgSongOn"> Song requests on</label>
+                <label class="bt-f sw"><input type="checkbox" id="sgPrioOn"> Priority slot requests on</label>
+                <label class="bt-f sw"><input type="checkbox" id="sgLive"> Songs only while Jammmy is live</label>
+                <label class="bt-f sw"><input type="checkbox" id="sgLinks"> Allow YouTube / Spotify / SoundCloud links</label>
+                <label class="bt-f">Song request price (coins)<input type="number" id="sgSongPrice" min="1"></label>
+                <label class="bt-f">Priority request price (coins)<input type="number" id="sgPrioPrice" min="1"></label>
+                <label class="bt-f">Minutes between songs, per viewer<input type="number" id="sgCool" min="0" max="240"></label>
+                <label class="bt-f">Most songs waiting at once<input type="number" id="sgMax" min="1" max="100"></label>
+              </div>
+              <div class="bt-row"><button class="bt-btn p" onclick="sgSave()">Save</button><span id="sgSaveMsg" class="ss-msg" style="margin:0"></span></div>
+            </div>
+            <div class="bt-card">
+              <h4>🕑 Recently played</h4>
+              <div id="ssSgDone"></div>
+            </div>
+          </div>
           <div class="ss-pane" id="ssRainPane">
             <div class="bt-card">
               <h4>🌧️ Coin rain</h4>
@@ -13172,6 +13311,68 @@ async function saveBotSettings(){
 }
 
 
+
+/* ===== Admin → Stream Studio → Songs ===== */
+var SG = { d: null, t: 0, dirty: false };
+function sgEsc(v){ return pccEsc(v == null ? '' : String(v)); }
+function sgAgo(t){ var m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + 'h ago'; }
+function sgLinks(song){
+  if(/^https?:\/\//i.test(song)) return '<a class="bt-btn" href="' + sgEsc(song) + '" target="_blank" rel="noopener">🔗 Open link</a>';
+  var q = encodeURIComponent(song);
+  return '<a class="bt-btn" href="https://www.youtube.com/results?search_query=' + q + '" target="_blank" rel="noopener">▶️ YouTube</a><a class="bt-btn" href="https://open.spotify.com/search/' + q + '" target="_blank" rel="noopener">🎧 Spotify</a>';
+}
+async function sgLoad(){
+  var d = await botFetch('/api/admin/shop');
+  if(d.error){ document.getElementById('ssSgList').innerHTML = '<div class="sg-empty">' + sgEsc(d.error) + '</div>'; return; }
+  SG.d = d; sgPaint();
+  clearTimeout(SG.t);
+  SG.t = setTimeout(function(){ var pane = document.getElementById('ssSongsPane'); if(pane && pane.classList.contains('on') && document.getElementById('adminStreamTab').style.display !== 'none') sgLoad(); }, 6000);
+}
+function sgPaint(){
+  var d = SG.d, L = d.songs || [], q = L.filter(function(x){ return x.status === 'queued'; });
+  document.getElementById('ssSgCount').textContent = q.length ? q.length + ' waiting' : '';
+  document.getElementById('ssSgSpent').textContent = d.spent_24h ? '🪙 ' + Number(d.spent_24h).toLocaleString() + ' coins spent in the shop today' : '';
+  var i = 0;
+  document.getElementById('ssSgList').innerHTML = L.length ? L.map(function(x){
+    var now = x.status === 'playing'; if(!now) i++;
+    var who = (x.kick_name ? '@' + x.kick_name : x.username) + ' · ' + (x.via === 'kick' ? 'Kick chat' : 'site') + ' · ' + sgAgo(x.created_at) + ' · ' + Number(x.price).toLocaleString() + ' coins';
+    return '<div class="sg-row' + (now ? ' now' : '') + '"><span class="n">' + (now ? '🔊' : '#' + i) + '</span><div class="t"><b>' + sgEsc(x.song) + '</b><small>' + (now ? 'Now playing · ' : '') + sgEsc(who) + '</small></div><div class="a">' + sgLinks(x.song)
+      + (now ? '<button class="bt-btn p" onclick="sgAct(\'done\',' + x.id + ')">✓ Done</button>' : '<button class="bt-btn p" onclick="sgAct(\'play\',' + x.id + ')">▶ Play</button>')
+      + '<button class="bt-btn bt-danger" onclick="sgSkip(' + x.id + ')">✗ Skip</button></div></div>';
+  }).join('') : '<div class="sg-empty">🎵 No song requests waiting.</div>';
+  var P = d.prio || [];
+  document.getElementById('ssSgPrio').innerHTML = P.length ? '<div class="sg-list">' + P.map(function(r, k){ return '<div class="sg-row"><span class="n">⚡' + (k + 1) + '</span><div class="t"><b>' + sgEsc(r.slot_name) + '</b><small>' + sgEsc(r.username) + ' · paid ' + Number(r.prio_paid).toLocaleString() + ' coins · ' + sgAgo(r.prio_at) + '</small></div></div>'; }).join('') + '</div>' : '<div class="sg-empty" style="padding:10px">None waiting.</div>';
+  var D = d.done || [];
+  document.getElementById('ssSgDone').innerHTML = D.length ? '<table class="bt-log"><tr><th>Song</th><th>By</th><th>Result</th></tr>' + D.map(function(x){ return '<tr><td>' + sgEsc(x.song) + '</td><td>' + sgEsc(x.kick_name ? '@' + x.kick_name : x.username) + '</td><td style="white-space:nowrap">' + (x.status === 'skipped' ? '✗ Skipped, refunded' : '✓ Played') + '</td></tr>'; }).join('') + '</table>' : '<div class="sg-empty" style="padding:10px">Nothing played yet.</div>';
+  if(!SG.dirty && d.settings){
+    var S = d.settings;
+    document.getElementById('sgSongOn').checked = S.song_on; document.getElementById('sgPrioOn').checked = S.prio_on;
+    document.getElementById('sgLive').checked = S.song_live_only; document.getElementById('sgLinks').checked = S.song_links;
+    document.getElementById('sgSongPrice').value = S.song_price; document.getElementById('sgPrioPrice').value = S.prio_price;
+    document.getElementById('sgCool').value = S.song_cooldown; document.getElementById('sgMax').value = S.song_queue_max;
+  }
+}
+async function sgAct(a, id){
+  var d = await botFetch('/api/admin/shop', { action: a, id: id, say: document.getElementById('ssSgSay').checked });
+  var m = document.getElementById('ssSgMsg'); m.textContent = d.error || (d.message ? '✓ ' + d.message : ''); m.style.color = d.error ? '#f87171' : '#4ade80';
+  sgLoad();
+}
+async function sgSkip(id){
+  var x = (SG.d.songs || []).find(function(s){ return s.id === id; });
+  if(!(await jmConfirm('Skip "' + (x ? x.song : 'this song') + '"? The viewer gets their ' + (x ? Number(x.price).toLocaleString() + ' ' : '') + 'coins back.', { title: 'Skip song', ok: 'Skip & refund' }))) return;
+  sgAct('skip', id);
+}
+async function sgSave(){
+  var b = { shop_song_on: document.getElementById('sgSongOn').checked, shop_prio_on: document.getElementById('sgPrioOn').checked,
+    shop_song_live_only: document.getElementById('sgLive').checked, shop_song_links: document.getElementById('sgLinks').checked,
+    shop_song_price: document.getElementById('sgSongPrice').value, shop_prio_price: document.getElementById('sgPrioPrice').value,
+    shop_song_cooldown: document.getElementById('sgCool').value, shop_song_queue_max: document.getElementById('sgMax').value };
+  var d = await botFetch('/api/admin/bot-settings', b), m = document.getElementById('sgSaveMsg');
+  m.textContent = d.error || '✓ Saved'; m.style.color = d.error ? '#f87171' : '#4ade80';
+  if(!d.error){ SG.dirty = false; if(typeof _botSettings !== 'undefined') _botSettings = null; sgLoad(); }
+}
+document.addEventListener('input', function(e){ if(e.target && /^sg(SongOn|PrioOn|Live|Links|SongPrice|PrioPrice|Cool|Max)$/.test(e.target.id)) SG.dirty = true; });
+
 /* ===== Admin → Jammmy Bot → Trivia ===== */
 var TV = { d: null, t: 0, edit: null };
 function tvEsc(v){ return pccEsc(v == null ? '' : String(v)); }
@@ -15051,7 +15252,7 @@ async function loadAdminSlots(filter){
         + '<div class="rq-main">'
           + '<div class="rq-num">#'+(i+1)+'</div>'
           + '<div class="rq-thumb">'+thumb+'</div>'
-          + '<div style="min-width:0"><div class="rq-title">'+pccEsc(r.slot_name)+'</div>'
+          + '<div style="min-width:0"><div class="rq-title">'+pccEsc(r.slot_name)+(r.priority ? '<span class="rq-prio'+(r.prio_state === 'refunded' ? ' ref' : '')+'" title="The viewer paid to jump the queue">⚡ PRIORITY · '+Number(r.prio_paid||0).toLocaleString()+(r.prio_state === 'refunded' ? ' REFUNDED' : '')+'</span>' : '')+'</div>'
             + '<div class="rq-sub"><span class="who">from '+uavHtml(r.avatar, r.username, 22)+'<b>'+pccEsc(r.username)+'</b></span>'+(provider ? '<span class="prov">'+pccEsc(provider)+'</span>' : '')+'<span class="ago">⏱ '+rqAgo(r.created_at)+'</span></div></div>'
           + '<div class="rq-status">'+rqStatusBadge(r)+(r.coins_awarded ? '<div style="margin-top:6px">'+'<span class="admin-pill admin-pill-profit">🪙 '+Number(r.coins_awarded).toLocaleString()+' coins awarded</span></div>' : '')
             + '<div><button type="button" class="rq-vspick'+(vsOn?' on':'')+'" onclick="vsTogglePick(\''+pccEsc(r.id)+'\')">⚔️ '+(vsOn?'Picked':'VS')+'</button></div></div>'
@@ -15718,6 +15919,42 @@ function setSlotRequestLock(open){
   ['rsSlotName','rsNote','rsSubmitBtn'].forEach(function(id){ var el = document.getElementById(id); if(el) el.disabled = on; });
   var form = document.getElementById('rsForm'); if(form) form.classList.toggle('rsx-locked', on);
   var btn = document.getElementById('rsSubmitBtn'); if(btn) btn.textContent = on ? '🔒 One request at a time' : '🎰 Suggest This Slot';
+  var pb = document.getElementById('rsPrioBox'); if(pb) pb.style.display = on ? 'none' : '';
+  if(!on){ var bb = document.getElementById('rsBumpBtn'); if(bb) bb.hidden = true; var lp = document.getElementById('rsLockPos'); if(lp) lp.hidden = true; }
+  rsPrioSync();
+}
+/* priority: pay coins so the request goes to the front of Jammmy's queue */
+var _rsPrio = { on: false, price: 250 };
+function rsPrioSync(){
+  var cb = document.getElementById('rsPrio'), box = document.getElementById('rsPrioBox'), btn = document.getElementById('rsSubmitBtn');
+  if(!cb || !box || !btn) return;
+  box.classList.toggle('on', cb.checked);
+  if(!btn.disabled) btn.textContent = cb.checked ? '⚡ Suggest it at the front · ' + Number(_rsPrio.price).toLocaleString() + ' coins' : '🎰 Suggest This Slot';
+}
+function rsPrioSetup(d, open){
+  _rsPrio = { on: !!(d.prio && d.prio.on), price: (d.prio && d.prio.price) || 250 };
+  var box = document.getElementById('rsPrioBox'); if(box) box.hidden = !_rsPrio.on;
+  ['rsPrioPrice','rsBumpPrice'].forEach(function(id){ var e = document.getElementById(id); if(e) e.textContent = Number(_rsPrio.price).toLocaleString(); });
+  var lp = document.getElementById('rsLockPos'), bb = document.getElementById('rsBumpBtn');
+  if(open && lp){ lp.hidden = !d.position; lp.textContent = open.priority ? '⚡ At the front of the queue (#' + d.position + ')' : 'You\'re #' + d.position + ' in line'; }
+  if(bb) bb.hidden = !(open && !open.priority && _rsPrio.on);
+}
+async function rsShopBuy(text, note){
+  var token = localStorage.getItem('jammy_session_token');
+  var res = await fetch(AUTH_API + '/api/shop/buy', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ item: 'prio', text: text, note: note }) });
+  var d = await res.json();
+  if(d.balance != null){ try{ var u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); if(u){ u.coin_balance = d.balance; localStorage.setItem('jammy_user', JSON.stringify(u)); } }catch(e){} document.querySelectorAll('.up-coins').forEach(function(el){ el.innerHTML = '<img src="jammmy-coin.webp" class="coin-icon" alt=""> ' + fmtCoins(d.balance); }); }
+  return d;
+}
+async function rsBump(){
+  var slot = (document.getElementById('rsLockSlot') || {}).textContent || 'your request';
+  if(!(await jmConfirm('Bump "' + slot + '" to the front of the queue for ' + Number(_rsPrio.price).toLocaleString() + ' Jammmy Coins?\n\nIf Jammmy doesn\'t get to play it, you get them back.', { title: '⚡ Jump the queue', ok: 'Spend ' + Number(_rsPrio.price).toLocaleString() + ' coins' }))) return;
+  var b = document.getElementById('rsBumpBtn'); b.disabled = true;
+  var d = await rsShopBuy('', '');
+  b.disabled = false;
+  var r = document.getElementById('rsResult');
+  r.style.color = d.error ? '#f87171' : '#4ade80'; r.textContent = d.error || ('✓ "' + d.slot + '" is at the front of the queue (#' + d.pos + ')!');
+  if(!d.error){ celebrateFrom(b, 'coins'); loadMySlotRequests(); }
 }
 async function loadMySlotRequests(){
   var wrap = document.getElementById('rsMyRequestsWrap');
@@ -15727,7 +15964,8 @@ async function loadMySlotRequests(){
   try{
     var res = await fetch(AUTH_API + '/api/my-slot-requests', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' });
     var data = await res.json();
-    if(res.ok) setSlotRequestLock((data.requests || []).filter(function(r){ return r.status !== 'reviewed'; })[0] || null);
+    var _open = (data.requests || []).filter(function(r){ return r.status !== 'reviewed'; })[0] || null;
+    if(res.ok){ setSlotRequestLock(_open); rsPrioSetup(data, _open); }
     if(!res.ok || !data.requests || !data.requests.length){ wrap.style.display = 'none'; return; }
     wrap.style.display = 'block';
     var STATUS_INFO = {
@@ -15740,7 +15978,8 @@ async function loadMySlotRequests(){
       var badge = info
         ? '<span class="admin-pill '+info.cls+'">'+info.icon+' '+info.label+(r.profit_amount!=null ? ' · $'+r.profit_amount.toLocaleString() : '')+'</span>'
         : '<span class="admin-pill admin-pill-none">⏳ Waiting on Jammmy</span>';
-      var awardedBadge = r.coins_awarded ? '<span class="admin-pill admin-pill-profit" style="margin-left:6px">🪙 Awarded '+r.coins_awarded.toLocaleString()+' Coins</span>' : '';
+      var awardedBadge = (r.coins_awarded ? '<span class="admin-pill admin-pill-profit" style="margin-left:6px">🪙 Awarded '+r.coins_awarded.toLocaleString()+' Coins</span>' : '')
+        + (r.priority ? '<span class="rq-prio'+(r.prio_state === 'refunded' ? ' ref' : '')+'">⚡ '+(r.prio_state === 'refunded' ? 'Priority refunded' : 'Priority')+'</span>' : '');
       return '<div class="rsx-req">'
         + '<div><b>'+pccEsc(r.slot_name)+'</b><br><span style="color:var(--faint);font-size:.78rem">🕒 '+formatWhen(r.created_at)+'</span></div>'
         + '<div>'+badge+awardedBadge+'</div>'
@@ -15757,8 +15996,24 @@ async function submitSlotRequest(){
   var btn = document.getElementById('rsSubmitBtn');
   var resultEl = document.getElementById('rsResult');
   if(!slotName){ resultEl.style.color = '#f87171'; resultEl.textContent = 'Please enter a slot name.'; return; }
+  var prio = document.getElementById('rsPrio') && document.getElementById('rsPrio').checked && !document.getElementById('rsPrioBox').hidden;
+  if(prio && !(await jmConfirm('Request "' + slotName + '" at the front of the queue for ' + Number(_rsPrio.price).toLocaleString() + ' Jammmy Coins?\n\nIf Jammmy doesn\'t get to play it, you get them back.', { title: '⚡ Jump the queue', ok: 'Spend ' + Number(_rsPrio.price).toLocaleString() + ' coins' }))) return;
   btn.textContent = 'Sending…';
   btn.disabled = true;
+  if(prio){
+    try{
+      var pd = await rsShopBuy(slotName, note);
+      if(pd.error){ resultEl.style.color = '#f87171'; resultEl.textContent = pd.error; }
+      else {
+        resultEl.style.color = '#4ade80'; resultEl.textContent = '✓ Sent! "' + pd.slot + '" is at the front of the queue (#' + pd.pos + ').';
+        setSlotRequestLock({ slot_name: slotName }); celebrateFrom(btn, 'coins');
+        document.getElementById('rsSlotName').value = ''; document.getElementById('rsNote').value = ''; document.getElementById('rsPrio').checked = false;
+        loadMySlotRequests();
+      }
+    }catch(e){ resultEl.style.color = '#f87171'; resultEl.textContent = 'Network error — please try again.'; }
+    var lk = !document.getElementById('rsLock').hidden; btn.disabled = lk; if(lk) btn.textContent = '🔒 One request at a time'; else rsPrioSync();
+    return;
+  }
   try{
     var res = await fetch(AUTH_API + '/api/slot-request', {
       method: 'POST',
@@ -19895,6 +20150,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   }
   function lrRender(){
     var st = LR.st; if(!st) return;
+    if(window.lrShopPaint) try{ lrShopPaint(st.shop); }catch(e){}
     var FX = lrFeatures(st), F = FX.f, keys = Object.keys(F), cur = FX.cur;
     LR.fx = FX;
     lrExtras(st);
@@ -20104,10 +20360,93 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       ['!vote', '2', '📊', 'Pick an option when a poll is up'],
       ['!sr', 'Sweet Bonanza', '🎰', 'Ask Jammmy to play your favourite slot'],
       ['!lb', '', '🏆', 'See who\'s top of the Double leaderboard']] },
+    { k: 'shop', t: '🛒 Spend your coins', s: 'If it doesn\'t happen, you get your coins back.', l: [
+      ['!song', 'Blinding Lights', '🎵', 'Request a song for Jammmy to play', '{song} coins · !songs shows the queue'],
+      ['!prio', 'Le Bandit', '⚡', 'Put your slot request at the front of the queue', '{prio} coins · works on a request you already sent too']] },
     { k: 'links', t: '🔗 Handy links', s: 'Jammmy Bot replies in chat with the link.', l: [
       ['!double', '', '🎲', 'Double · code JAMMMY'], ['!swoobz', '', '🃏', 'Swoobz · code JAMMMY'], ['!rewards', '', '🏠', 'This website'], ['!live', '', '📺', 'This Live Room'],
       ['!discord', '', '💬', 'Discord server'], ['!insta', '', '📸', 'Instagram'], ['!x', '', '🐦', 'X / Twitter'], ['!yt', '', '▶️', 'YouTube'], ['!commands', '', '📜', 'Every command']] }
   ];
+
+/* ===== Live Room: spend your coins (songs + priority slot requests) ===== */
+(function(){
+  var API = (typeof AUTH_API !== 'undefined' ? AUTH_API : 'https://jammy-lb-proxy.sahil-sah2603.workers.dev');
+  var SH = { pub: null, me: null, at: 0, busy: false };
+  function $(i){ return document.getElementById(i); }
+  function tok(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function n(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  var COIN = '<img src="jammmy-coin.webp" alt="">';
+  function songTxt(t){ return /^https?:\/\//i.test(t) ? (/spotify/i.test(t) ? '🎧 Spotify link' : /soundcloud/i.test(t) ? '☁️ SoundCloud link' : '▶️ YouTube link') : t; }
+  function setBal(b){
+    if(b == null) return;
+    try{ var u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); if(u){ u.coin_balance = b; localStorage.setItem('jammy_user', JSON.stringify(u)); } }catch(e){}
+    document.querySelectorAll('.up-coins').forEach(function(el){ el.innerHTML = '<img src="jammmy-coin.webp" class="coin-icon" alt=""> ' + (typeof fmtCoins === 'function' ? fmtCoins(b) : n(b)); });
+    if(SH.me) SH.me.balance = b;
+  }
+  async function loadMe(){
+    if(!tok()){ SH.me = null; return; }
+    try{ var r = await fetch(API + '/api/shop', { headers: { Authorization: 'Bearer ' + tok() } }); if(r.ok){ var d = await r.json(); SH.me = d.me; if(d.shop) SH.pub = d.shop; SH.at = Date.now(); } }catch(e){}
+  }
+  function paint(){
+    var card = $('lrShopCard'), P = SH.pub; if(!card) return;
+    if(!P || (!P.song_on && !P.prio_on)){ card.hidden = true; return; }
+    card.hidden = false;
+    var me = SH.me, live = !!window.__kickLive, logged = !!tok();
+    var bal = $('lshBal'); if(me){ bal.hidden = false; bal.innerHTML = COIN + n(me.balance) + ' coins'; } else bal.hidden = true;
+    $('lshSongPrice').innerHTML = COIN + n(P.song_price); $('lshPrioPrice').innerHTML = COIN + n(P.prio_price);
+    /* songs */
+    var mineIds = me ? (me.songs || []).map(function(x){ return x.id; }) : [];
+    $('lshNow').innerHTML = P.now ? '<span class="eq"><i></i><i></i><i></i></span><span class="np">Now playing</span><b>' + esc(songTxt(P.now.song)) + '</b><small>· ' + esc(P.now.by) + '</small>' : '';
+    $('lshQueue').innerHTML = P.queue && P.queue.length ? '<li class="hd">Up next</li>' + P.queue.slice(0, 5).map(function(x, i){ return '<li class="' + (mineIds.indexOf(x.id) >= 0 ? 'mine' : '') + '"><span>' + (i + 1) + '</span><b>' + esc(songTxt(x.song)) + '</b><small>' + (mineIds.indexOf(x.id) >= 0 ? 'you' : esc(x.by)) + '</small></li>'; }).join('') + (P.queued > 5 ? '<li class="more">+' + (P.queued - 5) + ' more in the queue</li>' : '') : '';
+    var sb = $('lshSongBody'), sh;
+    if(!P.song_on) sh = '<div class="lsh-off">Song requests are off right now.</div>';
+    else if(P.song_live_only && !live) sh = '<div class="lsh-off">🎵 Song requests open when Jammmy is live.</div>';
+    else if(!logged) sh = '<button type="button" class="lsh-btn d wide" onclick="if(window.startDiscordLogin)startDiscordLogin()">Log in with Discord to request a song</button>';
+    else sh = (!P.now && !P.queued ? '<div class="lsh-empty">The queue is empty. Yours would be up first!</div>' : '') + '<form class="lsh-form" onsubmit="event.preventDefault();lshBuy(\'song\')"><input id="lshSongIn" maxlength="120" autocomplete="off" placeholder="Song and artist, or a YouTube / Spotify link"><button class="lsh-btn">Request</button></form>';
+    if(sb.__h !== sh){ var keep = $('lshSongIn') ? $('lshSongIn').value : ''; sb.__h = sh; sb.innerHTML = sh; if(keep && $('lshSongIn')) $('lshSongIn').value = keep; }
+    /* priority slot request */
+    var pb = $('lshPrioBody'), ph, R = me && me.request;
+    if(!P.prio_on) ph = '<div class="lsh-off">Priority requests are off right now.</div>';
+    else if(!logged) ph = '<div class="lsh-state">Request a slot and have it played before the rest of the queue.</div><button type="button" class="lsh-btn d wide" onclick="if(window.startDiscordLogin)startDiscordLogin()">Log in with Discord</button>';
+    else if(R && R.priority) ph = '<div class="lsh-state ok">⚡ <b>' + esc(R.slot) + '</b> is at the front of the queue' + (R.pos ? ' (<b>#' + R.pos + '</b>)' : '') + '. If Jammmy doesn\'t get to it, your coins come back.</div>';
+    else if(R) ph = '<div class="lsh-state">Your request <b>' + esc(R.slot) + '</b> is ' + (R.pos ? '<b>#' + R.pos + '</b> in line' : 'in the queue') + '.</div><button type="button" class="lsh-btn wide" onclick="lshBuy(\'bump\')">⚡ Bump it to the front · ' + n(P.prio_price) + ' coins</button>';
+    else ph = '<div class="lsh-empty">Jammmy plays priority requests before everyone else\'s.' + (P.prio_waiting ? ' ' + P.prio_waiting + ' waiting right now.' : '') + '</div><form class="lsh-form" onsubmit="event.preventDefault();lshBuy(\'prio\')"><input id="lshPrioIn" maxlength="150" autocomplete="off" placeholder="Slot name, e.g. Le Bandit"><button class="lsh-btn">Request</button></form>';
+    if(pb.__h !== ph){ var keep2 = $('lshPrioIn') ? $('lshPrioIn').value : ''; pb.__h = ph; pb.innerHTML = ph; if(keep2 && $('lshPrioIn')) $('lshPrioIn').value = keep2; }
+  }
+  function msg(id, t, ok){ var m = $(id); m.className = 'lsh-msg ' + (ok ? 'ok' : 'err'); m.textContent = t; clearTimeout(m.__t); m.__t = setTimeout(function(){ m.textContent = ''; }, 9000); }
+  window.lshBuy = async function(kind){
+    if(SH.busy) return;
+    var P = SH.pub || {}, isSong = kind === 'song', inp = isSong ? $('lshSongIn') : $('lshPrioIn'), text = inp ? inp.value.trim() : '', mid = isSong ? 'lshSongMsg' : 'lshPrioMsg';
+    if(kind !== 'bump' && !text) return msg(mid, isSong ? 'Type a song first.' : 'Type the slot first.');
+    var price = isSong ? P.song_price : P.prio_price, what = isSong ? 'Request "' + text + '"' : kind === 'bump' ? 'Bump "' + ((SH.me && SH.me.request && SH.me.request.slot) || 'your request') + '" to the front' : 'Request "' + text + '" at the front of the queue';
+    if(SH.me && SH.me.balance < price) return msg(mid, 'That costs ' + n(price) + ' coins and you have ' + n(SH.me.balance) + '. Chat on stream and catch !claim drops to earn more.');
+    var ok = window.jmConfirm ? await jmConfirm(what + ' for ' + n(price) + ' Jammmy Coins?' + (isSong ? '\n\nIf Jammmy skips it, you get them back.' : '\n\nIf he doesn\'t get to play it, you get them back.'), { title: isSong ? '🎵 Song request' : '⚡ Jump the queue', ok: 'Spend ' + n(price) + ' coins' }) : confirm(what + '?');
+    if(!ok) return;
+    SH.busy = true;
+    try{
+      var r = await fetch(API + '/api/shop/buy', { method: 'POST', headers: { Authorization: 'Bearer ' + tok(), 'Content-Type': 'application/json' }, body: JSON.stringify({ item: isSong ? 'song' : 'prio', text: kind === 'bump' ? '' : text }) });
+      var d = await r.json();
+      if(d.error) msg(mid, d.error);
+      else {
+        if(inp) inp.value = '';
+        setBal(d.balance);
+        msg(mid, isSong ? '✓ "' + d.song + '" is #' + d.pos + ' in the queue!' : '✓ "' + d.slot + '" is at the front of the queue (#' + d.pos + ')!', true);
+        if(window.celebrateFrom && inp) try{ celebrateFrom(inp, 'coins'); }catch(e){}
+        await loadMe(); paint();
+        if(window.lrRefreshState) lrRefreshState();
+      }
+    }catch(e){ msg(mid, 'Network error, try again.'); }
+    SH.busy = false;
+  };
+  /* the Live Room hands over each new state; your own part is fetched on open and every 30 s */
+  window.lrShopPaint = function(pub){
+    if(pub) SH.pub = pub;
+    if(tok() && Date.now() - SH.at > 30000){ SH.at = Date.now(); loadMe().then(paint); }
+    paint();
+  };
+})();
+
 /* ===== Live Room chat (Dec 2026): Jammmy's Kick chat shown and sent from the site =====
    Reading: the messages Jammmy Bot already receives (/api/kick/chat). Sending: the viewer connects Kick once
    (Kick's own sign-in) and the site posts as them. Kick's embedded chat can't log people in inside another site. */
@@ -20236,7 +20575,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       h += '<div class="lcm-g"><h6>' + g.t + '</h6><p>' + esc(g.s) + '</p>';
       if(g.k === 'links') h += '<div class="lcl-grid">' + g.l.map(function(c){ return '<button type="button" class="lcl" data-c="' + c[0] + '"><span>' + c[2] + '</span><code>' + c[0] + '</code><small>' + esc(c[3]) + '</small><span class="lcl-go"></span></button>'; }).join('') + '</div>';
       else h += g.l.map(function(c){
-        var done = c[0] === '!link' && linked, tip = done ? '✓ You\'re linked as ' + esc(linked.kick_username) + '. Nothing to do here!' : c[4] ? esc(c[4]) : '';
+        var sp = (STU.guide && STU.guide.shop) || {}, done = c[0] === '!link' && linked, tip = done ? '✓ You\'re linked as ' + esc(linked.kick_username) + '. Nothing to do here!' : c[4] ? esc(c[4]).replace('{song}', n2(sp.song_price || 100)).replace('{prio}', n2(sp.prio_price || 250)) : '';
         return '<button type="button" class="lcm' + (done ? ' done' : '') + '" data-c="' + c[0] + '" data-arg="' + (c[1] ? 1 : '') + '"><span class="lcm-ic">' + c[2] + '</span><span class="lcm-tx"><code>' + c[0] + (c[1] ? '<em> ' + esc(c[1]) + '</em>' : '') + '</code><span class="lcm-d">' + esc(c[3]) + '</span>' + (tip ? '<span class="lcm-tip">' + tip + '</span>' : '') + '</span><span class="lcm-go">' + (done ? '✓' : go) + '</span></button>';
       }).join('');
       h += '</div>';
@@ -20351,6 +20690,8 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     else if(P && P.status === 'locked') it.push(['🔮', 'Predictions are locked, result soon', 'Locked', 0, 'lrPredCard']);
     if(Q && Q.status === 'open') it.push(['📊', 'Poll is up, vote with <code>!vote</code>', 'Open', 1, 'lrPollCard']);
     if(F.wheel){ var spun = W && W.last && now - W.last.at < 60000; it.push(['🎡', spun ? 'Wheel landed on <b>' + esc(W.last.label) + '</b>!' : 'The challenge wheel is ready to spin', spun ? 'Just now' : 'Ready', spun ? 1 : 0, 'lrWheelCard']); }
+    var SHP = st.shop;
+    if(SHP && SHP.now) it.push(['🎵', 'Now playing <b>' + esc(/^https?:/i.test(SHP.now.song) ? 'a requested song' : SHP.now.song) + '</b>' + (SHP.queued ? ' <small style="color:#a59fb4">+' + SHP.queued + ' in the queue</small>' : ''), 'Song', 0, 'lrShopCard']);
     var hot = it.filter(function(x){ return x[3]; }).length;
     var sh = dkHead('✨', 'Happening now', hot ? hot + ' live' : '', hot > 0) + '<div class="ldk-b">'
       + (it.length ? '<div class="ldk-items">' + it.slice(0, 4).map(function(x){ return '<button type="button" class="ldk-it' + (x[3] ? ' hot' : '') + '"' + (x[4] ? ' onclick="lrGoCard(\'' + x[4] + '\')"' : '') + '><span class="ic">' + x[0] + '</span><span>' + x[1] + '</span><em>' + x[2] + '</em></button>'; }).join('') + '</div>' + (it.length > 4 ? '<div class="ldk-more">+' + (it.length - 4) + ' more further down the page</div>' : !hot ? '<div class="ldk-more">Giveaways, polls and coin rain pop up here the moment they start.</div>' : '')
@@ -20502,6 +20843,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       + '<p class="lr-sub" style="text-align:center;margin:10px 0 0">' + tot + ' vote' + (tot === 1 ? '' : 's') + (open ? '' : ' · final result') + '</p>';
   }
   window.lrVote = async function(i){ var d = await act2({ do: 'vote', opt: i }); if(d){ if(X.me && X.me.poll) X.me.poll.vote = i; lrRefresh(); } };
+  window.lrRefreshState = function(){ try{ fetch(API + '/api/stream/state?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(s){ LR.st = s; lrRender(); }); }catch(e){} };
   function lrRefresh(){ setTimeout(function(){ try{ fetch(API + '/api/stream/state?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(s){ LR.st = s; lrRender(); }); }catch(e){} }, 3200); }
   function lrRain(R){
     var el = document.querySelector('.lr-rain'), now = Date.now() + ((LR.st && LR.st.now) ? (LR.st.now - LR._recv) : 0);
@@ -20533,7 +20875,8 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   var SS = { d: null, wheel: null, pane: 'wheel', busy: false };
   function call(body){ return (typeof botFetch === 'function') ? botFetch('/api/admin/stream', body) : Promise.resolve({ error: 'not ready' }); }
   window.ssPane = function(p){ SS.pane = p; document.querySelectorAll('#adminStreamTab .ss-seg button').forEach(function(b){ b.classList.toggle('on', b.dataset.ss === p); });
-    ['wheel','bingo','hunt','sched','gw','pred','poll','rain'].forEach(function(k){ $('ss' + k.charAt(0).toUpperCase() + k.slice(1) + 'Pane').classList.toggle('on', k === p); });
+    ['wheel','bingo','hunt','sched','gw','pred','poll','rain','songs'].forEach(function(k){ $('ss' + k.charAt(0).toUpperCase() + k.slice(1) + 'Pane').classList.toggle('on', k === p); });
+    if(p === 'songs' && window.sgLoad) sgLoad();
     if(p === 'gw' && SS.d){ SS.gwKey = null; ss2UI(); } };
   window.ssLoad = async function(){
     window.__ssSound = true;
