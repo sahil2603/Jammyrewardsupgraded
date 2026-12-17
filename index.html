@@ -912,7 +912,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
 .adm-row-gone{opacity:0!important;height:0!important;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;overflow:hidden;transition:opacity .2s,height .28s .1s,margin .28s .1s,padding .28s .1s}
 .adm-btn-busy{cursor:progress!important}
 .adm-ro [data-admin-only],.adm-ro .rq-ctrl:not(.rq-mod){display:none!important}
-[data-mod-only]{display:none}.adm-ro [data-mod-only]{display:block}
+[data-mod-only]{display:none}.adm-ro [data-mod-only]{display:block}.adm-ro span[data-mod-only]{display:inline}
 .rq-ctrl.rq-mod{justify-content:flex-end}
 .mod-budget{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.3)}
 .mod-budget .mb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.9rem;color:#dbeafe}
@@ -9159,6 +9159,7 @@ img.dbl{flex:none;width:auto}
           </div>
         </div>
         <div id="adminStreamTab" class="admin-tab-panel" style="display:none">
+          <div class="mod-budget" data-mod-budget="prizes" hidden></div>
           <div class="ss-today" id="ssToday"></div>
           <div class="ss-run" id="ssRun"></div>
           <div class="ss-seg" role="tablist">
@@ -9169,7 +9170,7 @@ img.dbl{flex:none;width:auto}
             <button data-ss="gw" onclick="ssPane('gw')">🎁 Giveaway</button>
             <button data-ss="pred" onclick="ssPane('pred')">🔮 Predict</button>
             <button data-ss="poll" onclick="ssPane('poll')">📊 Poll</button>
-            <button data-ss="rain" onclick="ssPane('rain')" data-admin-only>🌧️ Coin rain</button>
+            <button data-ss="rain" onclick="ssPane('rain')">🌧️ Coin rain</button>
             <a class="bt-btn" style="margin-left:auto;text-decoration:none" href="#live" onclick="nav('live');return false">Open the Live Room ↗</a>
           </div>
           <!-- wheel -->
@@ -9211,7 +9212,7 @@ img.dbl{flex:none;width:auto}
                 </label>
                 <label class="bt-f c12">Or paste names, one per line <span style="opacity:.6">(optional: no coins for names without a site account)</span><textarea id="ssGwList" rows="3"></textarea></label>
               </div>
-              <p class="ag-note" data-mod-only>Mods can run giveaways with a 0-coin prize (a shout-out or a prize sorted by hand).</p>
+              <p class="ag-note" data-mod-only>A coin prize comes out of your weekly prize budget (shown at the top). A 0-coin giveaway, for a shout-out or a prize sorted by hand, is free.</p>
               <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssGwSay" checked> Announce in Kick chat</label><span class="grow"></span><button class="bt-btn p" onclick="ssGwCreate()">Start giveaway</button></div>
               <div class="ss-msg" id="ssGwMsg"></div>
             </div>
@@ -9281,21 +9282,20 @@ img.dbl{flex:none;width:auto}
           <div class="ss-pane" id="ssRainPane">
             <div class="bt-card">
               <h4>🌧️ Coin rain</h4>
-              <p class="ag-note">Coins rain down on everyone watching the Live Room. The first viewers to tap <b>Grab</b> get the coins. Comes straight out of Jammmy's coins, so admins only.</p>
+              <p class="ag-note">Coins rain down on everyone watching the Live Room. The first viewers to tap <b>Grab</b> get the coins. Comes straight out of Jammmy's coins.<span data-mod-only> Yours counts against your weekly prize budget: only the coins people actually grab.</span></p>
               <div class="ss-chips" id="ssRainQuick"></div>
               <div class="ach-grid">
                 <label class="bt-f">Coins each<input id="ssRainEach" type="number" min="1" value="50"></label>
                 <label class="bt-f">How many people<input id="ssRainMax" type="number" min="1" max="1000" value="20"></label>
                 <label class="bt-f">Seconds<input id="ssRainSecs" type="number" min="10" max="120" value="30"></label>
               </div>
-              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssRainSay" checked> Announce in Kick chat</label><span id="ssRainCost" class="ach-cost"></span><span class="grow"></span><button class="bt-btn p" data-admin-only onclick="ssRainStart()">Make it rain</button></div>
+              <div class="ach-foot"><label class="bt-f sw"><input type="checkbox" id="ssRainSay" checked> Announce in Kick chat</label><span id="ssRainCost" class="ach-cost"></span><span class="grow"></span><button class="bt-btn p" onclick="ssRainStart()">Make it rain</button></div>
               <div class="ss-msg" id="ssRainMsg"></div>
             </div>
           </div>
           <!-- bingo -->
           <div class="ss-pane" id="ssBingoPane">
             <div class="bt-card" id="ssBingoNew">
-              <div class="mod-budget" data-mod-budget="prizes" hidden></div>
               <h4>🎱 New Slot Bingo game</h4>
               <p class="ag-note">Viewers take a free card on the Live Room page. Each card gets random squares from your list (24 on a 5×5 card with a FREE centre, 8 on a 3×3). You tick squares here as they happen on stream; the first cards to finish win the prize straight to their balance.</p>
               <div class="ach-grid">
@@ -9335,9 +9335,9 @@ img.dbl{flex:none;width:auto}
                 <h4>🎯 Guess the win (Kick + Discord)</h4>
                 <p class="ag-note">Viewers guess the hunt's final total with <b>!guess</b> in Kick chat or in the Discord guess channel. The closest guess wins your prize (it comes out of Jammmy Bot's weekly budget).</p>
                 <div class="ss-msg" id="ssGStatus" style="margin:0 0 10px"></div>
-                <p class="ag-note" data-mod-only style="margin:0 0 8px">Paid guessing comes out of Jammmy's budget, so Jammmy or an admin opens it and picks the winner. You can close it.</p>
-                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px" data-admin-only>Prize<input id="ssGPrize" type="number" min="1" value="2000" style="width:110px"> coins</label><button class="bt-btn p" onclick="ssGuess('guess_open')" data-admin-only>Open guessing</button><button class="bt-btn" onclick="ssGuess('guess_close')">Close guessing</button></div>
-                <div class="ss-acts" data-admin-only><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Final total $<input id="ssGTotal" type="number" min="0" step="0.01" style="width:130px"></label><button class="bt-btn p" onclick="ssGuess('guess_settle')">Pick the winner &amp; pay</button></div>
+                <p class="ag-note" data-mod-only style="margin:0 0 8px">The guessing prize comes out of your weekly prize budget. If nobody guesses, or you cancel it, you get it back.</p>
+                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Prize<input id="ssGPrize" type="number" min="1" value="2000" style="width:110px"> coins</label><button class="bt-btn p" onclick="ssGuess('guess_open')">Open guessing</button><button class="bt-btn" onclick="ssGuess('guess_close')">Close guessing</button></div>
+                <div class="ss-acts"><label class="bt-f" style="flex-direction:row;align-items:center;gap:8px">Final total $<input id="ssGTotal" type="number" min="0" step="0.01" style="width:130px"></label><button class="bt-btn p" onclick="ssGuess('guess_settle')">Pick the winner &amp; pay</button></div>
               </div>
             </div>
           </div>
@@ -13371,7 +13371,7 @@ async function loadAdminDashboard(){
   });
   var heading = document.getElementById('adminHeading');
   if(heading) heading.textContent = admGreeting(cu);
-  var sub = document.getElementById('adminSubhead'); if(sub) sub.textContent = _adminModOnly ? 'Verify players, run stream games and challenges, and handle requests.' : 'Players, payouts and requests in one place.';
+  var sub = document.getElementById('adminSubhead'); if(sub) sub.textContent = _adminModOnly ? 'Verify players, run Stream Studio and challenges, and handle requests.' : 'Players, payouts and requests in one place.';
   var dt = document.getElementById('admDate'); if(dt) dt.textContent = new Date().toLocaleDateString(undefined, { weekday:'short', day:'numeric', month:'short' });
   document.querySelectorAll('.admin-tabs .adm-grp').forEach(function(g){
     var n = g.nextElementSibling, any = false;
@@ -13405,7 +13405,7 @@ function modBudgetPaint(b){
     el.hidden = false;
     el.innerHTML = '<div class="mb-top"><span>' + (k === 'coins' ? '🪙 Your coin budget this week' : '🎯 Your prize budget this week') + '</span><b>' + Math.floor(x.left).toLocaleString() + ' <small>of ' + x.limit.toLocaleString() + ' left</small></b></div>'
       + '<div class="mb-bar"><i style="width:' + pct + '%"></i></div>'
-      + '<small class="mb-note">' + (k === 'coins' ? 'For adding coins to players. You can\'t add to yourself or other staff, or take coins away.' : 'Shared by your challenges and bingo games: reward × winners while they run, then only what was won.') + ' Resets ' + resets + ' 00:00 UTC.</small>';
+      + '<small class="mb-note">' + (k === 'coins' ? 'For adding coins to players. You can\'t add to yourself or other staff, or take coins away.' : 'Shared by your challenges, bingo, coin giveaways, coin rain and hunt guessing. Counts the most each can pay while it runs, then only what was actually won.') + ' Resets ' + resets + ' 00:00 UTC.</small>';
   });
 }
 async function modBudgetLoad(){
@@ -20180,6 +20180,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var d = await call(body);
     if(d.error){ if(msgEl) msgEl.textContent = '⚠ ' + d.error; else if(window.jmAlert) jmAlert(d.error); return null; }
     if(msgEl && (okText || d.message)) msgEl.textContent = '✓ ' + (d.message || okText);
+    if(window._adminModOnly && typeof modBudgetLoad === 'function') modBudgetLoad();
     return d;
   }
   /* wheel */
@@ -20323,7 +20324,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     quick('ssRainQuick', [['Small: 20 × 25', 25, 20], ['Medium: 30 × 50', 50, 30], ['Big: 50 × 100', 100, 50], ['Huge: 100 × 100', 100, 100]],
       function(x){ $('ssRainEach').value = x[1]; $('ssRainMax').value = x[2]; ssRainCost(); });
   }
-  function ssRainCost(){ var c = (Number($('ssRainEach').value) || 0) * (Number($('ssRainMax').value) || 0); $('ssRainCost').innerHTML = '<small>Most it can pay</small><b>' + n2(c) + ' coins<i>≈ $' + (c / 100).toFixed(2) + '</i></b>'; }
+  function ssRainCost(){ var c = (Number($('ssRainEach').value) || 0) * (Number($('ssRainMax').value) || 0); $('ssRainCost').innerHTML = '<small>Most it can pay</small><b>' + n2(c) + ' coins<i>≈ $' + (c / 100).toFixed(2) + '</i></b>' + (window._adminModOnly && window._modBudget && window._modBudget.prizes && c > window._modBudget.prizes.left ? '<small style="color:#fca5a5">Over your budget (' + n2(Math.floor(window._modBudget.prizes.left)) + ' left)</small>' : ''); }
   document.addEventListener('input', function(e){ if(e.target.id === 'ssRainEach' || e.target.id === 'ssRainMax') ssRainCost(); });
   async function ssGwEntries(){
     var d = await call({ action: 'gw_entries' }); if(!d || !d.entries) return;
