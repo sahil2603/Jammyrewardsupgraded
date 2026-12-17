@@ -5028,6 +5028,48 @@ html.ice .lbx-tab-ind{background:linear-gradient(180deg,rgba(56,189,248,.28),rgb
 .bx-tabs button.on{color:#fff;background:rgba(139,92,246,.2);box-shadow:inset 0 0 0 1px rgba(139,92,246,.4)}
 .bx-tabs button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 .bx-sec[hidden]{display:none!important}
+
+/* ===== Jammmy Bot → Trivia ===== */
+.tv-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tv-wrap .tv-full{grid-column:1/-1}
+.tv-lead{margin:0 0 12px;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.tv-now{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.86rem;line-height:1.5;color:#e8e3f2;margin-bottom:14px}
+.tv-now.open{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35)}
+.tv-now.warn{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.35)}
+.tv-now > span{font-size:1.2rem;line-height:1.3}
+.tv-now b{color:#fff}
+.tv-now small{display:block;color:var(--faint);font-size:.78rem}
+.tv-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.tv-set input[type=number]{width:100%}
+.tv-add{display:flex;flex-direction:column;gap:12px}
+.tv-add input{width:100%}
+.tv-bulk{margin-top:12px}
+.tv-bulk summary{cursor:pointer;font-weight:600;font-size:.84rem;color:#f0abfc}
+.tv-bulk textarea{width:100%;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+.tv-count{font-weight:500;font-size:.8rem;color:var(--faint);margin-left:6px}
+.tv-round{margin-bottom:4px}
+.tv-round .tr-top{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted)}
+.tv-round .tr-top b{color:#fff}
+.tv-round .tr-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:6px}
+.tv-round .tr-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e83fd8,#8b5cf6)}
+.tv-round .tr-warn{margin-top:8px;font-size:.8rem;color:#fbbf24}
+.tv-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;max-height:620px;overflow:auto;padding-right:4px}
+.tv-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.tv-q.off{opacity:.5}
+.tv-q .qt{font-size:.88rem;font-weight:600;color:#fff;line-height:1.4}
+.tv-ans{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tv-ans span{font-size:.74rem;font-weight:600;padding:3px 8px;border-radius:7px;background:rgba(74,222,128,.12);color:#86efac}
+.tv-ans span:first-child{background:rgba(74,222,128,.22);color:#bbf7d0}
+.tv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tv-meta em{font-style:normal;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(139,92,246,.18);color:#c4b5fd;white-space:nowrap}
+.tv-meta em.asked{background:rgba(255,255,255,.07);color:var(--faint)}
+.tv-meta small{font-size:.72rem;color:var(--faint);white-space:nowrap}
+.tv-meta .bt-btn{padding:6px 10px;font-size:.76rem}
+.tv-q .tv-edit{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.tv-q .tv-edit input{width:100%}
+.tv-empty{padding:24px;text-align:center;color:var(--faint);font-size:.86rem}
+@media (max-width:900px){.tv-wrap{grid-template-columns:1fr}.tv-set{grid-template-columns:1fr}.tv-q{grid-template-columns:1fr}.tv-meta{justify-content:flex-start}}
+
 .bx-sec{animation:gdIn .3s ease}
 .bx .bt-acts{margin-bottom:0}
 .bx .bt-card{border-radius:18px}
@@ -6783,6 +6825,7 @@ img.dbl{flex:none;width:auto}
 .ldk-it .ic{font-size:1rem;text-align:center}
 .ldk-it b{color:#fff}
 .ldk-it code{font:700 .78rem ui-monospace,Menlo,monospace;color:#86efac}
+.ldk-it small{display:block;font:500 .72rem 'Poppins';color:#fca5a5;margin-top:2px}
 .ldk-it em{font:700 .64rem 'Poppins';font-style:normal;padding:3px 8px;border-radius:99px;background:rgba(74,222,128,.15);color:#86efac;white-space:nowrap}
 .ldk-it.hot{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.09)}
 .ldk-it.hot em{background:#ef4444;color:#fff}
@@ -9458,6 +9501,7 @@ img.dbl{flex:none;width:auto}
           </div>
           <nav class="bx-tabs" role="tablist" aria-label="Bot sections">
             <button type="button" role="tab" data-bx="live" class="on">🎮 Live</button>
+            <button type="button" role="tab" data-bx="trivia">🧠 Trivia</button>
             <button type="button" role="tab" data-bx="status">🔌 Connections</button>
             <button type="button" role="tab" data-bx="pay">🪙 Budget &amp; payouts</button>
             <button type="button" role="tab" data-bx="set">⚙️ Settings</button>
@@ -9483,6 +9527,48 @@ img.dbl{flex:none;width:auto}
               <div style="margin-top:12px;font-size:.8rem;color:var(--faint)">Players type <b style="color:#fff">!commands</b> in Kick chat to see everything the bot can do. Mods can also use <b style="color:#fff">!drop</b> and <b style="color:#fff">!hunt open/close/result</b>.</div>
             </div>
           </div>
+          </section>
+          <section class="bx-sec" data-bx="trivia" hidden>
+            <div class="tv-wrap">
+              <div class="bt-card tv-top">
+                <h4>🧠 Trivia in Kick chat <span id="tvState" class="bt-live"><i></i>…</span></h4>
+                <p class="tv-lead">While Jammmy is live, the bot asks a question in Kick chat. The first linked viewer to type the right answer wins the coins. No question comes up twice until every question in the bank has had its turn.</p>
+                <div id="tvNow" class="tv-now">Loading&hellip;</div>
+                <div class="tv-set">
+                  <label class="bt-f sw"><input type="checkbox" id="tvOn"> Trivia on</label>
+                  <label class="bt-f sw"><input type="checkbox" id="tvRecycle"> Start over when every question has been asked</label>
+                  <label class="bt-f">Coins for the winner<input type="number" id="tvPrize" min="0" step="1"></label>
+                  <label class="bt-f">Seconds to answer<input type="number" id="tvSecs" min="20" max="600" step="5"></label>
+                  <label class="bt-f">First question, minutes after going live<input type="number" id="tvFirst" min="1" max="240" step="1"></label>
+                  <label class="bt-f">Then one every (minutes)<input type="number" id="tvEvery" min="5" max="240" step="1"></label>
+                </div>
+                <div class="bt-row"><button class="bt-btn p" id="tvSaveBtn" onclick="tvSaveSet()">Save</button><button class="bt-btn" onclick="tvAct('ask_now')">🧠 Ask one now</button><button class="bt-btn" id="tvEndBtn" hidden onclick="tvAct('end_now')">⏹ End it &amp; show the answer</button><button class="bt-btn" onclick="tvFresh()">🔄 Start a fresh round</button></div>
+                <div id="tvMsg" class="bt-msg"></div>
+              </div>
+              <div class="bt-card">
+                <h4>➕ Add a question</h4>
+                <div class="tv-add">
+                  <label class="bt-f">Question<input id="tvQ" maxlength="200" placeholder="e.g. Which provider makes Sweet Bonanza?"></label>
+                  <label class="bt-f">Answer<input id="tvA" maxlength="400" placeholder="e.g. Pragmatic Play, pragmatic" onkeydown="if(event.key==='Enter')tvAdd()"><small>Other answers that should also count go after a comma. Capitals, spaces and punctuation don't matter.</small></label>
+                </div>
+                <div class="bt-row"><button class="bt-btn p" onclick="tvAdd()">Add question</button></div>
+                <details class="tv-bulk"><summary>Add lots at once</summary>
+                  <textarea id="tvBulk" rows="5" placeholder="One per line:  Question | answer, other answer&#10;What do bees make? | honey&#10;How many legs does a spider have? | 8, eight"></textarea>
+                  <div class="bt-row"><button class="bt-btn" onclick="tvBulk()">Add them all</button></div>
+                </details>
+                <div id="tvAddMsg" class="bt-msg"></div>
+              </div>
+              <div class="bt-card tv-full">
+                <h4>📚 Question bank <span id="tvCount" class="tv-count"></span></h4>
+                <div id="tvRound" class="tv-round"></div>
+                <div class="bt-row"><input id="tvSearch" type="search" placeholder="Search questions or answers…" oninput="tvPaint()" style="flex:1;min-width:180px"><select id="tvFilter" onchange="tvPaint()"><option value="">All questions</option><option value="fresh">Not asked yet this round</option><option value="asked">Asked this round</option><option value="off">Switched off</option></select></div>
+                <div id="tvList" class="tv-list"></div>
+              </div>
+              <div class="bt-card tv-full">
+                <h4>🕑 Recent questions</h4>
+                <div id="tvRounds" style="overflow-x:auto"></div>
+              </div>
+            </div>
           </section>
           <section class="bx-sec" data-bx="status" hidden>
             <div class="bt-grid bx-two">
@@ -13040,7 +13126,7 @@ async function loadBotAdmin(){
     + '<div class="bt-line"><span>BOT_API_KEY on worker</span><b class="' + (D.key_set ? 'bt-ok' : 'bt-no') + '">' + (D.key_set ? '✓ set' : '✗ missing') + '</b></div>';
   _botState = st;
   var B = st.budget || {}, pct = B.budget > 0 ? Math.min(100, B.used / B.budget * 100) : 100;
-  var KIND = { kick_watch:'Kick chatting', kick_drop:'Kick drops', kick_sub:'Kick subs', kick_gift:'Gifted subs', hunt_guess:'Hunt guesses', code_drop:'Code drops', discord_live_claim:'Live claims', discord_chat:'Discord chat', discord_invite:'Invites', giveaway:'Giveaways' };
+  var KIND = { kick_watch:'Kick chatting', kick_drop:'Kick drops', kick_trivia:'Trivia', kick_sub:'Kick subs', kick_gift:'Gifted subs', hunt_guess:'Hunt guesses', code_drop:'Code drops', discord_live_claim:'Live claims', discord_chat:'Discord chat', discord_invite:'Invites', giveaway:'Giveaways' };
   bu.innerHTML = '<div class="bt-big">' + Number(B.used || 0).toLocaleString() + ' <small>/ ' + Number(B.budget || 0).toLocaleString() + ' coins</small></div>'
     + '<div class="bt-bar"><i style="width:' + pct.toFixed(1) + '%;background-position:' + pct.toFixed(0) + '% 0"></i></div>'
     + '<div style="font-size:.78rem;color:var(--faint)">≈ $' + (Number(B.used || 0) / 100).toFixed(2) + ' of $' + (Number(B.budget || 0) / 100).toFixed(2) + ' · resets Monday</div>'
@@ -13084,6 +13170,124 @@ async function saveBotSettings(){
   _botSettings = null; await loadBotSettings(); loadBotAdmin();
   msg.textContent = '✓ Saved'; msg.style.color = '#4ade80';
 }
+
+
+/* ===== Admin → Jammmy Bot → Trivia ===== */
+var TV = { d: null, t: 0, edit: null };
+function tvEsc(v){ return pccEsc(v == null ? '' : String(v)); }
+async function tvLoad(){
+  var d = await botFetch('/api/admin/trivia');
+  if(d.error){ document.getElementById('tvNow').textContent = d.error; return; }
+  TV.d = d; TV.at = Date.now();
+  var S = d.settings;
+  if(!TV.setDirty){
+    document.getElementById('tvOn').checked = S.on; document.getElementById('tvRecycle').checked = S.recycle;
+    document.getElementById('tvPrize').value = S.prize; document.getElementById('tvSecs').value = S.secs;
+    document.getElementById('tvFirst').value = S.first; document.getElementById('tvEvery').value = S.every;
+  }
+  tvNowPaint(); tvPaint(); tvRoundsPaint();
+  clearInterval(TV.t);
+  TV.t = setInterval(function(){
+    var sec = document.querySelector('#adminBotTab .bx-sec[data-bx="trivia"]');
+    if(!sec || sec.hidden || document.getElementById('adminBotTab').style.display === 'none'){ clearInterval(TV.t); TV.t = 0; return; }
+    tvNowPaint();
+    if(Date.now() - TV.at > 15000) tvLoad();
+  }, 1000);
+}
+function tvIn(ms){ var s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m >= 1 ? m + ' min' + (s % 60 && m < 5 ? ' ' + (s % 60) + 's' : '') : s + 's'; }
+function tvNowPaint(){
+  var d = TV.d; if(!d) return;
+  var S = d.settings, el = document.getElementById('tvNow'), st = document.getElementById('tvState'), now = Date.now(), h, cls = '';
+  var on = S.on && S.kick_on;
+  st.className = 'bt-live' + (on && d.live ? ' on' : ''); st.innerHTML = '<i></i>' + (!S.kick_on ? 'Kick bot off' : !S.on ? 'Off' : d.live ? 'Running' : 'Waiting');
+  if(d.open && d.open.ends_at > now){
+    cls = 'open';
+    h = '<span>🟢</span><div><b>Asking now:</b> ' + tvEsc(d.open.q) + '<small>Answer: <b>' + tvEsc(d.open.answers.join(' / ')) + '</b> · ' + tvIn(d.open.ends_at - now) + ' left · ' + Number(d.open.prize).toLocaleString() + ' coins</small></div>';
+  } else if(!S.kick_on){ cls = 'warn'; h = '<span>⚠️</span><div><b>The Kick bot is switched off.</b><small>Turn it on in Settings and trivia runs while Jammmy is live.</small></div>'; }
+  else if(!S.on){ h = '<span>⏸️</span><div><b>Trivia is off.</b><small>Tick "Trivia on" and save to start it on the next stream.</small></div>'; }
+  else if(d.live && d.next){ h = '<span>⏰</span><div><b>Next question in ' + tvIn(d.next - now) + '</b><small>At ' + new Date(d.next).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ', then one every ' + S.every + ' minutes.</small></div>'; }
+  else if(d.live){ h = '<span>⏰</span><div><b>Jammmy is live.</b><small>The first question is being lined up now.</small></div>'; }
+  else h = '<span>😴</span><div><b>Waiting for Jammmy to go live.</b><small>The first question goes out ' + S.first + ' minutes after he does, then one every ' + S.every + ' minutes.</small></div>';
+  el.className = 'tv-now' + (cls ? ' ' + cls : '');
+  if(el.__h !== h){ el.__h = h; el.innerHTML = h; }
+  document.getElementById('tvEndBtn').hidden = !(d.open && d.open.ends_at > now);
+}
+function tvPaint(){
+  var d = TV.d; if(!d) return;
+  var Q = d.questions, onQ = Q.filter(function(q){ return q.on; }), fresh = onQ.filter(function(q){ return q.fresh; }).length;
+  document.getElementById('tvCount').textContent = Q.length + ' question' + (Q.length === 1 ? '' : 's') + (Q.length !== onQ.length ? ' · ' + (Q.length - onQ.length) + ' off' : '');
+  var pct = onQ.length ? (onQ.length - fresh) / onQ.length * 100 : 0;
+  document.getElementById('tvRound').innerHTML = '<div class="tr-top"><span>Round <b>' + d.cycle + '</b></span><span><b>' + fresh + '</b> of ' + onQ.length + ' not asked yet</span></div><div class="tr-bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
+    + (!onQ.length ? '<div class="tr-warn">No questions are switched on, so nothing will be asked.</div>' : !fresh && !d.settings.recycle ? '<div class="tr-warn">Every question has been asked. Add new ones or press "Start a fresh round".</div>' : fresh <= 5 ? '<div class="tr-warn">Only ' + fresh + ' left this round. ' + (d.settings.recycle ? 'After that they start over.' : 'Add more soon.') + '</div>' : '');
+  var q = (document.getElementById('tvSearch').value || '').trim().toLowerCase(), f = document.getElementById('tvFilter').value;
+  var list = Q.filter(function(x){
+    if(f === 'fresh' && !(x.on && x.fresh)) return false;
+    if(f === 'asked' && (x.fresh || !x.on)) return false;
+    if(f === 'off' && x.on) return false;
+    return !q || (x.q + ' ' + x.answers.join(' ')).toLowerCase().indexOf(q) >= 0;
+  });
+  document.getElementById('tvList').innerHTML = list.length ? list.map(function(x){
+    if(TV.edit === x.id) return '<div class="tv-q"><div class="tv-edit"><input id="tvEQ" maxlength="200" value="' + tvEsc(x.q) + '"><input id="tvEA" maxlength="400" value="' + tvEsc(x.answers.join(', ')) + '"><div class="bt-row" style="margin:0"><button class="bt-btn p" onclick="tvSaveEdit(' + x.id + ')">Save</button><button class="bt-btn" onclick="TV.edit=null;tvPaint()">Cancel</button></div></div></div>';
+    return '<div class="tv-q' + (x.on ? '' : ' off') + '"><div><div class="qt">' + tvEsc(x.q) + '</div><div class="tv-ans">' + x.answers.map(function(a){ return '<span>' + tvEsc(a) + '</span>'; }).join('') + '</div></div>'
+      + '<div class="tv-meta">' + (x.on ? '<em class="' + (x.fresh ? '' : 'asked') + '">' + (x.fresh ? 'Not asked yet' : 'Asked this round') + '</em>' : '<em class="asked">Off</em>') + (x.asked ? '<small>Asked ' + x.asked + '×</small>' : '')
+      + '<button class="bt-btn" onclick="tvToggle(' + x.id + ',' + (!x.on) + ')">' + (x.on ? 'Switch off' : 'Switch on') + '</button><button class="bt-btn" onclick="TV.edit=' + x.id + ';tvPaint()">Edit</button><button class="bt-btn bt-danger" title="Delete" onclick="tvDel(' + x.id + ')">🗑</button></div></div>';
+  }).join('') : '<div class="tv-empty">' + (Q.length ? 'No questions match.' : 'No questions yet. Add some above.') + '</div>';
+}
+function tvRoundsPaint(){
+  var R = TV.d.rounds || [];
+  document.getElementById('tvRounds').innerHTML = R.length ? '<table class="bt-log"><tr><th>When</th><th>Question</th><th>Answer</th><th>Result</th></tr>' + R.map(function(r){
+    var res = r.status === 'won' ? '🏆 ' + tvEsc(r.winner) + (r.paid ? ' <small style="color:#fde68a">+' + Number(r.paid).toLocaleString() + '</small>' : '') : r.status === 'open' ? '🟢 Asking now' : r.status === 'ended' ? '⏹ Ended by staff' : '⏰ Nobody got it';
+    return '<tr><td style="white-space:nowrap">' + new Date(r.at).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + (r.why === 'admin' ? ' <small style="color:var(--faint)">(asked by hand)</small>' : '') + '</td><td>' + tvEsc(r.q) + '</td><td>' + tvEsc(r.answer) + '</td><td style="white-space:nowrap">' + res + '</td></tr>';
+  }).join('') + '</table>' : adminEmptyState('🧠', 'No questions asked yet', 'They show up here once the bot starts asking.');
+}
+function tvMsg(id, t, ok){ var m = document.getElementById(id); m.textContent = t; m.style.color = ok ? '#4ade80' : '#f87171'; }
+async function tvSaveSet(){
+  var b = { kick_trivia_on: document.getElementById('tvOn').checked, kick_trivia_recycle: document.getElementById('tvRecycle').checked,
+    kick_trivia_prize: document.getElementById('tvPrize').value, kick_trivia_secs: document.getElementById('tvSecs').value,
+    kick_trivia_first: document.getElementById('tvFirst').value, kick_trivia_every: document.getElementById('tvEvery').value };
+  var btn = document.getElementById('tvSaveBtn'); btn.disabled = true;
+  var d = await botFetch('/api/admin/bot-settings', b); btn.disabled = false;
+  if(d.error) return tvMsg('tvMsg', d.error);
+  TV.setDirty = false; _botSettings = null; tvMsg('tvMsg', '✓ Saved', true); tvLoad();
+}
+async function tvAct(a){
+  if(a === 'ask_now' && !(await jmConfirm('Ask a trivia question in Kick chat right now?', { title: 'Ask now', ok: 'Ask it' }))) return;
+  var d = await botFetch('/api/admin/trivia', { action: a });
+  tvMsg('tvMsg', d.error || ('✓ ' + (d.message || 'Done')), !d.error); tvLoad();
+}
+async function tvFresh(){
+  if(!(await jmConfirm('Start a fresh round? Every question becomes "not asked yet" again, so ones asked recently can come back.', { title: 'Fresh round', ok: 'Start fresh' }))) return;
+  tvAct('fresh_round');
+}
+async function tvAdd(){
+  var q = document.getElementById('tvQ').value.trim(), a = document.getElementById('tvA').value.trim();
+  if(!q || !a) return tvMsg('tvAddMsg', 'Write the question and its answer.');
+  var d = await botFetch('/api/admin/trivia', { action: 'add', q: q, answers: a });
+  if(d.error) return tvMsg('tvAddMsg', d.error);
+  document.getElementById('tvQ').value = ''; document.getElementById('tvA').value = ''; document.getElementById('tvQ').focus();
+  tvMsg('tvAddMsg', '✓ ' + d.message, true); tvLoad();
+}
+async function tvBulk(){
+  var t = document.getElementById('tvBulk').value.trim(); if(!t) return tvMsg('tvAddMsg', 'Paste some questions first.');
+  var d = await botFetch('/api/admin/trivia', { action: 'add', lines: t });
+  if(d.error) return tvMsg('tvAddMsg', d.error);
+  document.getElementById('tvBulk').value = ''; tvMsg('tvAddMsg', '✓ ' + d.message, true); tvLoad();
+}
+async function tvSaveEdit(id){
+  var d = await botFetch('/api/admin/trivia', { action: 'edit', id: id, q: document.getElementById('tvEQ').value, answers: document.getElementById('tvEA').value });
+  if(d.error) return jmAlert(d.error);
+  TV.edit = null; tvLoad();
+}
+async function tvToggle(id, on){ await botFetch('/api/admin/trivia', { action: 'toggle', id: id, on: on }); tvLoad(); }
+async function tvDel(id){
+  var x = TV.d.questions.find(function(q){ return q.id === id; });
+  if(!(await jmConfirm('Delete this question?\n\n' + (x ? x.q : ''), { title: 'Delete question', ok: 'Delete' }))) return;
+  await botFetch('/api/admin/trivia', { action: 'delete', id: id }); tvLoad();
+}
+(function(){
+  var b = document.querySelector('#adminBotTab .bx-tabs [data-bx="trivia"]'); if(b) b.addEventListener('click', tvLoad);
+  document.addEventListener('input', function(e){ if(e.target && /^tv(On|Recycle|Prize|Secs|First|Every)$/.test(e.target.id)) TV.setDirty = true; });
+})();
 
 /* guessing opened by mistake: end it without paying anyone */
 async function botHuntCancelAsk(){
@@ -17620,6 +17824,7 @@ window.fruitSvg = function(key){
   var GUIDE = [
     ['💬', 'Coins for chatting on Kick', 'Linked viewers get coins for being active in chat while Jammy is live.', 'kick_watch_on'],
     ['🎁', 'Kick chat drops', 'Every so often (or when you press <b>Start Kick drop</b>) the first viewers to type <code>!claim</code> win coins.', 'kick_drops_on'],
+    ['🧠', 'Trivia', 'While Jammmy is live the bot asks a question in Kick chat (first one 10 minutes in, then every 20). The first linked viewer with the right answer wins. Questions live in the <b>Trivia</b> tab.', 'kick_trivia_on'],
     ['⭐', 'Sub rewards', 'New subs, resubs and gifted subs on Kick get coins automatically.', 'kick_on'],
     ['🎰', 'Slot requests from Kick', 'Viewers type <code>!sr Sweet Bonanza</code> and it lands in Requests.', 'kick_sr_on'],
     ['🎯', 'Guess the win', 'Open guessing below. Viewers type <code>!guess 1450</code> on Kick or just the number in the Discord guesses channel. Enter the final amount, the closest guess wins.', 'kick_guess_on'],
@@ -19672,7 +19877,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       try{ var r = await fetch(API + '/api/stream/state'); if(r.ok){ LR.st = await r.json(); lrRender(); } }catch(e){}
       LR.busy = false;
     }
-    var st = LR.st, active = st && ((st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000) || (st.giveaway && st.giveaway.status !== 'done') || (st.prediction && st.prediction.status === 'open') || (st.poll && st.poll.status === 'open') || (st.rain && st.now < st.rain.ends_at + 5000));
+    var st = LR.st, active = st && ((st.trivia && st.trivia.status === 'open') || (st.bingo && st.bingo.status === 'active') || (st.hunt && st.hunt.status === 'active') || (st.wheel.last && st.now - st.wheel.last.at < 600000) || (st.giveaway && st.giveaway.status !== 'done') || (st.prediction && st.prediction.status === 'open') || (st.poll && st.poll.status === 'open') || (st.rain && st.now < st.rain.ends_at + 5000));
     LR.timer = setTimeout(lrPoll, document.hidden ? 30000 : (st && st.rain && st.now < st.rain.ends_at + 3000) ? 1500 : active ? 3000 : 8000);
   }
   window.lrStart = function(){ if(!LR.timer) lrPoll(); setTimeout(lrStudioOn, 0); };
@@ -20011,7 +20216,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     /* Kick's own embedded chat can't keep people logged in inside another site, so the chat is ours: messages come from the bot, sending goes through the viewer's connected Kick */
     if(!STU.chat){ STU.chat = true; kcMount(box); }
     lrCmdsPaint();
-    if(!STU.guide) fetch(API + '/api/guide-info').then(function(r){ return r.json(); }).then(function(g){ STU.guide = g; lrDocks(); }).catch(function(){});
+    if(!STU.guide) fetch(API + '/api/guide-info').then(function(r){ return r.json(); }).then(function(g){ STU.guide = g; lrDocks(); lrCmdsPaint(); }).catch(function(){});
     clearInterval(STU.cdT); STU.cdT = setInterval(function(){ if(onLive()){ lrStage(); lrDocks(); } }, 1000);
     lrStage(); lrDocks();
   }
@@ -20036,6 +20241,8 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       }).join('');
       h += '</div>';
     });
+    var kg = (STU.guide && STU.guide.kick) || {};
+    if(kg.trivia_on !== false) h += '<div class="lcm-foot" style="background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);color:#e4dcfb;margin-bottom:8px"><span>🧠</span><span><b style="color:#c4b5fd">Trivia!</b> While he\'s live, the bot asks a question every ' + (kg.trivia_every || 20) + ' min. No command needed: just type the answer in chat. First right answer wins ' + (kg.trivia_prize || 10) + ' coins.</span></div>';
     h += '<div class="lcm-foot"><span>🪙</span><span>Just chatting while Jammmy is live earns coins too' + (linked ? '. <b>You\'re already earning.</b>' : ', once your Kick is linked.') + '</span></div>';
     if(box.__h !== h){ box.__h = h; box.innerHTML = h; }
     if(!box.__wired){ box.__wired = true;
@@ -20130,7 +20337,9 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     } else sc = dkHead('🎬', 'Tonight') + '<div class="ldk-b"><div class="ldk-big">Nothing booked yet</div><div class="ldk-sub">Jammmy hasn\'t put the next show on the schedule.</div><button type="button" class="ldk-link" onclick="lrGoCard(\'lrSchedCard\')">See the week\'s schedule ↓</button></div>';
     dkSet('lrDScene', sc);
     /* 2. what's going on right now, in plain words (only the things that are on) */
-    var G = st.giveaway, P = st.prediction, Q = st.poll, R = st.rain, W = st.wheel, it = [];
+    var G = st.giveaway, P = st.prediction, Q = st.poll, R = st.rain, W = st.wheel, TQ = st.trivia, it = [];
+    if(TQ && TQ.status === 'open' && TQ.ends_at > now) it.push(['🧠', '<b>Trivia:</b> ' + esc(TQ.q) + ' <small>Type the answer in chat!</small>', 'Open', 1, '']);
+    else if(TQ && TQ.status !== 'open') it.push(['🧠', TQ.winner ? '<b>' + esc(TQ.winner) + '</b> won the trivia! It was <b>' + esc(TQ.answer) + '</b>' : 'Nobody got the trivia. It was <b>' + esc(TQ.answer) + '</b>', TQ.winner ? 'Won' : 'Missed', 0, '']);
     if(R && now < R.ends_at) it.push(['🌧️', '<b>Coin rain!</b> Hit Grab before it\'s gone', 'Now', 1, '']);
     if(G && G.status === 'open') it.push(['🎁', 'Giveaway open, type <code>!join</code>', 'Open', 1, 'lrGwCard']);
     else if(G && G.status !== 'done') it.push(['🎁', 'Picking the giveaway winner…', 'Rolling', 1, 'lrGwCard']);
@@ -20164,6 +20373,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var way = function(ic, t, d){ return '<span>' + ic + '</span><span><strong>' + t + '</strong><small>' + d + '</small></span>'; };
     if(k.watch_on) ways += way('💬', 'Chat on stream', '<b>' + n2(k.watch_coins) + '</b> coin' + (Number(k.watch_coins) === 1 ? '' : 's') + ' every ' + n2(k.watch_every) + ' min');
     if(k.drops_on) ways += way('⚡', 'Coin drops', '<b>' + n2(k.drop_amount) + '</b> coins each, type <code>!claim</code>');
+    if(k.trivia_on) ways += way('🧠', 'Trivia', '<b>' + n2(k.trivia_prize) + '</b> coins, a question every ' + n2(k.trivia_every) + ' min');
     ways += way('🎁', 'Giveaways &amp; games', 'Bingo, guesses and more');
     var ea = dkHead('🪙', 'Your coins') + '<div class="ldk-b">'
       + (tok() && u && u.coin_balance != null ? '<div class="ldk-bal"><img src="jammmy-coin.webp" alt=""><div><b>' + n2(u.coin_balance) + '</b><small>Jammmy Coins</small></div></div>' : '')
@@ -21318,7 +21528,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       ['📸', '#f05a6e', 'Comment on socials', 'Like and comment on Jammmy\'s new YouTube and Instagram posts.', '5 coins per new post', "nav('socials')"],
       ['🎮', '#3b82f6', 'Jammmy Games', 'Blackjack, Mines, Plinko, HiLo, Keno and Jammin Slots, played with your coins. Monthly leaderboard and challenges.', 'Provably fair', "nav('games')"],
       ['🎰', '#06b6d4', 'Slot & battle requests', 'Pick a slot or a battle for Jammmy. If it pays on stream, he can drop coins straight to you.', 'Can pay big', "nav('requestslot')"],
-      ['🎡', '#ff4fa3', 'Live Room games', 'Bingo cards, giveaways, predictions, guess the win and coin rain during streams.', 'Every stream', "nav('live')"],
+      ['🎡', '#ff4fa3', 'Stream games & trivia', 'Trivia in Kick chat, bingo cards, giveaways, predictions, guess the win and coin rain during streams.', k.trivia_on ? 'Trivia: ' + n(k.trivia_prize) + ' coins every ' + n(k.trivia_every) + ' min' : 'Every stream', "nav('live')"],
       ['🍒', '#22c55e', 'Rank rewards', 'Climb from Lemon to Dragon Fruit. Each new rank pays once and raises your daily claim.', r.length ? n(r[0].reward) + ' to ' + n(top.reward) + ' coins' : 'Coins per rank', "nav('ranks')"],
       ['⭐', '#facc15', 'Kick subs & gifts', 'Subscribing, resubbing or gifting subs on Kick pays coins automatically.', k.sub_coins ? n(k.sub_coins) + ' per sub · ' + n(k.gift_coins) + ' per gift' : 'Automatic', "window.open('https://kick.com/jammmyslots','_blank','noopener')"]
     ];
