@@ -9114,7 +9114,7 @@ img.dbl{flex:none;width:auto}
           <p class="lsh-lead">Use your Jammmy Coins on the stream. If something doesn't happen, you get your coins back.</p>
           <div class="lsh-grid">
             <section class="lsh-item" id="lshSong">
-              <header><span class="ic">🎵</span><div><b>Song request</b><small>Jammmy plays them in order</small></div><em class="price" id="lshSongPrice">100</em></header>
+              <header><span class="ic">🎵</span><div><b>Song request</b><small>You only pay if Jammmy plays it</small></div><em class="price" id="lshSongPrice">100</em></header>
               <div class="lsh-now" id="lshNow"></div>
               <ol class="lsh-q" id="lshQueue"></ol>
               <div id="lshSongBody"></div>
@@ -9519,7 +9519,7 @@ img.dbl{flex:none;width:auto}
           <div class="ss-pane" id="ssSongsPane">
             <div class="bt-card">
               <h4>🎵 Song requests <span id="ssSgCount" class="tv-count"></span></h4>
-              <p class="ag-note">Viewers pay coins to request a song (<b>!song</b> in Kick chat, or the Live Room). Play them in order: press <b>Play</b> when it starts and Jammmy Bot says "Now playing…" in chat. <b>Skip</b> gives the viewer their coins back.</p>
+              <p class="ag-note">Viewers pay coins to request a song (<b>!song</b> in Kick chat, or the Live Room). Nothing is taken when they ask. Press <b>▶ Now playing</b> when it starts (Jammmy Bot says it in chat), then <b>✓ Played</b> takes the coins, or <b>✗ Not played</b> takes nothing.</p>
               <div id="ssSgList" class="sg-list"><div class="sg-empty">Loading&hellip;</div></div>
               <div class="bt-row"><label class="bt-f sw"><input type="checkbox" id="ssSgSay" checked> Say it in Kick chat</label><span class="grow"></span><span id="ssSgSpent" style="font-size:.8rem;color:var(--faint)"></span></div>
               <div class="ss-msg" id="ssSgMsg"></div>
@@ -13336,14 +13336,15 @@ function sgPaint(){
   document.getElementById('ssSgList').innerHTML = L.length ? L.map(function(x){
     var now = x.status === 'playing'; if(!now) i++;
     var who = (x.kick_name ? '@' + x.kick_name : x.username) + ' · ' + (x.via === 'kick' ? 'Kick chat' : 'site') + ' · ' + sgAgo(x.created_at) + ' · ' + Number(x.price).toLocaleString() + ' coins';
-    return '<div class="sg-row' + (now ? ' now' : '') + '"><span class="n">' + (now ? '🔊' : '#' + i) + '</span><div class="t"><b>' + sgEsc(x.song) + '</b><small>' + (now ? 'Now playing · ' : '') + sgEsc(who) + '</small></div><div class="a">' + sgLinks(x.song)
-      + (now ? '<button class="bt-btn p" onclick="sgAct(\'done\',' + x.id + ')">✓ Done</button>' : '<button class="bt-btn p" onclick="sgAct(\'play\',' + x.id + ')">▶ Play</button>')
-      + '<button class="bt-btn bt-danger" onclick="sgSkip(' + x.id + ')">✗ Skip</button></div></div>';
+    return '<div class="sg-row' + (now ? ' now' : '') + '"><span class="n">' + (now ? '🔊' : '#' + i) + '</span><div class="t"><b>' + sgEsc(x.song) + '</b><small>' + (now ? 'Now playing · ' : '') + sgEsc(who) + (x.charged == null ? ' · paid already' : ' · pays when played') + '</small></div><div class="a">' + sgLinks(x.song)
+      + (now ? '' : '<button class="bt-btn" onclick="sgAct(\'play\',' + x.id + ')">▶ Now playing</button>')
+      + '<button class="bt-btn p" onclick="sgAct(\'played\',' + x.id + ')">✓ Played</button>'
+      + '<button class="bt-btn bt-danger" onclick="sgSkip(' + x.id + ')">✗ Not played</button></div></div>';
   }).join('') : '<div class="sg-empty">🎵 No song requests waiting.</div>';
   var P = d.prio || [];
   document.getElementById('ssSgPrio').innerHTML = P.length ? '<div class="sg-list">' + P.map(function(r, k){ return '<div class="sg-row"><span class="n">⚡' + (k + 1) + '</span><div class="t"><b>' + sgEsc(r.slot_name) + '</b><small>' + sgEsc(r.username) + ' · paid ' + Number(r.prio_paid).toLocaleString() + ' coins · ' + sgAgo(r.prio_at) + '</small></div></div>'; }).join('') + '</div>' : '<div class="sg-empty" style="padding:10px">None waiting.</div>';
   var D = d.done || [];
-  document.getElementById('ssSgDone').innerHTML = D.length ? '<table class="bt-log"><tr><th>Song</th><th>By</th><th>Result</th></tr>' + D.map(function(x){ return '<tr><td>' + sgEsc(x.song) + '</td><td>' + sgEsc(x.kick_name ? '@' + x.kick_name : x.username) + '</td><td style="white-space:nowrap">' + (x.status === 'skipped' ? '✗ Skipped, refunded' : '✓ Played') + '</td></tr>'; }).join('') + '</table>' : '<div class="sg-empty" style="padding:10px">Nothing played yet.</div>';
+  document.getElementById('ssSgDone').innerHTML = D.length ? '<table class="bt-log"><tr><th>Song</th><th>By</th><th>Result</th></tr>' + D.map(function(x){ return '<tr><td>' + sgEsc(x.song) + '</td><td>' + sgEsc(x.kick_name ? '@' + x.kick_name : x.username) + '</td><td style="white-space:nowrap">' + (x.status === 'skipped' ? '✗ Not played, no coins' : x.charged === -1 ? '✓ Played (couldn\'t pay)' : '✓ Played' + (x.price ? ', ' + Number(x.price).toLocaleString() + ' coins' : '')) + '</td></tr>'; }).join('') + '</table>' : '<div class="sg-empty" style="padding:10px">Nothing played yet.</div>';
   if(!SG.dirty && d.settings){
     var S = d.settings;
     document.getElementById('sgSongOn').checked = S.song_on; document.getElementById('sgPrioOn').checked = S.prio_on;
@@ -13359,8 +13360,8 @@ async function sgAct(a, id){
 }
 async function sgSkip(id){
   var x = (SG.d.songs || []).find(function(s){ return s.id === id; });
-  if(!(await jmConfirm('Skip "' + (x ? x.song : 'this song') + '"? The viewer gets their ' + (x ? Number(x.price).toLocaleString() + ' ' : '') + 'coins back.', { title: 'Skip song', ok: 'Skip & refund' }))) return;
-  sgAct('skip', id);
+  if(!(await jmConfirm('Mark "' + (x ? x.song : 'this song') + '" as not played? ' + (x && x.charged == null ? 'They paid when they asked, so they get their ' + Number(x.price).toLocaleString() + ' coins back.' : 'No coins are taken from the viewer.'), { title: 'Not played', ok: 'Not played' }))) return;
+  sgAct('not_played', id);
 }
 async function sgSave(){
   var b = { shop_song_on: document.getElementById('sgSongOn').checked, shop_prio_on: document.getElementById('sgPrioOn').checked,
@@ -20373,7 +20374,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       ['!sr', 'Sweet Bonanza', '🎰', 'Ask Jammmy to play your favourite slot'],
       ['!lb', '', '🏆', 'See who\'s top of the Double leaderboard']] },
     { k: 'shop', t: '🛒 Spend your coins', s: 'If it doesn\'t happen, you get your coins back.', l: [
-      ['!song', 'Blinding Lights', '🎵', 'Request a song for Jammmy to play', '{song} coins · !songs shows the queue'],
+      ['!song', 'Blinding Lights', '🎵', 'Request a song for Jammmy to play', '{song} coins, only taken if he plays it · !songs shows the queue'],
       ['!prio', 'Le Bandit', '⚡', 'Put your slot request at the front of the queue', '{prio} coins · works on a request you already sent too']] },
     { k: 'links', t: '🔗 Handy links', s: 'Jammmy Bot replies in chat with the link.', l: [
       ['!double', '', '🎲', 'Double · code JAMMMY'], ['!swoobz', '', '🃏', 'Swoobz · code JAMMMY'], ['!rewards', '', '🏠', 'This website'], ['!live', '', '📺', 'This Live Room'],
@@ -20433,7 +20434,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     if(kind !== 'bump' && !text) return msg(mid, isSong ? 'Type a song first.' : 'Type the slot first.');
     var price = isSong ? P.song_price : P.prio_price, what = isSong ? 'Request "' + text + '"' : kind === 'bump' ? 'Bump "' + ((SH.me && SH.me.request && SH.me.request.slot) || 'your request') + '" to the front' : 'Request "' + text + '" at the front of the queue';
     if(SH.me && SH.me.balance < price) return msg(mid, 'That costs ' + n(price) + ' coins and you have ' + n(SH.me.balance) + '. Chat on stream and catch !claim drops to earn more.');
-    var ok = window.jmConfirm ? await jmConfirm(what + ' for ' + n(price) + ' Jammmy Coins?' + (isSong ? '\n\nIf Jammmy skips it, you get them back.' : '\n\nIf he doesn\'t get to play it, you get them back.'), { title: isSong ? '🎵 Song request' : '⚡ Jump the queue', ok: 'Spend ' + n(price) + ' coins' }) : confirm(what + '?');
+    var ok = window.jmConfirm ? await jmConfirm(what + ' for ' + n(price) + ' Jammmy Coins?' +  (isSong ? '\n\nNothing is taken now: the coins come off only when Jammmy plays it.' : '\n\nIf he doesn\'t get to play it, you get them back.'), { title: isSong ? '🎵 Song request' : '⚡ Jump the queue', ok: isSong ? 'Request it' : 'Spend ' + n(price) + ' coins' }) : confirm(what + '?');
     if(!ok) return;
     SH.busy = true;
     try{
@@ -20443,7 +20444,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       else {
         if(inp) inp.value = '';
         setBal(d.balance);
-        msg(mid, isSong ? '✓ "' + d.song + '" is #' + d.pos + ' in the queue!' : '✓ "' + d.slot + '" is at the front of the queue (#' + d.pos + ')!', true);
+        msg(mid, isSong ? '✓ "' + d.song + '" is #' + d.pos + ' in the queue! ' + n(d.price) + ' coins come off when Jammmy plays it.' : '✓ "' + d.slot + '" is at the front of the queue (#' + d.pos + ')!', true);
         if(window.celebrateFrom && inp) try{ celebrateFrom(inp, 'coins'); }catch(e){}
         await loadMe(); paint();
         if(window.lrRefreshState) lrRefreshState();
