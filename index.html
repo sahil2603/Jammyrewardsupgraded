@@ -9364,7 +9364,9 @@ img.dbl{flex:none;width:auto}
   }
   function blurred(src, px){ var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var g = c.getContext('2d'); if('filter' in g){ g.filter = 'blur(' + px + 'px)'; } g.drawImage(src, 0, 0); return c; }
   var SPR = [];   /* [sharp, soft, very soft] per colour */
-  function build(imgs){ SPR = (imgs && imgs.length ? imgs : HUES.map(function(h){ return drawBubble(h, 256); })).map(function(sp){ return [sp, blurred(sp, 4), blurred(sp, 10)]; }); }
+  var ART = false, DRAWN = HUES.map(function(h){ return drawBubble(h, 256); }), DRAWN_SOFT = DRAWN.map(function(sp){ return blurred(sp, 10); });
+  /* artwork for the near and middle bubbles; the far, tiny ones stay drawn (artwork loses its shine that small) */
+  function build(imgs){ ART = !!(imgs && imgs.length); SPR = DRAWN.map(function(sp, i){ return [ART ? imgs[i % imgs.length] : sp, blurred(sp, 4), DRAWN_SOFT[i]]; }); if(ART && typeof LAY !== 'undefined' && LAY){ LAY[2].s = [44, 84]; B.forEach(function(b){ if(b.L === LAY[2]) b.r = 44 + Math.random() * 40; }); } }
   build();
   /* optional artwork */
   var art = [], left = 5;
@@ -9391,7 +9393,7 @@ img.dbl{flex:none;width:auto}
       if(b.y < -b.r * 2){ B[i] = spawn(b.L); continue; }
       if(b.pop > 0 && b.y < H * b.pop){ b.popT = .0001; b.cx = x; b.cy = b.y; continue; }
       var sp = SPR[b.k % SPR.length][b.L.b], d = b.r * 2;
-      ctx.globalAlpha = b.L.a * Math.min(1, (H + b.r - b.y) / 160);
+      ctx.globalAlpha = Math.min(1, b.L.a * (ART && b.L.b === 0 ? 1.1 : 1)) * Math.min(1, (H + b.r - b.y) / 160);
       ctx.drawImage(sp, x - b.r * (1 + wob), b.y - b.r * (1 - wob), d * (1 + wob), d * (1 - wob));
     }
     ctx.globalAlpha = 1;
