@@ -6807,6 +6807,83 @@ img.dbl{flex:none;width:auto}
 #lrChat iframe{flex:1;width:100%;min-height:0;border:0;background:#0f0e13}
 
 
+
+/* ===== Live Room v3 (Dec 2026): one screen, a feature dock, one panel ===== */
+#live .lr-head{align-items:flex-end;gap:18px}
+#live .lr-head p{max-width:46ch}
+.lr-head-r{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.lrwk{display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(15,12,20,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
+.lrwk .d{position:relative;width:52px;padding:7px 0 6px;border-radius:11px;text-align:center;cursor:default;transition:background .2s,transform .2s;outline:none}
+.lrwk .d:hover,.lrwk .d:focus{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.lrwk .d b{display:block;font:700 .62rem 'Poppins';letter-spacing:.1em;text-transform:uppercase;color:#a59fb4}
+.lrwk .d i{display:block;font-style:normal;font-size:1.15rem;line-height:1.5}
+.lrwk .d small{display:block;font:600 .62rem 'Poppins';color:#d8d2e6;white-space:nowrap}
+.lrwk .d.off i{opacity:.28;filter:grayscale(1)}.lrwk .d.off small{color:#6f687d}
+.lrwk .d.today{background:linear-gradient(160deg,rgba(232,63,216,.28),rgba(139,92,246,.2));box-shadow:inset 0 0 0 1px rgba(232,63,216,.55)}
+.lrwk .d.today b{color:#f9a8d4}
+.lrwk .d.air::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:lrxPulse 1.4s infinite}
+.lrwk .tip{position:absolute;z-index:30;left:50%;top:calc(100% + 8px);translate:-50% 0;width:max-content;max-width:220px;padding:9px 11px;border-radius:11px;background:#1d1925;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 30px -10px rgba(0,0,0,.8);font:500 .74rem/1.4 'Poppins';color:#e8e3f2;text-align:left;opacity:0;pointer-events:none;transition:opacity .15s}
+.lrwk .tip b{display:block;font:700 .8rem 'Poppins';letter-spacing:0;text-transform:none;color:#fff;margin-bottom:2px}
+.lrwk .d:hover .tip,.lrwk .d:focus .tip{opacity:1}
+/* full-width screen */
+#lrStudio.lrs3 .lrs-main{display:block}
+#lrStudio.lrs3 .lrs-prog{border-right:0;padding:14px 14px 0}
+#lrStudio.lrs3 .lrs-prog{background:radial-gradient(60% 120% at 50% 0%,rgba(139,92,246,.14),transparent 70%),#0d0b11}
+#lrStudio.lrs3 .lrs-screen{width:min(100%,calc((100vh - 450px)*16/9));min-width:min(100%,520px);margin:0 auto;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 20px 50px -24px rgba(232,63,216,.45)}
+/* the offline scene, redone */
+#lrStudio.lrs3 .lrs-off{background:radial-gradient(60% 80% at 22% 55%,rgba(232,63,216,.32),transparent 70%),radial-gradient(55% 70% at 82% 25%,rgba(59,130,246,.28),transparent 70%),radial-gradient(50% 60% at 70% 95%,rgba(250,204,21,.16),transparent 70%),linear-gradient(135deg,#1a0f24,#0d0b16 55%,#0b1020)}
+#lrStudio.lrs3 .lrs-off::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg at 30% 50%,transparent 0 20%,rgba(232,63,216,.12) 25%,transparent 35% 60%,rgba(139,92,246,.12) 70%,transparent 80%);animation:lrxSpin 26s linear infinite;pointer-events:none}
+#lrStudio.lrs3 .lrs-off .mas{max-width:340px;filter:drop-shadow(0 24px 40px rgba(232,63,216,.35))}
+#lrStudio.lrs3 .lrs-off .mas::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+#lrStudio.lrs3 .lrs-off .k{padding:.5cqw 1.2cqw;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+#lrStudio.lrs3 .lrs-off .k i{background:#f0abfc;box-shadow:0 0 10px #f0abfc}
+#lrStudio.lrs3 .lrs-off .cd div{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border-color:rgba(255,255,255,.2);box-shadow:0 10px 24px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+#lrStudio.lrs3 .lrs-off .cd b{background:linear-gradient(180deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes lrxSpin{to{transform:rotate(360deg)}}
+@keyframes lrxPulse{70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+/* the feature dock */
+.lrx-bar{display:flex;align-items:stretch;gap:10px;padding:14px;border-top:0}
+.lrx-tn{flex:none;display:flex;align-items:center;gap:11px;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid rgba(232,63,216,.35);background:linear-gradient(135deg,rgba(232,63,216,.18),rgba(139,92,246,.1));color:#fff;cursor:pointer;text-align:left;transition:transform .15s,border-color .2s}
+.lrx-tn:hover{transform:translateY(-2px);border-color:rgba(232,63,216,.7)}
+.lrx-tn svg{width:46px;height:46px;flex:none}
+.lrx-tn .spin{animation:lrxSpin 9s linear infinite;transform-origin:50% 50%}
+.lrx-tn b{display:block;font:400 1.05rem/1.1 'Lilita One',sans-serif;letter-spacing:.02em}
+.lrx-tn small{display:block;font:600 .7rem 'Poppins';color:#e9d5ff;opacity:.85;margin-top:2px}
+.lrx-tn.none{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.lrx-btns{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.lrx-b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#e8e3f2;cursor:pointer;font:600 .74rem 'Poppins';transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.lrx-b .ic{font-size:1.35rem;line-height:1;transition:transform .25s}
+.lrx-b:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.lrx-b:hover .ic{transform:scale(1.15) rotate(-6deg)}
+.lrx-b.dim{color:#8f889e}.lrx-b.dim .ic{filter:grayscale(.85);opacity:.55}
+.lrx-b .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.lrx-b.live .dot{background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.7);animation:lrxPulse 1.4s infinite}
+.lrx-b.live{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08)}
+.lrx-b.on{background:linear-gradient(160deg,#e83fd8,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 12px 26px -12px rgba(232,63,216,.9)}
+.lrx-b.on .ic{filter:none;opacity:1}
+.lrx-b.on::after{content:"";position:absolute;left:50%;bottom:-15px;width:14px;height:14px;translate:-50% 0;rotate:45deg;background:#1f1a28;border-left:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);z-index:2}
+/* the panel */
+.lrx-panel{margin:0 14px 14px;border-radius:20px;background:#1f1a28;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 50px -30px rgba(0,0,0,.9);overflow:hidden}
+.lrx-panel:not([hidden]){animation:lrxOpen .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes lrxOpen{from{opacity:0;transform:translateY(-8px) scale(.99)}}
+.lrx-body{position:relative}
+.lrx-body > .lr-card{display:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.lrx-body > .lr-card.lrx-show:not([hidden]){display:block!important}
+.lrx-body > .lr-card h2{padding-right:96px}
+.lrx-x{position:absolute;top:16px;right:16px;z-index:3;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8e3f2;border-radius:99px;padding:7px 13px;font:700 .74rem 'Poppins';cursor:pointer}
+.lrx-x:hover{background:rgba(255,255,255,.14)}
+.lrx-empty{display:flex;align-items:center;gap:16px;padding:26px 24px}
+.lrx-empty[hidden]{display:none}
+.lrx-empty .ic{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:2rem;background:rgba(255,255,255,.06)}
+.lrx-empty b{display:block;font:400 1.35rem 'Lilita One',sans-serif;color:#fff}
+.lrx-empty span{display:block;font:500 .86rem/1.5 'Poppins';color:#b9b2c9;margin-top:3px;max-width:56ch}
+#lrCmdsCard #lrCmds{max-height:none;padding:0}
+#lrCmdsCard .lcm-g{margin-bottom:14px}
+#lrCmdsCard .lcm-g .lcm{max-width:none}
+@media(min-width:760px){#lrCmdsCard #lrCmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}#lrCmdsCard .lcm-intro,#lrCmdsCard .lcm-foot{grid-column:1/-1}}
+@media(max-width:900px){.lr-head-r{align-items:stretch;width:100%}.lrwk{justify-content:space-between}.lrwk .d{flex:1;width:auto}#live .lr-head{flex-direction:column;align-items:stretch}}
+@media(max-width:640px){.lrx-bar{flex-direction:column;padding:12px}.lrx-tn{width:100%}.lrx-btns{grid-template-columns:repeat(4,minmax(0,1fr))}.lrx-b{font-size:.66rem;padding:9px 2px}.lrx-panel{margin:0 10px 12px}.lrwk{gap:3px;padding:5px}.lrwk .d small{font-size:.56rem}}
+
 /* ===== Live Room: spend your coins (Dec 2026) ===== */
 #live .lsh{background:linear-gradient(160deg,rgba(232,63,216,.10),rgba(29,25,37,.97) 45%)!important;border-color:rgba(232,63,216,.25)!important}
 #live .lsh h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -9067,13 +9144,16 @@ img.dbl{flex:none;width:auto}
         <div>
           <span class="lr-kicker" id="lrHeadK"><i></i><b id="lrHeadState">Checking the stream…</b></span>
           <h1>Live <span>Room</span></h1>
-          <p>Watch Jammmy, chat with everyone and play along: tonight's show, giveaways, predictions and polls all happen right here.</p>
+          <p>Watch Jammmy and play along. Tap a feature under the screen to open it, tap again to hide it.</p>
         </div>
-        <a class="lr-kick" href="https://kick.com/jammmyslots" target="_blank" rel="noopener"><i></i>Open on Kick</a>
+        <div class="lr-head-r">
+          <div class="lrwk" id="lrWeek" aria-label="This week's streams"></div>
+          <a class="lr-kick" href="https://kick.com/jammmyslots" target="_blank" rel="noopener"><i></i>Open on Kick</a>
+        </div>
       </div>
 
-      <!-- the studio: program screen + chat dock + docks, OBS-style -->
-      <div class="lrs" id="lrStudio">
+      <!-- the studio: one big screen, a feature dock under it, and one panel that opens/closes -->
+      <div class="lrs lrs3" id="lrStudio">
         <div class="lrs-top">
           <span class="lrs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <b class="lrs-name"><img src="jammmy-logo.webp" alt="">JAMMMY <span>STUDIO</span></b>
@@ -9086,30 +9166,46 @@ img.dbl{flex:none;width:auto}
             <span class="lrs-lbl" id="lrProgLbl">Program</span>
             <div class="lrs-screen" id="lrScreen"></div>
           </div>
-          <aside class="lrs-dock" aria-label="Chat and commands">
-            <div class="lrs-tabs" role="tablist">
-              <button type="button" class="on" data-d="chat" onclick="lrDock('chat')">💬 Chat</button>
-              <button type="button" data-d="cmds" onclick="lrDock('cmds')">📋 Commands</button>
-              <button type="button" class="pop" onclick="lrPopChat()" title="Pop out the chat" aria-label="Pop out the chat">↗</button>
-            </div>
-            <div class="lrs-pane on" data-d="chat" id="lrChat"></div>
-            <div class="lrs-pane" data-d="cmds" id="lrCmds"></div>
-          </aside>
         </div>
-        <div class="lrs-docks">
-          <section class="ldk" id="lrDScene"></section>
-          <section class="ldk" id="lrDSrc"></section>
-          <section class="ldk" id="lrDNext"></section>
-          <section class="ldk" id="lrDEarn"></section>
+        <nav class="lrx-bar" aria-label="Live Room features">
+          <button type="button" class="lrx-tn" id="lrDScene"></button>
+          <div class="lrx-btns" id="lrxBtns" role="tablist"></div>
+        </nav>
+        <div class="lrx-panel" id="lrxPanel" hidden>
+          <div class="lrx-body" id="lrxBody">
+            <div class="lrx-empty" id="lrxEmpty" hidden></div>
+            <div class="lr-card" id="lrWheelCard" hidden>
+          <h2>🎡 <span id="lrWTitle">Challenge Wheel</span> <span class="lr-pill" id="lrWPill">WHEEL</span></h2>
+          <p class="lr-sub">Jammmy spins it on stream. The slice it lands on is what happens next.</p>
+          <div class="lrw-wrap">
+            <div><div class="ssw" id="lrWheel"></div><div class="ssw-res" id="lrWRes"></div></div>
+            <div class="lrw-side"><h4 class="lr-bside-h" style="margin:0;font:700 .68rem 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:#a59fb4">Slices &amp; chances</h4><div class="lrw-legend" id="lrWLegend" data-xm-keep></div><div class="lr-hist" id="lrWHist"></div></div>
+          </div>
         </div>
-        <div class="lrs-cmdtick" aria-label="Kick chat commands"><div class="tr" id="lrCmdTick"></div></div>
-      </div>
-
-      <div class="lr-tick" id="lrTick" hidden><div class="tr" id="lrTickTr"></div></div>
-
-      <!-- pop-up activities: any time Jammmy is live -->
-      <div class="lr-grid">
-        <div class="lr-card full lsh" id="lrShopCard" hidden>
+            <div class="lr-card" id="lrBingoCard" hidden>
+          <h2>🎱 Slot Bingo <span class="lr-pill" id="lrBPill">OFF</span></h2>
+          <p class="lr-sub" id="lrBSub">Get a free card, then watch your squares get stamped as things happen on stream.</p>
+          <div id="lrBingo"></div>
+        </div>
+            <div class="lr-card full" id="lrHuntCard" hidden>
+          <h2>🎯 <span id="lrHTitle">Bonus Hunt</span> <span class="lr-pill" id="lrHPill">OFF</span></h2>
+          <div id="lrHunt"></div>
+        </div>
+            <div class="lr-card full" id="lrGwCard" hidden>
+          <h2>🎁 <span id="lrGwTitle">Giveaway</span> <span class="lr-pill" id="lrGwPill">OPEN</span></h2>
+          <div id="lrGw"></div>
+        </div>
+            <div class="lr-card" id="lrPredCard" hidden>
+          <h2>🔮 Prediction <span class="lr-pill" id="lrPredPill">OPEN</span></h2>
+          <p class="lr-sub">Back a side with your coins. If you're right, you share the other side's coins.</p>
+          <div id="lrPred"></div>
+        </div>
+            <div class="lr-card" id="lrPollCard" hidden>
+          <h2>📊 Poll <span class="lr-pill" id="lrPollPill">OPEN</span></h2>
+          <p class="lr-sub">Tap to vote, or type <b>!vote 1</b> in Kick chat. You can change your vote until it closes.</p>
+          <div id="lrPoll"></div>
+        </div>
+            <div class="lr-card full lsh" id="lrShopCard" hidden>
           <h2>🛒 Spend your coins <span class="lsh-bal" id="lshBal" hidden></span></h2>
           <p class="lsh-lead">Use your Jammmy Coins on the stream. If something doesn't happen, you get your coins back.</p>
           <div class="lsh-grid">
@@ -9129,51 +9225,27 @@ img.dbl{flex:none;width:auto}
             </section>
           </div>
         </div>
-        <div class="lr-card full" id="lrGwCard" hidden>
-          <h2>🎁 <span id="lrGwTitle">Giveaway</span> <span class="lr-pill" id="lrGwPill">OPEN</span></h2>
-          <div id="lrGw"></div>
+            <div class="lr-card full" id="lrCmdsCard">
+              <h2>📋 Chat commands</h2>
+              <div id="lrCmds"></div>
+            </div>
+          </div>
         </div>
-        <div class="lr-card" id="lrPredCard" hidden>
-          <h2>🔮 Prediction <span class="lr-pill" id="lrPredPill">OPEN</span></h2>
-          <p class="lr-sub">Back a side with your coins. If you're right, you share the other side's coins.</p>
-          <div id="lrPred"></div>
-        </div>
-        <div class="lr-card" id="lrPollCard" hidden>
-          <h2>📊 Poll <span class="lr-pill" id="lrPollPill">OPEN</span></h2>
-          <p class="lr-sub">Tap to vote, or type <b>!vote 1</b> in Kick chat. You can change your vote until it closes.</p>
-          <div id="lrPoll"></div>
-        </div>
+        <div class="lrs-cmdtick" aria-label="Kick chat commands"><div class="tr" id="lrCmdTick"></div></div>
       </div>
 
-      <!-- tonight's show: only what the schedule says (plus anything running right now) -->
-      <div class="lr-showhead">
+      <div class="lr-tick" id="lrTick" hidden><div class="tr" id="lrTickTr"></div></div>
+
+      <!-- kept off-screen: older parts of the page that the code still fills in -->
+      <div hidden aria-hidden="true">
+        <div class="lr-showhead">
         <div><span class="lr-k2" id="lrShowK">Tonight's show</span><h2 id="lrShowTitle">Loading…</h2><p id="lrShowSub"></p></div>
         <div class="lr-showtags" id="lrShowTags"></div>
       </div>
-      <div class="lr-grid">
+      
         <div class="lr-card full lr-noshow" id="lrNoShow" hidden></div>
-        <div class="lr-card" id="lrWheelCard" hidden>
-          <h2>🎡 <span id="lrWTitle">Challenge Wheel</span> <span class="lr-pill" id="lrWPill">WHEEL</span></h2>
-          <p class="lr-sub">Jammmy spins it on stream. The slice it lands on is what happens next.</p>
-          <div class="lrw-wrap">
-            <div><div class="ssw" id="lrWheel"></div><div class="ssw-res" id="lrWRes"></div></div>
-            <div class="lrw-side"><h4 class="lr-bside-h" style="margin:0;font:700 .68rem 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:#a59fb4">Slices &amp; chances</h4><div class="lrw-legend" id="lrWLegend" data-xm-keep></div><div class="lr-hist" id="lrWHist"></div></div>
-          </div>
-        </div>
-        <div class="lr-card" id="lrBingoCard" hidden>
-          <h2>🎱 Slot Bingo <span class="lr-pill" id="lrBPill">OFF</span></h2>
-          <p class="lr-sub" id="lrBSub">Get a free card, then watch your squares get stamped as things happen on stream.</p>
-          <div id="lrBingo"></div>
-        </div>
-        <div class="lr-card full" id="lrHuntCard" hidden>
-          <h2>🎯 <span id="lrHTitle">Bonus Hunt</span> <span class="lr-pill" id="lrHPill">OFF</span></h2>
-          <div id="lrHunt"></div>
-        </div>
-        <div class="lr-card full" id="lrSchedCard">
-          <h2>📅 This week's streams</h2>
-          <p class="lr-sub">Shown in your own time. Each day shows what you can play along with.</p>
-          <div id="lrSched"></div>
-        </div>
+        <div id="lrSchedCard"><div id="lrSched"></div></div>
+        <section id="lrDSrc"></section><section id="lrDNext"></section><section id="lrDEarn"></section>
       </div>
     </div>
   </section>
@@ -20164,6 +20236,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function lrRender(){
     var st = LR.st; if(!st) return;
     if(window.lrShopPaint) try{ lrShopPaint(st.shop); }catch(e){}
+    setTimeout(function(){ try{ lrWeekPaint(st.schedule); lrTonight(); lrxAuto(st); lrxPaint(); }catch(e){} }, 0);
     var FX = lrFeatures(st), F = FX.f, keys = Object.keys(F), cur = FX.cur;
     LR.fx = FX;
     lrExtras(st);
@@ -20566,10 +20639,10 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     /* chat loads only while the Live Room is open */
     var box = $('lrChat');
     /* Kick's own embedded chat can't keep people logged in inside another site, so the chat is ours: messages come from the bot, sending goes through the viewer's connected Kick */
-    if(!STU.chat){ STU.chat = true; kcMount(box); }
+    if(box && !STU.chat){ STU.chat = true; kcMount(box); }
     lrCmdsPaint();
     if(!STU.guide) fetch(API + '/api/guide-info').then(function(r){ return r.json(); }).then(function(g){ STU.guide = g; lrDocks(); lrCmdsPaint(); }).catch(function(){});
-    clearInterval(STU.cdT); STU.cdT = setInterval(function(){ if(onLive()){ lrStage(); lrDocks(); } }, 1000);
+    clearInterval(STU.cdT); STU.cdT = setInterval(function(){ if(onLive()){ lrStage(); lrDocks(); try{ lrxPaint(); }catch(e){} } }, 1000);
     lrStage(); lrDocks();
   }
   function lrStudioOff(){
@@ -20578,7 +20651,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var c = $('lrChat'); if(c){ kcUnmount(); c.innerHTML = ''; } STU.chat = false;
   }
   window.lrPopChat = function(){ window.open(CHAT_URL, 'jmKickChat', 'width=400,height=720,left=' + Math.max(0, screen.availWidth - 420) + ',top=60'); };
-  window.lrDock = function(k){ STU.tab = k; document.querySelectorAll('#lrStudio .lrs-tabs button[data-d]').forEach(function(b){ b.classList.toggle('on', b.dataset.d === k); }); document.querySelectorAll('#lrStudio .lrs-pane').forEach(function(p){ p.classList.toggle('on', p.dataset.d === k); }); };
+  window.lrDock = function(k){ if(!$('lrChat')){ if(k === 'cmds') lrxOpen('cmds', true); return; } STU.tab = k; document.querySelectorAll('#lrStudio .lrs-tabs button[data-d]').forEach(function(b){ b.classList.toggle('on', b.dataset.d === k); }); document.querySelectorAll('#lrStudio .lrs-pane').forEach(function(p){ p.classList.toggle('on', p.dataset.d === k); }); };
   function lrCmdsPaint(){
     var box = $('lrCmds'); if(!box) return;
     var chatBox = !!document.getElementById('kcIn'), me = window.__kcMe, linked = me && me.linked;
@@ -20655,6 +20728,107 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       $('lrOffCd').innerHTML = cd;
     }
   }
+
+  /* ===== Live Room v3: feature dock (one click opens, one click hides) ===== */
+  var LRX = [
+    { k: 'wheel', ic: '🎡', l: 'Wheel', card: 'lrWheelCard', none: 'The challenge wheel comes out on wheel nights.' },
+    { k: 'bingo', ic: '🎱', l: 'Bingo', card: 'lrBingoCard', none: 'Slot Bingo runs on bingo nights. Free cards open when it starts.' },
+    { k: 'hunt', ic: '🎯', l: 'Bonus Hunt', card: 'lrHuntCard', none: 'The bonus hunt shows up here when Jammmy runs one.' },
+    { k: 'gw', ic: '🎁', l: 'Giveaway', card: 'lrGwCard', none: 'No giveaway running right now. When one starts, this opens by itself.' },
+    { k: 'pred', ic: '🔮', l: 'Predict', card: 'lrPredCard', none: 'No prediction open right now. Back a side with your coins when one starts.' },
+    { k: 'poll', ic: '📊', l: 'Poll', card: 'lrPollCard', none: 'No poll right now. Vote here or with !vote when one is up.' },
+    { k: 'shop', ic: '🛒', l: 'Shop', card: 'lrShopCard', none: 'The shop is closed right now.' },
+    { k: 'cmds', ic: '📋', l: 'Commands', card: 'lrCmdsCard', none: '' }
+  ];
+  var LX = { open: null, seen: {}, userClosedAt: 0 };
+  function lrxState(st){
+    var F = (LR.fx && LR.fx.f) || {}, out = {};
+    var G = st && st.giveaway, P = st && st.prediction, Q = st && st.poll, B = st && st.bingo, H = st && st.hunt;
+    out.wheel = LR.wheel && LR.wheel.spinning ? 'live' : F.wheel ? 'on' : '';
+    out.bingo = B && B.status === 'active' ? 'live' : F.bingo ? 'on' : '';
+    out.hunt = H && H.status === 'active' ? 'live' : F.hunt ? 'on' : '';
+    out.gw = G && G.status === 'open' ? 'live' : G && G.status !== 'done' ? 'on' : '';
+    out.pred = P && P.status === 'open' ? 'live' : P && P.status !== 'done' && P.status !== 'resolved' ? 'on' : '';
+    out.poll = Q && Q.status === 'open' ? 'live' : '';
+    out.shop = st && st.shop && (st.shop.song_on || st.shop.prio_on) ? (st.shop.now ? 'live' : 'on') : '';
+    out.cmds = 'on';
+    return out;
+  }
+  window.lrxToggle = function(k){ lrxOpen(LX.open === k ? null : k, true); };
+  function lrxOpen(k, byUser){
+    if(byUser && !k) LX.userClosedAt = Date.now();
+    LX.open = k; lrxPaint();
+    var pn = $('lrxPanel');
+    if(k && byUser && pn){ setTimeout(function(){ var r = pn.getBoundingClientRect(); if(r.top > innerHeight - 120) pn.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
+  }
+  window.lrxOpen = lrxOpen;
+  function lrxPaint(){
+    var bar = $('lrxBtns'); if(!bar) return;
+    var S = lrxState(LR.st), h = LRX.map(function(f){
+      var st = S[f.k], on = LX.open === f.k;
+      return '<button type="button" role="tab" aria-selected="' + on + '" class="lrx-b' + (on ? ' on' : '') + (st === 'live' ? ' live' : '') + (!st ? ' dim' : '') + '" onclick="lrxToggle(\'' + f.k + '\')">' + (st ? '<span class="dot"></span>' : '') + '<span class="ic">' + f.ic + '</span>' + f.l + '</button>';
+    }).join('');
+    if(bar.__h !== h){ bar.__h = h; bar.innerHTML = h; }
+    var pn = $('lrxPanel'); pn.hidden = !LX.open;
+    if(!LX.open) return;
+    var f = LRX.filter(function(x){ return x.k === LX.open; })[0], card = $(f.card), em = $('lrxEmpty');
+    LRX.forEach(function(x){ var c = $(x.card); if(c) c.classList.toggle('lrx-show', x.k === LX.open); });
+    var empty = !card || card.hidden;
+    if(!$('lrxX')){ var xb = document.createElement('button'); xb.type = 'button'; xb.id = 'lrxX'; xb.className = 'lrx-x'; xb.textContent = '✕ Hide'; xb.onclick = function(){ lrxOpen(null, true); }; $('lrxBody').appendChild(xb); }
+    em.hidden = !empty;
+    if(empty){
+      var n = nextStream && nextStream(), nx = n && dayShow(n.d).indexOf(f.k) >= 0 ? ' Next one: <b>' + esc(n.title || 'next stream') + '</b>, ' + new Date(n.t).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + '.' : '';
+      var eh = '<div class="ic">' + f.ic + '</div><div><b>' + f.l + '</b><span>' + f.none + nx + '</span></div>';
+      if(em.__h !== eh){ em.__h = eh; em.innerHTML = eh; }
+    }
+  }
+  /* something new starts (giveaway, poll, prediction, wheel spin): open it, unless the viewer just closed the panel */
+  function lrxAuto(st){
+    var ev = [];
+    if(st.giveaway && st.giveaway.status === 'open') ev.push(['gw', 'gw' + st.giveaway.id]);
+    if(st.poll && st.poll.status === 'open') ev.push(['poll', 'poll' + st.poll.id]);
+    if(st.prediction && st.prediction.status === 'open') ev.push(['pred', 'pred' + st.prediction.id]);
+    var L = st.wheel && st.wheel.last; if(L && st.now - L.at < 30000) ev.push(['wheel', 'spin' + L.id]);
+    if(st.bingo && st.bingo.status === 'active') ev.push(['bingo', 'bingo' + (st.bingo.id || 1)]);
+    var first = !LX.inited; LX.inited = true;
+    ev.forEach(function(e){
+      if(LX.seen[e[1]]) return; LX.seen[e[1]] = 1;
+      if(first && e[0] === 'bingo'){ if(!LX.open) lrxOpen('bingo'); return; }
+      if(Date.now() - LX.userClosedAt > 20000 || first) lrxOpen(e[0]);
+    });
+  }
+  /* item 1: this week in seven small days */
+  function lrWeekPaint(sc){
+    var el = $('lrWeek'); if(!el || !sc || !sc.start) return;
+    var today = new Date(); today.setHours(0,0,0,0);
+    var cur = showNow(sc);
+    var h = sc.days.map(function(d, i){
+      var day = new Date(sc.start + 'T00:00:00'); day.setDate(day.getDate() + i);
+      var at = d.on && d.at ? new Date(d.at) : null, ref = new Date(day); ref.setHours(0,0,0,0);
+      var sh = d.on ? dayShow(d) : [], ic = !d.on ? '😴' : sh.length ? sh.map(function(k){ return SHOW_INFO[k][0]; }).join('') : '📺';
+      var air = cur && cur.i === i && cur.state === 'air';
+      var tip = '<span class="tip"><b>' + esc(d.on ? (d.title || 'Stream') : 'No stream') + '</b>' + (at ? at.toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' your time' : d.on ? 'Time to be announced' : 'Day off') + (sh.length ? '<br>' + sh.map(function(k){ return SHOW_INFO[k][0] + ' ' + SHOW_INFO[k][1]; }).join(' · ') : '') + '</span>';
+      return '<div class="d' + (d.on ? '' : ' off') + (ref.getTime() === today.getTime() ? ' today' : '') + (air ? ' air' : '') + '" tabindex="0"><b>' + day.toLocaleDateString(undefined, { weekday: 'short' }) + '</b><i>' + ic + '</i><small>' + (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/\s/g, '') : d.on ? 'TBA' : 'off') + '</small>' + tip + '</div>';
+    }).join('');
+    if(el.__h !== h){ el.__h = h; el.innerHTML = h; }
+  }
+  /* item 3: tonight as a small wheel / bingo card / hunt target */
+  var MINI = {
+    wheel: '<svg viewBox="0 0 48 48"><g class="spin">' + ['#e83fd8','#8b5cf6','#3b82f6','#22c55e','#f6a65a','#f05a6e','#facc15','#06b6d4'].map(function(c, i){ var a0 = i * Math.PI / 4, a1 = (i + 1) * Math.PI / 4; return '<path d="M24 24 L' + (24 + 21 * Math.cos(a0)).toFixed(2) + ' ' + (24 + 21 * Math.sin(a0)).toFixed(2) + ' A21 21 0 0 1 ' + (24 + 21 * Math.cos(a1)).toFixed(2) + ' ' + (24 + 21 * Math.sin(a1)).toFixed(2) + ' Z" fill="' + c + '"/>'; }).join('') + '<circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></g><circle cx="24" cy="24" r="5" fill="#fff"/><path d="M24 0 L28 7 L20 7 Z" fill="#fde68a"/></svg>',
+    bingo: '<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="9" fill="#fff"/>' + [0,1,2].map(function(r){ return [0,1,2].map(function(c){ var hit = (r === c) || (r === 0 && c === 2); return '<rect x="' + (8 + c * 11.5) + '" y="' + (8 + r * 11.5) + '" width="9.5" height="9.5" rx="2.5" fill="' + (hit ? '#e83fd8' : '#ede9fe') + '"/>'; }).join(''); }).join('') + '</svg>',
+    hunt: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#f05a6e"/><circle cx="24" cy="24" r="15" fill="#fff"/><circle cx="24" cy="24" r="9" fill="#f05a6e"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg>'
+  };
+  function lrTonight(){
+    var el = $('lrDScene'); if(!el || !LR.st) return;
+    var cur = (LR.fx || lrFeatures(LR.st)).cur, sh = cur ? cur.show : [], k = sh[0];
+    var when = cur ? (cur.state === 'air' ? 'On now' : cur.state === 'today' ? 'Tonight ' + new Date(cur.t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : new Date(cur.t).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : 'Nothing booked';
+    var h = (k ? MINI[k] : '<svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="6" fill="#8b5cf6"/><path d="M20 18 L30 24 L20 30 Z" fill="#fff"/></svg>') + '<span><b>' + (k ? sh.map(function(x){ return SHOW_INFO[x][1]; }).join(' + ') : 'Stream') + '</b><small>' + esc(when) + '</small></span>';
+    el.className = 'lrx-tn' + (k ? '' : ' none');
+    el.onclick = function(){ if(k) lrxToggle(k); };
+    el.title = cur ? (cur.day.title || '') : '';
+    if(el.__h !== h){ el.__h = h; el.innerHTML = h; }
+  }
+
   window.lrStageToggle = function(){};
   /* who is watching: logged out / logged in without Kick / Kick linked */
   function kickWho(){ var m = window.__kcMe; return !tok() ? 'out' : m && m.linked ? 'linked' : m ? 'none' : 'unknown'; }
@@ -20687,7 +20861,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
         + '<div class="ldk-b"><div class="ldk-big">' + esc(cur.day.title || 'Stream night') + '</div><div class="ldk-sub">' + when + '</div>'
         + (b0 ? '<div class="ldk-blurb">' + esc(b0) + '</div>' : '<div class="ldk-blurb">A chilled one: hang out, chat and stack up coins while he plays.</div>') + '</div>';
     } else sc = dkHead('🎬', 'Tonight') + '<div class="ldk-b"><div class="ldk-big">Nothing booked yet</div><div class="ldk-sub">Jammmy hasn\'t put the next show on the schedule.</div><button type="button" class="ldk-link" onclick="lrGoCard(\'lrSchedCard\')">See the week\'s schedule ↓</button></div>';
-    dkSet('lrDScene', sc);
+    lrTonight();   /* v3: a small wheel / bingo / hunt picture instead of the old panel */
     /* 2. what's going on right now, in plain words (only the things that are on) */
     var G = st.giveaway, P = st.prediction, Q = st.poll, R = st.rain, W = st.wheel, TQ = st.trivia, it = [];
     if(TQ && TQ.status === 'open' && TQ.ends_at > now) it.push(['🧠', '<b>Trivia:</b> ' + esc(TQ.q) + ' <small>Type the answer in chat!</small>', 'Open', 1, '']);
@@ -20738,7 +20912,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       + '</div>';
     dkSet('lrDEarn', ea);
   }
-  window.lrGoCard = function(id){ var c = $(id); if(c && !c.hidden) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); else { var s = $('lrSchedCard'); if(s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+  window.lrGoCard = function(id){ var fx = LRX.filter(function(x){ return x.card === id; })[0]; if(fx){ lrxOpen(fx.k, true); return; } var c = $(id); if(c && !c.hidden) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); else { var s = $('lrSchedCard'); if(s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
   function dur(ms){ var m = Math.max(1, Math.round(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + (m % 60) + 'm' : m + 'm'; }
   function lrTicker(st){
     var it = [];
@@ -21785,7 +21959,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     { center: true, hero: true, k: 'Welcome', t: 'Hey! Welcome to JammmyRewards', p: 'This is Jammmy\'s community hub. You earn <b>Jammmy Coins</b> for watching, chatting and playing, then cash them out at his partner casinos. Want a 30-second tour?', next: 'Show me around', small: '18+ only. Play responsibly. No ads and no tracking cookies here.' },
     { sel: '#discordLoginBtn', k: 'Step 1', t: 'Log in with Discord', p: 'One click, no passwords. Your coins, rank and rewards are saved to your Discord account.' },
     { sel: '.nav-links a[data-page="new"]', k: 'Step 2', t: 'Partner casinos', p: 'Play at Jammmy\'s partners with code <b>JAMMMY</b>. That puts you in the <b>$500 bi-weekly leaderboard</b> and fills the community Vault.' },
-    { sel: '.nav-links a[data-page="live"]', k: 'Step 3', t: 'The Live Room', p: 'Watch Jammmy with chat right on the site and play along: the wheel, bingo, giveaways, predictions and coin rain.' },
+    { sel: '.nav-links a[data-page="live"]', k: 'Step 3', t: 'The Live Room', p: 'Watch Jammmy right on the site and play along. Tap a feature under the screen (wheel, bingo, giveaways, polls, the shop) to open it, tap again to hide it.' },
     { center: true, earn: true, k: 'Step 4', t: 'So many ways to earn', p: 'Coins come from almost everything you do here:' },
     { sel: '.nav-links a[data-page="loyalty"]', k: 'Last step', t: 'The Guide has the rest', p: 'Every way to earn with today\'s numbers, how to link Kick and your casino, and how to cash out. Let\'s finish there.', next: 'Open the Guide', end: true }
   ];
