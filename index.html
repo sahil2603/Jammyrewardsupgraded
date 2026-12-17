@@ -6763,6 +6763,52 @@ img.dbl{flex:none;width:auto}
 .lrs-pane.on{display:flex;flex-direction:column}
 #lrChat{background:#0f0e13}
 #lrChat iframe{flex:1;width:100%;min-height:0;border:0;background:#0f0e13}
+/* ===== Live Room chat (site-native) ===== */
+/* the dock takes the player's height and the chat scrolls inside it, instead of the chat stretching the studio */
+@media(min-width:901px){.lrs-dock{contain:size}}
+#lrChat .kc{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;background:#0f0d14}
+.kc-lw{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.kc-list{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:#3a3346 transparent}
+.kc-m{font:500 .84rem/1.45 'Poppins',sans-serif;color:#e8e3f2;padding:3px 6px;border-radius:7px;word-wrap:break-word;overflow-wrap:anywhere;animation:kcIn .25s ease-out}
+@keyframes kcIn{from{opacity:0;transform:translateY(4px)}}
+.kc-m b{font-weight:700;margin-right:5px}
+.kc-m b::after{content:":";color:#8f889e;font-weight:500}
+.kc-m:hover{background:rgba(255,255,255,.04)}
+.kc-m.hl{background:rgba(232,63,216,.12);box-shadow:inset 2px 0 0 #e83fd8}
+.kc-m.pend{opacity:.55}
+.kc-b{display:inline-flex;gap:2px;margin-right:4px;vertical-align:-1px}
+.kc-b i{font-style:normal;font-size:.78rem}
+.kc-emo{height:24px;width:auto;vertical-align:middle;margin:-4px 1px}
+.kc-at{font-weight:700;color:#c4b5fd}
+.kc-at.me{color:#fff;background:#e83fd8;padding:0 4px;border-radius:4px}
+.kc-t code{font:700 .8rem ui-monospace,Menlo,monospace;color:#86efac}
+.kc-empty{margin:auto;text-align:center;color:#8f889e;font:500 .84rem 'Poppins';padding:20px}
+.kc-new{position:absolute;left:50%;bottom:10px;translate:-50% 0;border:0;border-radius:999px;padding:7px 14px;background:#e83fd8;color:#fff;font:700 .76rem 'Poppins';cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.7);z-index:2}
+.kc-foot{border-top:1px solid rgba(255,255,255,.08);background:#16131c;padding:10px}
+.kc-gate{display:flex;flex-direction:column;gap:9px;font:500 .8rem/1.45 'Poppins';color:#d8d2e6;text-align:center}
+.kc-gate b{color:#86efac}
+.kc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 14px;font:800 .84rem 'Poppins';cursor:pointer}
+.kc-btn.k{background:#53fc18;color:#062b00}
+.kc-btn.k i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#062b00;color:#53fc18;font:900 .72rem 'Poppins';font-style:normal}
+.kc-btn.d{background:#5865f2;color:#fff}
+.kc-quick{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.kc-quick button{border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);color:#86efac;border-radius:7px;padding:4px 8px;font:700 .72rem ui-monospace,Menlo,monospace;cursor:pointer}
+.kc-quick button:hover{background:rgba(74,222,128,.18)}
+.kc-quick .grow{flex:1}
+.kc-as{font:500 .7rem 'Poppins';color:#8f889e}.kc-as b{color:#d8d2e6}
+.kc-form{display:flex;gap:6px}
+.kc-form input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.14);background:#0d0b11;color:#fff;border-radius:10px;padding:10px 12px;font:500 .86rem 'Poppins';outline:none;caret-color:#fff}
+.kc-form input:focus{border-color:#53fc18}
+.kc-err{font:600 .74rem 'Poppins';color:#fca5a5;margin-top:6px}
+.kc-err:empty{display:none}
+.lrs-off .linked{display:inline-flex;align-items:center;gap:7px;padding:max(8px,1.1cqw) max(12px,1.8cqw);border-radius:999px;font:700 max(11px,1.4cqw) 'Poppins';background:rgba(83,252,24,.14);border:1px solid rgba(83,252,24,.45);color:#bbf7a6}
+.kl-or{display:flex;align-items:center;gap:10px;margin:12px 0;font:600 .74rem 'Poppins';color:#8f889e;text-transform:uppercase;letter-spacing:.12em}
+.kl-or::before,.kl-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+.kl-connect{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;padding:13px 16px;background:#53fc18;color:#062b00;font:800 .92rem 'Poppins';cursor:pointer;box-shadow:0 10px 24px -12px rgba(83,252,24,.8)}
+.kl-connect i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#062b00;color:#53fc18;font:900 .8rem 'Poppins';font-style:normal}
+.kl-chat{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 .78rem 'Poppins';color:#bbf7a6}
+.kl-chat button{margin-left:auto}
+
 .lrs-chatnote{padding:8px 12px;font:500 .72rem/1.4 'Poppins';color:var(--st-mute);border-top:1px solid var(--st-line);background:#16131c}
 .lrs-chatnote a{color:#f0abfc;cursor:pointer;text-decoration:underline}
 .lrs-chatload{flex:1;display:grid;place-items:center;text-align:center;padding:20px;color:var(--st-mute);font:500 .86rem 'Poppins'}
@@ -6800,6 +6846,7 @@ img.dbl{flex:none;width:auto}
 .lrd-earn{display:flex;flex-direction:column;gap:5px;font:500 .76rem/1.35 'Poppins';color:#d8d2e6}
 .lrd-earn b{color:#fde68a}
 .lrd-earn a{color:#f0abfc;cursor:pointer;font-weight:700}
+.lrd-ok{color:#bbf7a6;font-weight:600}.lrd-ok b{color:#fff}
 .lrd-bal{display:flex;align-items:center;gap:7px;font:400 1.2rem 'Lilita One',sans-serif;color:#fff}
 .lrd-bal img{width:22px;height:22px}
 /* flowing command strip */
@@ -6833,7 +6880,8 @@ img.dbl{flex:none;width:auto}
 .lrs-off .tags span{font:700 max(10px,1.25cqw) 'Poppins';padding:.5cqw 1.1cqw;border-radius:99px;background:rgba(232,63,216,.18);border:1px solid rgba(232,63,216,.4);color:#fbcfe8}
 @media(max-width:1100px){.lrs-main{grid-template-columns:minmax(0,1fr) 300px}}
 @media(max-width:900px){
-  .lrs-main{grid-template-columns:1fr}
+  .lrs-main{grid-template-columns:minmax(0,1fr)}
+  .lrs-dock{min-width:0}
   .lrs-prog{border-right:0;padding:8px}
   .lrs-dock{border-top:1px solid var(--st-line);height:440px}
   .lrs-docks{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -13066,7 +13114,8 @@ function renderKickLink(d){
   var box = document.getElementById('pfKickBox'); if(!box) return;
   if(d.error){ box.innerHTML = '<div class="kl-hint">' + pccEsc(d.error) + '</div>'; return; }
   if(d.linked){
-    box.innerHTML = '<div class="kl-row"><span class="kl-k" style="width:34px;height:34px;font-size:1.1rem">K</span><div><b>' + pccEsc(d.linked.kick_username) + '</b><small>Linked · you earn coins when you chat on stream</small></div><button class="kl-x" onclick="unlinkKick()">Unlink</button></div>';
+    box.innerHTML = '<div class="kl-row"><span class="kl-k" style="width:34px;height:34px;font-size:1.1rem">K</span><div><b>' + pccEsc(d.linked.kick_username) + '</b><small>Linked · you earn coins when you chat on stream</small></div><button class="kl-x" onclick="unlinkKick()">Unlink</button></div>'
+      + (d.chat ? '<div class="kl-chat">💬 You can chat from the Live Room on this site</div>' : '<div class="kl-chat" style="color:var(--text-secondary,#a7a1b5)">Want to chat from the Live Room here? <button class="bt-btn" onclick="kcConnect(\'profile\')">Turn on site chat</button></div>');
     return;
   }
   if(d.code){
@@ -13075,7 +13124,8 @@ function renderKickLink(d){
       + '<div class="bt-row" style="margin:0"><button class="bt-btn" onclick="loadKickLink()">I typed it, check again</button></div></div>';
     return;
   }
-  box.innerHTML = '<button class="admin-btn-primary kl-go" onclick="newKickCode()">Get my link code</button>';
+  box.innerHTML = '<button type="button" class="kl-connect" onclick="kcConnect(\'profile\')"><i>K</i>Connect with Kick</button><div class="kl-hint" style="margin-top:8px;text-align:center">Kick asks you to sign in, then sends you back here linked. You can also chat from the Live Room.</div>'
+    + '<div class="kl-or">or</div><button class="bt-btn kl-go" style="width:100%" onclick="newKickCode()">Use a !link code instead</button>';
 }
 async function newKickCode(){ renderKickLink(await botFetch('/api/kick-link', {})); }
 async function unlinkKick(){ if(!(await jmConfirm('Unlink your Kick account? You\'ll stop earning coins from Kick chat until you link again.'))) return; renderKickLink(await botFetch('/api/kick-link', { action: 'unlink' })); }
@@ -19754,12 +19804,113 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     ['Play along', [['!vote 2', 'Vote in a poll'], ['!sr Sweet Bonanza', 'Request a slot for Jammmy to play'], ['!lb', 'Top 3 on the Double leaderboard']]],
     ['Links', [['!double', 'Double, code JAMMMY'], ['!swoobz', 'Swoobz, code JAMMMY'], ['!live', 'This Live Room'], ['!rewards', 'JammmyRewards site'], ['!discord', 'Discord invite'], ['!insta', 'Instagram'], ['!x', 'X / Twitter'], ['!yt', 'YouTube'], ['!commands', 'All commands in chat']]]
   ];
+/* ===== Live Room chat (Dec 2026): Jammmy's Kick chat shown and sent from the site =====
+   Reading: the messages Jammmy Bot already receives (/api/kick/chat). Sending: the viewer connects Kick once
+   (Kick's own sign-in) and the site posts as them. Kick's embedded chat can't log people in inside another site. */
+(function(){
+  var API = (typeof AUTH_API !== 'undefined' ? AUTH_API : 'https://jammy-lb-proxy.sahil-sah2603.workers.dev');
+  function tok(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  var K = { box: null, last: 0, timer: 0, me: null, meAt: 0, pend: [], busy: false };
+  var BADGE = { broadcaster: ['🎥', 'Streamer'], moderator: ['🛡️', 'Mod'], vip: ['💎', 'VIP'], og: ['👑', 'OG'], founder: ['🏅', 'Founder'], subscriber: ['⭐', 'Subscriber'], sub_gifter: ['🎁', 'Sub gifter'], verified: ['✔️', 'Verified'], staff: ['⚙️', 'Kick staff'] };
+  function fmt(t, mine){
+    var h = esc(t).replace(/\[emote:(\d+):([^\]]{1,40})\]/g, function(_, id, nm){ return '<img class="kc-emo" src="https://files.kick.com/emotes/' + id + '/fullsize" alt="' + nm + '" title="' + nm + '" loading="lazy">'; });
+    h = h.replace(/(^|\s)(@[A-Za-z0-9_]{2,30})/g, function(_, a, b){ return a + '<span class="kc-at' + (mine && b.toLowerCase() === '@' + mine.toLowerCase() ? ' me' : '') + '">' + b + '</span>'; });
+    return h.replace(/(^|\s)(![a-z]{2,12})/g, '$1<code>$2</code>');
+  }
+  function msgHTML(m){
+    var mine = K.me && K.me.linked && K.me.linked.kick_username, col = /^#[0-9a-f]{3,8}$/i.test(m.color || '') ? m.color : '#c4b5fd';
+    var bs = String(m.badges || '').split(',').filter(function(b){ return BADGE[b]; }).map(function(b){ return '<i title="' + BADGE[b][1] + '">' + BADGE[b][0] + '</i>'; }).join('');
+    var hl = mine && new RegExp('@' + mine.replace(/[^A-Za-z0-9_]/g, '') + '\\b', 'i').test(m.text) ? ' hl' : '';
+    return '<div class="kc-m' + hl + (m.pending ? ' pend' : '') + '" data-id="' + (m.id || '') + '">' + (bs ? '<span class="kc-b">' + bs + '</span>' : '') + '<b style="color:' + col + '">' + esc(m.name) + '</b><span class="kc-t">' + fmt(m.text, mine) + '</span></div>';
+  }
+  function nearBottom(){ var l = K.box && K.box.querySelector('.kc-list'); return !l || l.scrollHeight - l.scrollTop - l.clientHeight < 70; }
+  function toBottom(){ var l = K.box && K.box.querySelector('.kc-list'); if(l) l.scrollTop = l.scrollHeight; var n = K.box && K.box.querySelector('.kc-new'); if(n) n.hidden = true; }
+  async function poll(){
+    clearTimeout(K.timer); if(!K.box) return;
+    if(!document.hidden && !K.busy){
+      K.busy = true;
+      try{
+        var r = await fetch(API + '/api/kick/chat'); if(r.ok){ var d = await r.json(); add(d.messages || []); }
+      }catch(e){}
+      K.busy = false;
+    }
+    K.timer = setTimeout(poll, document.hidden ? 15000 : 2500);
+  }
+  function add(list){
+    var l = K.box && K.box.querySelector('.kc-list'); if(!l) return;
+    var fresh = list.filter(function(m){ return m.id > K.last; }); if(!fresh.length && K.last) return;
+    var stick = nearBottom();
+    if(!K.last && !list.length){ l.innerHTML = '<div class="kc-empty">💬 Chat shows up here as people talk on Kick. Say hi!</div>'; K.last = -1; return; }
+    var em = l.querySelector('.kc-empty'); if(em && fresh.length) em.remove();
+    /* our own message arrived for real: drop its "sending" copy */
+    fresh.forEach(function(m){ var i = K.pend.findIndex(function(p){ return p.text === m.text && K.me && K.me.linked && m.name.toLowerCase() === K.me.linked.kick_username.toLowerCase(); }); if(i >= 0){ var el = l.querySelector('.kc-m.pend[data-p="' + K.pend[i].k + '"]'); if(el) el.remove(); K.pend.splice(i, 1); } });
+    l.insertAdjacentHTML('beforeend', fresh.map(msgHTML).join(''));
+    if(fresh.length) K.last = fresh[fresh.length - 1].id;
+    while(l.children.length > 160) l.removeChild(l.firstChild);
+    if(stick) toBottom(); else if(fresh.length){ var n = K.box.querySelector('.kc-new'); if(n) n.hidden = false; }
+  }
+  async function loadMe(force){
+    if(!tok()){ K.me = null; return null; }
+    if(!force && K.me && Date.now() - K.meAt < 60000) return K.me;
+    try{ var r = await fetch(API + '/api/kick/me', { headers: { Authorization: 'Bearer ' + tok() } }); if(r.ok){ K.me = await r.json(); K.meAt = Date.now(); } }catch(e){}
+    window.__kcMe = K.me; return K.me;
+  }
+  window.kcMe = loadMe;
+  function gate(){
+    var g = K.box && K.box.querySelector('.kc-foot'); if(!g) return;
+    var me = K.me, name = me && me.linked && me.linked.kick_username;
+    if(!tok()) g.innerHTML = '<div class="kc-gate"><span>Log in to chat with everyone from here.</span><button type="button" class="kc-btn d" onclick="if(window.startDiscordLogin)startDiscordLogin()">Log in with Discord</button></div>';
+    else if(!me || !me.chat) g.innerHTML = '<div class="kc-gate"><span>' + (name ? 'Linked as <b>' + esc(name) + '</b>. One more click lets you chat from here.' : 'Connect your Kick once to chat from here. It also links your account for coins.') + '</span><button type="button" class="kc-btn k" onclick="kcConnect(\'live\')"><i>K</i>Connect Kick</button></div>';
+    else g.innerHTML = '<div class="kc-quick">' + ['!claim', '!join', '!balance', '!lb'].map(function(c){ return '<button type="button" onclick="kcSend(\'' + c + '\')">' + c + '</button>'; }).join('') + '<span class="grow"></span><span class="kc-as">as <b>' + esc(name || 'you') + '</b></span></div>'
+      + '<form class="kc-form" onsubmit="event.preventDefault();kcSend()"><input id="kcIn" maxlength="480" autocomplete="off" placeholder="Send a message" aria-label="Chat message"><button type="submit" class="kc-btn k">Chat</button></form><div class="kc-err" id="kcErr"></div>';
+  }
+  window.kcConnect = async function(ret){
+    if(!tok()){ if(window.startDiscordLogin) startDiscordLogin(); return; }
+    try{ var r = await fetch(API + '/api/kick/connect', { method: 'POST', headers: { Authorization: 'Bearer ' + tok(), 'Content-Type': 'application/json' }, body: JSON.stringify({ ret: ret || 'live' }) }); var d = await r.json();
+      if(d.url) location.href = d.url; else if(window.jmAlert) jmAlert(d.error || 'Could not start the Kick sign-in.'); }catch(e){ if(window.jmAlert) jmAlert('Network error, try again.'); }
+  };
+  window.kcSend = async function(text){
+    var inp = document.getElementById('kcIn'), err = document.getElementById('kcErr');
+    var t = (text != null ? text : (inp ? inp.value : '')).trim(); if(!t) return;
+    if(err) err.textContent = '';
+    var k = Date.now() + '' + Math.random(), l = K.box.querySelector('.kc-list'), name = (K.me && K.me.linked && K.me.linked.kick_username) || 'you';
+    K.pend.push({ k: k, text: t });
+    var em = l.querySelector('.kc-empty'); if(em) em.remove();
+    l.insertAdjacentHTML('beforeend', msgHTML({ name: name, text: t, pending: 1, color: '#f0abfc' }).replace('class="kc-m', 'data-p="' + k + '" class="kc-m')); toBottom();
+    if(inp && text == null) inp.value = '';
+    try{
+      var r = await fetch(API + '/api/kick/send', { method: 'POST', headers: { Authorization: 'Bearer ' + tok(), 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t }) }); var d = await r.json();
+      if(d.error){ var el = l.querySelector('[data-p="' + k + '"]'); if(el) el.remove(); K.pend = K.pend.filter(function(p){ return p.k !== k; }); if(err) err.textContent = d.error; if(inp && text == null && !inp.value) inp.value = t; if(d.need_connect){ K.me = null; await loadMe(true); gate(); } }
+      else setTimeout(function(){ var el = l.querySelector('[data-p="' + k + '"]'); if(el) el.classList.remove('pend'); }, 6000);
+    }catch(e){ if(err) err.textContent = 'Network error, try again.'; }
+  };
+  window.kcMount = function(box){
+    if(K.box === box && box.querySelector('.kc')) return;
+    K.box = box; K.last = 0;
+    box.innerHTML = '<div class="kc" data-xm-keep><div class="kc-lw"><div class="kc-list" aria-live="polite"><div class="kc-empty">Loading chat…</div></div><button type="button" class="kc-new" hidden>New messages ↓</button></div><div class="kc-foot"></div></div>';
+    box.querySelector('.kc-new').onclick = toBottom;
+    box.querySelector('.kc-list').addEventListener('scroll', function(){ if(nearBottom()){ var n = box.querySelector('.kc-new'); n.hidden = true; } }, { passive: true });
+    gate(); loadMe(true).then(function(){ gate(); if(window.lrKickMe) lrKickMe(); });
+    poll();
+  };
+  window.kcUnmount = function(){ clearTimeout(K.timer); K.box = null; K.last = 0; };
+  /* back from Kick's sign-in */
+  (function(){
+    var q = new URLSearchParams(location.search), st = q.get('kickc'); if(!st) return;
+    var msg = q.get('kmsg') || '';
+    try{ history.replaceState(null, '', location.pathname + location.hash); }catch(e){}
+    setTimeout(function(){ if(window.jmAlert) jmAlert((st === 'ok' ? '✅ ' : '⚠️ ') + msg); else alert(msg); }, 900);
+  })();
+})();
+
   var CHAT_URL = 'https://kick.com/popout/jammmyslots/chat', STU = { chat: false, tab: 'chat', guide: null, cdT: 0, mascot: null };
   function lrStudioOn(){
     if(!$('lrStudio')) return;
     /* chat loads only while the Live Room is open */
     var box = $('lrChat');
-    if(!STU.chat){ STU.chat = true; box.innerHTML = '<iframe src="' + CHAT_URL + '" title="Jammmy\'s Kick chat" loading="lazy" allow="clipboard-write"></iframe><div class="lrs-chatnote">To type here, log in to Kick inside the chat once. Trouble? <a onclick="lrPopChat()">Pop out the chat</a>.</div>'; }
+    /* Kick's own embedded chat can't keep people logged in inside another site, so the chat is ours: messages come from the bot, sending goes through the viewer's connected Kick */
+    if(!STU.chat){ STU.chat = true; kcMount(box); }
     if(!$('lrCmds').firstChild) lrCmdsPaint();
     if(!STU.guide) fetch(API + '/api/guide-info').then(function(r){ return r.json(); }).then(function(g){ STU.guide = g; lrDocks(); }).catch(function(){});
     clearInterval(STU.cdT); STU.cdT = setInterval(function(){ if(onLive()){ lrStage(); lrDocks(); } }, 1000);
@@ -19768,7 +19919,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function lrStudioOff(){
     clearInterval(STU.cdT);
     var v = $('lrScreen'); if(v) v.innerHTML = ''; STU.scene = null;
-    var c = $('lrChat'); if(c) c.innerHTML = ''; STU.chat = false;
+    var c = $('lrChat'); if(c){ kcUnmount(); c.innerHTML = ''; } STU.chat = false;
   }
   window.lrPopChat = function(){ window.open(CHAT_URL, 'jmKickChat', 'width=400,height=720,left=' + Math.max(0, screen.availWidth - 420) + ',top=60'); };
   window.lrDock = function(k){ STU.tab = k; document.querySelectorAll('#lrStudio .lrs-tabs button[data-d]').forEach(function(b){ b.classList.toggle('on', b.dataset.d === k); }); document.querySelectorAll('#lrStudio .lrs-pane').forEach(function(p){ p.classList.toggle('on', p.dataset.d === k); }); };
@@ -19805,15 +19956,16 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       STU.scene = want;
       if(want === 'live') scr.innerHTML = '<iframe src="https://player.kick.com/jammmyslots?autoplay=true&muted=true" title="Jammmy live on Kick" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       else if(want === 'off'){
-        scr.innerHTML = '<div class="lrs-off"><div class="mas" id="lrMascot"></div><div class="tx"><span class="k"><i></i><span id="lrOffK">Offline</span></span><h3 id="lrOffH"></h3><p id="lrOffP"></p><div class="tags" id="lrOffTags"></div><div class="cd" id="lrOffCd"></div><div class="acts"><a class="g" href="https://kick.com/jammmyslots" target="_blank" rel="noopener">Follow on Kick</a><a class="w" onclick="lrDock(\'cmds\')">See chat commands</a></div></div></div>';
+        scr.innerHTML = '<div class="lrs-off"><div class="mas" id="lrMascot"></div><div class="tx"><span class="k"><i></i><span id="lrOffK">Offline</span></span><h3 id="lrOffH"></h3><p id="lrOffP"></p><div class="tags" id="lrOffTags"></div><div class="cd" id="lrOffCd"></div><div class="acts" id="lrOffActs"></div></div></div>';
         try{ if(window.JammmyMascot) STU.mascot = JammmyMascot($('lrMascot')); }catch(e){}
       } else scr.innerHTML = '';
     }
+    if(want === 'off') lrOffActs();
     if(want === 'off'){
       var n = nextStream(), ms = n ? n.t - Date.now() : 0;
       $('lrOffK').textContent = n ? (ms > 0 ? 'Next stream' : 'Starting any minute') : 'Offline';
       $('lrOffH').innerHTML = n ? esc(n.title || 'Jammmy\'s next stream').replace(/(\S+)$/, '<span>$1</span>') : 'Jammmy is <span>offline</span>';
-      $('lrOffP').textContent = n ? new Date(n.t).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' your time. The player switches on here the moment he goes live.' : 'Follow on Kick to get a ping when Jammmy goes live. The stream plays right here.';
+      $('lrOffP').textContent = n ? new Date(n.t).toLocaleString(undefined, { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + ' your time. The player switches on here the moment he goes live.' : 'Kick pings his followers when he goes live. The stream plays right here.';
       var tg = n ? dayShow(n.d).map(function(k){ return '<span>' + SHOW_INFO[k][0] + ' ' + SHOW_INFO[k][1] + '</span>'; }).join('') : '';
       if($('lrOffTags').innerHTML !== tg) $('lrOffTags').innerHTML = tg;
       var cd = '';
@@ -19823,6 +19975,17 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     }
   }
   window.lrStageToggle = function(){};
+  /* who is watching: logged out / logged in without Kick / Kick linked */
+  function kickWho(){ var m = window.__kcMe; return !tok() ? 'out' : m && m.linked ? 'linked' : m ? 'none' : 'unknown'; }
+  function lrOffActs(){
+    var el = $('lrOffActs'); if(!el) return;
+    var w = kickWho(), m = window.__kcMe, h;
+    if(w === 'linked') h = '<span class="linked">✓ Kick linked · ' + esc(m.linked.kick_username) + '</span><a class="w" onclick="lrDock(\'cmds\')">See chat commands</a>';
+    else if(w === 'none') h = '<a class="g" onclick="kcConnect(\'live\')">Connect your Kick</a><a class="w" href="https://kick.com/jammmyslots" target="_blank" rel="noopener">Follow on Kick</a>';
+    else h = '<a class="g" href="https://kick.com/jammmyslots" target="_blank" rel="noopener">Follow on Kick</a><a class="w" onclick="lrDock(\'cmds\')">See chat commands</a>';
+    if(el.innerHTML !== h) el.innerHTML = h;
+  }
+  window.lrKickMe = function(){ lrOffActs(); lrDocks(); };
   function lrDocks(){
     var st = LR.st; if(!st || !$('lrDScene')) return;
     var fx = LR.fx || lrFeatures(st), cur = fx.cur;
@@ -19847,13 +20010,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var n = nextStream(), nx;
     if(X.live === true) nx = '<div class="lrd-big">Live right now</div><div class="lrd-sub">' + (X.viewers ? Number(X.viewers).toLocaleString() + ' watching. ' : '') + 'Chat counts for coins while he\'s live.</div>';
     else if(n){ var ms = n.t - Date.now(), s = Math.max(0, Math.floor(ms / 1000)); nx = '<div class="lrd-count">' + (ms > 0 ? (s >= 86400 ? Math.floor(s / 86400) + 'd ' : '') + two(Math.floor(s % 86400 / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60) : 'Any minute') + '</div><div class="lrd-sub">' + esc(n.title || 'Next stream') + ' · ' + new Date(n.t).toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) + '</div>'; }
-    else nx = '<div class="lrd-big">To be announced</div><div class="lrd-sub">Follow on Kick for the ping.</div>';
+    else nx = '<div class="lrd-big">To be announced</div><div class="lrd-sub">Kick pings his followers when he goes live.</div>';
     if($('lrDNext').innerHTML !== nx) $('lrDNext').innerHTML = nx;
     /* earn */
     var g = STU.guide || {}, k = g.kick || {}, u = null; try{ u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){}
     var ea = '<div class="lrd-earn">' + (u && u.coin_balance != null ? '<div class="lrd-bal"><img src="jammmy-coin.webp" alt="">' + n2(u.coin_balance) + '</div>' : '')
       + (k.watch_on ? '<div>💬 Chatting: <b>' + n2(k.watch_coins) + '</b> coin every ' + n2(k.watch_every) + ' min</div>' : '') + (k.drops_on ? '<div>⚡ Drops: <b>' + n2(k.drop_amount) + '</b> coins with <code>!claim</code></div>' : '')
-      + (tok() ? '<a onclick="nav(\'profile\')">Link your Kick on your Profile →</a>' : '<a onclick="if(window.startDiscordLogin)startDiscordLogin()">Log in with Discord to start →</a>') + '</div>';
+      + (kickWho() === 'linked' ? '<div class="lrd-ok">✓ Kick linked as <b>' + esc(window.__kcMe.linked.kick_username) + '</b></div>' : kickWho() === 'none' ? '<a onclick="kcConnect(\'live\')">Connect your Kick in one click →</a>' : tok() ? '' : '<a onclick="if(window.startDiscordLogin)startDiscordLogin()">Log in with Discord to start →</a>') + '</div>';
     if($('lrDEarn').innerHTML !== ea) $('lrDEarn').innerHTML = ea;
   }
   window.lrGoCard = function(id){ var c = $(id); if(c && !c.hidden) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); else { var s = $('lrSchedCard'); if(s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
