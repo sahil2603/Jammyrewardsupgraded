@@ -6948,6 +6948,24 @@ img.dbl{flex:none;width:auto}
 #lrStudio.lrs3 .lrs-cmdtick{margin:0 18px 16px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border:0}
 @media(max-width:640px){#lrStudio.lrs3{border-radius:30px;padding:5px}#lrStudio.lrs3::before{top:5px;left:5px;right:5px;bottom:5px;border-radius:26px}#lrStudio.lrs3 .lrs-prog{padding:6px 10px 0}#lrStudio.lrs3 .lrs-screen{border-radius:18px}#lrStudio.lrs3 .lrx-bar{padding:16px 10px 12px}#lrStudio.lrs3 .lrx-panel{margin:4px 10px 14px}#lrStudio.lrs3 .lrs-cmdtick{margin:0 10px 12px}.lrc-bub.b1,.lrc-bub.b3{transform:scale(.7)}#lrStudio.lrs3 .lrs-name{font-size:1.25rem}}
 
+
+/* ===== Live Room ambience: light rays + rising bubbles (canvas) ===== */
+#live{position:relative;isolation:isolate}
+#live > .lr-wrap{position:relative;z-index:1}
+.lr-amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#live:not(.show) .lr-amb{display:none}
+#lrBubbles{position:absolute;inset:0;width:100%;height:100%}
+.lr-rays{position:absolute;inset:-10% -10% 0;mix-blend-mode:screen;opacity:.9}
+.lr-rays i{position:absolute;top:-20%;width:14vw;height:140%;transform-origin:50% 0;rotate:18deg;filter:blur(18px);border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,180,230,.16),rgba(196,181,253,.08) 45%,transparent 80%);animation:lrRay 11s ease-in-out infinite}
+.lr-rays i:nth-child(1){left:8%;animation-delay:-2s}
+.lr-rays i:nth-child(2){left:26%;width:8vw;animation-delay:-6s;background:linear-gradient(180deg,rgba(147,197,253,.14),transparent 75%)}
+.lr-rays i:nth-child(3){left:47%;width:18vw;animation-delay:-4s}
+.lr-rays i:nth-child(4){left:68%;width:9vw;animation-delay:-8s;background:linear-gradient(180deg,rgba(253,230,138,.12),transparent 75%)}
+.lr-rays i:nth-child(5){left:84%;width:13vw;animation-delay:-1s}
+@keyframes lrRay{0%,100%{opacity:.35;translate:0 0}50%{opacity:1;translate:3vw 0}}
+@media(prefers-reduced-motion:reduce){.lr-rays i{animation:none}}
+
 /* ===== Live Room: spend your coins (Dec 2026) ===== */
 #live .lsh{background:linear-gradient(160deg,rgba(232,63,216,.10),rgba(29,25,37,.97) 45%)!important;border-color:rgba(232,63,216,.25)!important}
 #live .lsh h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -9203,6 +9221,7 @@ img.dbl{flex:none;width:auto}
 
   <!-- LIVE ROOM -->
   <section class="page" id="live">
+    <div class="lr-amb" aria-hidden="true"><div class="lr-rays"><i></i><i></i><i></i><i></i><i></i></div><canvas id="lrBubbles"></canvas></div>
     <div class="lr-wrap">
       <div class="lr-head">
         <div>
@@ -9295,7 +9314,6 @@ img.dbl{flex:none;width:auto}
           </div>
         </div>
         <div class="lrs-cmdtick" aria-label="Kick chat commands"><div class="tr" id="lrCmdTick"></div></div>
-        <span class="lrc-bub b1"></span><span class="lrc-bub b2"></span><span class="lrc-bub b3"></span><span class="lrc-bub b4"></span><span class="lrc-bub b5"></span>
       </div>
 
       <div class="lr-tick" id="lrTick" hidden><div class="tr" id="lrTickTr"></div></div>
@@ -9313,6 +9331,79 @@ img.dbl{flex:none;width:auto}
       </div>
     </div>
   </section>
+
+<script>
+/* ===== Live Room bubbles: drawn once as sprites, then floated on one canvas (smooth, cheap).
+   Drop real artwork in bubbles/bubble-1.png … bubble-5.png and it's used instead of the drawn ones. ===== */
+(function(){
+  var cv = document.getElementById('lrBubbles'); if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), DPR = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HUES = [322, 285, 212, 158, 28];                 /* pink, purple, blue, mint, peach: the jar's colours */
+  function drawBubble(h, S){
+    var c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d'), R = S * 0.46, C = S / 2;
+    /* body: clear middle, tinted edge (like a real soap bubble) */
+    var body = g.createRadialGradient(C - R * .25, C - R * .3, R * .05, C, C, R);
+    body.addColorStop(0, 'hsla(' + h + ',100%,96%,0.06)'); body.addColorStop(.62, 'hsla(' + h + ',90%,78%,0.10)');
+    body.addColorStop(.88, 'hsla(' + h + ',95%,72%,0.38)'); body.addColorStop(1, 'hsla(' + h + ',100%,88%,0.75)');
+    g.fillStyle = body; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.fill();
+    /* thin-film rainbow on the rim */
+    if(g.createConicGradient){ var cg = g.createConicGradient(-0.6, C, C); [h, h + 70, h + 150, h + 230, h + 300, h + 360].forEach(function(x, i, a){ cg.addColorStop(i / (a.length - 1), 'hsla(' + (x % 360) + ',100%,75%,0.55)'); }); g.strokeStyle = cg; }
+    else g.strokeStyle = 'hsla(' + h + ',100%,80%,.55)';
+    g.lineWidth = S * .018; g.beginPath(); g.arc(C, C, R - S * .01, 0, Math.PI * 2); g.stroke();
+    /* cartoon outline */
+    g.strokeStyle = 'hsla(' + h + ',75%,42%,0.45)'; g.lineWidth = S * .012; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.stroke();
+    /* shade at the bottom right */
+    g.strokeStyle = 'hsla(' + h + ',70%,35%,0.22)'; g.lineWidth = S * .05; g.lineCap = 'round'; g.beginPath(); g.arc(C, C, R * .86, Math.PI * .05, Math.PI * .55); g.stroke();
+    /* the shine: a soft crescent + a sparkle */
+    g.save(); g.shadowColor = 'rgba(255,255,255,.9)'; g.shadowBlur = S * .03;
+    g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = S * .055; g.beginPath(); g.arc(C, C, R * .7, Math.PI * 1.08, Math.PI * 1.42); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.arc(C - R * .2, C - R * .66, S * .028, 0, Math.PI * 2); g.fill(); g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = S * .025; g.beginPath(); g.arc(C, C, R * .72, Math.PI * .15, Math.PI * .32); g.stroke();
+    return c;
+  }
+  function blurred(src, px){ var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var g = c.getContext('2d'); if('filter' in g){ g.filter = 'blur(' + px + 'px)'; } g.drawImage(src, 0, 0); return c; }
+  var SPR = [];   /* [sharp, soft, very soft] per colour */
+  function build(imgs){ SPR = (imgs && imgs.length ? imgs : HUES.map(function(h){ return drawBubble(h, 256); })).map(function(sp){ return [sp, blurred(sp, 4), blurred(sp, 10)]; }); }
+  build();
+  /* optional artwork */
+  var art = [], left = 5;
+  for(var i = 1; i <= 5; i++){ (function(im){ im.onload = function(){ art.push(im); if(--left === 0 && art.length) build(art); }; im.onerror = function(){ if(--left === 0 && art.length) build(art); }; im.src = 'bubbles/bubble-' + i + '.png'; })(new Image()); }
+  var B = [], LAY = [ { a: .28, s: [6, 16], v: [14, 26], b: 2, n: 14 }, { a: .55, s: [16, 34], v: [24, 40], b: 1, n: 10 }, { a: .9, s: [34, 64], v: [36, 58], b: 0, n: 5 } ];
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function spawn(L, anyY){ var r = rnd(L.s[0], L.s[1]); return { L: L, r: r, x: rnd(0, W), y: anyY ? rnd(0, H) : H + r + rnd(0, 120), v: rnd(L.v[0], L.v[1]), amp: rnd(8, 30), f: rnd(.25, .6), ph: rnd(0, 6.3), k: (Math.random() * SPR.length) | 0, pop: L.b === 0 && Math.random() < .35 ? rnd(.12, .45) : -1, popT: 0 }; }
+  function resize(){ W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var scale = Math.max(.5, Math.min(1.2, W / 1400)); B = []; LAY.forEach(function(L){ for(var j = 0; j < Math.round(L.n * scale); j++) B.push(spawn(L, true)); }); B.sort(function(a, b){ return a.L.b < b.L.b ? 1 : -1; }); }
+  var last = 0, raf = 0;
+  function frame(t){
+    raf = 0;
+    var page = document.getElementById('live'); if(!page || !page.classList.contains('show') || document.hidden){ last = 0; return; }
+    var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; var T = t / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < B.length; i++){
+      var b = B[i];
+      if(b.popT){ b.popT += dt; var p = b.popT / .28; if(p >= 1){ B[i] = spawn(b.L); continue; }
+        ctx.globalAlpha = (1 - p) * b.L.a; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2 * (1 - p) + .5;
+        for(var q = 0; q < 6; q++){ var an = q / 6 * 6.283 + b.ph, r1 = b.r * (.6 + p * .9), r2 = b.r * (.75 + p * 1.2); ctx.beginPath(); ctx.moveTo(b.cx + Math.cos(an) * r1, b.cy + Math.sin(an) * r1); ctx.lineTo(b.cx + Math.cos(an) * r2, b.cy + Math.sin(an) * r2); ctx.stroke(); }
+        continue; }
+      b.y -= b.v * dt * (reduce ? .3 : 1);
+      var x = b.x + Math.sin(T * b.f + b.ph) * b.amp, wob = Math.sin(T * 2.6 + b.ph) * .045;
+      if(b.y < -b.r * 2){ B[i] = spawn(b.L); continue; }
+      if(b.pop > 0 && b.y < H * b.pop){ b.popT = .0001; b.cx = x; b.cy = b.y; continue; }
+      var sp = SPR[b.k % SPR.length][b.L.b], d = b.r * 2;
+      ctx.globalAlpha = b.L.a * Math.min(1, (H + b.r - b.y) / 160);
+      ctx.drawImage(sp, x - b.r * (1 + wob), b.y - b.r * (1 - wob), d * (1 + wob), d * (1 - wob));
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
+  resize(); addEventListener('resize', function(){ clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+  document.addEventListener('visibilitychange', kick);
+  new MutationObserver(kick).observe(document.getElementById('live'), { attributes: true, attributeFilter: ['class'] });
+  kick();
+})();
+</script>
   <section class="page" id="socials">
     <div class="sx-wrap">
       <header class="sx-head">
