@@ -2679,6 +2679,8 @@ html.lenis{scroll-behavior:auto!important}
 .rdx-addr-hint b{color:#e9e3ff;font-weight:600}
 .rdx-addr-hint.bad{color:#f87171}
 .rd-proof-btn+.rd-proof-btn{margin-left:6px}
+.uav.zoom img{cursor:zoom-in;transition:transform .15s}
+.uav.zoom img:hover{transform:scale(1.12)}
 .rd-addr-tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:rgba(96,165,250,.16);color:#93c5fd;vertical-align:middle}
 .rdx-chk{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;font-size:.82rem;color:var(--muted);cursor:pointer;line-height:1.4}
 .rdx-chk input{margin:2px 0 0;width:16px;height:16px;flex:none;accent-color:#a855f7}
@@ -14318,6 +14320,19 @@ function uavHtml(url, name, size, extra){
   return '<span class="uav'+(extra ? ' '+extra : '')+'" style="--s:'+(size||32)+'px" data-i="'+i+'">'
     + (url ? '<img src="'+pccEsc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="uavFail(this)">' : i) + '</span>';
 }
+/* Admin: click a player's profile picture to see it big (Discord serves up to 1024px). */
+function uavBig(img){
+  var src = img.currentSrc || img.src;
+  if(/cdn\.discordapp\.com/.test(src)) src = src.split('?')[0] + '?size=1024';
+  showProofLightbox(src);
+  var o = document.body.lastElementChild, big = o && o.querySelector('img');
+  if(big){ big.style.width = 'min(80vw,80vh,512px)'; big.style.height = 'auto'; big.style.borderRadius = '18px';
+    big.onerror = function(){ if(big.src !== img.src) big.src = img.src; }; }
+}
+document.addEventListener('click', function(e){
+  var im = e.target.closest && e.target.closest('.uav.zoom img');
+  if(im){ e.preventDefault(); e.stopPropagation(); uavBig(im); }
+}, true);
 function uavFail(img){ var p = img.parentNode; if(p) p.textContent = p.dataset.i || '?'; }
 var ADM_ROW_SEL = '.battle-card, .rq, .admin-row';
 var ADM_REMOVES = /\/api\/admin\/(approve-claim|reject-claim|revoke-claim|mark-paid|reject-redemption|delete-redemption|delete-slot-request|delete-battle-request)$/;
@@ -14738,7 +14753,7 @@ async function loadAdminRedemptions(status){
       return '<div class="rq" style="--acc:'+acc+';animation-delay:'+Math.min(i*0.04,.4)+'s">'
         + '<div class="rq-main">'
           + (isPending && status === 'pending' ? '<div class="rq-num">#'+(i+1)+'</div>' : '<div class="rq-num" style="font-size:1rem">💸</div>')
-          + '<div class="rd-who"><div class="rq-title uav-line">'+uavHtml(r.avatar, r.username, 30)+pccEsc(r.username)+'</div>'
+          + '<div class="rd-who"><div class="rq-title uav-line">'+uavHtml(r.avatar, r.username, 30, 'zoom')+pccEsc(r.username)+'</div>'
             + '<div class="rq-sub"><span class="ago">⏱ '+rqAgo(r.created_at)+'</span><span>'+formatWhen(r.created_at)+'</span>'+(r.paid_at ? '<span style="color:#4ade80">Paid '+formatWhen(r.paid_at)+'</span>' : '')+(isReq ? '<span class="rd-req-by">📤 Requested '+rqAgo(r.payout_requested_at)+(r.payout_requested_by ? ' by '+pccEsc(r.payout_requested_by) : '')+'</span>' : '')+'<span class="rd-id">'+pccEsc(r.id)+'</span></div></div>'
           + '<div class="rd-amt"><b>$'+Number(r.usd_value||0).toFixed(2)+'</b><span>'+Number(r.coin_amount||0).toLocaleString()+' coins</span><div style="margin-top:8px">'+statusPill+'</div>'
             + (r.has_deposit_proof ? '<button type="button" class="rd-proof-btn" onclick="adminViewDepositProof(this,\''+r.id+'\')">🧾 Deposit proof</button>' : '<span class="rd-proof-none">No deposit proof</span>')
