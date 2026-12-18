@@ -2679,6 +2679,8 @@ html.lenis{scroll-behavior:auto!important}
 .rdx-addr-hint b{color:#e9e3ff;font-weight:600}
 .rdx-addr-hint.bad{color:#f87171}
 .rd-proof-btn+.rd-proof-btn{margin-left:6px}
+.rd-name{all:unset;cursor:pointer;font:inherit;color:inherit;border-bottom:1px dashed transparent;transition:color .15s,border-color .15s}
+.rd-name:hover,.rd-name:focus-visible{color:#7dd3fc;border-bottom-color:rgba(125,211,252,.6)}
 .uav.zoom img{cursor:zoom-in;transition:transform .15s}
 .uav.zoom img:hover{transform:scale(1.12)}
 .rd-addr-tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:rgba(96,165,250,.16);color:#93c5fd;vertical-align:middle}
@@ -14753,7 +14755,7 @@ async function loadAdminRedemptions(status){
       return '<div class="rq" style="--acc:'+acc+';animation-delay:'+Math.min(i*0.04,.4)+'s">'
         + '<div class="rq-main">'
           + (isPending && status === 'pending' ? '<div class="rq-num">#'+(i+1)+'</div>' : '<div class="rq-num" style="font-size:1rem">💸</div>')
-          + '<div class="rd-who"><div class="rq-title uav-line">'+uavHtml(r.avatar, r.username, 30, 'zoom')+pccEsc(r.username)+'</div>'
+          + '<div class="rd-who"><div class="rq-title uav-line">'+uavHtml(r.avatar, r.username, 30, 'zoom')+'<button type="button" class="rd-name" title="Open full player file" onclick="ufOpen(\''+pccEsc(r.user_id)+'\')">'+pccEsc(r.username)+'</button></div>'
             + '<div class="rq-sub"><span class="ago">⏱ '+rqAgo(r.created_at)+'</span><span>'+formatWhen(r.created_at)+'</span>'+(r.paid_at ? '<span style="color:#4ade80">Paid '+formatWhen(r.paid_at)+'</span>' : '')+(isReq ? '<span class="rd-req-by">📤 Requested '+rqAgo(r.payout_requested_at)+(r.payout_requested_by ? ' by '+pccEsc(r.payout_requested_by) : '')+'</span>' : '')+'<span class="rd-id">'+pccEsc(r.id)+'</span></div></div>'
           + '<div class="rd-amt"><b>$'+Number(r.usd_value||0).toFixed(2)+'</b><span>'+Number(r.coin_amount||0).toLocaleString()+' coins</span><div style="margin-top:8px">'+statusPill+'</div>'
             + (r.has_deposit_proof ? '<button type="button" class="rd-proof-btn" onclick="adminViewDepositProof(this,\''+r.id+'\')">🧾 Deposit proof</button>' : '<span class="rd-proof-none">No deposit proof</span>')
