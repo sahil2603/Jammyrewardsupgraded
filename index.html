@@ -2667,6 +2667,19 @@ html.lenis{scroll-behavior:auto!important}
 .rdx-up-t b{font-size:.88rem;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rdx-up-t small{font-size:.74rem;color:var(--faint)}
 .rdx-up-t small span{color:#e9e3ff;font-weight:600}
+.rdx-n{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#1a1030;background:linear-gradient(135deg,#fde68a,#f0abfc)}
+#pfDblWallet{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.rdx-addr{display:flex;gap:8px;align-items:stretch}
+.rdx-addr input{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.01em}
+.rdx-addr input.bad{border-color:rgba(248,113,113,.7)}
+.rdx-addr input.good{border-color:rgba(74,222,128,.6)}
+.rdx-paste{flex:none;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-weight:600;font-size:.8rem;cursor:pointer}
+.rdx-paste:hover{background:rgba(255,255,255,.12)}
+.rdx-addr-hint{font-size:.74rem;color:var(--faint);margin-top:-2px}
+.rdx-addr-hint b{color:#e9e3ff;font-weight:600}
+.rdx-addr-hint.bad{color:#f87171}
+.rd-proof-btn+.rd-proof-btn{margin-left:6px}
+.rd-addr-tag{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:rgba(96,165,250,.16);color:#93c5fd;vertical-align:middle}
 .rdx-chk{display:flex;gap:10px;align-items:flex-start;margin:12px 2px 0;font-size:.82rem;color:var(--muted);cursor:pointer;line-height:1.4}
 .rdx-chk input{margin:2px 0 0;width:16px;height:16px;flex:none;accent-color:#a855f7}
 .rdx-note{font-size:.8rem;color:#fca5a5;margin:12px 0 0;min-height:0}
@@ -8993,14 +9006,29 @@ img.dbl{flex:none;width:auto}
                 <input type="file" id="pfDepositFile" accept="image/*" onchange="pickDepositProof(this)">
                 <img id="pfDepositPreview" class="rdx-thumb" alt="" style="display:none">
                 <span class="rdx-up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-                <span class="rdx-up-t"><b id="pfDepositName">Upload deposit screenshot</b><small><span id="pfDepositCasino">Double</span> deposits, last 7 days &middot; must be over <span id="pfRedeemUsdNeed">$0.00</span></small></span>
+                <span class="rdx-up-t"><b id="pfDepositName">1. Upload deposit screenshot</b><small><span id="pfDepositCasino">Double</span> deposits, last 7 days &middot; must be over <span id="pfRedeemUsdNeed">$0.00</span></small></span>
               </label>
               <label class="rdx-chk"><input type="checkbox" id="pfDepositConfirm" onchange="updateRedeemEligibilityNote()"><span>My deposits in the last 7 days are more than this redemption</span></label>
+
+              <div id="pfDblWallet">
+                <label class="rdx-up" id="pfWalletDrop">
+                  <input type="file" id="pfWalletFile" accept="image/*" onchange="pickWalletProof(this)">
+                  <img id="pfWalletPreview" class="rdx-thumb" alt="" style="display:none">
+                  <span class="rdx-up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M2.5 9.5h19"/></svg></span>
+                  <span class="rdx-up-t"><b id="pfWalletName">2. Upload Double wallet screenshot</b><small>Wallet &rarr; Deposit &rarr; <span>USDT</span> on <span>Ethereum (ERC-20)</span>, address showing</small></span>
+                </label>
+                <label class="rdx-f"><span>3. Your Double USDT address (Ethereum / ERC-20)</span>
+                  <div class="rdx-addr">
+                    <input id="pfDblAddr" type="text" class="pf-select" placeholder="0x… paste it from Double" autocomplete="off" spellcheck="false" maxlength="80" oninput="dblAddrCheck()" onpaste="setTimeout(dblAddrCheck,0)">
+                    <button type="button" class="rdx-paste" onclick="dblAddrPaste()">Paste</button>
+                  </div></label>
+                <div id="pfDblAddrHint" class="rdx-addr-hint">On Double press <b>Copy address</b>, then paste it here. It starts with <b>0x</b>.</div>
+              </div>
 
               <div id="pfRedeemEligibilityNote" class="rdx-note"></div>
               <button class="admin-btn-primary rdx-go" onclick="submitRedeem()" id="pfRedeemBtn">Redeem</button>
               <div class="rdx-fine"><span id="pfRedeemMinTxt">Min $20</span> &middot; paid in 1&ndash;7 days &middot; <button type="button" class="rdx-terms-btn" onclick="this.closest('.rdx').classList.toggle('terms-open')">Terms</button></div>
-              <p class="rdx-terms">Redemptions are reviewed before payout. Your casino deposits (on the casino you redeem to, or for crypto the casino you play on) in the last 7 days must be more than the amount you redeem, shown in the screenshot you attach. Jammmy can decline, delay or reverse any redemption if wager manipulation, multi-accounting or other abuse is found.</p>
+              <p class="rdx-terms">Redemptions are reviewed before payout. Your casino deposits (on the casino you redeem to, or for crypto the casino you play on) in the last 7 days must be more than the amount you redeem, shown in the screenshot you attach. Double payouts are sent as USDT on Ethereum (ERC-20) to the Double deposit address you paste, which must match your wallet screenshot. Jammmy can decline, delay or reverse any redemption if wager manipulation, multi-accounting or other abuse is found.</p>
             </div>
             <div id="pfRedeemResult" style="display:none"></div>
           </div>
@@ -13240,14 +13268,14 @@ function pickDepositProof(input){
   var file = input.files && input.files[0];
   var nameEl = document.getElementById('pfDepositName'), drop = document.getElementById('pfDepositDrop'), prev = document.getElementById('pfDepositPreview');
   _depositProof = null; if(drop) drop.classList.remove('ok'); if(prev) prev.style.display = 'none';
-  if(!file){ if(nameEl) nameEl.textContent = 'Upload deposit screenshot'; updateRedeemEligibilityNote(); return; }
+  if(!file){ if(nameEl) nameEl.textContent = '1. Upload deposit screenshot'; updateRedeemEligibilityNote(); return; }
   if(!/^image\//.test(file.type)){ alert('Please choose an image (JPG or PNG screenshot).'); input.value = ''; updateRedeemEligibilityNote(); return; }
   if(nameEl) nameEl.textContent = 'Processing…';
   var reader = new FileReader();
-  reader.onerror = function(){ alert('Could not read that file — please try a different image.'); if(nameEl) nameEl.textContent = 'Upload deposit screenshot'; updateRedeemEligibilityNote(); };
+  reader.onerror = function(){ alert('Could not read that file — please try a different image.'); if(nameEl) nameEl.textContent = '1. Upload deposit screenshot'; updateRedeemEligibilityNote(); };
   reader.onload = function(e){
     var img = new Image();
-    img.onerror = function(){ alert('Could not process that image — please try a JPG or PNG.'); if(nameEl) nameEl.textContent = 'Upload deposit screenshot'; updateRedeemEligibilityNote(); };
+    img.onerror = function(){ alert('Could not process that image — please try a JPG or PNG.'); if(nameEl) nameEl.textContent = '1. Upload deposit screenshot'; updateRedeemEligibilityNote(); };
     img.onload = function(){
       var maxDim = 1100, scale = Math.min(1, maxDim / Math.max(img.width, img.height));
       var c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
@@ -13262,6 +13290,58 @@ function pickDepositProof(input){
   };
   reader.readAsDataURL(file);
 }
+var _walletProof = null;
+/* Double redemptions also need a screenshot of the player's Double wallet (USDT on Ethereum)
+   and that address pasted in, so the payout goes to the right place. */
+function pickWalletProof(input){
+  var file = input.files && input.files[0];
+  var nameEl = document.getElementById('pfWalletName'), drop = document.getElementById('pfWalletDrop'), prev = document.getElementById('pfWalletPreview');
+  var reset = function(){ if(nameEl) nameEl.textContent = '2. Upload Double wallet screenshot'; updateRedeemEligibilityNote(); };
+  _walletProof = null; if(drop) drop.classList.remove('ok'); if(prev) prev.style.display = 'none';
+  if(!file){ reset(); return; }
+  if(!/^image\//.test(file.type)){ alert('Please choose an image (JPG or PNG screenshot).'); input.value = ''; reset(); return; }
+  if(nameEl) nameEl.textContent = 'Processing…';
+  var reader = new FileReader();
+  reader.onerror = function(){ alert('Could not read that file — please try a different image.'); reset(); };
+  reader.onload = function(e){
+    var img = new Image();
+    img.onerror = function(){ alert('Could not process that image — please try a JPG or PNG.'); reset(); };
+    img.onload = function(){
+      /* a little bigger than the deposit shot so the 0x… address stays readable */
+      var maxDim = 1400, scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
+      _walletProof = c.toDataURL('image/jpeg', 0.82);
+      if(nameEl) nameEl.textContent = file.name;
+      if(drop) drop.classList.add('ok');
+      if(prev){ prev.src = _walletProof; prev.style.display = 'block'; }
+      updateRedeemEligibilityNote();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function dblAddrVal(){ var el = document.getElementById('pfDblAddr'); return el ? el.value.replace(/\s+/g, '') : ''; }
+function dblAddrOk(){ return /^0x[0-9a-fA-F]{40}$/.test(dblAddrVal()); }
+function dblAddrCheck(){
+  var el = document.getElementById('pfDblAddr'), hint = document.getElementById('pfDblAddrHint');
+  if(!el) return;
+  var v = dblAddrVal(), ok = dblAddrOk();
+  if(v !== el.value) el.value = v;
+  el.classList.toggle('good', ok); el.classList.toggle('bad', !!v && !ok);
+  if(hint){
+    hint.classList.toggle('bad', !!v && !ok);
+    hint.innerHTML = !v ? 'On Double press <b>Copy address</b>, then paste it here. It starts with <b>0x</b>.'
+      : ok ? '✓ Looks right. Check it matches your screenshot.'
+      : 'That doesn’t look like an Ethereum (ERC-20) address. It should start with 0x and be 42 characters (yours is ' + v.length + ').';
+  }
+  updateRedeemEligibilityNote();
+}
+async function dblAddrPaste(){
+  var el = document.getElementById('pfDblAddr');
+  try{ var t = await navigator.clipboard.readText(); if(el){ el.value = t || ''; dblAddrCheck(); } }
+  catch(e){ if(el) el.focus(); alert('Your browser blocked pasting. Tap the box and paste it yourself (long-press → Paste).'); }
+}
 function updateRedeemEligibilityNote(){
   var min = _pfRedeemMethod === 'crypto' ? _redeemMinCrypto : _redeemMinPlatform;
   var minTxt = document.getElementById('pfRedeemMinTxt'); if(minTxt) minTxt.textContent = 'Min $' + Math.round(min / 100).toLocaleString() + (_pfRedeemMethod === 'crypto' ? ' for crypto' : '');
@@ -13273,7 +13353,9 @@ function updateRedeemEligibilityNote(){
   if(usdNeed) usdNeed.textContent = '$' + (_redeemBalance / 100).toFixed(2);
   var chk = document.getElementById('pfDepositConfirm');
   var noProof = !_depositProof || !(chk && chk.checked);
-  var blocked = unverified || _redeemBalance < min || noProof;
+  var needWallet = _pfRedeemMethod === 'double';
+  var walletMissing = needWallet && (!_walletProof || !dblAddrOk());
+  var blocked = unverified || _redeemBalance < min || noProof || walletMissing;
   if(_redeemBalance < min){
     var needed = min - _redeemBalance;
     if(noteEl) noteEl.textContent = 'You need ' + needed.toLocaleString() + ' more coins (minimum ' + min.toLocaleString() + ').';
@@ -13284,6 +13366,8 @@ function updateRedeemEligibilityNote(){
       : _redeemBalance < min ? 'Not enough coins'
       : !_depositProof ? 'Upload deposit screenshot'
       : !(chk && chk.checked) ? 'Confirm your deposits'
+      : needWallet && !_walletProof ? 'Upload Double wallet screenshot'
+      : needWallet && !dblAddrOk() ? 'Paste your Double USDT address'
       : 'Redeem $' + (_redeemBalance / 100).toFixed(2);
   }
   btn.disabled = blocked;
@@ -13301,6 +13385,7 @@ function setRedeemMethod(method){
   var depCas = document.getElementById('pfDepositCasino'); if(depCas) depCas.textContent = isCrypto ? 'Casino' : PLATFORM_LABELS[method];
   document.getElementById('pfRedeemCryptoFields').style.display = isCrypto ? 'block' : 'none';
   document.getElementById('pfRedeemPlatformFields').style.display = isCrypto ? 'none' : 'block';
+  var dw = document.getElementById('pfDblWallet'); if(dw) dw.style.display = method === 'double' ? 'flex' : 'none';
   if(!isCrypto){
     var label = PLATFORM_LABELS[method], acct = _pfVerified[method], box = document.getElementById('pfVerifiedAcct');
     document.getElementById('pfPlatformUsernameLabel').textContent = acct ? 'Paid to your verified '+label+' account' : label+' account';
@@ -13342,6 +13427,12 @@ async function submitRedeem(){
     var platformUsername = _pfVerified[_pfRedeemMethod];
     if(!platformUsername){ alert('You need a verified '+PLATFORM_LABELS[_pfRedeemMethod]+' account to redeem there. Claim your username in Casino accounts and wait for approval.'); return; }
     payload.platform_username = platformUsername;
+    if(_pfRedeemMethod === 'double'){
+      if(!_walletProof){ alert('Please attach a screenshot of your Double wallet showing your USDT (Ethereum) deposit address.'); return; }
+      if(!dblAddrOk()){ alert('Please paste your Double USDT deposit address (Ethereum / ERC-20). It starts with 0x and is 42 characters long.'); return; }
+      payload.wallet_proof = _walletProof;
+      payload.wallet_address = dblAddrVal();
+    }
     timingNote = 'Funds will be credited on '+PLATFORM_LABELS[_pfRedeemMethod]+' within 1-7 days.';
   }
   if(btn){ btn.dataset.busy = '1'; btn.disabled = true; btn.textContent = 'Submitting…'; }
@@ -13359,7 +13450,9 @@ async function submitRedeem(){
       resultEl.style.display='block';
       _depositProof = null;
       (function(){ var f = document.getElementById('pfDepositFile'), c = document.getElementById('pfDepositConfirm'), n = document.getElementById('pfDepositName'), d = document.getElementById('pfDepositDrop'), p = document.getElementById('pfDepositPreview');
-        if(f) f.value = ''; if(c) c.checked = false; if(n) n.textContent = 'Upload deposit screenshot'; if(d) d.classList.remove('ok'); if(p) p.style.display = 'none'; })();
+        if(f) f.value = ''; if(c) c.checked = false; if(n) n.textContent = '1. Upload deposit screenshot'; if(d) d.classList.remove('ok'); if(p) p.style.display = 'none';
+        _walletProof = null; var wf = document.getElementById('pfWalletFile'), wn = document.getElementById('pfWalletName'), wd = document.getElementById('pfWalletDrop'), wp = document.getElementById('pfWalletPreview'), wa = document.getElementById('pfDblAddr');
+        if(wf) wf.value = ''; if(wn) wn.textContent = '2. Upload Double wallet screenshot'; if(wd) wd.classList.remove('ok'); if(wp) wp.style.display = 'none'; if(wa){ wa.value = ''; dblAddrCheck(); } })();
       if(btn){ delete btn.dataset.busy; updateRedeemEligibilityNote(); }
       resultEl.innerHTML = '<b>Redemption submitted</b> &middot; <code>'+data.transaction_id+'</code><br>'
         + '$'+data.usd_value.toFixed(2)+' via '+(_pfRedeemMethod === 'crypto' ? payload.crypto_currency : PLATFORM_LABELS[_pfRedeemMethod])+'<br>'
@@ -14634,7 +14727,8 @@ async function loadAdminRedemptions(status){
       if(isPlatform){
         var logo = RD_LOGOS[r.redeem_method], cname = CASINO_DISPLAY_NAMES[r.redeem_method]||r.redeem_method;
         pay = '<div class="rq-spec rd-casino '+pccEsc(r.redeem_method)+'"><span>PAY ON</span><b>'+(logo ? '<img src="'+logo+'" alt="'+pccEsc(cname)+'" title="'+pccEsc(cname)+'">' : pccEsc(cname))+'</b></div>'
-          + '<div class="rq-spec"><span>TO USERNAME</span><b><span style="word-break:break-all">'+pccEsc(r.platform_username||'—')+'</span>'+copyBtn(r.platform_username)+'</b></div>';
+          + '<div class="rq-spec"><span>TO USERNAME</span><b><span style="word-break:break-all">'+pccEsc(r.platform_username||'—')+'</span>'+copyBtn(r.platform_username)+'</b></div>'
+          + (r.wallet_address ? '<div class="rq-spec wide"><span>DOUBLE USDT ADDRESS<i class="rd-addr-tag">ETHEREUM · ERC-20</i></span><b><span class="mono">'+pccEsc(r.wallet_address)+'</span>'+copyBtn(r.wallet_address)+'</b></div>' : '');
       } else {
         var cc = String(r.crypto_currency||''), m = cc.match(/^(\S+)\s*\((.+)\)$/);
         pay = '<div class="rq-spec" style="border-color:rgba(96,165,250,.45);background:rgba(96,165,250,.12)"><span>SEND</span><b>'+pccEsc(m ? m[1] : (cc||'Crypto'))+'</b></div>'
@@ -14648,6 +14742,7 @@ async function loadAdminRedemptions(status){
             + '<div class="rq-sub"><span class="ago">⏱ '+rqAgo(r.created_at)+'</span><span>'+formatWhen(r.created_at)+'</span>'+(r.paid_at ? '<span style="color:#4ade80">Paid '+formatWhen(r.paid_at)+'</span>' : '')+(isReq ? '<span class="rd-req-by">📤 Requested '+rqAgo(r.payout_requested_at)+(r.payout_requested_by ? ' by '+pccEsc(r.payout_requested_by) : '')+'</span>' : '')+'<span class="rd-id">'+pccEsc(r.id)+'</span></div></div>'
           + '<div class="rd-amt"><b>$'+Number(r.usd_value||0).toFixed(2)+'</b><span>'+Number(r.coin_amount||0).toLocaleString()+' coins</span><div style="margin-top:8px">'+statusPill+'</div>'
             + (r.has_deposit_proof ? '<button type="button" class="rd-proof-btn" onclick="adminViewDepositProof(this,\''+r.id+'\')">🧾 Deposit proof</button>' : '<span class="rd-proof-none">No deposit proof</span>')
+            + (r.has_wallet_proof ? '<button type="button" class="rd-proof-btn" onclick="adminViewDepositProof(this,\''+r.id+'\',\'wallet\')">👛 Wallet screenshot</button>' : '')
           + '</div>'
         + '</div>'
         + rdRiskHtml(r)
@@ -14817,13 +14912,14 @@ async function adminSetRequested(btn, id, on){
     loadAdminRedemptions(_currentRedemptionFilter);
   }catch(e){ alert('Network error — try again.'); btn.disabled = false; btn.textContent = old; }
 }
-async function adminViewDepositProof(btn, id){
-  if(_rdProofCache[id]){ showProofLightbox(_rdProofCache[id]); return; }
+async function adminViewDepositProof(btn, id, kind){
+  var key = kind === 'wallet' ? id + ':w' : id;
+  if(_rdProofCache[key]){ showProofLightbox(_rdProofCache[key]); return; }
   var token = localStorage.getItem('jammy_session_token'); var old = btn.textContent; btn.textContent = 'Loading…'; btn.disabled = true;
   try{
-    var res = await fetch(AUTH_API + '/api/admin/redemption-proof?id=' + encodeURIComponent(id), { headers: { 'Authorization': 'Bearer ' + token } });
+    var res = await fetch(AUTH_API + '/api/admin/redemption-proof?id=' + encodeURIComponent(id) + (kind === 'wallet' ? '&kind=wallet' : ''), { headers: { 'Authorization': 'Bearer ' + token } });
     var d = await res.json();
-    if(res.ok && d.deposit_proof){ _rdProofCache[id] = d.deposit_proof; showProofLightbox(d.deposit_proof); }
+    if(res.ok && d.deposit_proof){ _rdProofCache[key] = d.deposit_proof; showProofLightbox(d.deposit_proof); }
     else alert(d.error || 'Could not load the deposit proof.');
   }catch(e){ alert('Network error — try again.'); }
   btn.textContent = old; btn.disabled = false;
