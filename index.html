@@ -22632,10 +22632,12 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     document.getElementById('bthDenied').hidden = !!u;
     document.getElementById('bthApp').hidden = !u;
     if(!u) return;
-    document.getElementById('bthTabs').hidden = !u.is_admin;
+    /* admins aren't paid through the booth: they only get the Team view (review + mods' pay) */
+    document.getElementById('bthTabs').hidden = true;
+    document.getElementById('bthSub').textContent = u.is_admin ? 'Check your mods\' proof and keep track of their weekly pay.' : 'Switch on when you work, send proof each day, watch your pay fill up.';
     if(!B.clock) B.clock = setInterval(tick, 1000);
-    bthLoad();
-    if(u.is_admin) teamLoad(true);
+    if(u.is_admin){ if(B.user){ bthTab('me'); } else { bthTab('team'); } }
+    else bthLoad();
   };
   window.bthTab = function(v){
     B.tab = v;
@@ -22649,7 +22651,12 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     B.off = Math.min(0, B.off + d);
     if(B.tab === 'team') teamLoad(); else bthLoad();
   };
-  window.bthOpenUser = function(id){ B.user = id || null; B.tab = 'me'; bthTab('me'); window.scrollTo(0, 0); };
+  window.bthOpenUser = function(id){
+    B.user = id || null;
+    var u = staff();
+    bthTab(u && u.is_admin && !B.user ? 'team' : 'me');
+    window.scrollTo(0, 0);
+  };
   async function bthLoad(){
     var el = document.getElementById('bthMe');
     try{
@@ -22681,7 +22688,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var d = B.data, s = d.summary, w = d.week, mine = !B.user || B.user === d.me.id, editable = mine && w.current;
     weekHead(w);
     var v = document.getElementById('bthViewing');
-    if(!mine){ v.hidden = false; v.innerHTML = '<span>👀 You\'re viewing <b>' + esc(d.who.username) + '</b>\'s booth</span><button type="button" class="bth-btn sm ghost" onclick="bthOpenUser(null)">Back to my booth</button>'; }
+    if(!mine){ v.hidden = false; v.innerHTML = '<span>👀 You\'re viewing <b>' + esc(d.who.username) + '</b>\'s booth</span><button type="button" class="bth-btn sm ghost" onclick="bthOpenUser(null)">' + (d.me.is_admin ? '← Back to team' : 'Back to my booth') + '</button>'; }
     else v.hidden = true;
     var base = d.base, earnPct = Math.min(100, s.earned / base * 100), pendPct = Math.min(100 - earnPct, s.pending / base * 100);
     var depPct = Math.min(100, s.deposits.approved / d.depo_goal * 100);
@@ -23053,7 +23060,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     h += '<div class="bth-card"><div class="bth-ch"><div><h3>👥 Team ' + (d.week.current ? 'this week' : 'that week') + '</h3><p class="bth-cap" style="margin:0">Days approved out of 7 (⏳ = waiting). Tap a name to open their booth.</p></div></div><div class="bth-tw"><table class="bth-tt"><thead><tr><th>Member</th><th>Active</th>';
     d.cats.forEach(function(c){ h += '<th title="' + esc(c.name) + '">' + CAT_IC[c.key] + ' ' + esc(CAT_SHORT[c.key] || c.name) + '</th>'; });
     h += '<th>Deposits</th><th>Earned</th><th>Incentive</th><th>Total</th><th>Paid</th></tr></thead><tbody>';
-    h += d.team.map(function(m){
+    h += d.team.filter(function(m){ return !m.is_admin; }).map(function(m){
       var row = '<tr><td><button type="button" class="nm" onclick="bthOpenUser(\'' + m.user_id + '\')">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 26) : '') + esc(m.username) + (m.on_shift ? ' <span class="bth-dot" title="On shift now"></span>' : '') + '</button>' + (m.pending_reviews ? '<div class="bth-lock">⏳ ' + m.pending_reviews + ' to review</div>' : '') + '</td><td>' + hm(m.active_ms) + '</td>';
       m.cats.forEach(function(c){ row += '<td class="bth-days">' + c.approved_days + '<span style="color:var(--faint);font-weight:500">/7</span>' + (c.pending_days ? '<small>⏳' + c.pending_days + '</small>' : '') + '</td>'; });
       row += '<td>' + money(m.deposits.approved) + (m.deposits.unlocked ? ' <span class="bth-lock" title="Incentive unlocked">🎉</span>' : '') + '</td>';
@@ -23062,7 +23069,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       row += '<td class="n"><b>' + money(m.total) + '</b></td>';
       row += '<td>' + (m.paid ? '<span class="bth-paid" title="by ' + esc(m.paid.by || '') + '">✓ ' + money(m.paid.amount) + '</span> <button type="button" class="bth-x" title="Undo" onclick="bthPaid(\'' + m.user_id + '\',false)">↺</button>' : '<button type="button" class="bth-btn sm ok" onclick="bthPaid(\'' + m.user_id + '\',true)"' + (m.total > 0 ? '' : ' disabled') + '>Mark paid</button>') + '</td></tr>';
       return row;
-    }).join('') || '<tr><td colspan="11" class="bth-empty">No mods or admins yet.</td></tr>';
+    }).join('') || '<tr><td colspan="11" class="bth-empty">No mods yet. Make someone a mod in Admin → Users.</td></tr>';
     h += '</tbody></table></div></div>';
     document.getElementById('bthTeam').innerHTML = h;
   }
