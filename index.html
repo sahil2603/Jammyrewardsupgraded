@@ -7755,6 +7755,29 @@ button.bth-cell:hover{filter:brightness(1.25)}
   .bth-cat-e small{font-weight:500;color:var(--faint);font-size:.7rem}
   .bth-cell{height:38px}
 }
+.bth-pt{margin-top:12px;padding:12px;border-radius:14px;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.3);transition:background .3s,border-color .3s}
+.bth-pt .bth-btn{margin-top:10px}
+.bth-pt small{display:block;font-size:.74rem;color:var(--faint);margin-top:8px}
+.bth-pt-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.82rem;color:var(--muted)}
+.bth-pt-top b{font-size:1.05rem;color:#fff;font-variant-numeric:tabular-nums}
+.bth-pt-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.bth-pt-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width 1s linear,background .3s}
+.bth-pt.warn{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.45)}
+.bth-pt.warn .bth-pt-bar i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bth-pt.crit{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.55);animation:bthCrit 1.2s ease-in-out infinite}
+.bth-pt.crit .bth-pt-bar i{background:linear-gradient(90deg,#ef4444,#f87171)}
+.bth-pt.crit .bth-pt-top b{color:#fca5a5}
+@keyframes bthCrit{50%{box-shadow:0 0 0 4px rgba(248,113,113,.18)}}
+@media(prefers-reduced-motion:reduce){.bth-pt.crit{animation:none}}
+.bth-goal{margin-top:12px}
+.bth-goal .bth-pt-bar i{background:linear-gradient(90deg,#818cf8,#c084fc)}
+.bth-goal.met .bth-pt-bar i{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.bth-goal.met .bth-pt-top span{color:#86efac}
+.bth-off{margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#fecaca;font-size:.8rem}
+.bth-hc{font-size:.78rem;font-weight:800}
+.bth-dayh{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:4px}
+.bth-dayh.ok{background:rgba(74,222,128,.14);color:#86efac}
+.bth-dayh.low{background:rgba(251,191,36,.14);color:#fcd34d}
 .bth-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76rem;color:var(--faint);margin-top:12px}
 .bth-legend span{display:inline-flex;align-items:center;gap:6px}
 .bth-legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
@@ -22608,7 +22631,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function tk(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
   function money(n){ n = Number(n) || 0; return '$' + n.toFixed(2).replace(/\.00$/, ''); }
   function now(){ return Date.now() + B.nowSkew; }
-  function hm(ms){ var m = Math.floor((ms || 0) / 60000), h = Math.floor(m / 60); return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm'; }
+  function hm(ms){ var m = Math.floor((ms || 0) / 60000), h = Math.floor(m / 60); return h ? h + 'h' + (m % 60 ? ' ' + (m % 60) + 'm' : '') : (m % 60) + 'm'; }
   function dkey(t){ return new Date(t).toISOString().slice(0, 10); }
   function fmtD(t, o){ return new Date(t).toLocaleDateString(undefined, o || { month:'short', day:'numeric', timeZone:'UTC' }); }
   function ago(t){ var s = Math.max(0, (now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : Math.floor(s / 86400) + 'd ago'; }
@@ -22696,13 +22719,26 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var h = '';
     h += '<div class="bth-top">';
     /* shift */
-    h += '<div class="bth-card"><h3>⏱ Shift</h3><p class="bth-cap">' + (mine ? 'Switch on when you start working, off when you stop.' : 'Active time this week.') + '</p>';
+    h += '<div class="bth-card"><h3>⏱ Shift</h3><p class="bth-cap">' + (mine ? 'Switch on when you start. Send an activity screenshot at least every 60 min to keep it on.' : 'Counted active time.') + '</p>';
+    var live = onShift && w.current && s.on_shift.last_ping;   /* counted time grows only after a proof */
     if(editable){
       h += '<button type="button" class="bth-sw' + (onShift ? ' on' : '') + '" id="bthSw" onclick="bthShift()" aria-pressed="' + onShift + '"><span class="trk"><i></i></span><span><b>' + (onShift ? '<span class="bth-dot"></span>You\'re on shift' : 'You\'re off shift') + '</b><small>' + (onShift ? 'Started ' + new Date(s.on_shift.since).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + ' · <span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' : 'Tap to start your shift') + '</small></span></button>';
-    } else if(onShift){ h += '<div class="bth-sw on" aria-disabled="true"><span class="trk"><i></i></span><span><b><span class="bth-dot"></span>On shift now</b><small><span id="bthShiftT" data-since="' + s.on_shift.since + '"></span></small></span></div>'; }
-    var baseMs = s.active_ms - (onShift && w.current ? Math.max(0, d.now - Math.max(s.on_shift.since, w.start)) : 0);
-    h += '<div class="bth-hours"><b id="bthHrs" data-base="' + baseMs + '"' + (onShift && w.current ? ' data-live="' + Math.max(s.on_shift.since, w.start) + '"' : '') + '>' + hm(s.active_ms) + '</b><span>active ' + (w.current ? 'this week' : 'that week') + '</span></div>';
-    h += '<div class="bth-note">Forgot to switch off? It stops counting after ' + d.shift_max_h + 'h by itself.</div></div>';
+    } else if(onShift){ h += '<div class="bth-sw on" aria-disabled="true"><span class="trk"><i></i></span><span><b><span class="bth-dot"></span>On shift now</b><small><span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' + (s.on_shift.last_ping ? ' · last proof ' + ago(s.on_shift.last_ping) : ' · no proof yet') + '</small></span></div>'; }
+    if(onShift && editable){
+      var first = !s.on_shift.last_ping;
+      h += '<div class="bth-pt" id="bthPt" data-deadline="' + (s.on_shift.deadline - B.nowSkew) + '" data-gap="' + d.ping_gap_ms + '">'
+         + '<div class="bth-pt-top"><span>' + (first ? 'Send your first proof within' : 'Next activity proof due in') + '</span><b id="bthPtLeft">–</b></div>'
+         + '<div class="bth-pt-bar"><i id="bthPtBar"></i></div>'
+         + '<button type="button" class="bth-btn wide" onclick="bthPing()">📸 Send activity proof</button>'
+         + '<small>' + (first ? 'Your time starts counting once your first proof is in.' : s.on_shift.proofs + ' proof' + (s.on_shift.proofs === 1 ? '' : 's') + ' this shift · each one keeps you on for 60 min') + '</small></div>';
+    }
+    if(s.auto_off_at && mine && !onShift && w.current && now() - s.auto_off_at < 6 * 3600e3) h += '<div class="bth-off">⏹ Your shift switched off at ' + new Date(s.auto_off_at - B.nowSkew).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + ' because no proof came in for 60 min.</div>';
+    if(w.current){
+      var goal = d.day_goal_ms, tPct = Math.min(100, (s.today_ms || 0) / goal * 100), met = (s.today_ms || 0) >= goal;
+      h += '<div class="bth-goal' + (met ? ' met' : '') + '"><div class="bth-pt-top"><span>Today ' + (met ? '✓ goal hit' : '· goal ' + hm(goal)) + '</span><b><span id="bthToday" data-base="' + (s.today_ms || 0) + '"' + (live ? ' data-live="' + d.now + '" data-cap="' + s.on_shift.deadline + '"' : '') + '>' + hm(s.today_ms || 0) + '</span> / ' + hm(goal) + '</b></div><div class="bth-pt-bar"><i style="width:' + tPct + '%"></i></div></div>';
+    }
+    h += '<div class="bth-hours"><b id="bthHrs" data-base="' + s.active_ms + '"' + (live ? ' data-live="' + d.now + '" data-cap="' + s.on_shift.deadline + '"' : '') + '>' + hm(s.active_ms) + '</b><span>counted ' + (w.current ? 'this week' : 'that week') + ' · ' + s.days_met + '/7 days hit ' + hm(d.day_goal_ms) + '</span></div>';
+    h += '<div class="bth-note">Only time covered by activity proof counts. No proof for 60 min and your shift switches off by itself.</div></div>';
     /* pay */
     h += '<div class="bth-card"><div class="bth-pay"><div><h3>💸 Pay this week</h3><div class="bth-big">' + money(s.total) + '<small>so far</small></div></div>' + (s.paid ? '<span class="bth-paid">✓ PAID ' + money(s.paid.amount) + '</span>' : '') + '</div>';
     h += '<div class="bth-bar" role="img" aria-label="' + money(s.earned) + ' approved and ' + money(s.pending) + ' waiting, of ' + money(base) + '"><i class="ok" style="width:' + earnPct + '%"></i><i class="pd" style="width:' + pendPct + '%"></i></div>';
@@ -22728,6 +22764,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     h += '<div class="bth-g0"></div>';
     for(var i = 0; i < 7; i++){ var dt = w.start + i * 864e5, k = dkey(dt); h += '<div class="bth-gh' + (k === d.today ? ' today' : '') + '"><b>' + (k === d.today ? 'Today' : DAYN[i]) + '</b>' + new Date(dt).getUTCDate() + '</div>'; }
     h += '<div class="bth-gh bth-gE"><b>Earned</b></div>';
+    h += '<div class="bth-cat"><div><b>⏱ Active time</b><small>Goal ' + hm(d.day_goal_ms) + ' a day</small></div><span class="bth-cat-e">' + s.days_met + '/7 <small>days</small></span></div>';
+    for(var i = 0; i < 7; i++){
+      var ms = (s.days_ms || [])[i] || 0, k = dkey(w.start + i * 864e5), cls = ms >= d.day_goal_ms ? 'approved' : ms > 0 ? 'pending' : '';
+      var txt = ms <= 0 ? (k > d.today ? '' : '·') : ms >= 3600e3 ? (ms / 3600e3).toFixed(1).replace(/\.0$/, '') + 'h' : Math.round(ms / 60000) + 'm';
+      h += '<div class="bth-cell bth-hc ' + cls + (k === d.today ? ' today' : '') + '" title="' + hm(ms) + ' counted">' + txt + '</div>';
+    }
+    h += '<div class="bth-earn">' + s.days_met + '/7<small>days hit goal</small></div>';
     d.cats.forEach(function(c){
       var sc = s.cats.find(function(x){ return x.key === c.key; }) || {};
       h += '<div class="bth-cat"><div><b>' + CAT_IC[c.key] + ' ' + esc(c.name) + '</b><small>' + money(c.pay) + '/week · ' + money(c.pay / 7) + ' a day</small></div><span class="bth-cat-e">' + money(sc.earned) + ' <small>/ ' + money(c.pay) + '</small></span></div>';
@@ -22744,6 +22787,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       h += '<div class="bth-earn">' + money(sc.earned) + (sc.pending ? '<small>+' + money(sc.pending) + ' waiting</small>' : '<small>of ' + money(c.pay) + '</small>') + '</div>';
     });
     h += '</div></div><div class="bth-legend"><span><i style="background:rgba(74,222,128,.5)"></i>Approved</span><span><i style="background:rgba(251,191,36,.5)"></i>Waiting for admin</span><span><i style="background:rgba(248,113,113,.5)"></i>Rejected, tap to see why</span>' + (editable ? '<span><i style="border:1.5px dashed #f9a8d4"></i>Tap + to send proof (today or yesterday)</span>' : '') + '</div></div>';
+    /* activity proofs sent during shifts */
+    if(d.pings && d.pings.length){
+      var showAll = B.allPings, pl = showAll ? d.pings : d.pings.slice(0, 6);
+      h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><div><h3>📸 Activity proofs</h3><p class="bth-cap" style="margin:0">Screenshots sent during shifts ' + (w.current ? 'this week' : 'that week') + '.</p></div><span class="bth-msg">' + d.pings.length + ' sent</span></div><div class="bth-list">'
+        + pl.map(function(pg){ return '<div class="bth-item"><div class="t"><b>' + new Date(pg.at - B.nowSkew).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' }) + '</b>' + (pg.note ? '<small>' + esc(pg.note) + '</small>' : '') + '</div><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'ping\',' + pg.id + ',\'Activity proof\')">View</button></div>'; }).join('')
+        + '</div>' + (d.pings.length > 6 ? '<div style="margin-top:10px"><button type="button" class="bth-btn sm ghost" onclick="bthAllPings()">' + (showAll ? 'Show fewer' : 'Show all ' + d.pings.length) + '</button></div>' : '') + '</div>';
+    }
     /* deposits list */
     if(d.deposits.length){
       h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><h3>🧾 Deposits logged</h3></div><div class="bth-list">' + d.deposits.map(function(x){
@@ -22776,16 +22826,49 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   var _tick0 = tick;
   tick = function(){
     _tick0();
-    var h = document.getElementById('bthHrs');
-    if(h && h.dataset.live){ h.textContent = hm(Number(h.dataset.base) + Math.max(0, now() - Number(h.dataset.live))); }
+    ['bthHrs', 'bthToday'].forEach(function(id){
+      var h = document.getElementById(id);
+      if(h && h.dataset.live){ h.textContent = hm(Number(h.dataset.base) + Math.max(0, Math.min(now(), Number(h.dataset.cap)) - Number(h.dataset.live))); }
+    });
+    var pt = document.getElementById('bthPt');
+    if(pt){
+      var left = Number(pt.dataset.deadline) - Date.now(), gap = Number(pt.dataset.gap) || 36e5;
+      var lEl = document.getElementById('bthPtLeft'), bar = document.getElementById('bthPtBar');
+      var mm = Math.max(0, Math.floor(left / 60000)), ss = Math.max(0, Math.floor(left / 1000) % 60);
+      if(lEl) lEl.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss;
+      if(bar) bar.style.width = Math.max(0, Math.min(100, left / gap * 100)) + '%';
+      pt.classList.toggle('warn', left < 15 * 60000 && left >= 5 * 60000);
+      pt.classList.toggle('crit', left < 5 * 60000);
+      /* heads-up once at 10 min left (toast + browser alert if turned on) */
+      if(left < 10 * 60000 && left > 0 && B.warnedFor !== pt.dataset.deadline){
+        B.warnedFor = pt.dataset.deadline;
+        fire({ id: 'pt', next_at: pt.dataset.deadline, text: '10 minutes left: send an activity proof to keep your shift on' });
+      }
+      if(left <= 0 && !B.reloading){ B.reloading = true; setTimeout(function(){ B.reloading = false; bthLoad(); }, 1500); }
+    }
   };
 
+  window.bthAllPings = function(){ B.allPings = !B.allPings; paintMe(); };
+  window.bthPing = function(){
+    var h = '<h3>📸 Activity proof ' + x() + '</h3><p class="sub">A screenshot of what you\'re doing right now (chat, stream, tickets, outreach). It keeps your shift on for another 60 minutes.</p>';
+    h += '<div class="bth-f"><span>Screenshot <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '</div>';
+    h += '<label class="bth-f"><span>What are you doing? (optional)</span><input id="bthPgN" maxlength="300" placeholder="Answering questions in #general"></label>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthPingSend()">Send proof</button></div>';
+    modal(h); wireDrop();
+  };
+  window.bthPingSend = async function(){
+    var b = document.getElementById('bthSend');
+    if(!B.shots.length){ err('Add a screenshot first.'); return; }
+    b.disabled = true; b.textContent = 'Sending…';
+    try{ await api('/api/booth/ping', { proofs: B.shots, note: document.getElementById('bthPgN').value }); closeM(); toast('✅ Proof in. Your shift is on for another 60 min.'); bthLoad(); }
+    catch(e){ err(e.message); b.disabled = false; b.textContent = 'Send proof'; if(/shift is off/i.test(e.message)) setTimeout(function(){ closeM(); bthLoad(); }, 1800); }
+  };
   window.bthShift = async function(){
     var sw = document.getElementById('bthSw'), on = !(B.data.summary.on_shift);
     if(sw) sw.disabled = true;
     try{
       var r = await api('/api/booth/shift', { on: on });
-      toast(on ? '🟢 Shift started. Have a good one!' : '⏹ Shift ended' + (r.ended_ms ? ' · ' + hm(r.ended_ms) + ' logged' : ''));
+      toast(on ? '🟢 Shift started. Send your first activity proof within 60 min.' : '⏹ Shift ended');
       bthLoad();
     }catch(e){ toast(e.message); if(sw) sw.disabled = false; }
   };
@@ -23049,7 +23132,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var what = it.k === 'log' ? CAT_IC[r.cat] + ' <b>' + esc(c.name) + '</b> · ' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' <span style="color:var(--faint)">(' + money(c.pay / 7) + ')</span>'
         : '🤝 <b>Deposit</b> · ' + esc(r.player) + ' · ' + money(r.amount);
       return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div><div class="who">' + (window.uavHtml ? uavHtml(r.avatar, r.username, 32) : '') + '<div><b>' + esc(r.username || r.user_id) + '</b><small>' + ago(r.created_at) + '</small></div></div>'
-        + '<div class="what">' + what + (r.note ? '<br>“' + esc(r.note) + '”' : '') + (r.link ? '<br><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link.slice(0, 70)) + '</a>' : '') + '</div></div>'
+        + '<div class="what">' + what + (it.k === 'log' && r.day_active_ms != null ? ' <span class="bth-dayh ' + (r.day_active_ms >= d.day_goal_ms ? 'ok' : 'low') + '">⏱ ' + hm(r.day_active_ms) + ' active that day' + (r.day_active_ms >= d.day_goal_ms ? ' ✓' : ' (goal ' + hm(d.day_goal_ms) + ')') + '</span>' : '') + (r.note ? '<br>“' + esc(r.note) + '”' : '') + (r.link ? '<br><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link.slice(0, 70)) + '</a>' : '') + '</div></div>'
         + '<div class="btns"><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'' + it.k + '\',' + r.id + ',\'Proof from ' + esc(String(r.username || '').replace(/'/g, '')) + '\')">👁 ' + (r.proofs || 0) + ' screenshot' + (r.proofs === 1 ? '' : 's') + '</button>'
         + (it.k === 'dep' ? '<input class="bth-amt" type="number" step="0.01" min="0" value="' + r.amount + '" id="bthAm_' + r.id + '" aria-label="Amount to count" title="Change if the real deposit is different">' : '')
         + '<button type="button" class="bth-btn sm ok" onclick="bthRev(\'' + it.k + '\',' + r.id + ',true)">✓ Approve</button><button type="button" class="bth-btn sm no" onclick="bthRejOpen(\'' + it.k + '\',' + r.id + ')">✕ Reject</button></div>'
@@ -23061,7 +23144,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     d.cats.forEach(function(c){ h += '<th title="' + esc(c.name) + '">' + CAT_IC[c.key] + ' ' + esc(CAT_SHORT[c.key] || c.name) + '</th>'; });
     h += '<th>Deposits</th><th>Earned</th><th>Incentive</th><th>Total</th><th>Paid</th></tr></thead><tbody>';
     h += d.team.filter(function(m){ return !m.is_admin; }).map(function(m){
-      var row = '<tr><td><button type="button" class="nm" onclick="bthOpenUser(\'' + m.user_id + '\')">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 26) : '') + esc(m.username) + (m.on_shift ? ' <span class="bth-dot" title="On shift now"></span>' : '') + '</button>' + (m.pending_reviews ? '<div class="bth-lock">⏳ ' + m.pending_reviews + ' to review</div>' : '') + '</td><td>' + hm(m.active_ms) + '</td>';
+      var row = '<tr><td><button type="button" class="nm" onclick="bthOpenUser(\'' + m.user_id + '\')">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 26) : '') + esc(m.username) + (m.on_shift ? ' <span class="bth-dot" title="On shift now"></span>' : '') + '</button>' + (m.pending_reviews ? '<div class="bth-lock">⏳ ' + m.pending_reviews + ' to review</div>' : '') + '</td><td>' + hm(m.active_ms) + '<div style="font-size:.7rem;color:' + (m.days_met ? '#86efac' : 'var(--faint)') + '">' + m.days_met + '/7 days ≥' + hm(d.day_goal_ms) + '</div></td>';
       m.cats.forEach(function(c){ row += '<td class="bth-days">' + c.approved_days + '<span style="color:var(--faint);font-weight:500">/7</span>' + (c.pending_days ? '<small>⏳' + c.pending_days + '</small>' : '') + '</td>'; });
       row += '<td>' + money(m.deposits.approved) + (m.deposits.unlocked ? ' <span class="bth-lock" title="Incentive unlocked">🎉</span>' : '') + '</td>';
       row += '<td class="n">' + money(m.earned) + '<div class="bth-mini"><i style="width:' + Math.min(100, m.earned / d.base * 100) + '%"></i></div></td>';
