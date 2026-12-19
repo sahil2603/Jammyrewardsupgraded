@@ -12896,7 +12896,7 @@ function renderProfile(data){
         + (key === 'treasuregg' && !isLocked ? '<p class="pcc-hint">Sign up through <a href="https://treasure.gg/r/jammmy" target="_blank" rel="noopener">treasure.gg/r/jammmy</a> (code <b>JAMMMY</b> is added for you) and wager on cases or house games, then pick your name below. Turn off anonymous mode, or your name can\'t be found.</p>' : '')
         + '<label style="display:block;font-size:.78rem;color:var(--faint);margin-bottom:5px">Your username <span style="color:#f87171">*</span></label>'
         + '<div class="pcc-pick">'
-          + '<input type="text" id="casinoInput_'+key+'" autocomplete="off" value="'+pccEsc(linksByName[key]||'')+'" placeholder="'+(isLocked?'':'Search your username')+'" '+(isLocked?'disabled':'onfocus="openClaimPicker(\''+key+'\')" oninput="onClaimPickerInput(\''+key+'\')" onblur="closeClaimPickerSoon(\''+key+'\')" onkeydown="onClaimPickerKey(event,\''+key+'\')"')+' style="width:100%;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,'+(isLocked?'.02':'.04')+');border:1px solid var(--line);color:'+(isLocked?'var(--faint)':'#fff')+';font-family:\'Poppins\';box-sizing:border-box'+(isLocked?';cursor:not-allowed':'')+'">'
+          + '<input type="text" id="casinoInput_'+key+'" autocomplete="off" value="'+pccEsc(linksByName[key]||'')+'" placeholder="'+(isLocked?'':'Type your username (3+ letters)')+'" '+(isLocked?'disabled':'onfocus="openClaimPicker(\''+key+'\')" oninput="onClaimPickerInput(\''+key+'\')" onblur="closeClaimPickerSoon(\''+key+'\')" onkeydown="onClaimPickerKey(event,\''+key+'\')"')+' style="width:100%;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,'+(isLocked?'.02':'.04')+');border:1px solid var(--line);color:'+(isLocked?'var(--faint)':'#fff')+';font-family:\'Poppins\';box-sizing:border-box'+(isLocked?';cursor:not-allowed':'')+'">'
           + (isLocked ? '' : '<div class="pcc-pick-list" id="casinoPick_'+key+'"></div><div class="pcc-pick-ok" id="casinoPickOk_'+key+'" style="display:none"></div>')
         + '</div>'
         + (isLocked ? '' : (''
@@ -13054,19 +13054,25 @@ var _pendingProofImages = {};
 var _claimableCache = {};     /* casino -> {usernames:[...]} | {error} | 'loading' */
 var _claimPickSelected = {};  /* casino -> exact picked username */
 function pccEsc(v){ return String(v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-async function loadClaimableUsernames(casino){
-  if(_claimableCache[casino] && _claimableCache[casino] !== 'loading') return _claimableCache[casino];
-  _claimableCache[casino] = 'loading';
+/* Claim picker: nothing shows until the player types 3+ letters, and the server only returns
+   players the casino's API has reported real wagers for (max 8 matches). Nobody can browse
+   the full list of players. */
+var _claimQ = {}, _claimT = {};
+function claimQuery(casino){ var i = document.getElementById('casinoInput_'+casino); return i ? i.value.trim().toLowerCase() : ''; }
+async function loadClaimableUsernames(casino, q){
+  var key = casino + '|' + q;
+  if(_claimableCache[key] && _claimableCache[key] !== 'loading') return _claimableCache[key];
+  _claimableCache[key] = 'loading';
   try{
     var token = localStorage.getItem('jammy_session_token');
-    var res = await fetch(AUTH_API + '/api/claimable-usernames?casino=' + encodeURIComponent(casino), { headers: { 'Authorization':'Bearer '+token } });
+    var res = await fetch(AUTH_API + '/api/claimable-usernames?casino=' + encodeURIComponent(casino) + '&q=' + encodeURIComponent(q), { headers: { 'Authorization':'Bearer '+token } });
     var data = await res.json();
-    _claimableCache[casino] = res.ok ? data : { error: data.error || 'Couldn\'t load the leaderboard.' };
+    _claimableCache[key] = res.ok ? data : { error: data.error || 'Couldn\'t load the leaderboard.' };
   }catch(e){
-    _claimableCache[casino] = { error: 'Network error loading the leaderboard.' };
+    _claimableCache[key] = { error: 'Network error loading the leaderboard.' };
   }
-  if(_claimableCache[casino].error){ var failed = _claimableCache[casino]; delete _claimableCache[casino]; return failed; }
-  return _claimableCache[casino];
+  if(_claimableCache[key].error){ var failed = _claimableCache[key]; delete _claimableCache[key]; return failed; }
+  return _claimableCache[key];
 }
 function renderClaimPicker(casino, data){
   var list = document.getElementById('casinoPick_'+casino);
@@ -13075,11 +13081,13 @@ function renderClaimPicker(casino, data){
   list.innerHTML = '';
   var casinoName = KNOWN_CASINOS_DISPLAY[casino] || casino;
   function note(text){ var d = document.createElement('div'); d.className = 'pcc-pick-note'; d.textContent = text; list.appendChild(d); }
-  if(!data || data === 'loading'){ note('Loading the ' + casinoName + ' leaderboard…'); list.classList.add('open'); return; }
+  var q = claimQuery(casino);
+  if(q.length < 3){ note('Type at least 3 letters of your ' + casinoName + ' username.'); list.classList.add('open'); return; }
+  if(!data || data === 'loading'){ note('Searching ' + casinoName + ' players…'); list.classList.add('open'); return; }
   if(data.error){ note(data.error); list.classList.add('open'); return; }
-  var q = input.value.trim().toLowerCase();
-  var matches = data.usernames.filter(function(u){ return !q || u.toLowerCase().indexOf(q) !== -1; });
-  matches.slice(0, 50).forEach(function(u){
+  /* filter here too, so only names containing what they typed ever show */
+  var matches = (data.usernames || []).filter(function(u){ return u.toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
+  matches.forEach(function(u){
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'pcc-pick-item'; b.textContent = u;
     /* mousedown (not click) so it fires before the input's blur closes the list */
@@ -13087,28 +13095,30 @@ function renderClaimPicker(casino, data){
     b.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); pickClaimUsername(casino, u); } });
     list.appendChild(b);
   });
-  if(matches.length > 50) note('Showing 50 of ' + matches.length + ' — keep typing to narrow it down.');
   if(!matches.length){
-    note(data.usernames.length
-      ? 'No available username matches "' + input.value.trim() + '". If your name was already claimed by someone else, contact an admin.'
-      : 'No unclaimed usernames on the ' + casinoName + ' leaderboard right now.');
-    note('Not listed? Sign up under JAMMMY and wager on ' + casinoName + ' first — the list comes straight from the live leaderboard.');
+    note('No ' + casinoName + ' player with wagers matches "' + input.value.trim() + '".');
+    note('Not showing? Wager on ' + casinoName + ' under code JAMMMY first. Your name appears once ' + casinoName + ' sends your wagers to the leaderboard (can take a little while). If someone already claimed your name, contact an admin.');
   }
   list.classList.add('open');
 }
 async function openClaimPicker(casino){
-  renderClaimPicker(casino, _claimableCache[casino] || 'loading');
-  var data = await loadClaimableUsernames(casino);
+  var q = claimQuery(casino);
+  if(q.length < 3){ renderClaimPicker(casino, null); return; }
+  renderClaimPicker(casino, _claimableCache[casino + '|' + q] || 'loading');
+  var data = await loadClaimableUsernames(casino, q);
   var input = document.getElementById('casinoInput_'+casino);
-  if(input && document.activeElement === input) renderClaimPicker(casino, data);
+  /* only paint if they haven't typed something else meanwhile */
+  if(input && document.activeElement === input && claimQuery(casino) === q) renderClaimPicker(casino, data);
 }
 function onClaimPickerInput(casino){
   /* any typing un-picks the name -- only an exact pick from the list can be submitted */
   delete _claimPickSelected[casino];
   var ok = document.getElementById('casinoPickOk_'+casino);
   if(ok) ok.style.display = 'none';
-  renderClaimPicker(casino, _claimableCache[casino] || 'loading');
-  if(!_claimableCache[casino]) openClaimPicker(casino);
+  var q = claimQuery(casino);
+  renderClaimPicker(casino, q.length < 3 ? null : (_claimableCache[casino + '|' + q] || 'loading'));
+  clearTimeout(_claimT[casino]);
+  if(q.length >= 3) _claimT[casino] = setTimeout(function(){ openClaimPicker(casino); }, 280);
   updatePccSubmitState(casino);
 }
 function onClaimPickerKey(ev, casino){
@@ -13233,7 +13243,7 @@ async function saveCasinoLink(btn, casino){
          the button showing "Save" with zero indication anything went wrong, which is
          exactly why this looked broken with no visible cause. */
       console.error('Failed to submit claim:', data.error);
-      if(res.status === 409 || res.status === 400){ delete _claimableCache[casino]; delete _claimPickSelected[casino]; }
+      if(res.status === 409 || res.status === 400){ _claimableCache = {}; delete _claimPickSelected[casino]; }
       if(resultEl) resultEl.innerHTML = '<span style="color:#f87171">✕ '+(data.error || 'Failed to submit — please try again.')+'</span>';
       btn.textContent = originalText;
       btn.disabled = false;
