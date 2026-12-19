@@ -7643,6 +7643,212 @@ img.dbl{flex:none;width:auto}
 @media(max-width:820px){.swx-stats,.swx-two{grid-template-columns:1fr}.swx-tr{padding:12px 14px;font-size:.9rem}.swx-th{font-size:.68rem}}
 #lbSoon .lbs-art{display:block;width:calc(100% + 56px);max-width:none;height:auto;margin:-34px -28px 22px;border-radius:24px 24px 0 0}
 </style>
+
+<style id="bthCss">
+#booth [hidden]{display:none!important}
+#booth .bth{max-width:1120px;margin:0 auto;padding:56px 18px 110px;color:var(--text)}
+.bth-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:18px;min-width:0;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.bth-card h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.15rem;letter-spacing:.01em;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.bth-card .bth-cap{font-size:.8rem;color:var(--faint);margin:0 0 12px}
+.bth-head{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.bth-head h1{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(1.9rem,4vw,2.6rem);margin:0;line-height:1.05;display:flex;align-items:center;gap:10px}
+.bth-head h1 span{background:linear-gradient(90deg,#fde68a,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bth-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.bth-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.bth-tabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:10px;font-weight:600;font-size:.9rem;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.bth-tabs button.on{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.bth-tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#fbbf24;color:#1a1030;font-size:.72rem;display:inline-grid;place-items:center}
+.bth-tabs b:empty{display:none}
+.bth-week{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.bth-wnav{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:4px}
+.bth-wnav button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;color:#fff}
+.bth-wnav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.bth-wnav button:disabled{opacity:.3;cursor:default}
+.bth-wnav span{font-weight:700;font-size:.92rem;padding:0 6px;white-space:nowrap}
+.bth-reset{font-size:.82rem;color:var(--faint)}
+.bth-reset b{color:#f9a8d4;font-weight:600}
+.bth-now{font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:rgba(74,222,128,.15);color:#4ade80}
+.bth-viewing{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:14px;margin-bottom:14px;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.3);font-size:.9rem}
+.bth-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+@media(max-width:960px){.bth-top{grid-template-columns:minmax(0,1fr)}}
+/* shift switch */
+.bth-sw{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:background .2s,border-color .2s}
+.bth-sw:hover{border-color:rgba(255,255,255,.22)}
+.bth-sw .trk{flex:none;width:62px;height:34px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;transition:background .25s}
+.bth-sw .trk i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.4,.6,1)}
+.bth-sw.on{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.45)}
+.bth-sw.on .trk{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.bth-sw.on .trk i{transform:translateX(28px)}
+.bth-sw b{display:block;font-size:1.02rem}
+.bth-sw small{display:block;color:var(--faint);font-size:.8rem;margin-top:2px}
+.bth-sw.on small{color:#86efac}
+.bth-sw:disabled,.bth-sw[aria-disabled="true"]{cursor:default;opacity:.7}
+.bth-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:6px;animation:bthPulse 1.6s infinite}
+@keyframes bthPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.bth-hours{display:flex;align-items:baseline;gap:8px;margin-top:14px}
+.bth-hours b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:2rem;line-height:1}
+.bth-hours span{color:var(--faint);font-size:.85rem}
+.bth-note{font-size:.76rem;color:var(--faint);margin-top:8px}
+/* pay meter */
+.bth-pay{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bth-big{font-family:'Lilita One',sans-serif;font-weight:400;font-size:2.6rem;line-height:1;background:linear-gradient(90deg,#4ade80,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bth-big small{font-family:Poppins,sans-serif;font-size:.85rem;color:var(--faint);-webkit-text-fill-color:var(--faint);margin-left:6px}
+.bth-paid{font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(74,222,128,.16);color:#4ade80;border:1px solid rgba(74,222,128,.4)}
+.bth-bar{position:relative;height:16px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 10px;display:flex}
+.bth-bar i{display:block;height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bth-bar .ok{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.bth-bar .pd{background:repeating-linear-gradient(45deg,rgba(251,191,36,.75) 0 7px,rgba(251,191,36,.45) 7px 14px)}
+.bth-bar .bn{background:linear-gradient(90deg,#f472b6,#c084fc)}
+.bth-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:.84rem}
+.bth-lines div{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.bth-lines div b{color:#fff;font-weight:700}
+.bth-lines .tot{grid-column:1/-1;border-top:1px dashed rgba(255,255,255,.14);padding-top:8px;margin-top:2px;font-size:.95rem;color:#fff}
+.bth-lines .tot b{color:#fde68a}
+.bth-k{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* deposits */
+.bth-dep b.n{font-family:'Lilita One',sans-serif;font-weight:400;font-size:2rem;line-height:1}
+.bth-dep .of{color:var(--faint);font-size:.9rem}
+.bth-dep .bth-bar .ok{background:linear-gradient(90deg,#38bdf8,#818cf8)}
+.bth-dep.unl .bth-bar .ok{background:linear-gradient(90deg,#f472b6,#fbbf24)}
+.bth-msg{font-size:.84rem;color:var(--muted)}
+.bth-msg.good{color:#fde68a;font-weight:600}
+/* buttons */
+.bth-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font-weight:700;font-size:.9rem;background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.3);transition:transform .12s,filter .15s;text-align:center;white-space:nowrap}
+.bth-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.bth-btn:active{transform:none}
+.bth-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+.bth-btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+.bth-btn.ok{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 6px 16px rgba(34,197,94,.3)}
+.bth-btn.no{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#fca5a5;box-shadow:none}
+.bth-btn.sm{padding:7px 12px;font-size:.82rem;border-radius:10px}
+.bth-btn.wide{width:100%}
+.bth-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(168,85,247,.22),rgba(236,72,153,.16));border:1px solid rgba(236,72,153,.35)}
+.bth-cta b{font-size:1.05rem;display:block}
+.bth-cta span{font-size:.86rem;color:var(--muted)}
+.bth-cta .bth-btn{padding:13px 22px;font-size:1rem}
+/* week grid */
+.bth-grid{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(7,minmax(38px,1fr)) minmax(64px,.7fr);gap:6px;align-items:center;min-width:620px}
+.bth-gwrap{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
+.bth-gh{font-size:.72rem;color:var(--faint);text-align:center;line-height:1.2}
+.bth-gh b{display:block;color:var(--muted);font-size:.78rem}
+.bth-gh.today b{color:#f9a8d4}
+.bth-gh.today{color:#f9a8d4}
+.bth-cat b{display:block;font-size:.9rem}
+.bth-cat small{color:var(--faint);font-size:.74rem}
+.bth-earn{text-align:right;font-weight:800;font-size:.95rem}
+.bth-earn small{display:block;font-weight:500;color:var(--faint);font-size:.7rem}
+.bth-cell{all:unset;box-sizing:border-box;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1rem;font-weight:800;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.08);color:rgba(255,255,255,.25)}
+button.bth-cell{cursor:pointer}
+button.bth-cell:hover{filter:brightness(1.25)}
+.bth-cell.open{border:1.5px dashed rgba(249,168,212,.6);color:#f9a8d4;background:rgba(236,72,153,.07)}
+.bth-cell.open:hover{background:rgba(236,72,153,.16)}
+.bth-cell.approved{background:rgba(74,222,128,.16);border:1px solid rgba(74,222,128,.5);color:#4ade80}
+.bth-cell.pending{background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.5);color:#fbbf24}
+.bth-cell.rejected{background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.5);color:#f87171}
+.bth-cell.today{box-shadow:0 0 0 2px rgba(249,168,212,.35)}
+.bth-cat-e{display:none}
+@media(max-width:700px){
+  .bth-grid{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;gap:5px}
+  .bth-grid>.bth-g0,.bth-grid>.bth-gE,.bth-earn{display:none}
+  .bth-cat{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}
+  .bth-cat-e{display:block;font-weight:800;font-size:.86rem;white-space:nowrap}
+  .bth-cat-e small{font-weight:500;color:var(--faint);font-size:.7rem}
+  .bth-cell{height:38px}
+}
+.bth-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76rem;color:var(--faint);margin-top:12px}
+.bth-legend span{display:inline-flex;align-items:center;gap:6px}
+.bth-legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.bth-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:860px){.bth-two{grid-template-columns:minmax(0,1fr)}}
+.bth-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bth-ch h3{margin:0}
+.bth-list{display:flex;flex-direction:column;gap:8px}
+.bth-item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.bth-item .t{min-width:0;flex:1}
+.bth-item .t b{font-size:.9rem;display:block;overflow-wrap:anywhere}
+.bth-item .t small{color:var(--faint);font-size:.76rem;display:block;margin-top:2px;overflow-wrap:anywhere}
+.bth-item .t a{color:#93c5fd;text-decoration:none}
+.bth-item .t a:hover{text-decoration:underline}
+.bth-x{all:unset;cursor:pointer;flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);font-size:.9rem}
+.bth-x:hover{background:rgba(248,113,113,.15);color:#fca5a5}
+.bth-empty{font-size:.85rem;color:var(--faint);padding:10px 2px}
+.bth-pill{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.bth-pill.approved{background:rgba(74,222,128,.15);color:#4ade80}
+.bth-pill.pending{background:rgba(251,191,36,.15);color:#fbbf24}
+.bth-pill.rejected{background:rgba(248,113,113,.15);color:#f87171}
+.bth-plat{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:6px;background:rgba(255,255,255,.1)}
+.bth-plat.p-X{background:#111;color:#fff;border:1px solid #444}.bth-plat.p-Instagram{background:#c1357a;color:#fff}.bth-plat.p-Facebook{background:#1b66d8;color:#fff}.bth-plat.p-YouTube{background:#d3201b;color:#fff}.bth-plat.p-Discord{background:#5865f2;color:#fff}.bth-plat.p-Kick{background:#53fc18;color:#0a0a0a}.bth-plat.p-TikTok{background:#111;color:#25f4ee;border:1px solid #333}
+.bth-rem-ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(168,85,247,.16);font-size:1rem}
+.bth-rem.done{opacity:.5}
+.bth-toggle{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);cursor:pointer}
+.bth-toggle input{accent-color:#ec4899;width:16px;height:16px}
+/* modal */
+.bth-ov{position:fixed;inset:0;z-index:9000;background:rgba(5,3,14,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:bthFade .15s ease-out}
+@keyframes bthFade{from{opacity:0}to{opacity:1}}
+.bth-md{width:min(560px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:linear-gradient(180deg,#1c1236,#130c26);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:bthUp .2s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes bthUp{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.bth-md h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.4rem;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bth-md .sub{color:var(--faint);font-size:.85rem;margin:0 0 14px}
+.bth-f{display:block;margin:0 0 12px}
+.bth-f>span{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.bth-f input:not([type=checkbox]),.bth-f textarea,.bth-f select{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:10px 12px;outline:none}
+.bth-f input:focus,.bth-f textarea:focus,.bth-f select:focus{border-color:#ec4899;box-shadow:0 0 0 3px rgba(236,72,153,.2)}
+.bth-f textarea{min-height:76px;resize:vertical}
+.bth-f select option{background:#1c1236}
+.bth-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bth-opt{all:unset;box-sizing:border-box;cursor:pointer;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);font-size:.86rem;line-height:1.25}
+.bth-opt small{display:block;color:var(--faint);font-size:.72rem;margin-top:3px}
+.bth-opt:hover{border-color:rgba(255,255,255,.25)}
+.bth-opt.on{border-color:#ec4899;background:rgba(236,72,153,.14)}
+.bth-opt[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.bth-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.bth-seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.bth-seg button.on{background:#fff;color:#1a1030}
+.bth-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03);cursor:pointer;text-align:center;font-size:.86rem;color:var(--muted);transition:border-color .15s,background .15s}
+.bth-drop:hover,.bth-drop.drag{border-color:#ec4899;background:rgba(236,72,153,.08)}
+.bth-drop b{color:#fff}
+.bth-drop small{color:var(--faint);font-size:.74rem}
+.bth-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bth-thumbs div{position:relative;width:92px;height:68px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.bth-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.bth-thumbs button{all:unset;cursor:pointer;position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:7px;background:rgba(0,0,0,.7);color:#fff;display:grid;place-items:center;font-size:.75rem}
+.bth-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.bth-err{color:#fca5a5;font-size:.84rem;margin-top:8px;min-height:1em}
+.bth-why{padding:10px 12px;border-radius:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#fecaca;font-size:.85rem;margin-bottom:12px}
+.bth-gal{display:flex;flex-direction:column;gap:10px}
+.bth-gal img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#000}
+.bth-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9100;opacity:0;pointer-events:none;background:#1c1236;border:1px solid rgba(236,72,153,.5);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-weight:600;font-size:.9rem;max-width:90vw;transition:opacity .2s,transform .2s}
+.bth-toast.show{opacity:1;transform:translateX(-50%)}
+/* team */
+.bth-q{display:flex;flex-direction:column;gap:10px}
+.bth-qi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-left:4px solid #fbbf24}
+.bth-qi.dep{border-left-color:#38bdf8}
+.bth-qi .who{display:flex;align-items:center;gap:10px;min-width:0}
+.bth-qi .who b{font-size:.95rem}
+.bth-qi .who small{display:block;color:var(--faint);font-size:.76rem}
+.bth-qi .what{font-size:.86rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.bth-qi .what a{color:#93c5fd}
+.bth-qi .btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.bth-qi .rej{grid-column:1/-1;display:flex;gap:8px}
+.bth-qi .rej input{flex:1;min-width:0;font:inherit;font-size:.86rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(248,113,113,.4);border-radius:10px;padding:8px 10px}
+.bth-amt{width:96px;font:inherit;font-size:.86rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:7px 9px}
+@media(max-width:640px){.bth-qi{grid-template-columns:minmax(0,1fr)}.bth-qi .btns{justify-content:flex-start}}
+.bth-tw{overflow-x:auto}
+.bth-tt{width:100%;border-collapse:collapse;font-size:.85rem;min-width:860px}
+.bth-tt th{text-align:left;font-size:.72rem;font-weight:600;color:var(--faint);padding:8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.bth-tt td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.bth-tt td.n{text-align:right;white-space:nowrap}
+.bth-tt tr:hover td{background:rgba(255,255,255,.025)}
+.bth-tt .nm{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.bth-tt .nm:hover{color:#f9a8d4}
+.bth-days{font-weight:700}
+.bth-days small{color:#fbbf24;font-weight:700;margin-left:3px}
+.bth-bon{display:flex;gap:4px;align-items:center}
+.bth-bon input{width:70px;font:inherit;font-size:.82rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:5px 7px}
+.bth-mini{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px;width:90px}
+.bth-mini i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
+.bth-lock{font-size:.7rem;color:#fde68a}
+</style>
 </head>
 <body>
 <svg id="frDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -9472,6 +9678,28 @@ img.dbl{flex:none;width:auto}
       <p class="sx-fine">Only comments can be checked: YouTube, Instagram and X don't show who liked a post, so the like is on trust. Comments must stay up. Spam, copy-paste comments or deleting your comment after claiming can get your coins removed.</p>
     </div>
   </section>
+  <section class="page" id="booth">
+    <div class="bth">
+      <div id="bthDenied" hidden style="text-align:center;padding:80px 20px">
+        <h2 style="font-family:'Lilita One',sans-serif;font-weight:400">Staff only</h2>
+        <p style="color:var(--muted)">The Mod Booth is for Jammmy's mods and admins. Log in with Discord on a staff account.</p>
+      </div>
+      <div id="bthApp" hidden>
+        <header class="bth-head">
+          <div><h1><i aria-hidden="true" style="font-style:normal">🧰</i><span>Mod Booth</span></h1><p id="bthSub">Switch on when you work, send proof each day, watch your pay fill up.</p></div>
+          <div class="bth-tabs" id="bthTabs" hidden role="tablist"><button type="button" data-v="me" class="on" onclick="bthTab('me')">My booth</button><button type="button" data-v="team" onclick="bthTab('team')">Team <b id="bthQn"></b></button></div>
+        </header>
+        <div class="bth-week">
+          <div class="bth-wnav"><button type="button" id="bthPrev" onclick="bthWeek(-1)" aria-label="Previous week">‹</button><span id="bthWLabel">This week</span><button type="button" id="bthNext" onclick="bthWeek(1)" aria-label="Next week">›</button></div>
+          <span class="bth-reset" id="bthReset"></span>
+        </div>
+        <div id="bthViewing" class="bth-viewing" hidden></div>
+        <div id="bthMe"><div class="bth-empty">Loading your booth…</div></div>
+        <div id="bthTeam" hidden></div>
+      </div>
+    </div>
+  </section>
+
   <section class="page" id="admin">
     <div class="wrap" style="max-width:1100px;margin:0 auto;padding:60px 20px 100px">
       <div id="adminDenied" style="display:none;text-align:center;padding:80px 20px">
@@ -10474,6 +10702,7 @@ function showPage(id){
   if(id==='ranks' && window.rkShow) rkShow();
   if(id==='loyalty' && window.gdShow) gdShow();
   if(id==='admin') loadAdminDashboard();
+  if(id==='booth' && window.bthShow) bthShow();
   if(id==='live' && window.lrStart) lrStart();
   if(id==='socials' && window.sxShow) sxShow();
   if(id==='requestslot') loadRequestSlotPage();
@@ -11904,11 +12133,13 @@ function renderAuthUI(user){
       + '<button onclick="event.stopPropagation();nav(\'profile\')">My Profile</button>'
       + (user.is_admin ? '<button onclick="event.stopPropagation();nav(\'admin\')" style="color:#fbbf24">⚙ Admin Dashboard</button>'
          : user.is_mod ? '<button onclick="event.stopPropagation();nav(\'admin\')" style="color:#60a5fa">🛡 Mod Panel</button>' : '')
+      + (user.is_admin || user.is_mod ? '<button onclick="event.stopPropagation();nav(\'booth\')" style="color:#f9a8d4">🧰 Mod Booth</button>' : '')
       + '<button onclick="event.stopPropagation();logoutUser()">Log out</button>'
     + '</div>'
   + '</div>';
   refreshClaimStatus();
   if(typeof pushSyncAccount === 'function') pushSyncAccount();
+  if((user.is_admin || user.is_mod) && window.bthBg) bthBg();
 }
 
 function formatCountdown(ms){
@@ -22354,6 +22585,507 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function load(){ if(loaded) return; loaded = true; fetch(API + '/api/guide-info').then(function(r){ return r.json(); }).then(paint).catch(function(){}); }
   if('IntersectionObserver' in window) new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ load(); o.disconnect(); } }, { rootMargin: '400px' }).observe(grid);
   else load();
+})();
+</script>
+
+<script>
+/* ═════════ MOD BOOTH (staff only) ═════════
+   Shift on/off, daily proof check-ins per pay category, pay meter, outreach deposits,
+   post log, personal reminders (on-site + browser alert; Discord DM is sent by the worker).
+   Admins also get a Team tab: review queue, weekly team table, incentive and "mark paid". */
+(function(){
+  var B = { tab:'me', off:0, user:null, data:null, team:null, shots:[], rTimers:[], clock:null, nowSkew:0 };
+  var CAT_IC = { chat:'💬', stream:'🎥', outreach:'🤝', ops:'📣' };
+  var CAT_SHORT = { chat:'Chat', stream:'Stream', outreach:'Outreach', ops:'Tickets etc.' };
+  var CAT_HINT = {
+    chat: 'Screenshot of you chatting / helping in #general',
+    stream: 'Screenshot of you active in Kick chat during the stream',
+    outreach: 'Screenshot of your outreach DMs / posts and any sign-ups',
+    ops: 'Announcement posted, tickets answered, other jobs'
+  };
+  var DAYN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function tk(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
+  function money(n){ n = Number(n) || 0; return '$' + n.toFixed(2).replace(/\.00$/, ''); }
+  function now(){ return Date.now() + B.nowSkew; }
+  function hm(ms){ var m = Math.floor((ms || 0) / 60000), h = Math.floor(m / 60); return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm'; }
+  function dkey(t){ return new Date(t).toISOString().slice(0, 10); }
+  function fmtD(t, o){ return new Date(t).toLocaleDateString(undefined, o || { month:'short', day:'numeric', timeZone:'UTC' }); }
+  function ago(t){ var s = Math.max(0, (now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : Math.floor(s / 86400) + 'd ago'; }
+  function catOf(k){ return ((B.data || B.team || {}).cats || []).find(function(c){ return c.key === k; }) || { name:k, pay:0 }; }
+  async function api(path, body){
+    var r = await fetch(AUTH_API + path, body ? { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tk() }, body: JSON.stringify(body) } : { headers:{ 'Authorization':'Bearer ' + tk() } });
+    var j = {}; try{ j = await r.json(); }catch(e){}
+    if(!r.ok) throw new Error(j.error || ('Something went wrong (' + r.status + ').'));
+    return j;
+  }
+  function toast(msg){
+    var t = document.getElementById('bthToast');
+    if(!t){ t = document.createElement('div'); t.id = 'bthToast'; t.className = 'bth-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+  }
+  function staff(){ var u = null; try{ u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){} return u && (u.is_admin || u.is_mod) ? u : null; }
+
+  /* ── page entry ── */
+  window.bthShow = function(){
+    var u = staff();
+    document.getElementById('bthDenied').hidden = !!u;
+    document.getElementById('bthApp').hidden = !u;
+    if(!u) return;
+    document.getElementById('bthTabs').hidden = !u.is_admin;
+    if(!B.clock) B.clock = setInterval(tick, 1000);
+    bthLoad();
+    if(u.is_admin) teamLoad(true);
+  };
+  window.bthTab = function(v){
+    B.tab = v;
+    document.querySelectorAll('#bthTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === v); });
+    document.getElementById('bthMe').hidden = v !== 'me';
+    document.getElementById('bthTeam').hidden = v !== 'team';
+    document.getElementById('bthViewing').hidden = v !== 'me' || !B.user;
+    if(v === 'team') teamLoad(); else bthLoad();
+  };
+  window.bthWeek = function(d){
+    B.off = Math.min(0, B.off + d);
+    if(B.tab === 'team') teamLoad(); else bthLoad();
+  };
+  window.bthOpenUser = function(id){ B.user = id || null; B.tab = 'me'; bthTab('me'); window.scrollTo(0, 0); };
+  async function bthLoad(){
+    var el = document.getElementById('bthMe');
+    try{
+      var d = await api('/api/booth?week=' + B.off + (B.user ? '&user=' + encodeURIComponent(B.user) : ''));
+      B.nowSkew = d.now - Date.now();
+      B.data = d;
+      paintMe();
+      if(!B.user && B.off === 0) arm(d.reminders);
+    }catch(e){ el.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
+  }
+  function weekHead(w){
+    var end = w.end - 1, lbl = w.current ? 'This week' : fmtD(w.start) + ' – ' + fmtD(end);
+    document.getElementById('bthWLabel').innerHTML = esc(lbl) + (w.current ? ' <small style="color:var(--faint);font-weight:500">' + fmtD(w.start) + ' – ' + fmtD(end) + '</small>' : '');
+    document.getElementById('bthNext').disabled = B.off >= 0;
+    var r = document.getElementById('bthReset');
+    r.dataset.end = w.current ? w.end : '';
+    r.innerHTML = w.current ? 'New week starts Sunday 00:00 UTC · <b id="bthCd"></b>' : '<span class="bth-now" style="background:rgba(255,255,255,.08);color:var(--muted)">PAST WEEK</span>';
+    tick();
+  }
+  function tick(){
+    var cd = document.getElementById('bthCd'), r = document.getElementById('bthReset');
+    if(cd && r && r.dataset.end){ var left = Number(r.dataset.end) - now(); var dd = Math.floor(left / 864e5); cd.textContent = left > 0 ? 'in ' + (dd ? dd + 'd ' : '') + hm(left % 864e5) : 'any second'; }
+    var t = document.getElementById('bthShiftT');
+    if(t && t.dataset.since){ t.textContent = hm(now() - Number(t.dataset.since)); }
+  }
+
+  /* ── my booth ── */
+  function paintMe(){
+    var d = B.data, s = d.summary, w = d.week, mine = !B.user || B.user === d.me.id, editable = mine && w.current;
+    weekHead(w);
+    var v = document.getElementById('bthViewing');
+    if(!mine){ v.hidden = false; v.innerHTML = '<span>👀 You\'re viewing <b>' + esc(d.who.username) + '</b>\'s booth</span><button type="button" class="bth-btn sm ghost" onclick="bthOpenUser(null)">Back to my booth</button>'; }
+    else v.hidden = true;
+    var base = d.base, earnPct = Math.min(100, s.earned / base * 100), pendPct = Math.min(100 - earnPct, s.pending / base * 100);
+    var depPct = Math.min(100, s.deposits.approved / d.depo_goal * 100);
+    var onShift = !!s.on_shift;
+    var h = '';
+    h += '<div class="bth-top">';
+    /* shift */
+    h += '<div class="bth-card"><h3>⏱ Shift</h3><p class="bth-cap">' + (mine ? 'Switch on when you start working, off when you stop.' : 'Active time this week.') + '</p>';
+    if(editable){
+      h += '<button type="button" class="bth-sw' + (onShift ? ' on' : '') + '" id="bthSw" onclick="bthShift()" aria-pressed="' + onShift + '"><span class="trk"><i></i></span><span><b>' + (onShift ? '<span class="bth-dot"></span>You\'re on shift' : 'You\'re off shift') + '</b><small>' + (onShift ? 'Started ' + new Date(s.on_shift.since).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + ' · <span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' : 'Tap to start your shift') + '</small></span></button>';
+    } else if(onShift){ h += '<div class="bth-sw on" aria-disabled="true"><span class="trk"><i></i></span><span><b><span class="bth-dot"></span>On shift now</b><small><span id="bthShiftT" data-since="' + s.on_shift.since + '"></span></small></span></div>'; }
+    var baseMs = s.active_ms - (onShift && w.current ? Math.max(0, d.now - Math.max(s.on_shift.since, w.start)) : 0);
+    h += '<div class="bth-hours"><b id="bthHrs" data-base="' + baseMs + '"' + (onShift && w.current ? ' data-live="' + Math.max(s.on_shift.since, w.start) + '"' : '') + '>' + hm(s.active_ms) + '</b><span>active ' + (w.current ? 'this week' : 'that week') + '</span></div>';
+    h += '<div class="bth-note">Forgot to switch off? It stops counting after ' + d.shift_max_h + 'h by itself.</div></div>';
+    /* pay */
+    h += '<div class="bth-card"><div class="bth-pay"><div><h3>💸 Pay this week</h3><div class="bth-big">' + money(s.total) + '<small>so far</small></div></div>' + (s.paid ? '<span class="bth-paid">✓ PAID ' + money(s.paid.amount) + '</span>' : '') + '</div>';
+    h += '<div class="bth-bar" role="img" aria-label="' + money(s.earned) + ' approved and ' + money(s.pending) + ' waiting, of ' + money(base) + '"><i class="ok" style="width:' + earnPct + '%"></i><i class="pd" style="width:' + pendPct + '%"></i></div>';
+    h += '<div class="bth-lines"><div><span><i class="bth-k" style="background:#4ade80"></i>Approved</span><b>' + money(s.earned) + '</b></div><div><span><i class="bth-k" style="background:#fbbf24"></i>Waiting review</span><b>' + money(s.pending) + '</b></div>'
+       + '<div><span>Base pay</span><b>' + money(base) + '</b></div><div><span><i class="bth-k" style="background:#f472b6"></i>Incentive</span><b>' + money(s.bonus) + '</b></div>'
+       + '<div class="tot"><span>Expected this week</span><b>' + money(s.expected) + '</b></div></div>';
+    if(s.bonus_note) h += '<div class="bth-note">🎁 ' + esc(s.bonus_note) + '</div>';
+    h += '</div>';
+    /* deposits */
+    h += '<div class="bth-card bth-dep' + (s.deposits.unlocked ? ' unl' : '') + '"><h3>🤝 Outreach deposits</h3><p class="bth-cap">Deposits under code JAMMMY you brought in. ' + money(d.depo_goal) + '+ unlocks an incentive.</p>';
+    h += '<div><b class="n">' + money(s.deposits.approved) + '</b> <span class="of">/ ' + money(d.depo_goal) + '</span></div>';
+    h += '<div class="bth-bar"><i class="ok" style="width:' + depPct + '%"></i></div>';
+    h += '<div class="bth-msg' + (s.deposits.unlocked ? ' good' : '') + '">' + (s.deposits.unlocked ? (s.bonus ? '🎉 Incentive added: ' + money(s.bonus) : '🎉 Incentive unlocked! An admin will add your bonus.') : money(d.depo_goal - s.deposits.approved) + ' more to unlock the incentive') + (s.deposits.pending ? ' · ' + money(s.deposits.pending) + ' waiting review' : '') + '</div>';
+    if(editable) h += '<div style="margin-top:12px"><button type="button" class="bth-btn sm ghost wide" onclick="bthDepNew()">+ Log a deposit</button></div>';
+    h += '</div></div>';
+    /* check-in CTA */
+    if(editable){
+      var todayDone = d.logs.filter(function(l){ return l.day === d.today; }).length;
+      h += '<div class="bth-cta"><div><b>' + (todayDone >= d.cats.length ? '🌟 All 4 sent for today!' : '✅ Send today\'s proof') + '</b><span>' + (todayDone >= d.cats.length ? 'Nice work. You can still fix anything that gets rejected.' : todayDone + ' of ' + d.cats.length + ' done today. Each approved day adds to your pay. Missed yesterday? You can still send it.') + '</span></div><button type="button" class="bth-btn" onclick="bthCheckin()">Check in</button></div>';
+    }
+    /* grid */
+    h += '<div class="bth-card"><div class="bth-ch"><div><h3>📅 Your week</h3><p class="bth-cap" style="margin:0">Each approved day adds 1/7 of that line\'s weekly pay.</p></div><span class="bth-msg">' + s.cats.reduce(function(a, c){ return a + c.approved_days; }, 0) + ' / ' + (d.cats.length * 7) + ' days approved</span></div><div class="bth-gwrap"><div class="bth-grid">';
+    h += '<div class="bth-g0"></div>';
+    for(var i = 0; i < 7; i++){ var dt = w.start + i * 864e5, k = dkey(dt); h += '<div class="bth-gh' + (k === d.today ? ' today' : '') + '"><b>' + (k === d.today ? 'Today' : DAYN[i]) + '</b>' + new Date(dt).getUTCDate() + '</div>'; }
+    h += '<div class="bth-gh bth-gE"><b>Earned</b></div>';
+    d.cats.forEach(function(c){
+      var sc = s.cats.find(function(x){ return x.key === c.key; }) || {};
+      h += '<div class="bth-cat"><div><b>' + CAT_IC[c.key] + ' ' + esc(c.name) + '</b><small>' + money(c.pay) + '/week · ' + money(c.pay / 7) + ' a day</small></div><span class="bth-cat-e">' + money(sc.earned) + ' <small>/ ' + money(c.pay) + '</small></span></div>';
+      for(var i = 0; i < 7; i++){
+        var k = dkey(w.start + i * 864e5), lg = d.logs.find(function(l){ return l.day === k && l.cat === c.key; });
+        var canLog = editable && (k === d.today || k === d.yesterday);
+        var cls = 'bth-cell' + (k === d.today ? ' today' : ''), sym = '', lbl = DAYN[i] + ' ' + c.name;
+        if(lg){ cls += ' ' + lg.status; sym = lg.status === 'approved' ? '✓' : lg.status === 'pending' ? '⏳' : '✕'; lbl += ': ' + lg.status; }
+        else if(canLog){ cls += ' open'; sym = '+'; lbl += ': send proof'; }
+        else sym = k > d.today ? '' : '·';
+        if(lg || canLog) h += '<button type="button" class="' + cls + '" title="' + esc(lbl + (lg && lg.reason ? ' (' + lg.reason + ')' : '')) + '" aria-label="' + esc(lbl) + '" onclick="bthCell(\'' + c.key + '\',\'' + k + '\')">' + sym + '</button>';
+        else h += '<div class="' + cls + '" aria-hidden="true">' + sym + '</div>';
+      }
+      h += '<div class="bth-earn">' + money(sc.earned) + (sc.pending ? '<small>+' + money(sc.pending) + ' waiting</small>' : '<small>of ' + money(c.pay) + '</small>') + '</div>';
+    });
+    h += '</div></div><div class="bth-legend"><span><i style="background:rgba(74,222,128,.5)"></i>Approved</span><span><i style="background:rgba(251,191,36,.5)"></i>Waiting for admin</span><span><i style="background:rgba(248,113,113,.5)"></i>Rejected, tap to see why</span>' + (editable ? '<span><i style="border:1.5px dashed #f9a8d4"></i>Tap + to send proof (today or yesterday)</span>' : '') + '</div></div>';
+    /* deposits list */
+    if(d.deposits.length){
+      h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><h3>🧾 Deposits logged</h3></div><div class="bth-list">' + d.deposits.map(function(x){
+        var amt = x.status === 'approved' && x.approved_amount != null && x.approved_amount !== x.amount ? '<s style="opacity:.5">' + money(x.amount) + '</s> ' + money(x.approved_amount) : money(x.amount);
+        return '<div class="bth-item"><div class="t"><b>' + esc(x.player) + ' · ' + amt + '<span class="bth-pill ' + x.status + '">' + x.status.toUpperCase() + '</span></b><small>' + ago(x.created_at) + (x.note ? ' · ' + esc(x.note) : '') + (x.reason ? ' · ❌ ' + esc(x.reason) : '') + '</small></div>'
+          + '<button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'dep\',' + x.id + ')">Proof</button>' + ((mine && x.status !== 'approved') || d.me.is_admin ? '<button type="button" class="bth-x" title="Delete" onclick="bthDel(\'deposit\',' + x.id + ')">✕</button>' : '') + '</div>';
+      }).join('') + '</div></div>';
+    }
+    /* posts + reminders */
+    h += '<div class="bth-two"><div class="bth-card"><div class="bth-ch"><div><h3>📝 Posts made</h3><p class="bth-cap" style="margin:0">Where you posted this week.</p></div>' + (editable ? '<button type="button" class="bth-btn sm" onclick="bthPostNew()">+ Log a post</button>' : '') + '</div><div class="bth-list">';
+    h += d.posts.length ? d.posts.map(function(p){
+      return '<div class="bth-item"><div class="t"><b><span class="bth-plat p-' + esc(p.platform) + '">' + esc(p.platform) + '</span>' + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.link.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48)) + '</a>' : esc(p.note)) + '</b><small>' + new Date(p.created_at).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' }) + (p.link && p.note ? ' · ' + esc(p.note) : '') + '</small></div>' + (mine || d.me.is_admin ? '<button type="button" class="bth-x" title="Delete" onclick="bthDel(\'post\',' + p.id + ')">✕</button>' : '') + '</div>';
+    }).join('') : '<div class="bth-empty">No posts logged ' + (w.current ? 'yet this week.' : 'that week.') + '</div>';
+    h += '</div></div>';
+    if(mine){
+      var notifOn = notifEnabled();
+      h += '<div class="bth-card"><div class="bth-ch"><div><h3>⏰ My reminders</h3><p class="bth-cap" style="margin:0">Only you see these.</p></div><button type="button" class="bth-btn sm" onclick="bthRemNew()">+ Add reminder</button></div>';
+      h += '<label class="bth-toggle" style="margin-bottom:10px"><input type="checkbox" ' + (notifOn ? 'checked' : '') + ' onchange="bthNotif(this)"> Browser alerts on this device</label><div class="bth-list">';
+      h += d.reminders.length ? d.reminders.map(function(r){
+        var rep = r.repeat === 'daily' ? 'Every day' : r.repeat === 'weekly' ? 'Every week' : 'Once';
+        return '<div class="bth-item bth-rem' + (r.active ? '' : ' done') + '"><span class="bth-rem-ic">' + (r.active ? '⏰' : '✓') + '</span><div class="t"><b>' + esc(r.text) + '</b><small>' + (r.active ? new Date(r.next_at).toLocaleString([], { weekday:'short', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }) + ' · ' + rep : 'Done') + (r.dm ? ' · Discord DM' : '') + '</small></div><button type="button" class="bth-x" title="Delete" onclick="bthDel(\'reminder\',' + r.id + ')">✕</button></div>';
+      }).join('') : '<div class="bth-empty">No reminders. Add one for posts, tickets or stream time.</div>';
+      h += '</div></div>';
+    }
+    h += '</div>';
+    document.getElementById('bthMe').innerHTML = h;
+    tick();
+  }
+  /* live hour counter while on shift */
+  var _tick0 = tick;
+  tick = function(){
+    _tick0();
+    var h = document.getElementById('bthHrs');
+    if(h && h.dataset.live){ h.textContent = hm(Number(h.dataset.base) + Math.max(0, now() - Number(h.dataset.live))); }
+  };
+
+  window.bthShift = async function(){
+    var sw = document.getElementById('bthSw'), on = !(B.data.summary.on_shift);
+    if(sw) sw.disabled = true;
+    try{
+      var r = await api('/api/booth/shift', { on: on });
+      toast(on ? '🟢 Shift started. Have a good one!' : '⏹ Shift ended' + (r.ended_ms ? ' · ' + hm(r.ended_ms) + ' logged' : ''));
+      bthLoad();
+    }catch(e){ toast(e.message); if(sw) sw.disabled = false; }
+  };
+
+  /* ── modal helpers ── */
+  function modal(html){
+    closeM();
+    var o = document.createElement('div'); o.className = 'bth-ov'; o.id = 'bthOv';
+    o.innerHTML = '<div class="bth-md" role="dialog" aria-modal="true">' + html + '</div>';
+    o.addEventListener('mousedown', function(e){ if(e.target === o) closeM(); });
+    document.body.appendChild(o);
+    document.addEventListener('keydown', escKey, true);
+    var f = o.querySelector('input:not([type=file]),textarea,button.bth-opt'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 40);
+    return o;
+  }
+  function escKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); closeM(); } }
+  function closeM(){ var o = document.getElementById('bthOv'); if(o) o.remove(); document.removeEventListener('keydown', escKey, true); document.removeEventListener('paste', onPaste, true); }
+  window.bthClose = closeM;
+  function x(){ return '<button type="button" class="bth-x" onclick="bthClose()" aria-label="Close">✕</button>'; }
+  function err(m){ var e = document.getElementById('bthErr'); if(e) e.textContent = m || ''; }
+
+  /* screenshots: click, drag-drop or paste (Ctrl+V) */
+  function dropHtml(){ return '<div class="bth-drop" id="bthDrop" tabindex="0" role="button" onclick="document.getElementById(\'bthFile\').click()"><b>📸 Add screenshots</b><span>Tap to choose, drag them in, or paste (Ctrl+V)</span><small>Up to 3 images</small><input type="file" id="bthFile" accept="image/*" multiple hidden onchange="bthFiles(this.files);this.value=\'\'"></div><div class="bth-thumbs" id="bthThumbs"></div>'; }
+  function wireDrop(){
+    B.shots = [];
+    var d = document.getElementById('bthDrop'); if(!d) return;
+    d.addEventListener('dragover', function(e){ e.preventDefault(); d.classList.add('drag'); });
+    d.addEventListener('dragleave', function(){ d.classList.remove('drag'); });
+    d.addEventListener('drop', function(e){ e.preventDefault(); d.classList.remove('drag'); bthFiles(e.dataTransfer.files); });
+    d.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); document.getElementById('bthFile').click(); } });
+    document.addEventListener('paste', onPaste, true);
+  }
+  function onPaste(e){
+    var items = (e.clipboardData && e.clipboardData.files) || [];
+    if(items.length){ e.preventDefault(); bthFiles(items); }
+  }
+  function shrink(file){
+    return new Promise(function(res, rej){
+      var rd = new FileReader();
+      rd.onerror = function(){ rej(new Error('Could not read that file.')); };
+      rd.onload = function(){
+        var im = new Image();
+        im.onerror = function(){ rej(new Error('That file isn\'t an image we can read.')); };
+        im.onload = function(){
+          var tries = [[1500, .82], [1300, .7], [1100, .6], [900, .55]];
+          for(var i = 0; i < tries.length; i++){
+            var sc = Math.min(1, tries[i][0] / Math.max(im.width, im.height)), c = document.createElement('canvas');
+            c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+            var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+            var u = c.toDataURL('image/jpeg', tries[i][1]);
+            if(u.length < 680000) return res(u);
+          }
+          rej(new Error('That screenshot is too big. Try cropping it.'));
+        };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+  window.bthFiles = async function(files){
+    err('');
+    var list = Array.prototype.slice.call(files || []).filter(function(f){ return /^image\//.test(f.type); });
+    if(!list.length){ err('Please choose image files (screenshots).'); return; }
+    for(var i = 0; i < list.length; i++){
+      if(B.shots.length >= 3){ err('3 screenshots at most.'); break; }
+      try{ B.shots.push(await shrink(list[i])); }catch(e){ err(e.message); }
+    }
+    paintThumbs();
+  };
+  function paintThumbs(){
+    var t = document.getElementById('bthThumbs'); if(!t) return;
+    t.innerHTML = B.shots.map(function(s, i){ return '<div><img src="' + s + '" alt="Screenshot ' + (i + 1) + '"><button type="button" aria-label="Remove" onclick="bthShotDel(' + i + ')">✕</button></div>'; }).join('');
+  }
+  window.bthShotDel = function(i){ B.shots.splice(i, 1); paintThumbs(); };
+
+  /* ── check-in ── */
+  window.bthCheckin = function(cat, day){
+    var d = B.data;
+    day = day || d.today;
+    if(!cat){ var nx = d.cats.find(function(c){ return !d.logs.some(function(l){ return l.day === day && l.cat === c.key; }); }); cat = nx ? nx.key : d.cats[0].key; }
+    var y = new Date(Date.parse(d.yesterday + 'T00:00:00Z')), t0 = new Date(Date.parse(d.today + 'T00:00:00Z'));
+    var h = '<h3>Send proof ' + x() + '</h3><p class="sub">Pick what you did, add screenshots, send. An admin checks it and your pay goes up.</p>';
+    h += '<div class="bth-f"><span>Which day?</span><div class="bth-seg" id="bthDaySeg"><button type="button" data-d="' + d.today + '">Today · ' + DAYN[t0.getUTCDay()] + ' ' + t0.getUTCDate() + '</button><button type="button" data-d="' + d.yesterday + '">Yesterday · ' + DAYN[y.getUTCDay()] + ' ' + y.getUTCDate() + '</button></div></div>';
+    h += '<div class="bth-f"><span>What did you do?</span><div class="bth-opts" id="bthCats"></div></div>';
+    h += '<div id="bthWhy"></div>';
+    h += '<div class="bth-f"><span>Proof screenshots <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '<small id="bthKeep" style="display:block;color:var(--faint);font-size:.75rem;margin-top:6px"></small></div>';
+    h += '<label class="bth-f"><span>Short note (optional)</span><textarea id="bthNoteIn" maxlength="600"></textarea></label>';
+    h += '<label class="bth-f"><span>Link (optional)</span><input id="bthLinkIn" type="url" placeholder="https://…" maxlength="400"></label>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthSendLog()">Send for review</button></div>';
+    modal(h); wireDrop();
+    B.ci = { cat: cat, day: day };
+    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.onclick = function(){ B.ci.day = b.dataset.d; ciPaint(); }; });
+    ciPaint();
+  };
+  function ciPaint(){
+    var d = B.data, ci = B.ci;
+    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.d === ci.day); });
+    document.getElementById('bthCats').innerHTML = d.cats.map(function(c){
+      var lg = d.logs.find(function(l){ return l.day === ci.day && l.cat === c.key; }), st = lg ? lg.status : '';
+      return '<button type="button" class="bth-opt' + (c.key === ci.cat ? ' on' : '') + '"' + (st === 'approved' ? ' aria-disabled="true"' : '') + ' data-c="' + c.key + '">' + CAT_IC[c.key] + ' <b>' + esc(c.name) + '</b>' + (st ? '<span class="bth-pill ' + st + '">' + (st === 'approved' ? '✓' : st === 'pending' ? 'SENT' : 'FIX') + '</span>' : '') + '<small>' + money(c.pay / 7) + ' for this day</small></button>';
+    }).join('');
+    document.querySelectorAll('#bthCats .bth-opt').forEach(function(b){ b.onclick = function(){ if(b.getAttribute('aria-disabled') === 'true') return; ci.cat = b.dataset.c; ciPaint(); }; });
+    var lg = d.logs.find(function(l){ return l.day === ci.day && l.cat === ci.cat; });
+    document.getElementById('bthWhy').innerHTML = lg && lg.status === 'rejected' ? '<div class="bth-why">❌ Rejected: ' + esc(lg.reason || 'no reason given') + '. Fix it and send again.</div>' : lg && lg.status === 'approved' ? '<div class="bth-why" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35);color:#bbf7d0">✓ Already approved for this day.</div>' : '';
+    var note = document.getElementById('bthNoteIn'), link = document.getElementById('bthLinkIn');
+    if(note && !note.dataset.touched){ note.value = lg ? (lg.note || '') : ''; note.oninput = function(){ note.dataset.touched = 1; }; }
+    if(link && !link.dataset.touched){ link.value = lg ? (lg.link || '') : ''; link.oninput = function(){ link.dataset.touched = 1; }; }
+    note.placeholder = CAT_HINT[ci.cat] || '';
+    document.getElementById('bthKeep').textContent = lg && lg.status === 'pending' && lg.proofs ? 'Already sent ' + lg.proofs + ' screenshot' + (lg.proofs > 1 ? 's' : '') + '. Add new ones to replace them, or just update the note.' : '';
+    document.getElementById('bthSend').disabled = !!(lg && lg.status === 'approved');
+    document.getElementById('bthSend').textContent = lg && lg.status === 'pending' ? 'Update' : lg && lg.status === 'rejected' ? 'Send again' : 'Send for review';
+  }
+  window.bthSendLog = async function(){
+    var btn = document.getElementById('bthSend'), lg = B.data.logs.find(function(l){ return l.day === B.ci.day && l.cat === B.ci.cat; });
+    if(!B.shots.length && !(lg && lg.status === 'pending' && lg.proofs)){ err('Add at least one screenshot as proof.'); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try{
+      await api('/api/booth/log', { cat: B.ci.cat, day: B.ci.day, note: document.getElementById('bthNoteIn').value, link: document.getElementById('bthLinkIn').value, proofs: B.shots });
+      closeM(); toast('✅ Sent! An admin will check it soon.'); bthLoad();
+    }catch(e){ err(e.message); btn.disabled = false; btn.textContent = 'Send for review'; }
+  };
+  /* tap a grid cell */
+  window.bthCell = function(cat, day){
+    var d = B.data, lg = d.logs.find(function(l){ return l.day === day && l.cat === cat; });
+    var mine = !B.user || B.user === d.me.id, canLog = mine && d.week.current && (day === d.today || day === d.yesterday);
+    if(!lg){ if(canLog) bthCheckin(cat, day); return; }
+    if(canLog && lg.status !== 'approved'){ bthCheckin(cat, day); return; }
+    var c = catOf(cat), t = new Date(Date.parse(day + 'T00:00:00Z'));
+    var h = '<h3>' + CAT_IC[cat] + ' ' + esc(c.name) + ' ' + x() + '</h3><p class="sub">' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' · <span class="bth-pill ' + lg.status + '" style="margin:0">' + lg.status.toUpperCase() + '</span></p>';
+    if(lg.reason) h += '<div class="bth-why">❌ ' + esc(lg.reason) + '</div>';
+    if(lg.note) h += '<p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px">' + esc(lg.note) + '</p>';
+    if(lg.link) h += '<p style="margin:0 0 10px"><a href="' + esc(lg.link) + '" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;overflow-wrap:anywhere">' + esc(lg.link) + '</a></p>';
+    h += '<div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>';
+    h += '<div class="bth-acts">' + ((mine && lg.status !== 'approved') || d.me.is_admin ? '<button type="button" class="bth-btn no" onclick="bthDel(\'log\',' + lg.id + ')">Delete</button>' : '') + '<button type="button" class="bth-btn ghost" onclick="bthClose()">Close</button></div>';
+    modal(h); loadGal('log', lg.id);
+  };
+  async function loadGal(kind, ref){
+    var g = document.getElementById('bthGal');
+    try{ var r = await api('/api/booth/proof?kind=' + kind + '&ref=' + ref); if(g) g.innerHTML = r.images.length ? r.images.map(function(s, i){ return '<img src="' + s + '" alt="Proof ' + (i + 1) + '">'; }).join('') : '<div class="bth-empty">No screenshots.</div>'; }
+    catch(e){ if(g) g.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
+  }
+  window.bthProofs = function(kind, ref, title){ modal('<h3>' + esc(title || 'Proof') + ' ' + x() + '</h3><div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>'); loadGal(kind, ref); };
+
+  /* ── deposits, posts, reminders ── */
+  window.bthDepNew = function(){
+    var h = '<h3>🤝 Log a deposit ' + x() + '</h3><p class="sub">A player you brought in deposited under code JAMMMY. An admin checks it before it counts.</p>';
+    h += '<label class="bth-f"><span>Player\'s Double username</span><input id="bthDp" maxlength="60" placeholder="e.g. parth62" autocomplete="off"></label>';
+    h += '<label class="bth-f"><span>Deposit amount ($)</span><input id="bthDa" type="number" min="1" step="0.01" inputmode="decimal" placeholder="100"></label>';
+    h += '<div class="bth-f"><span>Proof screenshot <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '</div>';
+    h += '<label class="bth-f"><span>Note (optional)</span><input id="bthDn" maxlength="400" placeholder="Found them on X, sent the code in DMs"></label>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthDepSend()">Send for review</button></div>';
+    modal(h); wireDrop();
+  };
+  window.bthDepSend = async function(){
+    var b = document.getElementById('bthSend'), p = document.getElementById('bthDp').value.trim(), a = parseFloat(document.getElementById('bthDa').value);
+    if(!p){ err('Enter the player\'s username.'); return; }
+    if(!(a > 0)){ err('Enter the deposit amount.'); return; }
+    if(!B.shots.length){ err('Add a screenshot as proof.'); return; }
+    b.disabled = true; b.textContent = 'Sending…';
+    try{ await api('/api/booth/deposit', { player: p, amount: a, note: document.getElementById('bthDn').value, proofs: B.shots }); closeM(); toast('🤝 Deposit sent for review'); bthLoad(); }
+    catch(e){ err(e.message); b.disabled = false; b.textContent = 'Send for review'; }
+  };
+  window.bthPostNew = function(){
+    var pl = B.data.platforms;
+    var h = '<h3>📝 Log a post ' + x() + '</h3><p class="sub">Keep track of where you posted this week.</p>';
+    h += '<div class="bth-f"><span>Where?</span><div class="bth-opts" id="bthPl" style="grid-template-columns:repeat(4,minmax(0,1fr))">' + pl.map(function(p, i){ return '<button type="button" class="bth-opt' + (i ? '' : ' on') + '" data-p="' + p + '" style="text-align:center">' + p + '</button>'; }).join('') + '</div></div>';
+    h += '<label class="bth-f"><span>Link to the post</span><input id="bthPu" type="url" placeholder="https://…" maxlength="400"></label>';
+    h += '<label class="bth-f"><span>What was it? (optional)</span><input id="bthPn" maxlength="300" placeholder="Giveaway announcement"></label>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthPostSend()">Save</button></div>';
+    modal(h);
+    document.querySelectorAll('#bthPl .bth-opt').forEach(function(b){ b.onclick = function(){ document.querySelectorAll('#bthPl .bth-opt').forEach(function(o){ o.classList.toggle('on', o === b); }); }; });
+  };
+  window.bthPostSend = async function(){
+    var b = document.getElementById('bthSend'), on = document.querySelector('#bthPl .bth-opt.on');
+    b.disabled = true;
+    try{ await api('/api/booth/post', { platform: on ? on.dataset.p : '', link: document.getElementById('bthPu').value.trim(), note: document.getElementById('bthPn').value }); closeM(); toast('📝 Post logged'); bthLoad(); }
+    catch(e){ err(e.message); b.disabled = false; }
+  };
+  window.bthRemNew = function(){
+    var t = new Date(Date.now() + 3600e3); t.setMinutes(0, 0, 0);
+    var loc = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    var h = '<h3>⏰ New reminder ' + x() + '</h3><p class="sub">Times are in your own time zone.</p>';
+    h += '<label class="bth-f"><span>Remind me to…</span><input id="bthRt" maxlength="200" placeholder="Post the giveaway on X"></label>';
+    h += '<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px"><label class="bth-f"><span>When</span><input id="bthRa" type="datetime-local" value="' + loc + '"></label><label class="bth-f"><span>Repeat</span><select id="bthRr"><option value="none">Just once</option><option value="daily">Every day</option><option value="weekly">Every week</option></select></label></div>';
+    h += '<label class="bth-toggle" style="margin:2px 0 8px"><input type="checkbox" id="bthRd" checked> Also send me a Discord DM</label>';
+    h += '<label class="bth-toggle"><input type="checkbox" id="bthRb" ' + (notifEnabled() ? 'checked' : '') + '> Browser alert on this device</label>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthRemSend()">Save reminder</button></div>';
+    modal(h);
+  };
+  window.bthRemSend = async function(){
+    var b = document.getElementById('bthSend'), txt = document.getElementById('bthRt').value.trim(), at = new Date(document.getElementById('bthRa').value).getTime();
+    if(!txt){ err('Write what to remind you about.'); return; }
+    if(!(at > Date.now())){ err('Pick a time in the future.'); return; }
+    if(document.getElementById('bthRb').checked && !notifEnabled()) await bthNotif({ checked: true });
+    b.disabled = true;
+    try{ await api('/api/booth/reminder', { text: txt, at: at - B.nowSkew, repeat: document.getElementById('bthRr').value, dm: document.getElementById('bthRd').checked }); closeM(); toast('⏰ Reminder saved'); bthLoad(); }
+    catch(e){ err(e.message); b.disabled = false; }
+  };
+  window.bthDel = async function(kind, id){
+    var what = { log:'this check-in', deposit:'this deposit', post:'this post', reminder:'this reminder' }[kind];
+    var ok = window.jmConfirm ? await jmConfirm('Delete ' + what + '?', { title:'Delete', ok:'Delete' }) : confirm('Delete ' + what + '?');
+    if(!ok) return;
+    try{ await api('/api/booth/' + kind + '/delete', { id: id }); closeM(); toast('Deleted'); bthLoad(); if(B.team) teamLoad(true); }
+    catch(e){ toast(e.message); }
+  };
+
+  /* ── reminders on this device ── */
+  function notifEnabled(){ try{ return localStorage.getItem('bth_notif') === '1' && window.Notification && Notification.permission === 'granted'; }catch(e){ return false; } }
+  window.bthNotif = async function(cb){
+    if(!cb.checked){ try{ localStorage.setItem('bth_notif', '0'); }catch(e){} return; }
+    if(!window.Notification){ toast('This browser can\'t show alerts.'); if(cb.tagName) cb.checked = false; return; }
+    var p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if(p !== 'granted'){ toast('Alerts are blocked. Allow notifications for this site in your browser settings.'); if(cb.tagName) cb.checked = false; return; }
+    try{ localStorage.setItem('bth_notif', '1'); }catch(e){}
+    toast('🔔 Browser alerts on');
+  };
+  function fire(r){
+    toast('⏰ ' + r.text);
+    if(notifEnabled()){ try{ var n = new Notification('⏰ Jammmy Mod Booth', { body: r.text, tag: 'bth-' + r.id + '-' + r.next_at, icon: 'jammmy-coin.webp' }); n.onclick = function(){ window.focus(); nav('booth'); n.close(); }; }catch(e){} }
+  }
+  function arm(list){
+    B.rTimers.forEach(clearTimeout); B.rTimers = [];
+    var t = Date.now();
+    (list || []).forEach(function(r){
+      if(!r.active) return;
+      var at = r.next_at - B.nowSkew, step = r.repeat === 'daily' ? 864e5 : r.repeat === 'weekly' ? 6048e5 : 0;
+      for(var k = 0; k < 8 && at - t < 864e5; k++){
+        if(at > t - 30000){ (function(rr, delay){ B.rTimers.push(setTimeout(function(){ fire(rr); }, Math.max(0, delay))); })(r, at - t); }
+        if(!step) break; at += step;
+      }
+    });
+  }
+  /* staff get their reminders armed on every page, refreshed every 15 min */
+  window.bthBg = function(){
+    if(!staff() || B.bg) return;
+    B.bg = true;
+    var go = function(){ if(!staff()) return; api('/api/booth').then(function(d){ B.nowSkew = d.now - Date.now(); arm(d.reminders); }).catch(function(){}); };
+    setTimeout(go, 4000); setInterval(go, 15 * 60000);
+  };
+  if(staff()) window.bthBg();
+  /* opened straight on #booth: the router ran before this script existed */
+  var bp = document.getElementById('booth'); if(bp && bp.classList.contains('show')) window.bthShow();
+
+  /* ── admin: team ── */
+  async function teamLoad(quiet){
+    var el = document.getElementById('bthTeam');
+    try{
+      var d = await api('/api/booth/team?week=' + B.off);
+      B.team = d;
+      var n = d.queue.logs.length + d.queue.deposits.length;
+      document.getElementById('bthQn').textContent = n || '';
+      if(B.tab === 'team'){ weekHead(d.week); paintTeam(); }
+    }catch(e){ if(!quiet) el.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
+  }
+  function paintTeam(){
+    var d = B.team, q = d.queue, h = '';
+    var items = q.logs.map(function(l){ return { k:'log', r:l, t:l.created_at }; }).concat(q.deposits.map(function(x){ return { k:'dep', r:x, t:x.created_at }; })).sort(function(a, b){ return a.t - b.t; });
+    h += '<div class="bth-card" style="margin-bottom:14px"><div class="bth-ch"><div><h3>📥 Waiting for review</h3><p class="bth-cap" style="margin:0">Pay only goes up once you approve. Check the screenshots first.</p></div><span class="bth-msg">' + items.length + ' to check</span></div><div class="bth-q">';
+    h += items.length ? items.map(function(it){
+      var r = it.r, c = it.k === 'log' ? catOf(r.cat) : null, t = it.k === 'log' ? new Date(Date.parse(r.day + 'T00:00:00Z')) : null;
+      var what = it.k === 'log' ? CAT_IC[r.cat] + ' <b>' + esc(c.name) + '</b> · ' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' <span style="color:var(--faint)">(' + money(c.pay / 7) + ')</span>'
+        : '🤝 <b>Deposit</b> · ' + esc(r.player) + ' · ' + money(r.amount);
+      return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div><div class="who">' + (window.uavHtml ? uavHtml(r.avatar, r.username, 32) : '') + '<div><b>' + esc(r.username || r.user_id) + '</b><small>' + ago(r.created_at) + '</small></div></div>'
+        + '<div class="what">' + what + (r.note ? '<br>“' + esc(r.note) + '”' : '') + (r.link ? '<br><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link.slice(0, 70)) + '</a>' : '') + '</div></div>'
+        + '<div class="btns"><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'' + it.k + '\',' + r.id + ',\'Proof from ' + esc(String(r.username || '').replace(/'/g, '')) + '\')">👁 ' + (r.proofs || 0) + ' screenshot' + (r.proofs === 1 ? '' : 's') + '</button>'
+        + (it.k === 'dep' ? '<input class="bth-amt" type="number" step="0.01" min="0" value="' + r.amount + '" id="bthAm_' + r.id + '" aria-label="Amount to count" title="Change if the real deposit is different">' : '')
+        + '<button type="button" class="bth-btn sm ok" onclick="bthRev(\'' + it.k + '\',' + r.id + ',true)">✓ Approve</button><button type="button" class="bth-btn sm no" onclick="bthRejOpen(\'' + it.k + '\',' + r.id + ')">✕ Reject</button></div>'
+        + '<div class="rej" id="bthRj_' + it.k + r.id + '" hidden><input placeholder="Why? They\'ll get this in a Discord DM" maxlength="300"><button type="button" class="bth-btn sm no" onclick="bthRev(\'' + it.k + '\',' + r.id + ',false)">Reject</button></div></div>';
+    }).join('') : '<div class="bth-empty">🎉 Nothing waiting. All caught up.</div>';
+    h += '</div></div>';
+    /* team table */
+    h += '<div class="bth-card"><div class="bth-ch"><div><h3>👥 Team ' + (d.week.current ? 'this week' : 'that week') + '</h3><p class="bth-cap" style="margin:0">Days approved out of 7 (⏳ = waiting). Tap a name to open their booth.</p></div></div><div class="bth-tw"><table class="bth-tt"><thead><tr><th>Member</th><th>Active</th>';
+    d.cats.forEach(function(c){ h += '<th title="' + esc(c.name) + '">' + CAT_IC[c.key] + ' ' + esc(CAT_SHORT[c.key] || c.name) + '</th>'; });
+    h += '<th>Deposits</th><th>Earned</th><th>Incentive</th><th>Total</th><th>Paid</th></tr></thead><tbody>';
+    h += d.team.map(function(m){
+      var row = '<tr><td><button type="button" class="nm" onclick="bthOpenUser(\'' + m.user_id + '\')">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 26) : '') + esc(m.username) + (m.on_shift ? ' <span class="bth-dot" title="On shift now"></span>' : '') + '</button>' + (m.pending_reviews ? '<div class="bth-lock">⏳ ' + m.pending_reviews + ' to review</div>' : '') + '</td><td>' + hm(m.active_ms) + '</td>';
+      m.cats.forEach(function(c){ row += '<td class="bth-days">' + c.approved_days + '<span style="color:var(--faint);font-weight:500">/7</span>' + (c.pending_days ? '<small>⏳' + c.pending_days + '</small>' : '') + '</td>'; });
+      row += '<td>' + money(m.deposits.approved) + (m.deposits.unlocked ? ' <span class="bth-lock" title="Incentive unlocked">🎉</span>' : '') + '</td>';
+      row += '<td class="n">' + money(m.earned) + '<div class="bth-mini"><i style="width:' + Math.min(100, m.earned / d.base * 100) + '%"></i></div></td>';
+      row += '<td><div class="bth-bon"><input type="number" min="0" step="0.01" value="' + (m.bonus || '') + '" placeholder="0" id="bthBn_' + m.user_id + '" aria-label="Incentive for ' + esc(m.username) + '"><button type="button" class="bth-btn sm ghost" onclick="bthBonus(\'' + m.user_id + '\')">Save</button></div></td>';
+      row += '<td class="n"><b>' + money(m.total) + '</b></td>';
+      row += '<td>' + (m.paid ? '<span class="bth-paid" title="by ' + esc(m.paid.by || '') + '">✓ ' + money(m.paid.amount) + '</span> <button type="button" class="bth-x" title="Undo" onclick="bthPaid(\'' + m.user_id + '\',false)">↺</button>' : '<button type="button" class="bth-btn sm ok" onclick="bthPaid(\'' + m.user_id + '\',true)"' + (m.total > 0 ? '' : ' disabled') + '>Mark paid</button>') + '</td></tr>';
+      return row;
+    }).join('') || '<tr><td colspan="11" class="bth-empty">No mods or admins yet.</td></tr>';
+    h += '</tbody></table></div></div>';
+    document.getElementById('bthTeam').innerHTML = h;
+  }
+  window.bthRejOpen = function(k, id){ var r = document.getElementById('bthRj_' + k + id); if(r){ r.hidden = !r.hidden; if(!r.hidden) r.querySelector('input').focus(); } };
+  window.bthRev = async function(k, id, ok){
+    var body = { kind: k, id: id, ok: ok };
+    if(!ok){ var inp = document.querySelector('#bthRj_' + k + id + ' input'); body.reason = inp ? inp.value.trim() : ''; if(!body.reason){ toast('Write a reason first'); if(inp) inp.focus(); return; } }
+    if(ok && k === 'dep'){ var a = document.getElementById('bthAm_' + id); if(a) body.amount = a.value; }
+    var card = document.getElementById('bthQ_' + k + id); if(card) card.style.opacity = '.4';
+    try{ await api('/api/booth/review', body); toast(ok ? '✓ Approved' : '✕ Rejected, they\'ll get a DM'); teamLoad(); }
+    catch(e){ toast(e.message); if(card) card.style.opacity = ''; }
+  };
+  window.bthBonus = async function(uid){
+    var v = document.getElementById('bthBn_' + uid).value;
+    try{ await api('/api/booth/week', { user_id: uid, week: B.team.week.key, bonus: v === '' ? 0 : v, bonus_note: '' }); toast('🎁 Incentive saved'); teamLoad(); }
+    catch(e){ toast(e.message); }
+  };
+  window.bthPaid = async function(uid, paid){
+    var m = B.team.team.find(function(t){ return t.user_id === uid; });
+    if(paid){ var ok = window.jmConfirm ? await jmConfirm('Mark ' + money(m.total) + ' as paid to ' + m.username + ' for this week?\n\nThey\'ll get a Discord DM.', { title:'Mark as paid', ok:'Mark paid' }) : confirm('Mark paid?'); if(!ok) return; }
+    try{ await api('/api/booth/week', { user_id: uid, week: B.team.week.key, paid: paid }); toast(paid ? '💸 Marked as paid' : 'Paid mark removed'); teamLoad(); }
+    catch(e){ toast(e.message); }
+  };
 })();
 </script>
 </body>
