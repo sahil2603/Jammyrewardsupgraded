@@ -8638,7 +8638,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             <button class="lbx-x" onclick="shareLeaderboardOnX()"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Share</button>
           </div>
         </div>
-        <div class="lbx-row lbx-row-head" id="lbxHeadRow"><span>Rank</span><span>Player</span><span class="w">Points</span><span class="p">Prize</span></div>
+        <div class="lbx-row lbx-row-head" id="lbxHeadRow"><span>Rank</span><span>Player</span><span class="w">Wagered</span><span class="p">Prize</span></div>
         <div id="lbFullRows"><div class="lbx-empty">Connecting to live leaderboard&hellip;</div></div>
         <button class="lbx-more" id="lbxMore" onclick="lbxShowAll()" hidden></button>
       </div>
@@ -11003,7 +11003,7 @@ var _lbxAll = [], _lbxShowAll = false, LBX_VISIBLE = 10;
 function lbxMoney(v){ return '$' + Number(v||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
 /* Power.win leaderboard shows race points (the vault still counts 1 point = $1). */
 function lbxPts(v){ return Number(v||0).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2}) + ' pts'; }
-function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && (CURRENT_LB_CASINO === 'powerwin' || CURRENT_LB_CASINO === 'treasuregg' || (CURRENT_LB_CASINO === 'double' && window._dblMeta && _dblMeta.points)); }
+function lbxIsPts(){ return typeof CURRENT_LB_CASINO !== 'undefined' && (CURRENT_LB_CASINO === 'powerwin' || CURRENT_LB_CASINO === 'treasuregg'); }   /* Double shows $ (Dec 2026) */
 function lbxVal(v){ return lbxIsPts() ? lbxPts(v) : lbxMoney(v); }
 function renderLeaderboardRows(wagers, rewards){
   var rowsEl = document.getElementById('lbFullRows');
