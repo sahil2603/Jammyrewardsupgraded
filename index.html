@@ -7924,8 +7924,6 @@ html body .nav-links a[data-page="live"]{color:#53fc18!important;--nc:#53fc18}
 html body .nav-links a[data-page="live"]:hover,html body .nav-links a[data-page="live"].active{color:#b4ff96!important;text-shadow:0 0 14px #53fc1866!important}
 html body .nav-links a[data-page="socials"]{color:#fb923c!important;--nc:#fb923c}
 html body .nav-links a[data-page="socials"]:hover,html body .nav-links a[data-page="socials"].active{color:#fed7aa!important;text-shadow:0 0 14px #fb923c66!important}
-html body .nav-links a[data-page="reviews"]{color:#34d399!important;--nc:#34d399}
-html body .nav-links a[data-page="reviews"]:hover,html body .nav-links a[data-page="reviews"].active{color:#a7f3d0!important;text-shadow:0 0 14px #34d39966!important}
 html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-links a.active{opacity:1}
 .nav-indicator{background:var(--nav-ind,currentColor)!important;box-shadow:0 0 10px var(--nav-ind,transparent)!important;transition:left .35s cubic-bezier(.2,.9,.3,1),width .35s cubic-bezier(.2,.9,.3,1),background .3s,box-shadow .3s}
 </style>
@@ -8085,7 +8083,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <a data-page="games">Games</a>
       <a data-page="live">Live Room</a>
       <a data-page="socials">Socials</a>
-      <a data-page="reviews">Reviews</a>
       <a data-page="requestslot" class="mob-only-link">🎰 Request a Slot</a>
       <a data-page="requestbattle" class="mob-only-link">⚔️ Request a Battle</a>
     </div>
@@ -8856,41 +8853,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <p class="dbx-fine">18+ only. Play responsibly. Double's own terms apply to all play and offers on Double.</p>
       </section>
       <div id="ptOther" class="pt-view"></div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="page" id="reviews">
-    <div class="sec-head"><h2>Slot Game <span class="g">Reviews</span></h2><p>Find your next slot: facts, full reviews and one-tap requests.</p></div>
-    <p class="intro">Browse 780+ slots, including this month's new releases and what's coming next, with provider, volatility and max-win at a glance. Tap <b>Read review</b> for the full breakdown, or <b>Request</b> to get Jammmy to play it on stream.</p>
-    <!-- SLOT LIBRARY: built from slots-catalog.json. Facts only (name, provider, volatility, max win);
-         the full review lives on Slot-Streamers and is linked out, never copied here. -->
-    <div class="inner sl-wrap" id="slotLibrary">
-      <div class="sl-head">
-        <div>
-          <h3 class="sl-title">Slot <span class="g">Library</span></h3>
-          <p class="sl-sub"><b id="slCount">—</b> slots</p>
-        </div>
-        <div class="sl-controls">
-          <input id="slSearch" type="search" placeholder="Search slot or provider…" aria-label="Search slots">
-          <select id="slProvider" aria-label="Provider"><option value="">All providers</option></select>
-          <select id="slVol" aria-label="Volatility">
-            <option value="">Any volatility</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="extreme">Extreme</option>
-          </select>
-          <select id="slSort" aria-label="Sort">
-            <option value="new">Newest releases</option><option value="review">Full review first</option><option value="az">A → Z</option><option value="max">Biggest max win</option>
-          </select>
-        </div>
-      </div>
-      <div class="sl-chips" id="slChips" role="tablist" aria-label="Show">
-        <button type="button" class="on" data-f="">All slots</button>
-        <button type="button" data-f="new"><span class="sl-dot"></span>New releases <em id="slNewN"></em></button>
-        <button type="button" data-f="soon">⏳ Coming soon <em id="slSoonN"></em></button>
-        <button type="button" data-f="review">★ Full reviews <em id="slRevN"></em></button>
-      </div>
-      <div class="sl-grid" id="slGrid"><div class="sl-empty">Loading slots…</div></div>
-      <div class="sl-more-row"><button class="sl-more" id="slMore" type="button" hidden>Show more slots</button></div>
-      <p class="sl-note">Slot facts come from our own catalog. Reviews open on slot-streamers.com in a new tab. Always check the game's info screen at your casino, as RTP can differ between sites.</p>
     </div>
   </section>
 
@@ -10363,7 +10325,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <a onclick="nav('ranks')">Jammmy Ranks</a>
       <a onclick="nav('games')">Jammmy Games</a>
       <a onclick="nav('socials')">Socials</a>
-      <a onclick="nav('reviews')">Reviews</a>
     </div>
 
     <!-- Col 3: Resources -->
@@ -10431,7 +10392,7 @@ window.addEventListener('resize',function(){
 
 /* Address-bar names. The Partners page's id is still "new" and the Guide's is "loyalty" (lots of code
    keys off those), but the URL shows #partners / #guide. Old #new / #loyalty links still open the right page. */
-var PAGE_SLUG = { 'new': 'partners' }, PAGE_ID = { partners: 'new', guide: 'home', loyalty: 'home', vault: 'home' };   /* the Guide page was removed (Dec 2026): old links land on home */
+var PAGE_SLUG = { 'new': 'partners' }, PAGE_ID = { partners: 'new', guide: 'home', loyalty: 'home', vault: 'home', reviews: 'home' };   /* the Guide page was removed (Dec 2026): old links land on home */
 function _pgMap(m, v){ v = String(v == null ? '' : v); var i = v.indexOf('/'), b = i < 0 ? v : v.slice(0, i); return (m[b] || b) + (i < 0 ? '' : v.slice(i)); }   /* maps the part before any "/" */
 function pageSlug(id){ return _pgMap(PAGE_SLUG, id); }
 function pageId(slug){ return _pgMap(PAGE_ID, slug); }
@@ -10456,7 +10417,6 @@ function showPage(id){
   if(id==='requestslot') loadRequestSlotPage();
   if(id==='requestbattle') loadRequestBattlePage();
   if(id==='home') loadHomeActivePlayers();
-  if(id==='reviews') loadSlotLibrary();
   if(id==='new' && typeof prcTick==='function') prcTick();
   if(id==='new' && window.ptView) ptView(psub);
   trackPageView(id);
@@ -11151,14 +11111,6 @@ function loadVaultSettings(){}   /* Vault retired: kept so old callers stay harm
 function initVaultBars(){}
 
 /* ============================================================
-   REVIEWS FILTER
-============================================================ */
-function filterReviews(q){
-  var sl=document.getElementById('slSearch');
-  if(sl){ sl.value=q||''; _slShown=SL_PAGE; if(_slotCatalog&&_slotCatalog.length) renderSlotLibrary(); }
-}
-
-/* ============================================================
    POWER.WIN PAGE (pwx): scroll reveals, unlock-track counter, code copy
 ============================================================ */
 function pwxCopy(btn){
@@ -11194,123 +11146,9 @@ function pwxCount(el){
     el.textContent = Math.round(e * to / 5) * 5; if(p < 1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
 }
-/* ============================================================
-   SLOT LIBRARY (Reviews page)
-   Built from our own slots-catalog.json. Each slot links out to its full review on
-   Slot-Streamers: straight to the review page when the entry has a verified "ss" slug,
-   otherwise to their search for that name. No review text or images are copied from them.
-============================================================ */
-var SL_PAGE = 24, _slShown = SL_PAGE, _slBound = false, _slChip = '';
-/* Release helpers: "released" is an ISO date (YYYY-MM-DD) or just a year ("2026") when the
-   studio hasn't published the exact day yet. Future dates = announced but not playable yet. */
+/* Release helper still used by the Request a Slot search (the Reviews page was removed Dec 2026). */
 var SL_TODAY = new Date().toISOString().slice(0,10);
 function slIsSoon(s){ return !!(s.released && s.released.length === 10 && s.released > SL_TODAY); }
-function slIsNew(s){
-  if(!s.released || slIsSoon(s)) return false;
-  if(s.released.length === 4) return +s.released >= new Date().getFullYear();
-  return (Date.now() - Date.parse(s.released)) / 864e5 <= 120;
-}
-function slFmtDate(d){ var t = new Date(d + 'T12:00:00Z'); return t.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); }
-function slRelKey(s){ return s.released ? (s.released.length === 4 ? s.released + '-00-00' : s.released) : ''; }
-var SL_GRADS = ['linear-gradient(135deg,#1f7a3d,#0c3d1e)','linear-gradient(135deg,#2aa6d6,#123a6b)','linear-gradient(135deg,#c9962e,#5a3210)','linear-gradient(135deg,#e0913a,#7a3d12)','linear-gradient(135deg,#7a3d9e,#2a1340)','linear-gradient(135deg,#a855f7,#3d1a6b)','linear-gradient(135deg,#dc2626,#4a0e0e)','linear-gradient(135deg,#0891b2,#083344)'];
-function slEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function slGrad(name){ var h = 0; for(var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) >>> 0; return SL_GRADS[h % SL_GRADS.length]; }
-var SL_THEMES=[[/egypt|pharaoh|anubis|scarab|pyramid|giza|horus|ankh|mummy|cleopatra|akhenaten|sphinx/,'🏺'],[/dragon/,'🐉'],[/wolf|fenrir/,'🐺'],[/viking|valhalla|thor|ymir|odin|loki|waylander|asgard|hel'?s/,'⚔️'],[/candy|sugar|cake|pudding|cupcake|cookie|sweet|bake/,'🍭'],[/fruit|cherry|berry/,'🍒'],[/pirate|bluebeard|captain|kraken/,'🏴‍☠️'],[/knight|crown|king|queen|castle|manor/,'👑'],[/fire|flaming|hot|burn|chilli|volcano|blaze/,'🔥'],[/fish|bass|ocean|pearl|shark/,'🐟'],[/zeus|god|olympus|athena|gladius|titan|poseidon|hades|pandora|trojan|minotaur|vulcan|zephyr/,'⚡'],[/gold|coin|cash|money|riches|wealth|fortune|treasure|bank|heist|loan/,'💰'],[/777|seven|sizzling|joker|classic|reel/,'🎰'],[/witch|potion|ritual|magic|spell|hex|curse|tome|book|scroll|mystery/,'🔮'],[/aztec|maya|temple|jungle|amazon/,'🗿'],[/samurai|ninja|dojo|japan|konbini|harakiri/,'🏯'],[/panda|tiger|monkey|rhino|buffalo|mustang|bronco|lion|ox|rabbit|cat|penguin|pigeon|bird|farm|chicken|turkey|piggy|pig|bear|capybara|saurus|snake/,'🐾'],[/clover|shamrock|lucky|leaf|irish|patrick/,'🍀'],[/football|ball/,'⚽'],[/christmas|xmas|snow|winter|arctic|gift/,'❄️'],[/space|astro|rocket|star|galaxy|cyber|plasma|solar|eclipse|moon|sun/,'🚀'],[/west|cowboy|frontier|wanted|bandit|prison|quentin|deadwood|tombstone/,'🤠'],[/rock|punk|party|dance|vegas|elvis|disco/,'🎸'],[/gem|diamond|jewel|emerald|crystal/,'💎'],[/train|rails|motor|racer/,'🚂'],[/vampire|zombie|dead|grim|skull|goblin|evil|ghost/,'💀']];
-function slIcon(name){ var n=name.toLowerCase(); for(var i=0;i<SL_THEMES.length;i++) if(SL_THEMES[i][0].test(n)) return SL_THEMES[i][1]; return '🎰'; }
-function slSparks(name){ var h=0,out=''; for(var i=0;i<name.length;i++) h=(h*33+name.charCodeAt(i))>>>0; for(var k=0;k<5;k++){ h=(Math.imul(h,1103515245)+12345)>>>0; out+='<s style="left:'+(6+h%88)+'%;top:'+(6+(h>>>8)%50)+'%;opacity:'+(.3+((h>>>16)%6)/10)+'"></s>'; } return out; }
-function slReviewUrl(s){
-  return s.ss ? 'https://www.slot-streamers.com/game-reviews/' + encodeURIComponent(s.ss)
-              : 'https://www.slot-streamers.com/game-reviews?search=' + encodeURIComponent(s.name);
-}
-async function loadSlotLibrary(){
-  var grid = document.getElementById('slGrid');
-  if(!grid) return;
-  await ensureSlotCatalog();
-  while(_slotCatalogLoading) await new Promise(function(r){ setTimeout(r, 60); });
-  var list = _slotCatalog || [];
-  if(!list.length){ grid.innerHTML = '<div class="sl-empty">Slot list is unavailable right now. Try again later.</div>'; return; }
-  if(!_slBound){
-    _slBound = true;
-    var provs = {}; list.forEach(function(s){ if(s.provider) provs[s.provider] = (provs[s.provider]||0) + 1; });
-    var sel = document.getElementById('slProvider');
-    Object.keys(provs).sort(function(a,b){ return a.localeCompare(b); }).forEach(function(p){
-      var o = document.createElement('option'); o.value = p; o.textContent = p + ' (' + provs[p] + ')'; sel.appendChild(o);
-    });
-    var nN=0,nS=0,nR=0; list.forEach(function(s){ if(slIsNew(s)) nN++; if(slIsSoon(s)) nS++; if(s.ss) nR++; });
-    document.getElementById('slNewN').textContent = nN; document.getElementById('slSoonN').textContent = nS; document.getElementById('slRevN').textContent = nR;
-    document.getElementById('slChips').addEventListener('click', function(e){
-      var b = e.target.closest('button'); if(!b) return;
-      _slChip = b.getAttribute('data-f');
-      this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
-      _slShown = SL_PAGE; renderSlotLibrary();
-    });
-    ['slSearch','slProvider','slVol','slSort'].forEach(function(id){
-      document.getElementById(id).addEventListener(id === 'slSearch' ? 'input' : 'change', function(){ _slShown = SL_PAGE; renderSlotLibrary(); });
-    });
-    document.getElementById('slMore').addEventListener('click', function(){ _slShown += SL_PAGE; renderSlotLibrary(true); });
-  }
-  renderSlotLibrary();
-}
-function renderSlotLibrary(appending){
-  var grid = document.getElementById('slGrid'), list = _slotCatalog || [];
-  var q = (document.getElementById('slSearch').value || '').toLowerCase().trim();
-  var prov = document.getElementById('slProvider').value;
-  var vol = document.getElementById('slVol').value;
-  var sort = document.getElementById('slSort').value;
-  var rows = list.filter(function(s){
-    if(prov && s.provider !== prov) return false;
-    if(vol && (s.volatility||'') !== vol) return false;
-    if(q && (s.name + ' ' + (s.provider||'')).toLowerCase().indexOf(q) === -1) return false;
-    if(_slChip === 'new' && !slIsNew(s)) return false;
-    if(_slChip === 'soon' && !slIsSoon(s)) return false;
-    if(_slChip === 'review' && !s.ss) return false;
-    return true;
-  });
-  rows.sort(function(a,b){
-    if(sort === 'max') return (b.max_win||0) - (a.max_win||0) || a.name.localeCompare(b.name);
-    if(sort === 'review' && !!a.ss !== !!b.ss) return a.ss ? -1 : 1;
-    if(sort === 'new'){
-      /* out now (newest first) -> announced but undated -> coming soon (soonest first) -> the rest */
-      var ga = slIsSoon(a) ? 2 : (a.released ? (a.released.length === 4 ? 1 : 0) : 3),
-          gb = slIsSoon(b) ? 2 : (b.released ? (b.released.length === 4 ? 1 : 0) : 3);
-      if(ga !== gb) return ga - gb;
-      var ka = slRelKey(a), kb = slRelKey(b);
-      if(ka !== kb) return ga === 2 ? (ka < kb ? -1 : 1) : (ka < kb ? 1 : -1);
-    }
-    return a.name.localeCompare(b.name);
-  });
-  document.getElementById('slCount').textContent = rows.length === list.length ? list.length : rows.length + ' of ' + list.length;
-  var from = appending ? grid.querySelectorAll('.sl-card').length : 0;
-  var page = rows.slice(from, _slShown);
-  var html = page.map(function(s, i){
-    var n = slEsc(s.name);
-    var v = s.volatility ? '<span class="v-' + slEsc(s.volatility) + '">● ' + slEsc(s.volatility.charAt(0).toUpperCase() + s.volatility.slice(1)) + '</span>' : '';
-    var mw = s.max_win ? '<span class="mw">Max <b>' + Number(s.max_win).toLocaleString('en-US') + 'x</b></span>' : '';
-    var soon = slIsSoon(s), isNew = slIsNew(s);
-    var rel = s.released ? (s.released.length === 10 ? '<span class="rel' + (soon ? ' soon' : '') + '">' + (soon ? 'Out ' : '') + slFmtDate(s.released) + '</span>' : (isNew ? '<span class="rel">New in ' + s.released + '</span>' : '')) : '';
-    var rtp = s.rtp ? '<span>RTP <b>' + s.rtp + '%</b></span>' : '';
-    return '<div class="sl-card' + (soon ? ' is-soon' : '') + '" style="animation-delay:' + Math.min(i*0.03, 0.5) + 's">'
-      + '<div class="sl-thumb fallback" style="background:' + slGrad(s.name) + '">' + (s.ss ? '<span class="sl-badge">Full review</span>' : '')
-      + (soon ? '<span class="sl-new soon">SOON</span>' : (isNew ? '<span class="sl-new">NEW</span>' : ''))
-      + '<div class="sl-art"><i>' + slIcon(s.name) + '</i>' + slSparks(s.name) + '</div><b>' + n + '</b>'
-      + (s.image ? '<img loading="lazy" alt="' + n + '" src="' + slEsc(s.image) + '" onload="this.parentNode.classList.remove(\'fallback\')" onerror="this.remove()">' : '') + '</div>'
-      + '<div class="sl-body"><div><div class="sl-name">' + n + '</div><div class="sl-prov">' + slEsc(s.provider || 'Unknown provider') + '</div></div>'
-      + '<div class="sl-facts">' + rel + v + mw + rtp + '</div>'
-      + (soon ? '<div class="sl-actions"><span class="sl-soon-note">⏳ Releases ' + slFmtDate(s.released) + '</span></div>'
-      : '<div class="sl-actions"><a class="sl-read' + (s.ss ? '' : ' search') + '" href="' + slReviewUrl(s) + '" target="_blank" rel="noopener">' + (s.ss ? 'Read review ↗' : 'Find review ↗') + '</a>'
-      + '<button class="sl-req" type="button" data-slot="' + n + '">Request</button></div>') + '</div></div>';
-  }).join('');
-  if(appending) grid.insertAdjacentHTML('beforeend', html);
-  else grid.innerHTML = html || '<div class="sl-empty">No slots match that. Try a different name or clear the filters.</div>';
-  document.getElementById('slMore').hidden = _slShown >= rows.length;
-}
-document.addEventListener('click', function(e){
-  var b = e.target.closest && e.target.closest('.sl-req');
-  if(!b) return;
-  var name = b.getAttribute('data-slot');
-  nav('requestslot');
-  setTimeout(function(){ pickFeaturedSlot(name); }, 350);
-});
 
 /* ============================================================
    WATCH LIVE / KICK API — fetch live status + real VODs
@@ -15784,7 +15622,7 @@ function loadRequestSlotPage(){
    slotslaunch.com's API access is tied to a paid plan, not free like their asset hosting.
    Rather than keep depending on a third party that can break without warning, this is a
    genuinely real, self-hosted list (152 well-known slots across 12 major providers,
-   compiled from general industry knowledge, same spirit as how the Reviews page above is
+   compiled from general industry knowledge, same spirit as the old Reviews page was
    built -- real curated content, not a live database call) served as a static file from
    this same site. Zero external dependency, so nothing about it can go down or get blocked.
    Fetched once and cached client-side, filtering in memory as they type. If the fetch fails
