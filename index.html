@@ -8332,7 +8332,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
     </div>
 
     <div class="hx-wrap">
-      <p class="hx-note hx-rv"><b>Leaderboard rules:</b> winners claim their prize by opening a ticket in our Discord, and wager abuse voids all rewards. <a href="#leaderboards" onclick="event.preventDefault(); showPage('leaderboards'); setTimeout(function(){ var t = document.getElementById('lbTerms'); if(t){ t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 400)">Read the full terms</a></p>
 
       <!-- ===================== RECENT POSTS (Dec 2026) ===================== -->
       <section class="jpc hx-rv" id="hpPosts" aria-label="Jammmy's recent posts" hidden>
@@ -9040,7 +9039,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <div id="pfNotifRows">
             <label class="pf-notif-row"><span><b style="font-weight:600">Jammmy goes live</b><br><span style="color:var(--faint);font-size:.8rem">The moment the Kick stream starts</span></span>
               <span class="pf-switch"><input type="checkbox" id="pfNotifLive" onchange="savePushPrefs()"><span></span></span></label>
-            <label class="pf-notif-row"><span><b style="font-weight:600">Coins credited</b><br><span style="color:var(--faint);font-size:.8rem">Vault payouts, rewards and refunds</span></span>
+            <label class="pf-notif-row"><span><b style="font-weight:600">Coins credited</b><br><span style="color:var(--faint);font-size:.8rem">Rewards, drops and refunds</span></span>
               <span class="pf-switch"><input type="checkbox" id="pfNotifCoins" onchange="savePushPrefs()"><span></span></span></label>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -9515,7 +9514,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <button class="admin-tab" data-tab="adminBulletinTab" onclick="switchAdminTab('adminBulletinTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8V5h6v5.8l2.5 3.2h-11z"/><path d="M8 3h8"/></svg><span>Mod Bulletin</span></button>
           <button class="admin-tab" data-tab="adminStreamTab" onclick="switchAdminTab('adminStreamTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 9.2v3.6l3.2-1.8z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Stream Studio</span></button>
           <button class="admin-tab" data-tab="adminPartnersTab" onclick="switchAdminTab('adminPartnersTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-5"/><path d="M3 12l4-4 3 2 4-3 3 2 4 3-4 4-3 3-3 1-4-4z"/></svg><span>Partners</span></button>
-          <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
           <div class="adm-grp" data-admin-only>Bot &amp; settings</div>
           <button class="admin-tab" data-tab="adminBotTab" onclick="switchAdminTab('adminBotTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg><span class="al">Jammmy Bot</span></button>
           <button class="admin-tab" data-tab="adminSocialTab" onclick="switchAdminTab('adminSocialTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="al">Socials</span></button>
@@ -10016,7 +10014,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <div class="bt-card" style="margin-bottom:16px"><h4>📖 What Jammmy Bot does</h4><div class="bt-guide" id="btGuide">Loading&hellip;</div></div>
           </section>
         </div>
-        <!-- VAULT TAB -->
         <!-- MAINTENANCE TAB -->
         <div id="adminMaintTab" class="admin-tab-panel" style="display:none">
           <div class="bt-card">
@@ -10057,10 +10054,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             </div>
           </div>
         </div>
-        <div id="adminVaultTab" class="admin-tab-panel" style="display:none">
-          <div class="vc" id="vcBox"><div class="bth-empty">Loading…</div></div>
-        </div>
-
         <!-- USERS TAB -->
         <div id="adminUsersTab" class="admin-tab-panel" style="display:none">
           <div class="mod-budget" data-mod-budget="coins" hidden></div>
@@ -10572,7 +10565,7 @@ var acts=[{t:'claimed a weekly bonus',c:'cash',v:()=>'+$'+(20+Math.floor(Math.ra
           {t:'won a raffle draw',c:'win',v:()=>'+$'+(50+Math.floor(Math.random()*450))},
           {t:'hit a multiplier',c:'win',v:()=>(5+Math.floor(Math.random()*120))+'x'},
           {t:'leveled up to Gold',c:'cash',v:()=>'12% RB'},
-          {t:'joined the vault',c:'win',v:()=>'💎'},
+          {t:'joined the leaderboard',c:'win',v:()=>'💎'},
           {t:'wagered this session',c:'cash',v:()=>'$'+(500+Math.floor(Math.random()*9500)).toLocaleString()}];
 var feed=document.getElementById('feed');
 function addFeed(){
@@ -11130,172 +11123,11 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.query
 
 
 /* ============================================================
-   VAULT
+   Shared helpers (the Community Vault that used to live here was retired on 21 Dec 2026)
 ============================================================ */
-/* Was hardcoded to always show $800/$1,000/80% everywhere, no matter what the real vault
-   balance was -- fetches the real admin-controlled values from the Worker now and updates
-   every display of it across the site (home mini-stat, home preview panel, full Vault
-   page) in sync, instead of three separate copies that could never agree with each other. */
-async function loadVaultSettings(){
-  return;   /* the Community Vault was retired at the end of 2026 */
-  try{
-    /* fetch() otherwise leaves cache behavior up to the browser's own heuristics for a
-       plain GET with no explicit Cache-Control from the Worker -- confirmed as the likely
-       reason the vault balance could still show stale even with the 30s auto-refresh now
-       in place (the refresh was firing, but potentially being served from HTTP cache
-       instead of hitting the network). Forces a real network round-trip every time. */
-    var res = await fetch(AUTH_API + '/api/vault', { cache: 'no-store' });
-    var data = await res.json();
-    var v = data.vault;
-    var pool = data.pool || {};
-    if(!res.ok || !v) throw new Error(data.error || ('vault ' + res.status));
-    _vaultRetry = 0;
-    /* Vault progress now tracks the shared distribution pool (approved users' earned coins,
-       held back until the pool collectively reaches the threshold) rather than the old
-       admin-set target -- unclaimed wagering (people who haven't verified their username
-       yet) is a completely separate number, shown elsewhere on the page, and never affects
-       this bar. */
-    var current = pool.total || 0;
-    var target = pool.threshold || 10000;
-    /* A payout just happened that this browser hasn't seen yet: show the vault at 100% with the
-       "VAULT FULL" celebration first, then drop to the real level once it's closed. */
-    if(vaultPayoutUnseen(pool)){
-      current = target;
-      showVaultFull(pool);
-    }
-    var pct = Math.min(100, Math.round((current/target)*100));
-    var remaining = Math.max(0, target - current);
+/* includes former partners (RustMafia, DegenCity...) so OLD records (past claims/redemptions) still show a proper name */
+var CASINO_DISPLAY_NAMES = {double:'Double', upgrader:'Upgrader', rustmagic:'RustMagic', rustmafia:'RustMafia', degencity:'DegenCity', powerwin:'Power.win', rbxwin:'RBXWIN', treasuregg:'TreasureGG'};
 
-    updateVaultMascotVideo(pct);
-
-    [document.getElementById('homeMiniVaultBalance'), document.getElementById('homeVaultBalance'), document.getElementById('vpProgVal')].forEach(function(el){
-      if(!el) return;
-      el.dataset.count = current;
-      if(el.dataset.done){ el.innerHTML = Math.floor(current).toLocaleString() + '<span style="font-size:.38em;font-weight:600;opacity:.85;margin-left:.15em">Coins</span>'; }
-    });
-
-    var goalText = Math.floor(target).toLocaleString() + ' Coins';
-    if(document.getElementById('homeVaultGoal')) document.getElementById('homeVaultGoal').textContent = goalText;
-    if(document.getElementById('vpProgGoal')) document.getElementById('vpProgGoal').textContent = goalText;
-
-    var b = document.getElementById('vaultBar'); if(b) b.style.width = pct+'%';
-    if(window.hxVaultUpdate) hxVaultUpdate(pct);
-    var b2 = document.getElementById('vaultBar2'); if(b2) b2.style.width = pct+'%';
-
-    if(document.getElementById('homeVaultPct')) document.getElementById('homeVaultPct').textContent = pct+'% complete';
-    if(document.getElementById('vpPctText')) document.getElementById('vpPctText').textContent = pct+'% complete';
-    if(document.getElementById('vpMiniPct')) document.getElementById('vpMiniPct').textContent = pct+'%';
-    if(document.getElementById('homeVaultRemaining')) document.getElementById('homeVaultRemaining').textContent = Math.floor(remaining).toLocaleString()+' Coins remaining';
-    if(document.getElementById('vpRemainingText')) document.getElementById('vpRemainingText').textContent = Math.floor(remaining).toLocaleString()+' Coins remaining';
-
-    if(pool.last_distributed_amount != null){
-      var addedText = '+'+Math.floor(pool.last_distributed_amount).toLocaleString()+' Coins';
-      if(document.getElementById('homeLastAdded')) document.getElementById('homeLastAdded').textContent = addedText;
-      if(document.getElementById('vpMiniLastAdded')) document.getElementById('vpMiniLastAdded').textContent = Math.floor(pool.last_distributed_amount).toLocaleString()+' Coins';
-    }
-    if(pool.last_distributed_at){
-      var distDate = new Date(pool.last_distributed_at).toLocaleString();
-      if(document.getElementById('homeLastAddedDate')) document.getElementById('homeLastAddedDate').textContent = distDate;
-      if(document.getElementById('vpMiniLastAddedDate')) document.getElementById('vpMiniLastAddedDate').textContent = distDate;
-      if(document.getElementById('vmLastAddedDate')) document.getElementById('vmLastAddedDate').textContent = distDate;
-      var noteEl = document.getElementById('vaultDistributedNotice');
-      if(noteEl){
-        noteEl.style.display = 'block';
-        noteEl.innerHTML = '🎉 Last vault coins distributed on <b>'+distDate+'</b>'+(pool.last_distributed_amount != null ? ' — '+Math.floor(pool.last_distributed_amount).toLocaleString()+' Coins shared out' : '');
-      }
-    }
-
-    /* Vault modal (the popup opened from clicking the home page vault balance) was a fully
-       static, hardcoded copy of the same $800/$1,000/80% numbers — never wired to real data
-       at all. Now driven by the same fetch as everywhere else. */
-    if(document.getElementById('vmBar')) document.getElementById('vmBar').style.width = pct+'%';
-    if(document.getElementById('vmPct')) document.getElementById('vmPct').textContent = pct+'% complete';
-    if(document.getElementById('vmGoalTop')) document.getElementById('vmGoalTop').textContent = Math.floor(target).toLocaleString()+' Coins goal';
-    if(document.getElementById('vmCurrent')) document.getElementById('vmCurrent').textContent = Math.floor(current).toLocaleString()+' Coins';
-    if(document.getElementById('vmGoal')) document.getElementById('vmGoal').textContent = Math.floor(target).toLocaleString()+' Coins';
-    if(v.last_added_amount != null && document.getElementById('vmLastAdded')) document.getElementById('vmLastAdded').textContent = Math.floor(v.last_added_amount).toLocaleString()+' Coins';
-  }catch(e){
-    console.error('Failed to load vault settings:', e);
-    /* Right after a worker deploy the first vault calculation can take a while or fail once --
-       retry soon instead of leaving 0 on screen until the 2-minute refresh. */
-    if(_vaultRetry < 5){ _vaultRetry++; setTimeout(loadVaultSettings, 2500 * _vaultRetry); }
-  }
-}
-var _vaultRetry = 0;
-function initVaultBars(){ loadVaultSettings(); loadVaultPlayers(); }
-
-var VAULT_SEEN_KEY = 'jm_vault_payout_seen', _vaultFullOpen = false;
-function vaultPayoutUnseen(pool){
-  if(!pool || !pool.last_distributed_at) return false;
-  var at = Date.parse(pool.last_distributed_at); if(!isFinite(at)) return false;
-  if(Date.now() - at > 7 * 24 * 3600 * 1000) return false;          /* only celebrate a payout from the last 7 days */
-  if(_vaultFullOpen) return true;
-  var seen = null; try{ seen = localStorage.getItem(VAULT_SEEN_KEY); }catch(e){}
-  return seen !== pool.last_distributed_at;
-}
-function showVaultFull(pool){
-  if(_vaultFullOpen || document.getElementById('vaultFullFx')) return;
-  _vaultFullOpen = true;
-  var amt = Math.floor(pool.last_distributed_amount || 0).toLocaleString();
-  var n = pool.last_distributed_count;
-  var conf = '', hw = window.isHW && isHW();
-  for(var i = 0; i < 70; i++){
-    var c = (hw ? ['#ff7a1a','#a855f7','#7cff4f','#ffb347','#c084fc','#c6ff8a'] : ['#fbbf24','#a855f7','#22d3ee','#f472b6','#4ade80','#fde68a'])[i % 6];
-    if(hw && i % 5 === 0){ conf += '<i class="hwe" style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(Math.random()*2.4).toFixed(2)+'s;animation-duration:'+(3+Math.random()*2.4).toFixed(2)+'s">'+['🎃','🦇','💀','👻','🕸️'][i % 5]+'</i>'; continue; }
-    conf += '<i style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+c+';animation-delay:'+(Math.random()*2.4).toFixed(2)+'s;animation-duration:'+(2.6+Math.random()*2.2).toFixed(2)+'s;transform:rotate('+Math.round(Math.random()*360)+'deg)'+(i%3===0?';border-radius:50%;width:9px;height:9px':'')+'"></i>';
-  }
-  var me = null; try{ me = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){}
-  var fx = document.createElement('div');
-  fx.id = 'vaultFullFx'; fx.className = 'vfx'; fx.setAttribute('role', 'dialog'); fx.setAttribute('aria-label', 'The vault is full');
-  fx.innerHTML = '<div class="vfx-rays" aria-hidden="true"></div><div class="vfx-conf" aria-hidden="true">'+conf+'</div>'
-    + '<div class="vfx-card">'
-      + '<div class="vfx-jar"><div class="vfx-ring"></div><video autoplay loop muted playsinline poster="jar-8.webp" src="jar-8.webm"></video><img class="vfx-coin c1" src="jammmy-coin.webp" alt=""><img class="vfx-coin c2" src="jammmy-coin.webp" alt=""><img class="vfx-coin c3" src="jammmy-coin.webp" alt=""></div>'
-      + '<span class="vfx-kick">'+(hw ? '🎃 Spooky Community Vault 🦇' : 'Community Vault')+'</span>'
-      + '<h2 class="vfx-title">Vault <b>full!</b></h2>'
-      + '<div class="vfx-meter"><span></span><em>100%</em></div>'
-      + '<p class="vfx-sub"><b>'+amt+' coins</b> were just paid out'+(n ? ' to <b>'+n+' verified player'+(n === 1 ? '' : 's')+'</b>' : ' to verified players')+'. Unclaimed coins roll into the next vault.</p>'
-      + '<div class="vfx-btns">'+(me ? '<button type="button" class="vfx-go" onclick="closeVaultFull(\'profile\')">🪙 Check my coins</button>' : '<button type="button" class="vfx-go" onclick="closeVaultFull(\'loyalty\')">Claim your username</button>')+'<button type="button" class="vfx-close" onclick="closeVaultFull()">Nice!</button></div>'
-    + '</div>';
-  if(hw){ var vj = fx.querySelector('.vfx-jar'); if(vj){ var hh = document.createElement('div'); hh.className = 'hw-hat'; hh.innerHTML = HW_SVG.hat(); vj.appendChild(hh); setTimeout(function(){ window.hwFitHats && window.hwFitHats(); }, 30); } }
-  document.body.appendChild(fx);
-  requestAnimationFrame(function(){ fx.classList.add('in'); });
-  fx.addEventListener('click', function(e){ if(e.target === fx) closeVaultFull(); });
-  try{ localStorage.setItem(VAULT_SEEN_KEY, pool.last_distributed_at); }catch(e){}   /* seen once = done */
-}
-function closeVaultFull(goTo){
-  var fx = document.getElementById('vaultFullFx'); if(!fx) return;
-  fx.classList.remove('in'); fx.classList.add('out');
-  setTimeout(function(){ fx.remove(); _vaultFullOpen = false; loadVaultSettings(); /* now drops to the real level */ }, 450);
-  if(goTo && typeof nav === 'function') nav(goTo);
-}
-
-/* Picks which of the 8 jar-filling videos to show based on how full the vault actually is
-   (8 videos = 8 buckets of 12.5% each, video 1 = emptiest, video 8 = fullest). Only swaps
-   the <source> and reloads if the bucket actually changed, so this doesn't restart/flicker
-   the video every time loadVaultSettings() runs on an unrelated refresh. */
-var _vaultVideoIndex = null;
-function updateVaultMascotVideo(pct){
-  window._lastVaultPct = pct;
-  if(window.jarFbSet) window.jarFbSet(pct);
-  var video = document.getElementById('vaultMascotVideo');
-  var source = document.getElementById('vaultMascotSource');
-  if(!video || !source) return;
-  /* Videos 1-7 show 1/7 ... 7/7 of the jar filled (7 = completely full); 8 = full + celebrating.
-     Round DOWN so the jar never looks fuller than the vault really is (90% shows 6/7, not full).
-     Full jar only at 100%. */
-  var idx = pct >= 100 ? 8 : Math.max(1, Math.min(6, Math.floor((pct/100)*7)));
-  if(idx === _vaultVideoIndex) return;
-  _vaultVideoIndex = idx;
-  video.poster = 'jar-' + idx + '.webp'; /* shows instantly while the (small) video loads */
-  source.src = 'jar-' + idx + '.webm';
-  video.load();
-  video.play().catch(function(){}); /* autoplay can be blocked before any user interaction on some browsers -- non-fatal, video still shows its first frame */
-}
-/* Coin balances go through floating-point arithmetic (0.1 coins per dollar wagered, plus
-   repeated add/deduct operations) which can leave ugly artifacts like 0.4300000000000068
-   if displayed raw -- confirmed this actually happened live. Backend now rounds to 2
-   decimals at the database level too, but this is the display-side safety net regardless
-   of what's already stored. */
 /* Shared empty-state block for every admin list -- was previously just a bare line of plain
    text with no visual weight at all, which is a big part of why the admin panel looked
    "static" on first glance: whenever there's little/nothing pending (a common, ordinary
@@ -11315,223 +11147,8 @@ function fmtCoins(n){
   return (Math.round((+n||0) * 100) / 100).toLocaleString(undefined, {maximumFractionDigits: 2});
 }
 
-/* includes former partners (RustMafia, DegenCity...) so OLD records (past claims/redemptions) still show a proper name */
-var CASINO_DISPLAY_NAMES = {double:'Double', upgrader:'Upgrader', rustmagic:'RustMagic', rustmafia:'RustMafia', degencity:'DegenCity', powerwin:'Power.win', rbxwin:'RBXWIN', treasuregg:'TreasureGG'};
-var KNOWN_CASINOS_DISPLAY_LIST = ['double'];
-var _vaultPlayersData = [];
-var _vaultPlayerCasinoFilter = '';
-
-/* Live Players — was 100% static placeholder data (fake names, fake numbers) this whole
-   time. Now pulls real linked users, matches their linked casino usernames against that
-   casino's live wager data, and computes each person's actual vault share using the
-   confirmed formula: (their combined wagered across every casino they've linked / total
-   wagered by every linked user) * the vault's current coin total. Recalculated fresh on
-   every page view per spec -- not cached. */
-var _casinoWagersData = [], _playersRetry = 0;
-async function loadVaultPlayers(){
-  return;   /* Vault retired */
-  var listEl = document.getElementById('vaultPlayers');
-  if(!listEl) return;
-  var refreshBtn = document.getElementById('vplRefreshBtn');
-  if(refreshBtn){ refreshBtn.disabled = true; refreshBtn.style.opacity = '.5'; refreshBtn.textContent = '…'; }
-  if(!_casinoWagersData.length) listEl.innerHTML = '<div class="vpp-skel"></div><div class="vpp-skel"></div><div class="vpp-skel"></div><div class="vpp-skel"></div>';
-  try{
-    var token = localStorage.getItem('jammy_session_token');
-    var headers = token ? { 'Authorization': 'Bearer ' + token } : {};
-    var res = await fetch(AUTH_API + '/api/casino-wagers', { headers: headers, cache: 'no-store' });
-    var data = await res.json();
-    if(!res.ok || !Array.isArray(data.wagers)) throw new Error(data.error || ('casino-wagers ' + res.status));
-    _playersRetry = 0;
-    _casinoWagersData = data.wagers || [];
-    renderVaultPlayers();
-    renderUnclaimedCard(data);
-    renderVaultSummaryStats();
-  }catch(e){
-    console.error('Failed to load vault players:', e);
-    if(_playersRetry < 5){ _playersRetry++; setTimeout(loadVaultPlayers, 2500 * _playersRetry); }
-    else listEl.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--faint)">Couldn\'t load live players right now — try refreshing.</div>';
-  }
-  if(refreshBtn){ refreshBtn.disabled = false; refreshBtn.style.opacity = '1'; refreshBtn.textContent = '↻'; }
-}
-
-/* "All Leaderboards Wagered / Claimed / Unclaimed" summary row -- was hardcoded to
-   $134,179/$17,354/$116,826 forever, which had drifted completely out of sync with the
-   real numbers shown just below it in the Unclaimed wagering card. Computed from the same
-   wager list already fetched for Live Players, so the two can never disagree again. */
-function renderVaultSummaryStats(){
-  var totalWagered = 0, claimedWagered = 0, unclaimedWagered = 0;
-  var casinosSeen = {};
-  _casinoWagersData.forEach(function(w){
-    totalWagered += w.wager;
-    if(w.status === 'approved') claimedWagered += w.wager; else unclaimedWagered += w.wager;
-    casinosSeen[w.casino] = true;
-  });
-  var allEl = document.getElementById('vpAllWagered');
-  var claimedEl = document.getElementById('vpClaimedWagered');
-  var unclaimedEl = document.getElementById('vpUnclaimedWagered');
-  var activeEl = document.getElementById('vpActivePlayers');
-  var liveEl = document.getElementById('vpLiveLeaderboards');
-  if(allEl) allEl.textContent = '$'+Math.round(totalWagered).toLocaleString();
-  if(claimedEl) claimedEl.textContent = '$'+Math.round(claimedWagered).toLocaleString();
-  if(unclaimedEl) unclaimedEl.textContent = '$'+Math.round(unclaimedWagered).toLocaleString();
-  if(activeEl) activeEl.textContent = _casinoWagersData.length;
-  if(liveEl) liveEl.textContent = _casinoWagersData.filter(function(w){ return w.status === 'approved'; }).length;
-}
-
-/* "Unclaimed wagering" card — now reflects the real claim system: unclaimed + pending
-   wagering per casino (neither has resulted in coins being paid out yet), and the estimate
-   is real potential coins (wagered x 0.1) rather than a share of anything, capped at
-   whatever's actually left in the vault. */
-function renderUnclaimedCard(data){
-  var subEl = document.getElementById('vplSub');
-  var estEl = document.getElementById('vplEst');
-  var listEl = document.getElementById('vplCasinos');
-  if(!listEl) return;
-
-  /* Was silently showing a lower total with zero explanation whenever a casino's own API
-     had a bad moment (timeout, rate limit, brief outage) -- looked exactly like a bug (e.g.
-     "the Upgrader wager isn't being counted") when it's really that casino's data being
-     temporarily unavailable. Now shown plainly instead of hidden. */
-  var warnEl = document.getElementById('vplWarning');
-  if(warnEl){
-    if(data.failed_casinos && data.failed_casinos.length){
-      var names = data.failed_casinos.map(function(c){ return CASINO_DISPLAY_NAMES[c] || c; }).join(', ');
-      warnEl.textContent = '⚠️ Couldn\'t reach ' + names + ' right now — totals below may be temporarily incomplete until it responds again.';
-      warnEl.style.display = 'block';
-    } else {
-      warnEl.style.display = 'none';
-    }
-  }
-
-  var byCasino = {};
-  KNOWN_CASINOS_DISPLAY_LIST.forEach(function(c){ byCasino[c] = { wagered: 0, players: 0 }; });
-  (data.wagers || []).forEach(function(w){
-    if(w.status === 'approved' || w.casino === 'powerwin' || w.casino === 'treasuregg') return;   /* Power.win and TreasureGG retired: nothing left to claim there */
-    if(!byCasino[w.casino]) byCasino[w.casino] = { wagered: 0, players: 0 };
-    byCasino[w.casino].wagered += w.wager;
-    byCasino[w.casino].players++;
-  });
-  var totalUnclaimed = Object.values(byCasino).reduce(function(s,c){ return s + c.wagered; }, 0);
-  var potentialCoins = Math.min((data.vault_remaining || 0), totalUnclaimed * 0.1);
-
-  var waitingPlayers = Object.values(byCasino).reduce(function(s,c){ return s + c.players; }, 0);
-  if(subEl){ subEl.innerHTML = '<b>'+waitingPlayers+' player'+(waitingPlayers===1?'':'s')+'</b> wagered <b>$'+Math.round(totalUnclaimed).toLocaleString()+'</b> but haven\'t claimed their username yet. Their coins stay in the vault until they do, then they\'re paid at the next payout. Is one of them you?'; }
-  if(false) subEl.textContent = '$'+Math.round(totalUnclaimed).toLocaleString()+' not claimed yet. Claim your username from your Profile page — once approved, your wagering counts toward the vault, and coins are distributed automatically once it fills.';
-  if(estEl) estEl.textContent = Math.round(potentialCoins).toLocaleString()+' Coins';
-
-  var CASINO_LOGOS = {
-    double: '<img src="double.svg" alt="Double" style="max-height:18px;max-width:100%;width:auto;object-fit:contain">',
-    powerwin: '<img src="powerwin.webp" alt="Power.win" style="max-height:22px;max-width:100%;width:auto;object-fit:contain">',
-    treasuregg: '<img src="tgg-logo.webp" alt="TreasureGG" style="max-height:22px;max-width:100%;width:auto;object-fit:contain">',
-  };
-
-  listEl.innerHTML = KNOWN_CASINOS_DISPLAY_LIST.map(function(casino){
-    var c = byCasino[casino];
-    return '<div class="vpl-cas">'
-      + '<div class="vpl-logo-box">' + CASINO_LOGOS[casino] + '</div>'
-      + '<div><b>'+(CASINO_DISPLAY_NAMES[casino]||casino)+'</b><span>$'+Math.round(c.wagered).toLocaleString()+' unclaimed · '+c.players+' player'+(c.players===1?'':'s')+' · '+Math.round(c.wagered*0.1).toLocaleString()+' coins waiting</span></div>'
-      + '<button class="vpl-btn" onclick="nav(\'profile\')">Claim my username →</button>'
-    + '</div>';
-  }).join('');
-}
-
-function renderVaultPlayers(){
-  var listEl = document.getElementById('vaultPlayers');
-  if(!listEl) return;
-  var f = _vaultPlayerCasinoFilter;
-  /* Jammy's own account isn't listed among the vault players (the totals above still include it) */
-  var VAULT_HIDE = ['liquiddogj', 'jammmyraw'];
-  var list = _casinoWagersData.filter(function(w){ return VAULT_HIDE.indexOf(String(w.name || '').trim().toLowerCase()) < 0; });
-  var filtered = !f ? list
-    : f === 'verified' ? list.filter(function(w){ return w.status === 'approved'; })
-    : f === 'unclaimed' ? list.filter(function(w){ return w.status !== 'approved'; })
-    : list.filter(function(w){ return w.casino === f; });
-
-  var countEl = document.querySelector('.vp-players .vpp-count');
-  if(countEl) countEl.textContent = '● ' + list.length + ' Player' + (list.length===1?'':'s');
-
-  if(!filtered.length){
-    listEl.innerHTML = '<div style="padding:40px 20px;text-align:center;color:var(--faint)">'+(f === 'unclaimed' ? 'Everyone has claimed their username 🎉' : f === 'verified' ? 'No verified players yet.' : 'No wagering found here yet.')+'</div>';
-    return;
-  }
-
-  var myUser = null;
-  try{ myUser = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){}
-
-  var shown = _vaultShowAll ? filtered : filtered.slice(0, 10);
-  listEl.innerHTML = shown.map(function(w, i){
-    var initial = (w.name||'?').charAt(0).toUpperCase();
-    var isTop3 = i < 3;
-    var medal = ['🥇','🥈','🥉'][i] || '';
-    var topGlow = ['251,191,36', '148,163,184', '217,119,6'][i] || '';
-    return '<div class="vpp-row'+(isTop3 ? ' vpp-row-top3' : '')+'"'+(isTop3 ? ' style="--top-glow:'+topGlow+'"' : '')+'>'
-      + (isTop3
-          ? (w.avatar ? '<div class="vpp-avwrap">'+uavHtml(w.avatar, w.claimed_by || w.name, 46, 'uav-ring')+'<span class="vpp-medal-badge">'+medal+'</span></div>' : '<div class="vpp-medal">'+medal+'</div>')
-          : (w.avatar ? uavHtml(w.avatar, w.claimed_by || w.name, 48, 'uav-ring') : '<div class="vpp-avatar" style="--av-a:#a855f7;--av-b:#5b8def">'+initial+'</div>'))
-      + '<div class="vpp-info">'
-        + '<b>'+(w.name||'—')+'</b>'
-        + '<div class="vpp-meta">'
-          + (w.status === 'approved'
-              ? '<span class="vpp-st ok">✓ Verified'+(w.claimed_by ? ' · '+pccEsc(w.claimed_by) : '')+'</span>'
-              : w.status === 'pending' ? '<span class="vpp-st wait">⏳ Being verified</span>'
-              : '<span class="vpp-st no">Not claimed · <a onclick="nav(\'profile\')">is this you?</a></span>')
-          + ((w.is_mine || (myUser && w.claimed_by && w.claimed_by === myUser.username)) ? '<span class="vpp-st me">You</span>' : '')
-          + (w.casino ? '<span class="vpp-cas vpp-cas-'+pccEsc(w.casino)+'">'+pccEsc(CASINO_DISPLAY_NAMES[w.casino]||w.casino)+'</span>' : '')
-        + '</div>'
-      + '</div>'
-      + '<div class="vpp-wager"'+(isTop3 ? ' style="color:rgb('+topGlow+');font-size:1.15rem"' : '')+'>$'+Number(w.wager).toLocaleString(undefined,{maximumFractionDigits:0})+'<small>'+Math.floor(w.wager*0.1).toLocaleString()+' coins</small></div>'
-    + '</div>';
-  }).join('')
-  + (filtered.length > 10
-      ? '<button type="button" class="vpp-more" aria-expanded="'+(_vaultShowAll?'true':'false')+'" onclick="vaultToggleAll()">'
-        + (_vaultShowAll ? 'Show top 10 only' : 'Show all '+filtered.length+' players') + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>'
-      : '');
-}
-var _vaultShowAll = false;
-function vaultToggleAll(){
-  _vaultShowAll = !_vaultShowAll;
-  renderVaultPlayers();
-  if(!_vaultShowAll){ var h = document.querySelector('.vp-players'); if(h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-}
-
-async function claimCasinoAccount(casino, username){
-  var token = localStorage.getItem('jammy_session_token');
-  if(!token){ startDiscordLogin(); return; }
-  if(!await jmConfirm('Claim "'+username+'" on '+(CASINO_DISPLAY_NAMES[casino]||casino)+' as your account? An admin will verify this — once approved, your wagering counts toward Jammmy\'s leaderboard and your rank.')) return;
-  try{
-    var res = await fetch(AUTH_API + '/api/claim-casino-account', {
-      method: 'POST',
-      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ casino: casino, username: username })
-    });
-    var data = await res.json();
-    if(res.ok){
-      alert('Claim submitted! An admin will review it soon.');
-      loadVaultPlayers();
-    } else {
-      alert(data.error || 'Failed to submit claim.');
-    }
-  }catch(e){
-    console.error('Claim failed:', e);
-    alert('Network error — please try again.');
-  }
-}
-
-function refreshVaultPlayers(){
-  var btn=document.querySelector('.vpp-refresh');
-  if(btn) btn.textContent='↻ Refreshing...';
-  loadVaultPlayers().then(function(){
-    if(btn) setTimeout(function(){btn.textContent='↻ Refresh';},400);
-  });
-}
-document.querySelectorAll('.vpp-tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    document.querySelectorAll('.vpp-tab').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    _vaultPlayerCasinoFilter = t.dataset.casino || ''; _vaultShowAll = false;
-    renderVaultPlayers();
-  });
-});
+function loadVaultSettings(){}   /* Vault retired: kept so old callers stay harmless */
+function initVaultBars(){}
 
 /* ============================================================
    REVIEWS FILTER
@@ -13499,7 +13116,6 @@ function switchAdminTab(tabId){
   if(tabId==='adminChallengesTab') achLoad();
   if(tabId==='adminStreamTab' && window.ssLoad) ssLoad();
   if(tabId==='adminBulletinTab' && window.bthBulMount) bthBulMount('admBulletin');
-  if(tabId==='adminVaultTab' && window.vcLoad) vcLoad();
   if(tabId==='adminMaintTab') amtLoad();
   if(tabId==='adminHomeTab'){ if(typeof loadLiveCardSettings==='function') loadLiveCardSettings(); if(typeof loadAdminPushStats==='function') loadAdminPushStats(); }
 }
@@ -23005,91 +22621,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 </script>
 
 <script>
-/* ═════════ Retiring the Community Vault (end of 2026) ═════════
-   Admin → Vault: preview the final payout, then one button pays every verified player their
-   share, forfeits shares of usernames nobody claimed, switches the Vault off and (optionally)
-   posts the 2027 announcement through the bot to Discord and Kick chat. */
-(function(){
-  var DRAFT = "🎉 Big changes as we head into 2027! We're revamping the rank-up system and saying goodbye to the Community Vault. Everyone with a verified casino username has just been paid their full Vault share. Shares for usernames that were never claimed have expired. More on the new ranks soon. Thanks for an amazing 2026! 💜";
-  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function n(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
-  async function call(body){
-    var t = localStorage.getItem('jammy_session_token') || '';
-    var r = await fetch(AUTH_API + '/api/admin/vault-close', body ? { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + t }, body: JSON.stringify(body) } : { headers:{ Authorization:'Bearer ' + t } });
-    var j = {}; try{ j = await r.json(); }catch(e){}
-    if(!r.ok) throw new Error(j.error || ('Error ' + r.status));
-    return j;
-  }
-  window.vcLoad = async function(){
-    var box = document.getElementById('vcBox'); if(!box) return;
-    box.innerHTML = '<div class="bth-empty">Working out the final payout…</div>';
-    try{ var d = await call(); }catch(e){ box.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; return; }
-    if(d.closed){
-      var i = d.info || {};
-      box.innerHTML = '<div class="vc-done"><div class="vc-ic">🔒</div><div><h3>The Vault is closed</h3><p>Closed ' + esc(new Date(d.closed_at).toLocaleString()) + (i.by ? ' by <b>' + esc(i.by.replace(/\.+$/, '')) + '</b>' : '') + '.'
-        + (i.paid_players != null ? ' Final payout: <b>' + n(i.paid_coins) + ' coins</b> to <b>' + n(i.paid_players) + '</b> verified player' + (i.paid_players === 1 ? '' : 's') + '.' : '') + '</p><p class="vc-sub">It no longer tracks wagering or pays out, and it\'s hidden everywhere on the site.</p></div></div>';
-      return;
-    }
-    var p = d.preview;
-    box.innerHTML = '<div class="vc-card"><h3>🏦 Close the Community Vault</h3><p class="vc-sub">One-time action for 2027. It can\'t be undone.</p>'
-      + '<div class="vc-stats"><div class="ok"><b>' + n(p.pay_coins) + '</b><span>coins paid now to <b>' + n(p.pay_players) + '</b> verified player' + (p.pay_players === 1 ? '' : 's') + '</span></div>'
-      + '<div class="lose"><b>' + n(p.forfeit_coins) + '</b><span>coins expire: ' + n(p.forfeit_names) + ' unclaimed username' + (p.forfeit_names === 1 ? '' : 's') + (p.blocked_coins ? ' + blocked players (' + n(p.blocked_coins) + ')' : '') + '</span></div></div>'
-      + '<ol class="vc-steps"><li>Every verified player gets their full Vault share added to their balance (they get the usual "coins credited" notice).</li><li>Shares for casino usernames nobody claimed expire.</li><li>The Vault stops tracking wagers and never pays again.</li></ol>'
-      + '<label class="vc-f"><span>Announcement (sent by the bot)</span><textarea id="vcText" maxlength="450">' + esc(DRAFT) + '</textarea><small id="vcLen"></small></label>'
-      + '<div class="vc-row"><label><input type="checkbox" id="vcDc" checked> Discord announcements channel</label><label><input type="checkbox" id="vcPing"> with @everyone</label><label><input type="checkbox" id="vcKick" checked> Kick chat</label></div>'
-      + '<label class="vc-f"><span>Type <b>CLOSE</b> to confirm</span><input id="vcConfirm" autocomplete="off" placeholder="CLOSE"></label>'
-      + '<div class="vc-err" id="vcErr"></div><button type="button" class="vc-go" id="vcGo" disabled>Pay out &amp; close the Vault</button></div>';
-    var ta = document.getElementById('vcText'), len = document.getElementById('vcLen'), cf = document.getElementById('vcConfirm'), go = document.getElementById('vcGo');
-    var upd = function(){ len.textContent = ta.value.length + ' / 450'; go.disabled = cf.value.trim() !== 'CLOSE'; };
-    ta.oninput = upd; cf.oninput = upd; upd();
-    go.onclick = async function(){
-      var ok = window.jmConfirm ? await jmConfirm('Pay ' + n(p.pay_coins) + ' coins to ' + n(p.pay_players) + ' players and close the Vault for good?' + (ta.value.trim() ? '\n\nThe announcement goes out right after.' : ''), { title:'Close the Vault', ok:'Close it' }) : confirm('Close the Vault?');
-      if(!ok) return;
-      go.disabled = true; go.textContent = 'Paying out…'; document.getElementById('vcErr').textContent = '';
-      try{
-        var r = await call({ confirm:'CLOSE', announce: ta.value.trim(), discord: document.getElementById('vcDc').checked, ping: document.getElementById('vcPing').checked, kick: document.getElementById('vcKick').checked });
-        var where = [r.discord ? 'Discord' : '', r.kick ? 'Kick' : ''].filter(Boolean).join(' and ');
-        if(window.jmAlert) jmAlert('Done. ' + n(r.paid_coins) + ' coins paid to ' + n(r.paid_players) + ' players and the Vault is closed.' + (ta.value.trim() ? (where ? '\n\nAnnouncement posted to ' + where + '.' : '\n\nThe announcement didn\'t post. Check the bot connections in Jammmy Bot.') : ''), { title:'Vault closed' });
-        vcLoad();
-      }catch(e){ document.getElementById('vcErr').textContent = e.message; go.disabled = false; go.textContent = 'Pay out & close the Vault'; }
-    };
-  };
-})();
-</script>
-<style>
-.vc-card,.vc-done{max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
-.vc-card h3,.vc-done h3{margin:0;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.4rem}
-.vc-sub{color:var(--faint);font-size:.85rem;margin:4px 0 16px}
-.vc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-@media(max-width:560px){.vc-stats{grid-template-columns:minmax(0,1fr)}}
-.vc-stats div{padding:14px;border-radius:14px;border:1px solid var(--line)}
-.vc-stats b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.7rem;line-height:1.1}
-.vc-stats span{font-size:.82rem;color:var(--muted)}
-.vc-stats .ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35)}.vc-stats .ok b{color:#4ade80}
-.vc-stats .lose{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.3)}.vc-stats .lose b{color:#f87171}
-.vc-steps{margin:0 0 16px;padding-left:20px;font-size:.86rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
-.vc-f{display:block;margin-bottom:12px}
-.vc-f>span{display:block;font-size:.8rem;color:var(--faint);margin-bottom:6px}
-.vc-f textarea,.vc-f input{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-.vc-f textarea{min-height:110px;resize:vertical}
-.vc-f small{display:block;text-align:right;color:var(--faint);font-size:.72rem;margin-top:4px}
-.vc-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:.86rem;color:var(--muted)}
-.vc-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
-.vc-go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;padding:14px;border-radius:12px;font-weight:800;background:linear-gradient(135deg,#dc2626,#f43f5e);color:#fff}
-.vc-go:disabled{opacity:.4;cursor:not-allowed}
-.vc-err{color:#fca5a5;font-size:.85rem;min-height:1em;margin-bottom:8px}
-.vc-done{display:flex;gap:16px;align-items:flex-start}
-.vc-ic{font-size:2rem;line-height:1}
-.vc-done p{margin:6px 0 0;color:var(--muted)}
-</style>
-<script>
 /* ═════════ Admin sidebar: grouped, open/close sections + quick search (Dec 2026) ═════════ */
 (function(){
   var GROUPS = [
     ['todo', '✅ To do', ['adminOverviewTab','adminVerifyTab','adminRedemptionsTab','adminSlotsTab','adminBattlesTab']],
     ['players', '👥 Players', ['adminUsersTab','adminActiveTab','adminSecurityTab']],
     ['stream', '🎥 Stream & mods', ['adminStreamTab','adminChallengesTab','adminBulletinTab','_booth']],
-    ['site', '🌐 Site content', ['adminHomeTab','adminGamesTab','adminRanksTab','adminPartnersTab','adminVaultTab']],
+    ['site', '🌐 Site content', ['adminHomeTab','adminGamesTab','adminRanksTab','adminPartnersTab']],
     ['bot', '🤖 Bot & settings', ['adminBotTab','adminSocialTab','adminMaintTab']],
     ['reports', '📊 Reports', ['adminAnalyticsTab','adminAuditTab']]
   ];
