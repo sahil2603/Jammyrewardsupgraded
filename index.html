@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* "View as mod" (admins): while on, every call to our worker carries X-JR-As-Mod, and the
+   worker treats this admin exactly like a mod. Only ever removes rights. */
+(function(){
+  var on = false; try{ on = localStorage.getItem('jm_as_mod') === '1'; }catch(e){}
+  window.__asMod = on;
+  if(!on || !window.fetch) return;
+  var f = window.fetch;
+  window.fetch = function(input, init){
+    try{
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if(url.indexOf('jammy-lb-proxy.sahil-sah2603.workers.dev') >= 0){
+        init = Object.assign({}, init || {});
+        var h = new Headers(init.headers || (typeof input !== 'string' && input.headers) || {});
+        h.set('X-JR-As-Mod', '1'); init.headers = h;
+      }
+    }catch(e){}
+    return f.call(this, input, init);
+  };
+})();
+</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11867,7 +11888,7 @@ function renderAuthUI(user){
     + '<span class="up-coins"><img src="jammmy-coin.webp" class="coin-icon" alt=""> '+fmtCoins(user.coin_balance)+'</span>'
     + '<div class="user-menu" id="userMenu">'
       + '<button onclick="event.stopPropagation();nav(\'profile\')">My Profile</button>'
-      + (user.is_admin ? '<button onclick="event.stopPropagation();nav(\'admin\')" style="color:#fbbf24">⚙ Admin Dashboard</button>'
+      + (user.is_admin ? '<button onclick="event.stopPropagation();nav(\'admin\')" style="color:#fbbf24">⚙ Admin Dashboard</button><button onclick="event.stopPropagation();jmAsMod(true)" style="color:#93c5fd">👀 View as mod</button>'
          : user.is_mod ? '<button onclick="event.stopPropagation();nav(\'admin\')" style="color:#60a5fa">🛡 Mod Panel</button>' : '')
       + (user.is_admin || user.is_mod ? '<button onclick="event.stopPropagation();nav(\'booth\')" style="color:#f9a8d4">🧰 Mod Booth</button>' : '')
       + '<button onclick="event.stopPropagation();logoutUser()">Log out</button>'
@@ -14166,7 +14187,7 @@ async function loadAdminDashboard(){
   content.classList.toggle('adm-ro', _adminModOnly);
   var MOD_TABS = ['adminVerifyTab', 'adminUsersTab', 'adminSlotsTab', 'adminBattlesTab', 'adminChallengesTab', 'adminStreamTab'];
   document.querySelectorAll('.admin-tab').forEach(function(b){
-    b.classList.toggle('adm-hide', _adminModOnly && MOD_TABS.indexOf(b.dataset.tab) === -1);   /* a class: the sidebar CSS forces display:flex!important */
+    b.classList.toggle('adm-hide', _adminModOnly && MOD_TABS.indexOf(b.dataset.tab) === -1 && b.dataset.tab !== '_booth');   /* a class: the sidebar CSS forces display:flex!important */
   });
   var heading = document.getElementById('adminHeading');
   if(heading) heading.textContent = admGreeting(cu);
@@ -23062,6 +23083,149 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 .vc-done{display:flex;gap:16px;align-items:flex-start}
 .vc-ic{font-size:2rem;line-height:1}
 .vc-done p{margin:6px 0 0;color:var(--muted)}
+</style>
+<script>
+/* ═════════ Admin sidebar: grouped, open/close sections + quick search (Dec 2026) ═════════ */
+(function(){
+  var GROUPS = [
+    ['todo', '✅ To do', ['adminOverviewTab','adminVerifyTab','adminRedemptionsTab','adminSlotsTab','adminBattlesTab']],
+    ['players', '👥 Players', ['adminUsersTab','adminActiveTab','adminSecurityTab']],
+    ['stream', '🎥 Stream & mods', ['adminStreamTab','adminChallengesTab','adminBulletinTab','_booth']],
+    ['site', '🌐 Site content', ['adminHomeTab','adminGamesTab','adminRanksTab','adminPartnersTab','adminVaultTab']],
+    ['bot', '🤖 Bot & settings', ['adminBotTab','adminSocialTab','adminMaintTab']],
+    ['reports', '📊 Reports', ['adminAnalyticsTab','adminAuditTab']]
+  ];
+  var KEY = 'adm_open_secs';
+  function saved(){ try{ return JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){ return null; } }
+  function save(){ var o = []; document.querySelectorAll('#admin .ans.open').forEach(function(s){ o.push(s.dataset.sec); }); try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function build(){
+    var bar = document.querySelector('#admin .admin-tabs');
+    if(!bar || bar.dataset.grouped) return;
+    bar.dataset.grouped = '1';
+    var btn = {}; bar.querySelectorAll('.admin-tab').forEach(function(b){ btn[b.dataset.tab] = b; });
+    /* a shortcut to the Mod Booth page */
+    var bo = document.createElement('button'); bo.type = 'button'; bo.className = 'admin-tab'; bo.dataset.tab = '_booth';
+    bo.innerHTML = '<svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12h18"/></svg><span class="al">Mod Booth ↗</span>';
+    bo.onclick = function(){ nav('booth'); };
+    btn._booth = bo;
+    var open = saved() || ['todo'];
+    var frag = document.createDocumentFragment();
+    var srch = document.createElement('div'); srch.className = 'adm-search';
+    srch.innerHTML = '<input type="search" placeholder="Find a section…" aria-label="Find an admin section">';
+    var me = null; try{ me = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){}
+    if(me && me.is_admin && !window.__asMod) srch.insertAdjacentHTML('beforeend', '<button type="button" class="adm-asmod" onclick="jmAsMod(true)" title="See and use the site exactly like a mod">👀 View as mod</button>');
+    frag.appendChild(srch);
+    GROUPS.forEach(function(g){
+      var sec = document.createElement('div'); sec.className = 'ans'; sec.dataset.sec = g[0];
+      var items = g[2].map(function(id){ return btn[id]; }).filter(Boolean);
+      if(!items.length) return;
+      if(items.every(function(b){ return b.hasAttribute('data-admin-only'); })) sec.setAttribute('data-admin-only', '');
+      sec.innerHTML = '<button type="button" class="ans-h" aria-expanded="false"><span>' + g[1] + '</span><b class="ans-n"></b><i aria-hidden="true"></i></button><div class="ans-b"><div class="ans-in"></div></div>';
+      var inner = sec.querySelector('.ans-in');
+      items.forEach(function(b){ inner.appendChild(b); });
+      if(open.indexOf(g[0]) >= 0){ sec.classList.add('open'); sec.querySelector('.ans-h').setAttribute('aria-expanded', 'true'); }
+      sec.querySelector('.ans-h').onclick = function(){ var on = !sec.classList.contains('open'); sec.classList.toggle('open', on); this.setAttribute('aria-expanded', String(on)); save(); };
+      frag.appendChild(sec);
+    });
+    /* anything not placed above stays reachable at the bottom */
+    Object.keys(btn).forEach(function(k){ if(!btn[k].parentNode || btn[k].parentNode === bar) frag.appendChild(btn[k]); });
+    bar.querySelectorAll('.adm-grp').forEach(function(x){ x.remove(); });
+    bar.appendChild(frag);
+    var inp = srch.querySelector('input');
+    inp.addEventListener('input', function(){
+      var q = inp.value.trim().toLowerCase();
+      bar.classList.toggle('searching', !!q);
+      bar.querySelectorAll('.ans').forEach(function(sec){
+        var any = false;
+        sec.querySelectorAll('.admin-tab').forEach(function(b){ var hit = !q || b.textContent.toLowerCase().indexOf(q) >= 0; b.classList.toggle('adm-miss', !hit); if(hit) any = true; });
+        sec.classList.toggle('adm-nohit', !!q && !any);
+      });
+    });
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ var b = bar.querySelector('.ans:not(.adm-nohit) .admin-tab:not(.adm-miss)'); if(b){ b.click(); inp.value = ''; inp.dispatchEvent(new Event('input')); } } });
+    badges(); reveal();
+  }
+  /* the section holding the open tab is always open; closed sections show their pending total */
+  function reveal(){
+    var a = document.querySelector('#admin .admin-tab.active'), sec = a && a.closest('.ans');
+    if(sec && !sec.classList.contains('open')){ sec.classList.add('open'); sec.querySelector('.ans-h').setAttribute('aria-expanded', 'true'); }
+  }
+  function badges(){
+    document.querySelectorAll('#admin .ans').forEach(function(sec){
+      var n = 0; sec.querySelectorAll('.admin-badge').forEach(function(b){ var v = parseInt(b.textContent, 10); if(v > 0 && getComputedStyle(b).display !== 'none') n += v; });
+      var el = sec.querySelector('.ans-n'); el.textContent = n ? n : '';
+      /* a section whose tabs are all hidden (mods) disappears */
+      var any = [].some.call(sec.querySelectorAll('.admin-tab'), function(b){ return getComputedStyle(b).display !== 'none' || b.classList.contains('adm-miss'); });
+      sec.classList.toggle('adm-empty', !any);
+    });
+  }
+  window.admSecRefresh = function(){ badges(); reveal(); };
+  var _sw = window.switchAdminTab;
+  if(typeof _sw === 'function') window.switchAdminTab = switchAdminTab = function(id){ _sw(id); reveal(); };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  setInterval(badges, 3000);
+})();
+</script>
+<style>
+#admin .adm-search{padding:2px 2px 8px}
+#admin .adm-search input{width:100%;box-sizing:border-box;font:inherit;font-size:.84rem;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:9px 12px;outline:none}
+#admin .adm-asmod{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:6px;padding:8px 12px;border-radius:11px;font:600 .8rem 'Poppins',sans-serif;color:#bfdbfe;background:rgba(59,130,246,.12);box-shadow:inset 0 0 0 1px rgba(147,197,253,.3);text-align:center}
+#admin .adm-asmod:hover{background:rgba(59,130,246,.22)}
+#admin .adm-search input:focus{border-color:#f472b6;box-shadow:0 0 0 3px rgba(244,114,182,.18)}
+#admin .ans{border-radius:14px;margin-bottom:4px;transition:background .2s}
+#admin .ans.open{background:rgba(255,255,255,.03)}
+#admin .ans-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:10px 10px;border-radius:12px;font:700 .84rem 'Poppins',sans-serif;color:#e9f5ee}
+#admin .ans-h:hover{background:rgba(255,255,255,.05)}
+#admin .ans-h:focus-visible{box-shadow:0 0 0 2px #f472b6}
+#admin .ans-h span{flex:1}
+#admin .ans-n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:#f43f5e;color:#fff;font-size:.7rem;display:grid;place-items:center}
+#admin .ans-n:empty,#admin .ans.open .ans-n{display:none}
+#admin .ans-h i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 4px 0 0;opacity:.6;transition:transform .25s}
+#admin .ans.open .ans-h i{transform:rotate(225deg);margin-top:3px}
+#admin .ans-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.9,.3,1)}
+#admin .ans.open .ans-b,#admin .admin-tabs.searching .ans-b{grid-template-rows:1fr}
+#admin .ans-in{overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:0 4px}
+#admin .ans.open .ans-in{padding-bottom:6px}
+#admin .admin-tab.adm-miss,#admin .ans.adm-nohit,#admin .ans.adm-empty{display:none!important}
+@media(prefers-reduced-motion:reduce){#admin .ans-b{transition:none}}
+/* phones: the sidebar is one sideways row of tabs, so sections flatten out */
+@media(max-width:900px){
+  #admin .adm-search,#admin .ans-h{display:none}
+  #admin .ans,#admin .ans-b,#admin .ans-in{display:contents}
+}
+</style>
+
+<script>
+/* ═════════ View as mod: switch + banner ═════════ */
+(function(){
+  function cache(patch){ try{ var u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); if(u){ Object.assign(u, patch); localStorage.setItem('jammy_user', JSON.stringify(u)); } }catch(e){} }
+  window.jmAsMod = function(on){
+    try{
+      if(on){ localStorage.setItem('jm_as_mod', '1'); cache({ is_admin: false, is_mod: true, as_mod: true }); }
+      else { localStorage.removeItem('jm_as_mod'); cache({ is_admin: true, as_mod: false }); }
+    }catch(e){}
+    location.hash = on ? '#admin' : (location.hash || '#home');
+    location.reload();
+  };
+  function banner(){
+    if(!window.__asMod || document.getElementById('asModBar')) return;
+    var b = document.createElement('div'); b.id = 'asModBar'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>👀 You\'re viewing the site <b>as a mod</b>. Everything works exactly like it does for mods.</span><button type="button" onclick="jmAsMod(false)">Exit mod view</button>';
+    document.body.appendChild(b);
+  }
+  /* if this account isn't an admin (switched accounts, lost admin), drop the switch */
+  var _ra = window.renderAuthUI;
+  if(typeof _ra === 'function') window.renderAuthUI = renderAuthUI = function(user){
+    _ra(user);
+    if(window.__asMod && (!user || user.as_mod === false)){ try{ localStorage.removeItem('jm_as_mod'); }catch(e){} window.__asMod = false; var b = document.getElementById('asModBar'); if(b) b.remove(); }
+  };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', banner); else banner();
+})();
+</script>
+<style>
+#asModBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:10px 12px 10px 18px;border-radius:16px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;font:500 .86rem 'Poppins',sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 0 1px rgba(147,197,253,.5)}
+#asModBar b{color:#bfdbfe}
+#asModBar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:11px;background:#fff;color:#1e3a8a;font-weight:800;white-space:nowrap}
+#asModBar button:hover{background:#dbeafe}
 </style>
 </body>
 </html>
