@@ -14062,8 +14062,6 @@ async function loadAdminOverview(){
       var site = [
         {label:'Total users', value: Number(data.total_users || 0).toLocaleString(), sub: '+' + (data.new_signups_today || 0) + ' today', up: (data.new_signups_today || 0) > 0, ic:'users', c:1},
         {label:'Coins in circulation', value: Math.floor(data.total_coins_in_circulation || 0).toLocaleString(), ic:'coin', c:4},
-        {label:'Unclaimed vault coins', value: Math.floor(data.unclaimed_vault_coins || 0).toLocaleString(), ic:'vault', c:2},
-        {label:'Vault pool', value: vp + '%', sub: Math.floor(data.vault_pool_total || 0).toLocaleString() + ' / ' + Math.floor(data.vault_pool_threshold || 0).toLocaleString(), bar: vp, ic:'pie', c:3},
       ];
       var card = function(s, i){
         var hot = s.tab && s.value > 0;
@@ -23158,11 +23156,31 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       sec.classList.toggle('adm-empty', !any);
     });
   }
-  window.admSecRefresh = function(){ badges(); reveal(); };
+  window.admSecRefresh = function(){ badges(); reveal(); align(); };
+  /* line the sidebar box up with the first box on the right (most tabs open with a small heading) */
+  function align(){
+    var bar = document.querySelector('#admin .admin-tabs'), a = document.querySelector('#admin .admin-tab.active');
+    if(!bar) return;
+    bar.style.removeProperty('margin-top');
+    if(window.innerWidth <= 900 || !a) return;
+    var pan = document.getElementById(a.dataset.tab); if(!pan || pan.style.display === 'none') return;
+    var top = pan.getBoundingClientRect().top, els = pan.querySelectorAll('*'), off = 0;
+    for(var i = 0; i < els.length && i < 400; i++){
+      var e = els[i], r = e.getBoundingClientRect(); if(!r.height || r.top - top > 80) continue;
+      var cs = getComputedStyle(e);
+      if(parseFloat(cs.borderTopWidth) > 0 || (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') || cs.backgroundImage !== 'none'){ off = r.top - top; break; }
+    }
+    if(off > 4 && off <= 50) bar.style.setProperty('margin-top', Math.round(off) + 'px', 'important');
+  }
+  window.addEventListener('resize', function(){ clearTimeout(align._t); align._t = setTimeout(align, 150); });
   var _sw = window.switchAdminTab;
-  if(typeof _sw === 'function') window.switchAdminTab = switchAdminTab = function(id){ _sw(id); reveal(); };
+  if(typeof _sw === 'function') window.switchAdminTab = switchAdminTab = function(id){ _sw(id); reveal(); setTimeout(align, 60); setTimeout(align, 700); };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
-  setInterval(badges, 3000);
+  setInterval(function(){ badges(); align(); }, 3000);
+  setTimeout(align, 1200);
+  /* re-check when a panel's content arrives or changes */
+  (function(){ var c = document.getElementById('adminContent'); if(!c || !window.MutationObserver) return;
+    var t = 0; new MutationObserver(function(){ clearTimeout(t); t = setTimeout(align, 120); }).observe(c, { childList: true, subtree: true }); })();
 })();
 </script>
 <style>
