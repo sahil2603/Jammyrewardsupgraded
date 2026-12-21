@@ -3740,20 +3740,6 @@ html body #lbxInfo.lbx-off{display:none!important}
 
 </style>
 <style>
-.nav-links a[data-page="games"]{color:#7dd3fc}
-.nav-links a[data-page="games"]:hover,.nav-links a[data-page="games"].active{color:#e0f6ff !important}
-.nav-links a[data-page="ranks"]{color:#facc15}
-.nav-links a[data-page="ranks"]:hover,.nav-links a[data-page="ranks"].active{color:#fde68a !important}
-.nav-links a[data-page="leaderboards"]{color:#a78bfa}
-.nav-links a[data-page="leaderboards"]:hover,.nav-links a[data-page="leaderboards"].active{color:#c4b5fd !important}
-.nav-links a[data-page="bonuses"]{color:#34d399}
-.nav-links a[data-page="bonuses"]:hover,.nav-links a[data-page="bonuses"].active{color:#6ee7b7 !important}
-.nav-links a[data-page="reviews"]{color:#f472b6}
-.nav-links a[data-page="reviews"]:hover,.nav-links a[data-page="reviews"].active{color:#f9a8d4 !important}
-.nav-links a[data-page="loyalty"]{color:#fbbf24}
-.nav-links a[data-page="loyalty"]:hover,.nav-links a[data-page="loyalty"].active{color:#fcd34d !important}
-.nav-links a[data-page="vault"]{color:#38bdf8}
-.nav-links a[data-page="vault"]:hover,.nav-links a[data-page="vault"].active{color:#7dd3fc !important}
 a[title="Discord"] svg{fill:#5865f2 !important;color:#5865f2}
 a[title="Discord"]:hover svg{filter:brightness(1.2) drop-shadow(0 0 6px #5865f2)}
 a[title="YouTube"] svg{fill:#ff0000 !important;color:#ff0000}
@@ -6750,7 +6736,10 @@ img.dbl{flex:none;width:auto}
 #live .lr-huntwrap{max-height:430px;overflow:auto;border-radius:14px}
 #live .lr-guess{margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(83,252,24,.09);border:1px solid rgba(83,252,24,.28);color:#e6f2ea;font-size:.88rem}
 #live .lr-guess code{background:rgba(0,0,0,.3);padding:2px 7px;border-radius:6px;color:#bef264}
-.lr-sched{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}
+.lr-sched{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch}
+.lr-day .tx{flex:1}
+.lr-day .tm small{font-weight:600;font-size:.7rem;color:#fcd34d;opacity:.8}
+.lr-day .tags{margin-top:auto!important;padding-top:6px}
 @media(max-width:1000px){.lr-sched{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.lr-sched{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lr-day{position:relative;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);min-height:150px;display:flex;flex-direction:column}
@@ -7895,6 +7884,87 @@ button.bth-cell:hover{filter:brightness(1.25)}
 .bth-mini i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
 .bth-lock{font-size:.7rem;color:#fde68a}
 </style>
+<style id="navColours">
+/* each top-menu item has its own colour; the sliding underline takes the active one's colour */
+html body .nav-links a[data-page="home"]{color:#ff6b6b!important;--nc:#ff6b6b}
+html body .nav-links a[data-page="home"]:hover,html body .nav-links a[data-page="home"].active{color:#ffb3b3!important;text-shadow:0 0 14px #ff6b6b66!important}
+html body .nav-links a[data-page="leaderboards"]{color:#fbbf24!important;--nc:#fbbf24}
+html body .nav-links a[data-page="leaderboards"]:hover,html body .nav-links a[data-page="leaderboards"].active{color:#fde68a!important;text-shadow:0 0 14px #fbbf2466!important}
+html body .nav-links a[data-page="new"]{color:#38bdf8!important;--nc:#38bdf8}
+html body .nav-links a[data-page="new"]:hover,html body .nav-links a[data-page="new"].active{color:#bae6fd!important;text-shadow:0 0 14px #38bdf866!important}
+html body .nav-links a[data-page="ranks"]{color:#c084fc!important;--nc:#c084fc}
+html body .nav-links a[data-page="ranks"]:hover,html body .nav-links a[data-page="ranks"].active{color:#ead5ff!important;text-shadow:0 0 14px #c084fc66!important}
+html body .nav-links a[data-page="games"]{color:#f472b6!important;--nc:#f472b6}
+html body .nav-links a[data-page="games"]:hover,html body .nav-links a[data-page="games"].active{color:#fbcfe8!important;text-shadow:0 0 14px #f472b666!important}
+html body .nav-links a[data-page="live"]{color:#53fc18!important;--nc:#53fc18}
+html body .nav-links a[data-page="live"]:hover,html body .nav-links a[data-page="live"].active{color:#b4ff96!important;text-shadow:0 0 14px #53fc1866!important}
+html body .nav-links a[data-page="socials"]{color:#fb923c!important;--nc:#fb923c}
+html body .nav-links a[data-page="socials"]:hover,html body .nav-links a[data-page="socials"].active{color:#fed7aa!important;text-shadow:0 0 14px #fb923c66!important}
+html body .nav-links a[data-page="reviews"]{color:#34d399!important;--nc:#34d399}
+html body .nav-links a[data-page="reviews"]:hover,html body .nav-links a[data-page="reviews"].active{color:#a7f3d0!important;text-shadow:0 0 14px #34d39966!important}
+html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-links a.active{opacity:1}
+.nav-indicator{background:var(--nav-ind,currentColor)!important;box-shadow:0 0 10px var(--nav-ind,transparent)!important;transition:left .35s cubic-bezier(.2,.9,.3,1),width .35s cubic-bezier(.2,.9,.3,1),background .3s,box-shadow .3s}
+</style>
+<style id="rk4Css">
+/* Ranks polish (Dec 2026): visible locked fruit, next-rank glow, calculator, step cards */
+#ranks .rk-tier.locked .f svg{filter:grayscale(.75) brightness(.62) drop-shadow(0 10px 14px rgba(0,0,0,.45))!important;transition:filter .35s}
+#ranks .rk-tier.locked:hover .f svg{filter:grayscale(0) brightness(1) drop-shadow(0 10px 18px rgba(0,0,0,.45))!important}
+#ranks .rk3-lock{width:28px!important;height:28px!important;left:auto!important;top:auto!important;right:8px;bottom:8px;margin:0!important;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+#ranks .rk-tier{transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+#ranks .rk-tier:hover{transform:translateY(-6px)}
+#ranks .rk-tier.nxt{box-shadow:0 0 0 2px rgba(var(--tc),.55),0 0 0 6px rgba(var(--tc),.08)}
+#ranks .rx-ladder.in .rk-tier.nxt{animation:rxIn .7s cubic-bezier(.2,.9,.3,1.15) calc(var(--i) * 90ms) forwards,rk4Nxt 2.4s ease-in-out 1.2s infinite}
+@keyframes rk4Nxt{50%{box-shadow:0 0 0 2px rgba(var(--tc),.85),0 0 34px -4px rgba(var(--tc),.55)}}
+#ranks .rk4-togo{background:linear-gradient(135deg,rgb(var(--tc)),#f9a8d4)!important;color:#1a1030!important}
+#ranks .rk4-got{position:absolute;top:10px;left:10px;font-size:.66rem;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:rgba(74,222,128,.16);color:#86efac}
+#ranks .rk-tier.cur::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%) -150% 0/250% 100% no-repeat;animation:rk4Shine 3.2s ease-in-out infinite}
+@keyframes rk4Shine{0%,40%{background-position:-150% 0}100%{background-position:150% 0}}
+.rk4-steps{display:flex;flex-direction:column;gap:10px}
+.rk4-step{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);opacity:0;transform:translateX(-14px);animation:rk4In .6s cubic-bezier(.2,.9,.3,1.1) forwards;animation-delay:calc(.2s + var(--i) * .12s)}
+.rk4-step .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:rgba(250,204,21,.12);box-shadow:inset 0 0 0 1px rgba(250,204,21,.25)}
+.rk4-step b{display:block;color:#fff;font-size:1rem}
+.rk4-step p{margin:2px 0 0;color:var(--muted);font-size:.88rem;line-height:1.45}
+@keyframes rk4In{to{opacity:1;transform:none}}
+.rk4-calc{margin-top:20px;padding:18px;border-radius:22px;background:radial-gradient(120% 120% at 0 0,rgba(250,204,21,.12),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(250,204,21,.25)}
+.rk4-calc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rk4-calc-h .rk-h2{margin:0}
+.rk4-calc-h span{font-size:.78rem;color:var(--faint)}
+.rk4-q{display:block;margin:12px 0 8px;font-size:.95rem;color:var(--muted)}
+.rk4-q b{color:#fde68a;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.35rem;margin:0 2px}
+#rk4Range{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,#facc15,#f472b6) 0/var(--p,0%) 100% no-repeat,rgba(255,255,255,.1);outline:none;cursor:pointer}
+#rk4Range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #facc15;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:transform .15s}
+#rk4Range::-webkit-slider-thumb:hover{transform:scale(1.15)}
+#rk4Range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #facc15}
+#rk4Range:focus-visible{box-shadow:0 0 0 3px rgba(250,204,21,.35)}
+.rk4-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+.rk4-chips button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fde68a;background:rgba(250,204,21,.1);box-shadow:inset 0 0 0 1px rgba(250,204,21,.3);transition:background .15s,transform .15s}
+.rk4-chips button:hover{background:rgba(250,204,21,.2);transform:translateY(-1px)}
+.rk4-res{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:rgba(var(--tc),.1);box-shadow:inset 0 0 0 1px rgba(var(--tc),.3);transition:background .3s}
+.rk4-res .f svg{width:64px;height:64px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.rk4-res.up .f svg{animation:rk4Pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rk4Pop{0%{transform:scale(.7)}100%{transform:none}}
+.rk4-res small{display:block;font-size:.74rem;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.rk4-res b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.6rem;line-height:1.1;color:#fff}
+.rk4-res .t span{font-size:.82rem;color:var(--muted)}
+.rk4-gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.rk4-gain div{padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-align:center}
+.rk4-gain small{display:block;font-size:.7rem;color:var(--faint)}
+.rk4-gain b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.3rem;color:#fde68a}
+.rk4-gain b em{font-style:normal;font-size:.75rem;color:var(--faint);margin-left:2px}
+.rk4-path{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rk4-path span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;font-size:.78rem;color:#fff;background:rgba(var(--tc),.14);box-shadow:inset 0 0 0 1px rgba(var(--tc),.35)}
+.rk4-path span svg{width:24px;height:24px}
+.rk4-path b{color:#fde68a}
+.rk4-note{margin:10px 0 0;font-size:.8rem;color:var(--faint)}
+#ranks .rk4-av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px rgba(var(--tc),.6)}
+#ranks .rk-row .rk4-tn{color:rgb(var(--tc))}
+#ranks .rk-row{transition:transform .2s,background .2s}
+#ranks .rk-row:hover{transform:translateX(4px)}
+#ranks .rk4-grow{transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.9,.3,1)}
+#ranks .rk4-grow.on{transform:none}
+@media(prefers-reduced-motion:reduce){#ranks .rx-ladder.in .rk-tier.nxt,#ranks .rk-tier.cur::after{animation:none}#ranks .rk-tier.nxt{opacity:1;transform:none}.rk4-step{opacity:1;transform:none;animation:none}#ranks .rk4-grow{transform:none;transition:none}}
+@media(max-width:560px){.rk4-gain b{font-size:1.1rem}.rk4-res b{font-size:1.35rem}}
+</style>
 </head>
 <body>
 <svg id="frDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
@@ -7991,9 +8061,7 @@ button.bth-cell:hover{filter:brightness(1.25)}
       <a data-page="games">Games</a>
       <a data-page="live">Live Room</a>
       <a data-page="socials">Socials</a>
-      <a data-page="vault">Vault</a>
       <a data-page="reviews">Reviews</a>
-      <a data-page="loyalty">Guide</a>
       <a data-page="requestslot" class="mob-only-link">🎰 Request a Slot</a>
       <a data-page="requestbattle" class="mob-only-link">⚔️ Request a Battle</a>
     </div>
@@ -8077,7 +8145,7 @@ button.bth-cell:hover{filter:brightness(1.25)}
             <div class="hx-orbit" aria-hidden="true">
               <img src="jammmy-coin.webp" alt="" class="hx-oc c1"><img src="jammmy-coin.webp" alt="" class="hx-oc c2"><img src="jammmy-coin.webp" alt="" class="hx-oc c3">
             </div>
-            <div class="hx-jar" onclick="openVaultModal()" title="Jammmy">
+            <div class="hx-jar" title="Jammmy">
               <video id="homeJarVideo" class="hx-jar-v" autoplay loop muted playsinline preload="auto" poster="jar-7.webp"><source src="jar-7.webm" type="video/webm"></video>
               <div class="hx-jar-shadow"></div>
             </div>
@@ -8140,28 +8208,16 @@ button.bth-cell:hover{filter:brightness(1.25)}
         </div>
       </div>
 
-      <button type="button" class="hx-scroll" onclick="hxScrollTo('#hxMarquee')" aria-label="Scroll down"><span></span></button>
+      <button type="button" class="hx-scroll" onclick="hxScrollTo(document.getElementById('homeSched') && !document.getElementById('homeSched').hidden ? '#homeSched' : '#hxStats')" aria-label="Scroll down"><span></span></button>
     </header>
 
-
-    <!-- ===================== MARQUEE ===================== -->
-    <div class="hx-marquee" id="hxMarquee" aria-hidden="true">
-      <div class="hx-mq-track" id="hxMqTrack">
-        <div class="hx-mq-row">
-          <span>Code <b>JAMMMY</b></span><i>✦</i><span>Live leaderboards</span><i>✦</i><span>Community Vault</span><i>✦</i><span>Exclusive bonuses</span><i>✦</i><span>Daily coin claims</span><i>✦</i><span>Redeem for cash &amp; crypto</span><i>✦</i><span>Slot &amp; battle requests</span><i>✦</i>
-        </div>
-        <div class="hx-mq-row">
-          <span>Code <b>JAMMMY</b></span><i>✦</i><span>Live leaderboards</span><i>✦</i><span>Community Vault</span><i>✦</i><span>Exclusive bonuses</span><i>✦</i><span>Daily coin claims</span><i>✦</i><span>Redeem for cash &amp; crypto</span><i>✦</i><span>Slot &amp; battle requests</span><i>✦</i>
-        </div>
-      </div>
-    </div>
 
     <div id="homeSched" hidden>
       <div class="hs-h"><h2>📅 This week on stream</h2><a onclick="nav('live')">Live Room →</a></div>
       <div class="lr-sched" id="homeSchedGrid"></div>
     </div>
     <!-- ===================== STATS ===================== -->
-    <div class="hx-wrap">
+    <div class="hx-wrap" id="hxStats">
       <div class="hx-stats hx-rv">
         <div class="hx-stat hx-spotlight">
           <div class="hx-stat-ico" style="--c:34,211,238"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2v9.6M9.3 9.3c0-1.1 1.2-1.9 2.7-1.9s2.7.8 2.7 1.9-1.2 1.5-2.7 1.9c-1.5.4-2.7.8-2.7 1.9s1.2 1.9 2.7 1.9 2.7-.8 2.7-1.9" stroke-linecap="round"/></svg></div>
@@ -8170,8 +8226,8 @@ button.bth-cell:hover{filter:brightness(1.25)}
         </div>
         <div class="hx-stat hx-spotlight">
           <div class="hx-stat-ico" style="--c:168,85,247"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="13" rx="2.2"/><path d="M3.5 10.5h17" stroke-linecap="round"/><circle cx="12" cy="14.3" r="2.1"/><path d="M8 6V5a4 4 0 0 1 8 0v1" stroke-linecap="round"/></svg></div>
-          <div class="hx-stat-num display" id="homeMiniVaultBalance" data-count="800" data-suffix=" Coins">0</div>
-          <div class="hx-stat-lbl">Vault balance</div>
+          <div class="hx-stat-num display" data-count="11">0</div>
+          <div class="hx-stat-lbl">Ways to earn coins</div>
         </div>
         <div class="hx-stat hx-spotlight">
           <div class="hx-stat-ico" style="--c:244,114,182"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="3"/><path d="M2.8 19c.5-3 2.7-4.9 5.7-4.9s5.2 1.9 5.7 4.9" stroke-linecap="round"/><circle cx="16.8" cy="9.2" r="2.4"/><path d="M15.2 14.4c2.4.2 4 1.9 4.4 4.4" stroke-linecap="round"/></svg></div>
@@ -8215,11 +8271,11 @@ button.bth-cell:hover{filter:brightness(1.25)}
           <span class="hx-b-link">See leaderboard <em>→</em></span>
         </article>
 
-        <article class="hx-b hx-b-coin hx-rv hx-tilt hx-spotlight" style="--c:250,204,21" onclick="nav('loyalty')">
+        <article class="hx-b hx-b-coin hx-rv hx-tilt hx-spotlight" style="--c:250,204,21" onclick="hxScrollTo('#homeEarn')">
           <div class="hx-coin3d" aria-hidden="true"><img src="jammmy-coin.webp" alt=""></div>
           <span class="hx-b-tag">Loyalty</span>
           <h3>Jammmy Coins</h3>
-          <p>Claim daily, earn from the Vault and redeem for cash, crypto or casino balance.</p>
+          <p>Claim daily, earn on stream and in Discord, then redeem for cash, crypto or casino balance.</p>
           <span class="hx-b-link">Start earning <em>→</em></span>
         </article>
 
@@ -8234,19 +8290,6 @@ button.bth-cell:hover{filter:brightness(1.25)}
         </article>
       </div>
 
-      <!-- ===================== HOW IT WORKS ===================== -->
-      <div class="hx-head hx-rv">
-        <span class="hx-kicker">How it works</span>
-        <h2 class="hx-h2">Four steps to <span class="hx-grad">getting paid</span></h2>
-      </div>
-      <div class="hx-steps" id="hxSteps">
-        <div class="hx-steps-line" aria-hidden="true"><i id="hxStepsFill"></i></div>
-        <div class="hx-step hx-rv" style="--d:0s"><div class="hx-step-n"><span>01</span></div><h4>Log in with Discord</h4><p>One tap, no passwords. That's your account.</p></div>
-        <div class="hx-step hx-rv" style="--d:.08s"><div class="hx-step-n"><span>02</span></div><h4>Claim your username</h4><p>Pick your casino name on your Profile. A mod verifies it.</p></div>
-        <div class="hx-step hx-rv" style="--d:.16s"><div class="hx-step-n"><span>03</span></div><h4>Play under JAMMMY</h4><p>Every wager counts toward the leaderboard and fills the Vault.</p></div>
-        <div class="hx-step hx-rv" style="--d:.24s"><div class="hx-step-n"><span>04</span></div><h4>Collect &amp; redeem</h4><p>Cash out coins for crypto or casino balance.</p></div>
-      </div>
-
       <!-- ===================== WAYS TO EARN (Dec 2026) ===================== -->
       <section class="we hx-rv" id="homeEarn" aria-label="Ways to earn Jammmy Coins">
         <div class="hx-head we-head">
@@ -8259,123 +8302,13 @@ button.bth-cell:hover{filter:brightness(1.25)}
           <div class="we-cash-ic"><img src="jammmy-coin.webp" alt=""></div>
           <div class="we-cash-tx"><b>Then cash out</b><span id="weCashTx">Turn your coins into balance at a partner casino or into crypto. Redeem on your Profile.</span></div>
           <a class="hx-btn hx-btn-p" onclick="nav('profile')"><span>Redeem coins</span></a>
-          <a class="hx-btn hx-btn-g" onclick="nav('loyalty')"><span>Read the Guide</span></a>
         </div>
       </section>
 
     </div>
 
-    <!-- ===================== VAULT SHOWCASE ===================== -->
-    <section class="hx-vault hx-rv" aria-label="Community Vault">
-      <div class="hx-vault-glow" aria-hidden="true"></div>
-      <div class="hx-vault-in">
-        <div class="hx-vault-visual" onclick="openVaultModal()">
-          <svg class="hx-ring" viewBox="0 0 220 220" aria-hidden="true">
-            <defs><linearGradient id="hxVg" gradientUnits="userSpaceOnUse" x1="206" y1="110" x2="40" y2="60"><stop offset="0" stop-color="#4ade80"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-            <circle cx="110" cy="110" r="96" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/>
-            <circle id="hxRingArc" cx="110" cy="110" r="96" fill="none" stroke="url(#hxVg)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 110 110)"/>
-          </svg>
-          <div class="jm-live" role="img" aria-label="Jammmy mascot"></div>
-          <div class="hx-ring-pct"><b id="hxRingPct">0</b>%</div>
-        </div>
-        <div class="hx-vault-copy">
-          <span class="hx-kicker green"><span class="live-dot"></span> Community Vault · live</span>
-          <h2 class="hx-h2">The <span class="hx-grad g2">Jammmy Vault</span></h2>
-          <p class="hx-vault-sub">Every $1 wagered under code JAMMMY adds 0.1 coins to the shared jar. When it hits the goal, every verified player gets paid their share.</p>
-          <div class="hx-vault-bal">
-            <div><small>Current balance</small><div class="hx-vault-num display" id="homeVaultBalance" data-count="800" data-suffix=" Coins" onclick="openVaultModal()">0</div></div>
-            <div class="hx-vault-goal"><small>Goal</small><b id="homeVaultGoal">10,000 Coins</b></div>
-          </div>
-          <div class="hx-vbar"><div class="hx-vbar-fill" id="vaultBar"></div></div>
-          <div class="hx-vbar-meta"><span id="homeVaultPct">0% complete</span><span id="homeVaultRemaining">—</span></div>
-          <div class="hx-vault-minis">
-            <div><small>Last distributed</small><b id="homeLastAdded">—</b><span id="homeLastAddedDate">No distribution yet</span></div>
-            <div><small>Status</small><b class="st"><span class="live-dot"></span>Active</b><span>Live &amp; filling up</span></div>
-          </div>
-          <div class="hx-vault-btns">
-            <button type="button" class="hx-btn hx-btn-green hx-mag" onclick="nav('vault')"><span>View the Vault</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="hx-btn hx-btn-g hx-mag" onclick="nav('loyalty')"><span>Earn coins</span></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PARTNERS ===================== -->
     <div class="hx-wrap">
-      <div class="hx-head hx-rv">
-        <span class="hx-kicker">Verified partners</span>
-        <h2 class="hx-h2">Hand-picked <span class="hx-grad">casino partners</span></h2>
-      </div>
-      <p class="hx-p-sub hx-rv"><b>Double</b> and <b>Swoobz</b> are both live. Sign up with code <b>JAMMMY</b> on any of them.</p>
-      <div class="dbl-banner hx-rv">
-        <a class="dbl-banner-v dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener" aria-label="Sign up on Double with code JAMMMY: instant rakeback, weekly bonuses and a $500 bi-weekly leaderboard"><video muted loop playsinline preload="none" poster="double-banner.jpg" data-src="double-banner.mp4"></video></a>
-        <button type="button" class="dbl-banner-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Use code:</span><b>JAMMMY</b><em>Tap to copy</em></button>
-      </div>
-<a class="swz-vban hx-rv swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener" aria-label="Swoobz: use code JAMMMY. Sign up on Swoobz">
-        <img src="swoobz-banner.webp" width="1284" height="200" alt="">
-        <video muted loop playsinline preload="none" aria-hidden="true" data-src="swoobz-banner.webm"></video>
-      </a>
-      <div class="hx-partners trio pair">
-        <article class="hx-p hx-p-dbl hx-rv hx-tilt" style="--c:59,130,246">
-          <div class="hx-p-beam" aria-hidden="true"></div>
-          <div class="hx-p-logo"><img class="dbl" src="double.svg" alt="Double"></div>
-          <div class="hx-p-body">
-            <div class="hx-p-name">Double <span class="hx-p-badge live">Live now</span></div>
-            <ul class="hx-p-feats">
-              <li><i>🚀</i>2× Rank-Up Bonuses (30 days)</li>
-              <li><i>💸</i>50% Commission Back from Jammy</li>
-              <li><i>⚡</i>Instant Rakeback</li>
-              <li><i>🏆</i>$500 Leaderboard Bi-Weekly</li>
-              <li><i>🏁</i>$10,000 Weekly Race</li>
-              <li><i>🎁</i>Weekly Bonuses</li>
-              <li><i>👑</i>VIP Transfer</li>
-            </ul>
-            <div class="hx-p-btns">
-              <button type="button" class="hx-btn hx-btn-p sm" onclick="ptGo('double')"><span>View all offers</span></button>
-              <button type="button" class="hx-btn hx-btn-g sm" onclick="goToLeaderboard('double')"><span>Leaderboard</span></button>
-            </div>
-          </div>
-        </article>
-        <article class="hx-p hx-rv hx-tilt" style="--c:255,90,18">
-          <div class="hx-p-beam" aria-hidden="true"></div>
-          <div class="hx-p-logo"><img class="swz" src="swoobz-logo.svg" alt="Swoobz"></div>
-          <div class="hx-p-body">
-            <div class="hx-p-name">Swoobz <span class="hx-p-badge live">Live now</span></div>
-            <ul class="hx-p-feats">
-              <li><i>🎁</i>100% Welcome Match up to 1,000 USDC</li>
-              <li><i>⬆️</i>48 Tier Upgrades up to Architect</li>
-              <li><i>⚽</i>Casino, Sports &amp; Predictions</li>
-              <li><i>🏆</i>Leaderboard Coming Soon</li>
-            </ul>
-            <div class="hx-p-btns">
-              <button type="button" class="hx-btn hx-btn-p sm" onclick="ptGo('swoobz')"><span>View all offers</span></button>
-              <a class="hx-btn hx-btn-g sm swz-link" href="https://swoobz.com/go/jammmy" target="_blank" rel="noopener"><span>Code JAMMMY</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
       <p class="hx-note hx-rv"><b>Leaderboard rules:</b> winners claim their prize by opening a ticket in our Discord, and wager abuse voids all rewards. <a href="#leaderboards" onclick="event.preventDefault(); showPage('leaderboards'); setTimeout(function(){ var t = document.getElementById('lbTerms'); if(t){ t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 400)">Read the full terms</a></p>
-
-      <!-- ===================== WATCH LIVE ===================== -->
-      <section class="hx-live hx-rv" aria-label="Watch live">
-        <div class="hx-live-copy">
-          <span class="hx-kicker kick"><span class="hx-kick-dot sm" id="kickStatusDot"></span> <span id="kickStatusText">Checking...</span></span>
-          <h2 class="hx-h2">Watch <span class="hx-kick-g">live</span> on Kick</h2>
-          <p>Casino gameplay, giveaways and community events most evenings. Follow to get notified the moment Jammmy goes live.</p>
-          <div class="hx-live-btns">
-            <a href="https://kick.com/jammmyslots" target="_blank" rel="noopener" class="hx-btn hx-btn-kick wl-kick-btn hx-mag">FOLLOW ON KICK ↗</a>
-            <a href="https://discord.gg/jammmy" target="_blank" rel="noopener" class="hx-btn hx-btn-g hx-mag"><span>Join the Discord</span></a>
-          </div>
-        </div>
-        <a class="hx-screen" href="https://kick.com/jammmyslots/videos" target="_blank" rel="noopener" aria-label="Watch past streams on Kick">
-          <div class="hx-screen-in">
-            <div class="hx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <svg viewBox="0 0 24 24" class="hx-kick-logo" aria-hidden="true"><path fill="#53fc18" d="M3 3h6v5l3-5h7l-5 9 5 9h-7l-3-5v5H3z"/></svg>
-            <div class="hx-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></div>
-            <div class="hx-screen-cap"><b>jammmyslots</b><span>Watch past streams ↗</span></div>
-          </div>
-        </a>
-      </section>
 
       <!-- ===================== RECENT POSTS (Dec 2026) ===================== -->
       <section class="jpc hx-rv" id="hpPosts" aria-label="Jammmy's recent posts" hidden>
@@ -8392,17 +8325,6 @@ button.bth-cell:hover{filter:brightness(1.25)}
         <div class="jpc-foot"><a class="hx-btn hx-btn-g" onclick="nav('socials')"><span>See all posts &amp; earn coins</span></a></div>
       </section>
 
-      <!-- ===================== FINAL CTA ===================== -->
-      <section class="hx-final hx-rv">
-        <div class="hx-final-bg" aria-hidden="true"></div>
-        <img src="jammmy-coin.webp" alt="" class="hx-final-coin a" aria-hidden="true"><img src="jammmy-coin.webp" alt="" class="hx-final-coin b" aria-hidden="true">
-        <h2 class="hx-h2">Your seat at the table<br><span class="hx-grad">is waiting.</span></h2>
-        <p>Log in, claim your casino username and start stacking rewards today.</p>
-        <div class="hx-cta center">
-          <button type="button" class="hx-btn hx-btn-p hx-mag" onclick="nav('loyalty')"><span>Get started</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="hx-btn hx-btn-g hx-mag" onclick="ptGo('double')"><span>Double offers</span></button>
-        </div>
-      </section>
     </div>
 
   </div>
@@ -8562,11 +8484,18 @@ button.bth-cell:hover{filter:brightness(1.25)}
       <div class="rk-lower">
         <section class="rk-how">
           <h2 class="rk-h2">How it works</h2>
-          <ol>
-            <li><b>Wager with us.</b> Play on our partner casinos under code JAMMMY (link your account on your Profile), or play Jammmy Games.</li>
-            <li><b>Your rank updates by itself</b> about every 10 minutes. Ranks never go down.</li>
-            <li><b>Get rewarded.</b> Each new rank pays its coins once, raises your daily claim and gives you the fruit role in Discord.</li>
-          </ol>
+          <div class="rk4-steps">
+            <div class="rk4-step" style="--i:0"><span class="ic">🎰</span><div><b>Wager with us</b><p>Play on our partner casinos under code JAMMMY (link your account on your Profile), or play Jammmy Games.</p></div></div>
+            <div class="rk4-step" style="--i:1"><span class="ic">⚡</span><div><b>Your rank updates by itself</b><p>About every 10 minutes. Ranks never go down.</p></div></div>
+            <div class="rk4-step" style="--i:2"><span class="ic">🎁</span><div><b>Get rewarded</b><p>Each new rank pays its coins once, raises your daily claim and gives you the fruit role in Discord.</p></div></div>
+          </div>
+          <div class="rk4-calc" id="rk4Calc">
+            <div class="rk4-calc-h"><h2 class="rk-h2">🧮 Rank calculator</h2><span id="rk4From"></span></div>
+            <label class="rk4-q" for="rk4Range">If I wager <b id="rk4Amt">$0</b> more…</label>
+            <input type="range" id="rk4Range" min="0" max="25000" step="1" value="0">
+            <div class="rk4-chips" id="rk4Chips"></div>
+            <div class="rk4-out" id="rk4Out"></div>
+          </div>
         </section>
         <section class="rk-recent">
           <h2 class="rk-h2">Players by rank</h2>
@@ -8892,7 +8821,7 @@ button.bth-cell:hover{filter:brightness(1.25)}
         <ol class="dbx-steps">
           <li><b>Sign up on Double</b><span>Create your account on <a class="dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Double</a>.</span></li>
           <li><b>Use code JAMMMY</b><span>Enter it when you sign up so your play counts for Jammy's leaderboard.</span></li>
-          <li><b>Link your account here</b><span data-dbl-live="Link your Double username in Profile so your wagering counts for the vault and ranks.">Account linking for the vault and ranks opens the day the Double leaderboard goes live.</span></li>
+          <li><b>Link your account here</b><span data-dbl-live="Link your Double username in Profile so your wagering counts for the leaderboard and ranks.">Account linking for the leaderboard and ranks opens the day the Double leaderboard goes live.</span></li>
         </ol>
 
         <div class="dbx-posters" aria-label="Double promotions">
@@ -8943,218 +8872,6 @@ button.bth-cell:hover{filter:brightness(1.25)}
   </section>
 
   <!-- LOYALTY -->
-  <section class="page" id="loyalty">
-    <div class="gd">
-      <header class="gd-head">
-        <h1 class="gd-h1">The Jammmy Guide</h1>
-        <p class="gd-sub">Everything about the site, Discord and Kick: how to earn Jammmy Coins, what each thing pays, and how to link your accounts. The numbers here are live.</p>
-        <button type="button" class="gd-tour" onclick="jmTour(true)">▶ Take the 30-second tour</button>
-      </header>
-      <div class="gd-body">
-        <nav class="gd-toc" aria-label="Guide chapters">
-          <a href="javascript:void(0)" data-go="gdStart">Start here</a>
-          <a href="javascript:void(0)" data-go="gdEarn">Earn coins</a>
-          <a href="javascript:void(0)" data-go="gdLink">Link your accounts</a>
-          <a href="javascript:void(0)" data-go="gdGames">Jammmy Games</a>
-          <a href="javascript:void(0)" data-go="gdRanks">Jammmy Ranks</a>
-          <a href="javascript:void(0)" data-go="gdCash">Cash out</a>
-          <a href="javascript:void(0)" data-go="gdFaq">Questions</a>
-        </nav>
-        <div class="gd-main">
-          <section class="gd-sec" id="gdStart">
-            <h2>Start here</h2>
-            <ol class="gd-steps">
-              <li><b>Log in with Discord</b> at the top right. That's your account: no passwords, nothing to fill in.<img src="guide-1.webp" alt="The Login with Discord button at the top right of the site" loading="lazy"></li>
-              <li><b>Link your casino account</b> on your Profile so your wagering under code <b>JAMMMY</b> counts for you.<img src="guide-2.webp" alt="Picking your username from the casino leaderboard list on the Profile page" loading="lazy"></li>
-              <li><b>Collect coins everywhere</b>: the vault, daily claims, Kick, Discord, games, challenges and ranks. Then cash them out.<img src="guide-4.webp" alt="Your Jammmy Coins balance and the Claim Daily button on your Profile" loading="lazy"></li>
-            </ol>
-          </section>
-
-          <section class="gd-sec" id="gdEarn">
-            <h2>Earn Jammmy Coins</h2>
-            <p class="gd-p"><b>100 coins = $1.</b> Here is everything that pays, with today's numbers.</p>
-            <div class="gd-tabs" role="tablist"><button class="on" data-t="site">On the site</button><button data-t="kick">On Kick</button><button data-t="discord">On Discord</button></div>
-            <div class="gd-earn" id="gdEarnList"></div>
-          </section>
-
-          <section class="gd-sec" id="gdLink">
-            <h2>Link your accounts</h2>
-            <div class="gd-tabs" role="tablist"><button class="on" data-l="dbl" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button><button data-l="kick">Kick</button><button data-l="dc">Discord</button></div>
-            <div class="gd-link" data-l="dbl">
-              <ol class="gd-steps sm">
-                <li>Sign up on <a class="dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Double</a> with code <b>JAMMMY</b>.</li>
-                <li data-dbl-live="Play as usual. Your wagering counts for Jammy's $500 Double leaderboard, the vault and ranks.">Play as usual. Your wagering counts for Jammy's $500 Double leaderboard, and later for the vault and ranks.</li>
-                <li data-dbl-live="Link your Double username in <b>Profile</b> so your wagering counts for the vault and ranks.">Linking your Double username in <b>Profile</b> opens the day the Double leaderboard goes live. We'll announce it in Discord.</li>
-              </ol>
-            </div>
-            <div class="gd-link" data-l="kick" hidden>
-              <div class="gd-wv"><div>
-              <ol class="gd-steps sm">
-                <li>Open <b>Profile</b> → <b>Link your Kick</b> and press <b>Get my code</b>.</li>
-                <li>In <a href="https://kick.com/jammmyslots" target="_blank" rel="noopener">Jammy's Kick chat</a>, type <code>!link</code> followed by your code, e.g. <code>!link 7KQ2</code>. The code works for 15 minutes.</li>
-                <li>Jammmy Bot replies <b>✅ Linked!</b> From now on you earn coins for chatting, drops and subs while Jammy is live.</li>
-              </ol>
-              <div class="gd-demo"><span class="gd-kick">K</span><div><b>Jammmy Bot</b><span>@you ✅ Linked! You now earn Jammmy Coins for chatting on stream 🪙</span></div></div>
-              </div><figure class="gd-vid"><div class="gd-phone"><video muted loop playsinline preload="none" poster="guide-link-kick.jpg" data-src="guide-link-kick.mp4" aria-label="Linking your Kick account"></video><button type="button" class="gd-vplay" aria-label="Play video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div><figcaption>Linking your Kick account</figcaption></figure></div>
-            </div>
-            <div class="gd-link" data-l="dc" hidden>
-              <ol class="gd-steps sm">
-                <li>Join <a href="https://discord.gg/jammmy" target="_blank" rel="noopener">Jammy's Discord</a> with the same Discord account you log in with here. That's the link, nothing else to do.</li>
-                <li>Chat to earn coins, press <b>Claim</b> when Jammy goes live, and type your guess in the guesses channel during guess-the-win.</li>
-                <li>Roles come automatically: verified casino account, activity levels and your Jammmy rank.</li>
-              </ol>
-            </div>
-          </section>
-
-          <section class="gd-sec" id="gdGames">
-            <h2>Jammmy Games</h2>
-            <div class="gd-wv"><div>
-            <p class="gd-p">Blackjack, Mines, Plinko, HiLo, Keno and Jammin Slots, played with your Jammmy Coins. Every coin you wager counts for the monthly Jammmy Games leaderboard (40,000 coins to the top 20) and for your rank.</p>
-            </div><figure class="gd-vid"><div class="gd-phone"><video muted loop playsinline preload="none" poster="guide-games.jpg" data-src="guide-games.mp4" aria-label="Playing Jammmy Games"></video><button type="button" class="gd-vplay" aria-label="Play video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div><figcaption>Playing Jammmy Games</figcaption></figure></div>
-            <div class="gd-two">
-              <div><h3>Provably fair</h3><p class="gd-p">Before you play you see a hash of the secret server seed. Your client seed and the bet number are mixed in. Rotate your seed pair to reveal the old server seed, then tap any of your bets to check it yourself.</p></div>
-              <img class="gd-shot sm" src="guide-fair.webp" alt="The provably fair window with seeds and Rotate seed pair" loading="lazy">
-            </div>
-            <p class="gd-p">There's a daily loss limit to keep it fun. Challenges on the Games page pay extra coins when you hit a target multiplier.</p>
-            <button type="button" class="gd-cta" onclick="nav('games')">Play Jammmy Games</button>
-          </section>
-
-          <section class="gd-sec" id="gdRanks">
-            <h2>Jammmy Ranks</h2>
-            <p class="gd-p">Your rank comes from everything you wager: partner casinos plus Jammmy Games (100 coins wagered = $1). Each rank pays coins once, raises your daily claim and gives you the Discord role.</p>
-            <div><div>
-            <div class="gd-ranks" id="gdRanks2"></div>
-            <button type="button" class="gd-cta" onclick="nav('ranks')">See my rank</button>
-            </div></div>
-          </section>
-
-          <section class="gd-sec" id="gdCash">
-            <h2>Cash out</h2>
-            <div class="gd-two">
-              <div class="gd-box"><b id="gdMinP">2,000 coins</b><span>as Double balance</span></div>
-              <div class="gd-box"><b id="gdMinC">10,000 coins</b><span>as crypto (BSC, ETH or SOL)</span></div>
-            </div>
-            <div class="gd-wv"><div>
-            <p class="gd-p">Go to <b>Profile</b> → <b>Redeem</b>, choose how you want it and you get a transaction ID. Payouts are sent within 24 to 48 hours.</p>
-            </div><figure class="gd-vid"><div class="gd-phone"><video muted loop playsinline preload="none" poster="guide-redeem.jpg" data-src="guide-redeem.mp4" aria-label="Redeeming your coins"></video><button type="button" class="gd-vplay" aria-label="Play video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div><figcaption>Redeeming your coins</figcaption></figure></div>
-          </section>
-
-          <section class="gd-sec" id="gdFaq">
-            <h2>Questions</h2>
-            <details><summary>Do I need to link a casino to earn coins?</summary><p>No. Daily claims, Kick, Discord, games and challenges work with just your Discord login. Linking a casino adds the vault, leaderboard prizes and partner wager for ranks.</p></details>
-            <details><summary>Why is my claim still pending?</summary><p>An admin checks every casino account against your Discord to stop alt accounts. It's usually quick; you'll see it switch to Approved on your Profile.</p></details>
-            <details><summary>Can I have more than one account?</summary><p>No. Accounts that share devices or networks get flagged and can lose their rewards.</p></details>
-            <details><summary>How often do ranks update?</summary><p>About every 10 minutes, and right away whenever you open the Ranks page.</p></details>
-          </section>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VAULT -->
-  <section class="page" id="vault">
-    <div class="vault-page-wrap">
-      <div class="vp-hero">
-        <h1 class="vp-title">Jammmy <span class="vv">Community Vault</span></h1>
-        <p class="vp-desc">Every dollar wagered on our partners under code <b>JAMMMY</b> adds 0.1 coins to the vault. When it hits the goal, verified players get their share paid out automatically.</p>
-      </div>
-
-      <!-- MAIN: big card + mascot panel exactly like his site -->
-      <div id="vaultDistributedNotice" class="reveal" style="display:none;max-width:900px;margin:0 auto 20px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);border-radius:14px;padding:14px 20px;text-align:center;color:#4ade80;font-size:.92rem"></div>
-      <div class="vp-main-grid reveal">
-        <!-- LEFT: all stats -->
-        <div class="vp-main-card">
-          <div class="vp-prog-label">VAULT PROGRESS</div>
-          <div class="vp-prog-val display" id="vpProgVal" data-count="0" data-suffix=" Coins">—</div>
-          <div class="vp-prog-goal">Goal: <b id="vpProgGoal">10,000 Coins</b></div>
-
-          <div class="vp-bar"><div class="vp-bar-fill" id="vaultBar2"></div></div>
-          <div class="vp-bar-meta"><span class="vpct" id="vpPctText">Loading…</span><span id="vpRemainingText"></span></div>
-
-          <!-- PROGRESS + LAST DISTRIBUTED mini cards -->
-          <div class="vp-mini-row">
-            <div class="vp-mini">
-              <div class="vp-mini-lbl">PROGRESS</div>
-              <div class="vp-mini-val" id="vpMiniPct" style="color:var(--neon-gold)">—</div>
-            </div>
-            <div class="vp-mini">
-              <div class="vp-mini-lbl">LAST DISTRIBUTED</div>
-              <div class="vp-mini-val" id="vpMiniLastAdded" style="color:var(--neon-green)">—</div>
-              <div class="vp-mini-sub" id="vpMiniLastAddedDate">No distribution yet</div>
-            </div>
-          </div>
-
-          <!-- clean stat rows -->
-          <div class="vp-stat-rows">
-            <div class="vp-sr"><span class="vp-sr-lbl">Total wagered <small>since 10 Sep</small></span><span class="vp-sr-val" id="vpAllWagered">—</span></div>
-            <div class="vp-sr"><span class="vp-sr-lbl">By verified players</span><span class="vp-sr-val green" id="vpClaimedWagered">—</span></div>
-            <div class="vp-sr"><span class="vp-sr-lbl">By players who haven't claimed yet</span><span class="vp-sr-val gold" id="vpUnclaimedWagered">—</span></div>
-            <div class="vp-sr"><span class="vp-sr-lbl">Players</span><span class="vp-sr-val" id="vpActivePlayers">—</span></div>
-            <div class="vp-sr"><span class="vp-sr-lbl">Verified players</span><span class="vp-sr-val green" id="vpLiveLeaderboards">—</span></div>
-          </div>
-        </div>
-
-        <!-- RIGHT: mascot panel -->
-        <div class="vp-mascot-panel">
-          <span class="vpp-count">● Live</span>
-          <video id="vaultMascotVideo" class="vp-mascot-img" autoplay loop muted playsinline poster="jar-1.webp" onclick="openVaultModal()">
-            <source id="vaultMascotSource" src="jar-1.webm" type="video/webm">
-          </video>
-        </div>
-      </div>
-
-      <!-- Link section -->
-      <div class="vp-link-card reveal">
-        <div id="vplWarning" style="display:none;margin-bottom:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:10px 14px;font-size:.82rem;color:#fbbf24"></div>
-        <div class="vpl-head">
-          <div>
-            <div class="vpl-title">Coins waiting for their owners <button id="vplRefreshBtn" onclick="loadVaultPlayers()" title="Refresh live wagering data" aria-label="Refresh live wagering data" style="background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--faint);width:26px;height:26px;border-radius:8px;cursor:pointer;font-size:.85rem;vertical-align:middle;margin-left:4px;line-height:1">↻</button></div>
-            <div class="vpl-sub" id="vplSub">Loading&hellip;</div>
-          </div>
-          <div class="vpl-est">Waiting in the vault: <b id="vplEst">—</b></div>
-        </div>
-        <div class="vpl-casinos" id="vplCasinos">
-          <div style="padding:14px;color:var(--faint);font-size:.85rem">Loading&hellip;</div>
-        </div>
-      </div>
-
-      <!-- Live players -->
-      <div class="vp-players reveal">
-        <div class="vpp-head">
-          <h3>Players in the vault</h3>
-          <span class="vpp-count">● Loading…</span>
-          <button class="vpp-refresh" onclick="refreshVaultPlayers()">↻ Refresh</button>
-        </div>
-        <div class="vpp-tabs">
-          <button class="vpp-tab active" data-casino="">All</button>
-          <button class="vpp-tab" data-casino="verified">✓ Verified</button>
-          <button class="vpp-tab" data-casino="unclaimed">Not claimed yet</button>
-          <button class="vpp-tab" data-casino="double" aria-label="Double"><img class="dbl-inline" src="double.svg" alt="Double"></button>
-        </div>
-        <div class="vpp-col-head">
-          <div>Rank</div>
-          <div>Player</div>
-          <div style="text-align:right">Wagered</div>
-        </div>
-        <div id="vaultPlayers" class="vpp-list">
-          <div class="vpp-skel"></div><div class="vpp-skel"></div><div class="vpp-skel"></div><div class="vpp-skel"></div>
-        </div>
-      </div>
-
-      <!-- How it works -->
-      <section class="vp-how-sec reveal" aria-labelledby="vpHowH">
-        <h3 id="vpHowH">How the vault works</h3>
-          <div class="vp-how">
-          <div><i>1</i><b>Wager under JAMMMY</b><span>On Double. Every $10 wagered adds 1 coin to the vault.</span></div>
-          <div><i>2</i><b>Claim your username</b><span>On your Profile. Jammmy verifies it's you.</span></div>
-          <div><i>3</i><b>Vault fills → you get paid</b><span>At the goal, every verified player gets their share automatically.</span></div>
-          <div><i>4</i><b>Not claimed yet?</b><span>Your coins wait in the vault. Claim any time and they're paid at the next payout.</span></div>
-        </div>
-      </section>
-
-    </div>
-  </section>
-
   <section class="page" id="profile">
     <div class="wrap" style="max-width:1100px;margin:0 auto;padding:48px 20px 100px">
       <div id="profileLoggedOut" style="display:none;text-align:center;padding:80px 20px">
@@ -9774,7 +9491,7 @@ button.bth-cell:hover{filter:brightness(1.25)}
           <button class="admin-tab" data-tab="adminBulletinTab" onclick="switchAdminTab('adminBulletinTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8V5h6v5.8l2.5 3.2h-11z"/><path d="M8 3h8"/></svg><span>Mod Bulletin</span></button>
           <button class="admin-tab" data-tab="adminStreamTab" onclick="switchAdminTab('adminStreamTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 9.2v3.6l3.2-1.8z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Stream Studio</span></button>
           <button class="admin-tab" data-tab="adminPartnersTab" onclick="switchAdminTab('adminPartnersTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-5"/><path d="M3 12l4-4 3 2 4-3 3 2 4 3-4 4-3 3-3 1-4-4z"/></svg><span>Partners</span></button>
-          <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')"><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
+          <button class="admin-tab" data-tab="adminVaultTab" onclick="switchAdminTab('adminVaultTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M12 9.5v-1M12 16.5v-1M7 20v1.5M17 20v1.5"/></svg><span class="al">Vault</span></button>
           <div class="adm-grp" data-admin-only>Bot &amp; settings</div>
           <button class="admin-tab" data-tab="adminBotTab" onclick="switchAdminTab('adminBotTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg><span class="al">Jammmy Bot</span></button>
           <button class="admin-tab" data-tab="adminSocialTab" onclick="switchAdminTab('adminSocialTab')" data-admin-only><svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="al">Socials</span></button>
@@ -10317,40 +10034,7 @@ button.bth-cell:hover{filter:brightness(1.25)}
           </div>
         </div>
         <div id="adminVaultTab" class="admin-tab-panel" style="display:none">
-          <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-            <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:500px;flex:1;min-width:320px">
-              <h3 style="margin-top:0;color:#a855f7">Vault Management</h3>
-              <label style="display:block;font-size:.82rem;color:var(--faint);margin:14px 0 6px">Current Amount (Coins)</label>
-              <div id="avCurrentDisplay" style="width:100%;padding:11px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--line);color:var(--faint);box-sizing:border-box">Loading…</div>
-              <p style="color:var(--faint);font-size:.75rem;margin:6px 0 0">Live, computed from unclaimed community wagering — grows automatically as people wager, shrinks when a claim is approved. Not editable here.</p>
-              <label style="display:block;font-size:.82rem;color:var(--faint);margin:18px 0 6px">Target Amount (Coins)</label>
-              <input type="number" id="avTarget" style="width:100%;padding:11px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;box-sizing:border-box">
-              <label style="display:block;font-size:.82rem;color:var(--faint);margin:14px 0 6px">Last Added Amount (Coins, optional)</label>
-              <input type="number" id="avLastAmount" style="width:100%;padding:11px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;box-sizing:border-box">
-              <label style="display:block;font-size:.82rem;color:var(--faint);margin:14px 0 6px">Last Added Date (optional)</label>
-              <input type="text" id="avLastDate" placeholder="e.g. April 1" style="width:100%;padding:11px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#fff;box-sizing:border-box">
-              <button class="admin-btn-primary" style="margin-top:18px" onclick="saveVaultSettings()" id="avSaveBtn">Save Changes</button>
-              <div id="avSaveResult" style="margin-top:10px;font-size:.85rem"></div>
-            </div>
-            <!-- Live snapshot so admin has real context while editing, instead of an empty
-                 panel next to the form -- current remaining, total ever claimed, and % full,
-                 pulled from the same /api/vault call already used to populate the form. -->
-            <div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:220px">
-              <h3 style="margin-top:0;font-size:.95rem;color:var(--faint);text-transform:uppercase;letter-spacing:.05em">Live Snapshot</h3>
-              <div style="margin-top:16px">
-                <div style="font-size:.78rem;color:var(--faint)">Remaining (unclaimed)</div>
-                <div id="avStatRemaining" style="font-family:'Lilita One',sans-serif;font-size:1.6rem;color:#fbbf24">—</div>
-              </div>
-              <div style="margin-top:16px">
-                <div style="font-size:.78rem;color:var(--faint)">Total ever claimed</div>
-                <div id="avStatClaimed" style="font-family:'Lilita One',sans-serif;font-size:1.6rem;color:#4ade80">—</div>
-              </div>
-              <div style="margin-top:16px">
-                <div style="font-size:.78rem;color:var(--faint)">Progress to goal</div>
-                <div id="avStatPct" style="font-family:'Lilita One',sans-serif;font-size:1.6rem;color:#a855f7">—</div>
-              </div>
-            </div>
-          </div>
+          <div class="vc" id="vcBox"><div class="bth-empty">Loading…</div></div>
         </div>
 
         <!-- USERS TAB -->
@@ -10662,17 +10346,13 @@ button.bth-cell:hover{filter:brightness(1.25)}
       <a onclick="nav('ranks')">Jammmy Ranks</a>
       <a onclick="nav('games')">Jammmy Games</a>
       <a onclick="nav('socials')">Socials</a>
-      <a onclick="nav('vault')">Community Vault</a>
       <a onclick="nav('reviews')">Reviews</a>
-      <a onclick="nav('loyalty')">Guide</a>
     </div>
 
     <!-- Col 3: Resources -->
     <div class="foot-col">
       <h4>Resources</h4>
       <a href="https://www.begambleaware.org" target="_blank">Responsible Gambling</a>
-      <a onclick="nav('loyalty')">Guide</a>
-      <a onclick="nav('vault')">Community Vault</a>
     </div>
 
     <!-- Col 4: Partners -->
@@ -10725,6 +10405,7 @@ function updateNavIndicator(){
   var wrapRect=activeLink.parentElement.getBoundingClientRect();
   indicator.style.left=(linkRect.left-wrapRect.left+14)+'px';
   indicator.style.width=Math.max(0,linkRect.width-28)+'px';
+  try{ var nc=getComputedStyle(activeLink).getPropertyValue('--nc').trim(); indicator.style.setProperty('--nav-ind', nc || ''); }catch(e){}
 }
 window.addEventListener('resize',function(){
   clearTimeout(window._navIndResize);
@@ -10733,7 +10414,7 @@ window.addEventListener('resize',function(){
 
 /* Address-bar names. The Partners page's id is still "new" and the Guide's is "loyalty" (lots of code
    keys off those), but the URL shows #partners / #guide. Old #new / #loyalty links still open the right page. */
-var PAGE_SLUG = { 'new': 'partners', loyalty: 'guide' }, PAGE_ID = { partners: 'new', guide: 'loyalty' };
+var PAGE_SLUG = { 'new': 'partners' }, PAGE_ID = { partners: 'new', guide: 'home', loyalty: 'home', vault: 'home' };   /* the Guide page was removed (Dec 2026): old links land on home */
 function _pgMap(m, v){ v = String(v == null ? '' : v); var i = v.indexOf('/'), b = i < 0 ? v : v.slice(0, i); return (m[b] || b) + (i < 0 ? '' : v.slice(i)); }   /* maps the part before any "/" */
 function pageSlug(id){ return _pgMap(PAGE_SLUG, id); }
 function pageId(slug){ return _pgMap(PAGE_ID, slug); }
@@ -10751,7 +10432,6 @@ function showPage(id){
   if(id==='profile') loadProfile();
   if(id==='games' && window.gmShow) gmShow(gsub);
   if(id==='ranks' && window.rkShow) rkShow();
-  if(id==='loyalty' && window.gdShow) gdShow();
   if(id==='admin') loadAdminDashboard();
   if(id==='booth' && window.bthShow) bthShow();
   if(id==='live' && window.lrStart) lrStart();
@@ -11433,6 +11113,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.query
    every display of it across the site (home mini-stat, home preview panel, full Vault
    page) in sync, instead of three separate copies that could never agree with each other. */
 async function loadVaultSettings(){
+  return;   /* the Community Vault was retired at the end of 2026 */
   try{
     /* fetch() otherwise leaves cache behavior up to the browser's own heuristics for a
        plain GET with no explicit Cache-Control from the Worker -- confirmed as the likely
@@ -11624,6 +11305,7 @@ var _vaultPlayerCasinoFilter = '';
    every page view per spec -- not cached. */
 var _casinoWagersData = [], _playersRetry = 0;
 async function loadVaultPlayers(){
+  return;   /* Vault retired */
   var listEl = document.getElementById('vaultPlayers');
   if(!listEl) return;
   var refreshBtn = document.getElementById('vplRefreshBtn');
@@ -13793,6 +13475,7 @@ function switchAdminTab(tabId){
   if(tabId==='adminChallengesTab') achLoad();
   if(tabId==='adminStreamTab' && window.ssLoad) ssLoad();
   if(tabId==='adminBulletinTab' && window.bthBulMount) bthBulMount('admBulletin');
+  if(tabId==='adminVaultTab' && window.vcLoad) vcLoad();
   if(tabId==='adminMaintTab') amtLoad();
   if(tabId==='adminHomeTab'){ if(typeof loadLiveCardSettings==='function') loadLiveCardSettings(); if(typeof loadAdminPushStats==='function') loadAdminPushStats(); }
 }
@@ -14527,6 +14210,7 @@ async function modBudgetLoad(){
 }
 
 async function loadVaultForAdmin(){
+  return;   /* replaced by the Close the Vault screen (vcLoad) */
   try{
     var res = await fetch(AUTH_API + '/api/vault', { cache: 'no-store' });
     var data = await res.json();
@@ -16912,49 +16596,6 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
 </script>
 
 <!-- VAULT POPUP MODAL -->
-<div id="vaultModal" style="display:none;position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);backdrop-filter:blur(6px)" onclick="closeVaultModal(event)">
-  <div style="background:#0e0b1a;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:0;width:min(420px,90vw);box-shadow:0 32px 80px rgba(0,0,0,.7);overflow:hidden;animation:popIn .3s cubic-bezier(.16,1,.3,1)">
-    <div style="background:linear-gradient(135deg,#1a0f2e,#0e0b1a);padding:22px 24px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px">JAMMMY VAULT</div>
-        <div style="font-family:'Lilita One',sans-serif;font-size:1.2rem;color:#fff">Community Progress</div>
-      </div>
-      <button onclick="closeVaultModal()" style="background:rgba(255,255,255,.08);border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:.2s" onmouseover="this.style.background='rgba(255,255,255,.18)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">✕</button>
-    </div>
-    <div style="padding:22px 24px">
-      <!-- progress bar -->
-      <div style="margin-bottom:18px">
-        <div style="height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:8px">
-          <div id="vmBar" style="width:80%;height:100%;background:linear-gradient(90deg,#a855f7,#22d3ee,#4ade80,#fbbf24,#f472b6);border-radius:99px"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:.8rem">
-          <span id="vmPct" style="color:#4ade80;font-weight:700">80% complete</span>
-          <span id="vmGoalTop" style="color:rgba(255,255,255,.4)">1,000 Coins goal</span>
-        </div>
-      </div>
-      <!-- stats rows -->
-      <div style="display:flex;flex-direction:column;gap:0;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden">
-        <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06)">
-          <span style="color:rgba(255,255,255,.82);font-size:.9rem">Current Amount</span>
-          <span id="vmCurrent" style="color:#fff;font-weight:700">800 Coins</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06)">
-          <span style="color:rgba(255,255,255,.82);font-size:.9rem">Goal</span>
-          <span id="vmGoal" style="color:#4ade80;font-weight:700">1,000 Coins</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.06)">
-          <span style="color:rgba(255,255,255,.82);font-size:.9rem">Last Added</span>
-          <span id="vmLastAdded" style="color:#fbbf24;font-weight:700">100 Coins</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:14px 18px">
-          <span style="color:rgba(255,255,255,.82);font-size:.9rem">Date</span>
-          <span id="vmLastAddedDate" style="color:#fff;font-weight:700">1st April</span>
-        </div>
-      </div>
-      <button onclick="nav('vault');closeVaultModal()" style="width:100%;margin-top:16px;padding:15px;background:#4ade80;color:#0a2012;border:0;border-radius:11px;font-family:'Lilita One',sans-serif;font-size:1rem;cursor:pointer;letter-spacing:.5px;transition:.2s" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">View Full Vault →</button>
-    </div>
-  </div>
-</div>
 <style>
 @keyframes popIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
 #vaultModal{display:none!important}
@@ -17700,7 +17341,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     window.hxLiveClick = function(){
       var k = card.getAttribute('data-scene') || 'race';
       if(k === 'race' || k === 'top3') return goToLeaderboard('double');
-      if(k === 'given' || k === 'reward' || k === 'signup') return nav('loyalty');
+      if(k === 'given' || k === 'reward' || k === 'signup') return hxScrollTo('#homeEarn');
     };
     function renderTop(){
       var el = document.getElementById('hxlTop'); if(!el) return;
@@ -18490,8 +18131,8 @@ window.fruitSvg = function(key){
       setRing(100); $('rxPct').textContent = 'Max rank'; nx.hidden = true;
       $('rkMeNext').textContent = 'Top rank reached. Legend.';
     }
-    $('rkPartner').textContent = usd(me.partner_usd);
-    $('rkGames').textContent = usd(me.games_usd);
+    var cu = function(id, v){ var el = $(id); if(!el) return; if(REDUCE){ el.textContent = usd(v); return; } var t0 = performance.now(), D = 900; (function f(t){ var k = Math.min(1, (t - t0) / D); k = 1 - Math.pow(1 - k, 3); el.textContent = usd(v * k); if(k < 1) requestAnimationFrame(f); else el.textContent = usd(v); })(t0); };
+    cu('rkPartner', me.partner_usd); cu('rkGames', me.games_usd);
     $('rkDaily').textContent = me.daily + ' coins';
   }
   function paintLadder(){
@@ -18504,7 +18145,9 @@ window.fruitSvg = function(key){
     rl.style.left = half; rl.style.right = half;
     L.innerHTML = tiers.map(function(t, i){
       var cls = !me ? '' : i === curIdx ? 'cur got' : i < curIdx ? 'got' : 'locked', cnt = (CFG.counts && CFG.counts[t.key]) || 0;
-      return '<div class="rk-tier ' + cls + '" style="--i:' + i + ';--tc:' + tc(t.key)[0] + '">' + (i === curIdx ? '<span class="rx-you">You are here</span>' : '')
+      var isNext = me && me.next && me.next.key === t.key;
+      if(isNext) cls += ' nxt';
+      return '<div class="rk-tier ' + cls + '" style="--i:' + i + ';--tc:' + tc(t.key)[0] + '">' + (i === curIdx ? '<span class="rx-you">You are here</span>' : isNext ? '<span class="rx-you rk4-togo">' + usd(me.next.need_usd) + ' to go</span>' : '')
         + '<span class="f">' + fruitSvg(t.key) + (cls === 'locked' ? '<i class="rk3-lock" aria-hidden="true"></i>' : '') + '</span><span class="n">' + esc(t.name) + '</span>'
         + '<span class="m"><b>' + usd(t.min_usd) + '</b> wagered</span>'
         + '<div class="rk3-perks"><span class="pc"><b>+' + Number(t.reward).toLocaleString() + '</b> coins</span><span class="pd"><b>' + t.daily + '</b> a day</span><span class="pr">' + esc(t.name) + ' role</span></div>'
@@ -18526,9 +18169,42 @@ window.fruitSvg = function(key){
   function paintDist(){
     var box = $('rk3Dist'); if(!box || !CFG || !CFG.tiers) return;
     var c = CFG.counts || {}, tot = CFG.tiers.reduce(function(a, t){ return a + (c[t.key] || 0); }, 0);
-    box.innerHTML = '<div class="rk3-bar">' + CFG.tiers.map(function(t){ var n = c[t.key] || 0; return n ? '<i style="flex:' + n + ';--tc:' + tc(t.key)[0] + '" title="' + esc(t.name) + ': ' + n + '"></i>' : ''; }).join('') + '</div>'
+    box.innerHTML = '<div class="rk3-bar rk4-grow">' + CFG.tiers.map(function(t){ var n = c[t.key] || 0; return n ? '<i style="flex:' + n + ';--tc:' + tc(t.key)[0] + '" title="' + esc(t.name) + ': ' + n + '"></i>' : ''; }).join('') + '</div>'
       + '<div class="rk3-legend">' + CFG.tiers.map(function(t){ var n = c[t.key] || 0; return '<span style="--tc:' + tc(t.key)[0] + '">' + fruitSvg(t.key) + '<b>' + n + '</b> ' + esc(t.name) + '</span>'; }).join('') + '</div>'
       + '<p class="rk3-tot">' + tot + ' ranked player' + (tot === 1 ? '' : 's') + ' so far</p>';
+    var gb = box.querySelector('.rk4-grow'); if(gb) requestAnimationFrame(function(){ requestAnimationFrame(function(){ gb.classList.add('on'); }); });
+  }
+  /* rank calculator: "if I wager $X more" -> rank reached, coins from rank-ups, new daily claim */
+  function paintCalc(){
+    var box = $('rk4Calc'); if(!box || !CFG || !CFG.tiers) return;
+    var tiers = CFG.tiers, base = ME ? Number(ME.wager_usd) || 0 : 0, top = tiers[tiers.length - 1];
+    var range = $('rk4Range'), max = Math.max(1000, Math.ceil((top.min_usd - base) / 500) * 500);
+    range.max = max;
+    if(Number(range.value) > max) range.value = max;
+    $('rk4From').textContent = ME ? 'Starting from your ' + usd(base) : 'Log in to start from your own total';
+    var chips = [[500, '+$500'], [1000, '+$1,000'], [5000, '+$5,000']];
+    if(ME && ME.next) chips.push([Math.ceil(ME.next.need_usd), 'Next rank']);
+    if(base < top.min_usd) chips.push([Math.ceil(top.min_usd - base), 'Top rank']);
+    $('rk4Chips').innerHTML = chips.map(function(c){ return '<button type="button" data-v="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+    function out(){
+      var add = Number(range.value) || 0, tot = base + add;
+      range.style.setProperty('--p', (add / max * 100).toFixed(1) + '%');
+      $('rk4Amt').textContent = usd(add);
+      var now = null, then = null; tiers.forEach(function(t){ if(base >= t.min_usd) now = t; if(tot >= t.min_usd) then = t; });
+      var gained = tiers.filter(function(t){ return t.min_usd > base && t.min_usd <= tot; });
+      var coins = gained.reduce(function(a, t){ return a + Number(t.reward || 0); }, 0);
+      var nxt = tiers.filter(function(t){ return t.min_usd > tot; })[0];
+      var h = '<div class="rk4-res' + (gained.length ? ' up' : '') + '" style="--tc:' + tc(then ? then.key : 'none')[0] + '">'
+        + '<span class="f">' + fruitSvg(then ? then.key : null) + '</span><div class="t"><small>' + (gained.length ? 'You\'d reach' : 'You\'d stay at') + '</small><b>' + esc(then ? then.name : 'No rank yet') + '</b>'
+        + '<span>' + usd(tot) + ' wagered in total</span></div></div>';
+      h += '<div class="rk4-gain"><div><small>Rank-up coins</small><b>+' + coins.toLocaleString() + '</b></div><div><small>Daily claim</small><b>' + (then ? then.daily : CFG.base_daily) + '<em>/day</em></b></div><div><small>New ranks</small><b>' + gained.length + '</b></div></div>';
+      if(gained.length) h += '<div class="rk4-path">' + gained.map(function(t){ return '<span style="--tc:' + tc(t.key)[0] + '">' + fruitSvg(t.key) + esc(t.name) + ' <b>+' + Number(t.reward).toLocaleString() + '</b></span>'; }).join('') + '</div>';
+      h += '<p class="rk4-note">' + (nxt ? usd(nxt.min_usd - tot) + ' more after that for ' + esc(nxt.name) + '.' : 'That\'s the top rank. Legend.') + '</p>';
+      $('rk4Out').innerHTML = h;
+    }
+    range.oninput = out;
+    $('rk4Chips').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; range.value = Math.min(max, Number(b.dataset.v)); out(); };
+    out();
   }
   function paintRecent(){
     paintDist();
@@ -18537,7 +18213,7 @@ window.fruitSvg = function(key){
     var seen = {}; (_seen || []).forEach(function(k){ seen[k] = 1; });
     $('rkRecent').innerHTML = R.length ? R.map(function(r, i){
       var isNew = !first && !seen[keyOf(r)];
-      return '<div class="rk-row' + (isNew ? ' new' : '') + '" style="--i:' + i + ';--tc:' + tc(r.rank)[0] + '">' + fruitSvg(r.rank) + '<span><b>' + esc(r.user) + '</b> reached ' + esc(r.name || tierName(r.rank)) + '</span>' + (isNew ? '<em>just now</em>' : '') + '</div>';
+      return '<div class="rk-row' + (isNew ? ' new' : '') + '" style="--i:' + i + ';--tc:' + tc(r.rank)[0] + '">' + (r.avatar ? '<img class="rk4-av" src="' + esc(r.avatar) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + fruitSvg(r.rank) + '<span><b>' + esc(r.user) + '</b> reached <b class="rk4-tn">' + esc(r.name || tierName(r.rank)) + '</b></span>' + (isNew ? '<em>just now</em>' : '') + '</div>';
     }).join('') : '<div class="rk-empty">No rank-ups yet. Be the first.</div>';
     _seen = R.map(keyOf);
   }
@@ -18559,7 +18235,7 @@ window.fruitSvg = function(key){
     if(sn){ sn.hidden = false; sn.textContent = CFG.counting_since
       ? 'Counting wagers since ' + new Date(CFG.counting_since).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.'
       : 'Ranks start counting soon. Only wagers from then on count.'; }
-    paintFloat(); paintMe(); paintLadder(); paintRecent();
+    paintFloat(); paintMe(); paintLadder(); paintRecent(); paintCalc();
     clearInterval(_rkLive);
     _rkLive = setInterval(async function(){
       var pg = $('ranks'); if(!pg || !pg.classList.contains('show')){ clearInterval(_rkLive); return; }
@@ -20748,10 +20424,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var day = new Date(sc.start + 'T00:00:00'); day.setDate(day.getDate() + i);
       var at = d.on && d.at ? new Date(d.at) : null, isToday = (at ? new Date(at) : day).setHours(0,0,0,0) === today.getTime();
       var mark = cur && cur.i === i ? (cur.state === 'air' ? ' onair' : cur.state === 'today' ? ' today' : ' next') : '';
-      var dn = (at || day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      /* the card is dated by its show day (matches the poster); if the start time falls on another
+         day where the viewer is (19:00 UTC Monday = 00:30 Tuesday in India), the time says so */
+      var dn = day.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+      var otherDay = at && new Date(at).setHours(0,0,0,0) !== new Date(day).setHours(0,0,0,0);
       var tags = d.on ? dayShow(d).map(function(k){ return '<span>' + SHOW_INFO[k][0] + ' ' + SHOW_INFO[k][1] + '</span>'; }).join('') : '';
       return '<div class="lr-day' + (d.on ? '' : ' off') + mark + '">' + (d.img ? '<img class="im" role="button" tabindex="0" alt="' + esc(d.title || 'Stream picture') + '" loading="lazy" data-full="' + API + d.img + '" src="' + API + d.img + '">' : '')
-        + '<div class="tx"><span class="dn">' + esc(dn) + '</span><span class="tm">' + (d.on ? (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : 'Time TBA') : 'No stream') + '</span>'
+        + '<div class="tx"><span class="dn">' + esc(dn) + '</span><span class="tm">' + (d.on ? (at ? at.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (otherDay ? ' <small title="Your local time">(' + at.toLocaleDateString(undefined, { weekday: 'short' }) + ')</small>' : '') : 'Time TBA') : 'No stream') + '</span>'
         + (d.title ? '<span class="tt">' + esc(d.title) + '</span>' : '') + (d.note ? '<span class="tt" style="opacity:.75">' + esc(d.note) + '</span>' : '') + (tags ? '<div class="tags">' + tags + '</div>' : '') + '</div></div>';
     }).join('') + '</div>';
   }
@@ -22517,14 +22196,14 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function seen(){ try{ return !!localStorage.getItem(KEY); }catch(e){ return true; } }
   function mark(){ try{ localStorage.setItem(KEY, String(Date.now())); }catch(e){} }
   function vis(sel){ var e = document.querySelector(sel); if(!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden' ? e : null; }
-  var EARN = [['🎁', 'Daily claim'], ['💬', 'Chat on Kick'], ['⚡', '!claim drops'], ['💜', 'Chat on Discord'], ['📸', 'Comment on socials'], ['🏦', 'The Vault'], ['🏆', 'Leaderboards'], ['🎮', 'Jammmy Games'], ['🎰', 'Slot requests'], ['🍒', 'Rank rewards']];
+  var EARN = [['🎁', 'Daily claim'], ['💬', 'Chat on Kick'], ['⚡', '!claim drops'], ['💜', 'Chat on Discord'], ['📸', 'Comment on socials'], ['🏆', 'Leaderboards'], ['🎮', 'Jammmy Games'], ['🎰', 'Slot requests'], ['🍒', 'Rank rewards']];
   var STEPS = [
     { center: true, hero: true, k: 'Welcome', t: 'Hey! Welcome to JammmyRewards', p: 'This is Jammmy\'s community hub. You earn <b>Jammmy Coins</b> for watching, chatting and playing, then cash them out at his partner casinos. Want a 30-second tour?', next: 'Show me around', small: '18+ only. Play responsibly. No ads and no tracking cookies here.' },
     { sel: '#discordLoginBtn', k: 'Step 1', t: 'Log in with Discord', p: 'One click, no passwords. Your coins, rank and rewards are saved to your Discord account.' },
-    { sel: '.nav-links a[data-page="new"]', k: 'Step 2', t: 'Partner casinos', p: 'Play at Jammmy\'s partners with code <b>JAMMMY</b>. That puts you in the <b>$500 bi-weekly leaderboard</b> and fills the community Vault.' },
+    { sel: '.nav-links a[data-page="new"]', k: 'Step 2', t: 'Partner casinos', p: 'Play at Jammmy\'s partners with code <b>JAMMMY</b>. That puts you in the <b>$500 bi-weekly leaderboard</b>.' },
     { sel: '.nav-links a[data-page="live"]', k: 'Step 3', t: 'The Live Room', p: 'Watch Jammmy right on the site and play along. Tap a feature under the screen (wheel, bingo, giveaways, polls, the shop) to open it, tap again to hide it.' },
     { center: true, earn: true, k: 'Step 4', t: 'So many ways to earn', p: 'Coins come from almost everything you do here:' },
-    { sel: '.nav-links a[data-page="loyalty"]', k: 'Last step', t: 'The Guide has the rest', p: 'Every way to earn with today\'s numbers, how to link Kick and your casino, and how to cash out. Let\'s finish there.', next: 'Open the Guide', end: true }
+    { center: true, k: 'Last step', t: 'You\'re all set!', p: 'Log in, claim your casino username on your <b>Profile</b>, and start stacking Jammmy Coins. See you in chat!', next: 'Let\'s go', end: true }
   ];
   var i = 0, root = null, mascot = null;
   function build(){
@@ -22579,7 +22258,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     mark(); window.__jmTourOn = false;
     document.removeEventListener('keydown', key); removeEventListener('resize', place); removeEventListener('scroll', place);
     if(root){ root.classList.add('out'); var r = root; setTimeout(function(){ r.remove(); }, 320); root = null; mascot = null; }
-    if(toGuide && typeof nav === 'function'){ nav('loyalty'); try{ scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){} }
+    if(toGuide){ try{ scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){} }
     /* the notification prompt waits until the tour is over */
     if(typeof maybeShowPushPrompt === 'function') setTimeout(maybeShowPushPrompt, 6000);
   }
@@ -22613,7 +22292,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var k = g.kick || {}, d = g.discord || {}, cd = g.code_drop || {}, r = g.ranks || [], top = r[r.length - 1];
     return [
       ['🏆', '#fbbf24', 'Partner casinos', 'Play at Double or Swoobz with code JAMMMY for partner rewards and Jammmy\'s bi-weekly leaderboard.', '$500 every 2 weeks', "nav('leaderboards')"],
-      ['🏦', '#8b5cf6', 'The Vault', 'Your wagers under code JAMMMY fill the shared jar. When it\'s full, every verified player gets a share.', g.vault_coins_per_usd != null ? n(g.vault_coins_per_usd) + ' coins per $1 wagered' : 'Paid when it fills', "nav('vault')"],
       ['🎁', '#e83fd8', 'Daily claim', 'Free coins every 24 hours on your Profile. Higher ranks claim more.', g.daily_base != null ? n(g.daily_base) + ' a day' + (top ? ', up to ' + n(top.daily) : '') : 'Every day', "nav('profile')"],
       ['💬', '#53fc18', 'Chat on Kick', 'Link your Kick and just be active in chat while Jammmy is live.', k.watch_on ? n(k.watch_coins) + (k.watch_coins == 1 ? ' coin' : ' coins') + ' every ' + n(k.watch_every) + ' min' + (k.watch_cap ? ' · up to ' + n(k.watch_cap) + ' a stream' : '') : 'While he\'s live', "nav('live')"],
       ['⚡', '#f6a65a', '!claim drops & code drops', 'Type !claim in Kick chat when a drop starts, or enter drop codes on your Profile. First ones win.', k.drops_on ? n(k.drop_amount) + ' coins · first ' + n(k.drop_winners) : 'First ones win', "nav('live')"],
@@ -23303,6 +22981,85 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   };
 })();
 </script>
+
+<script>
+/* ═════════ Retiring the Community Vault (end of 2026) ═════════
+   Admin → Vault: preview the final payout, then one button pays every verified player their
+   share, forfeits shares of usernames nobody claimed, switches the Vault off and (optionally)
+   posts the 2027 announcement through the bot to Discord and Kick chat. */
+(function(){
+  var DRAFT = "🎉 Big changes as we head into 2027! We're revamping the rank-up system and saying goodbye to the Community Vault. Everyone with a verified casino username has just been paid their full Vault share. Shares for usernames that were never claimed have expired. More on the new ranks soon. Thanks for an amazing 2026! 💜";
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function n(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  async function call(body){
+    var t = localStorage.getItem('jammy_session_token') || '';
+    var r = await fetch(AUTH_API + '/api/admin/vault-close', body ? { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + t }, body: JSON.stringify(body) } : { headers:{ Authorization:'Bearer ' + t } });
+    var j = {}; try{ j = await r.json(); }catch(e){}
+    if(!r.ok) throw new Error(j.error || ('Error ' + r.status));
+    return j;
+  }
+  window.vcLoad = async function(){
+    var box = document.getElementById('vcBox'); if(!box) return;
+    box.innerHTML = '<div class="bth-empty">Working out the final payout…</div>';
+    try{ var d = await call(); }catch(e){ box.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; return; }
+    if(d.closed){
+      var i = d.info || {};
+      box.innerHTML = '<div class="vc-done"><div class="vc-ic">🔒</div><div><h3>The Vault is closed</h3><p>Closed ' + esc(new Date(d.closed_at).toLocaleString()) + (i.by ? ' by <b>' + esc(i.by.replace(/\.+$/, '')) + '</b>' : '') + '.'
+        + (i.paid_players != null ? ' Final payout: <b>' + n(i.paid_coins) + ' coins</b> to <b>' + n(i.paid_players) + '</b> verified player' + (i.paid_players === 1 ? '' : 's') + '.' : '') + '</p><p class="vc-sub">It no longer tracks wagering or pays out, and it\'s hidden everywhere on the site.</p></div></div>';
+      return;
+    }
+    var p = d.preview;
+    box.innerHTML = '<div class="vc-card"><h3>🏦 Close the Community Vault</h3><p class="vc-sub">One-time action for 2027. It can\'t be undone.</p>'
+      + '<div class="vc-stats"><div class="ok"><b>' + n(p.pay_coins) + '</b><span>coins paid now to <b>' + n(p.pay_players) + '</b> verified player' + (p.pay_players === 1 ? '' : 's') + '</span></div>'
+      + '<div class="lose"><b>' + n(p.forfeit_coins) + '</b><span>coins expire: ' + n(p.forfeit_names) + ' unclaimed username' + (p.forfeit_names === 1 ? '' : 's') + (p.blocked_coins ? ' + blocked players (' + n(p.blocked_coins) + ')' : '') + '</span></div></div>'
+      + '<ol class="vc-steps"><li>Every verified player gets their full Vault share added to their balance (they get the usual "coins credited" notice).</li><li>Shares for casino usernames nobody claimed expire.</li><li>The Vault stops tracking wagers and never pays again.</li></ol>'
+      + '<label class="vc-f"><span>Announcement (sent by the bot)</span><textarea id="vcText" maxlength="450">' + esc(DRAFT) + '</textarea><small id="vcLen"></small></label>'
+      + '<div class="vc-row"><label><input type="checkbox" id="vcDc" checked> Discord announcements channel</label><label><input type="checkbox" id="vcPing"> with @everyone</label><label><input type="checkbox" id="vcKick" checked> Kick chat</label></div>'
+      + '<label class="vc-f"><span>Type <b>CLOSE</b> to confirm</span><input id="vcConfirm" autocomplete="off" placeholder="CLOSE"></label>'
+      + '<div class="vc-err" id="vcErr"></div><button type="button" class="vc-go" id="vcGo" disabled>Pay out &amp; close the Vault</button></div>';
+    var ta = document.getElementById('vcText'), len = document.getElementById('vcLen'), cf = document.getElementById('vcConfirm'), go = document.getElementById('vcGo');
+    var upd = function(){ len.textContent = ta.value.length + ' / 450'; go.disabled = cf.value.trim() !== 'CLOSE'; };
+    ta.oninput = upd; cf.oninput = upd; upd();
+    go.onclick = async function(){
+      var ok = window.jmConfirm ? await jmConfirm('Pay ' + n(p.pay_coins) + ' coins to ' + n(p.pay_players) + ' players and close the Vault for good?' + (ta.value.trim() ? '\n\nThe announcement goes out right after.' : ''), { title:'Close the Vault', ok:'Close it' }) : confirm('Close the Vault?');
+      if(!ok) return;
+      go.disabled = true; go.textContent = 'Paying out…'; document.getElementById('vcErr').textContent = '';
+      try{
+        var r = await call({ confirm:'CLOSE', announce: ta.value.trim(), discord: document.getElementById('vcDc').checked, ping: document.getElementById('vcPing').checked, kick: document.getElementById('vcKick').checked });
+        var where = [r.discord ? 'Discord' : '', r.kick ? 'Kick' : ''].filter(Boolean).join(' and ');
+        if(window.jmAlert) jmAlert('Done. ' + n(r.paid_coins) + ' coins paid to ' + n(r.paid_players) + ' players and the Vault is closed.' + (ta.value.trim() ? (where ? '\n\nAnnouncement posted to ' + where + '.' : '\n\nThe announcement didn\'t post. Check the bot connections in Jammmy Bot.') : ''), { title:'Vault closed' });
+        vcLoad();
+      }catch(e){ document.getElementById('vcErr').textContent = e.message; go.disabled = false; go.textContent = 'Pay out & close the Vault'; }
+    };
+  };
+})();
+</script>
+<style>
+.vc-card,.vc-done{max-width:720px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.vc-card h3,.vc-done h3{margin:0;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.4rem}
+.vc-sub{color:var(--faint);font-size:.85rem;margin:4px 0 16px}
+.vc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:560px){.vc-stats{grid-template-columns:minmax(0,1fr)}}
+.vc-stats div{padding:14px;border-radius:14px;border:1px solid var(--line)}
+.vc-stats b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.7rem;line-height:1.1}
+.vc-stats span{font-size:.82rem;color:var(--muted)}
+.vc-stats .ok{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35)}.vc-stats .ok b{color:#4ade80}
+.vc-stats .lose{background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.3)}.vc-stats .lose b{color:#f87171}
+.vc-steps{margin:0 0 16px;padding-left:20px;font-size:.86rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.vc-f{display:block;margin-bottom:12px}
+.vc-f>span{display:block;font-size:.8rem;color:var(--faint);margin-bottom:6px}
+.vc-f textarea,.vc-f input{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.vc-f textarea{min-height:110px;resize:vertical}
+.vc-f small{display:block;text-align:right;color:var(--faint);font-size:.72rem;margin-top:4px}
+.vc-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:.86rem;color:var(--muted)}
+.vc-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.vc-go{all:unset;box-sizing:border-box;cursor:pointer;width:100%;text-align:center;padding:14px;border-radius:12px;font-weight:800;background:linear-gradient(135deg,#dc2626,#f43f5e);color:#fff}
+.vc-go:disabled{opacity:.4;cursor:not-allowed}
+.vc-err{color:#fca5a5;font-size:.85rem;min-height:1em;margin-bottom:8px}
+.vc-done{display:flex;gap:16px;align-items:flex-start}
+.vc-ic{font-size:2rem;line-height:1}
+.vc-done p{margin:6px 0 0;color:var(--muted)}
+</style>
 </body>
 </html>
 <script>
