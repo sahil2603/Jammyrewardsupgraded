@@ -7876,6 +7876,23 @@ button.bth-cell:hover{filter:brightness(1.25)}
 .bth-why{padding:10px 12px;border-radius:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#fecaca;font-size:.85rem;margin-bottom:12px}
 .bth-gal{display:flex;flex-direction:column;gap:10px}
 .bth-gal img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#000}
+.bth-gi{display:block;position:relative;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;width:100%}
+.bth-gi span{position:absolute;right:10px;bottom:10px;background:rgba(10,8,20,.85);color:#fff;font:700 .75rem/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);pointer-events:none;transition:.15s}
+.bth-gi:hover span{background:#7c3aed}
+.bth-gi:hover img{border-color:rgba(167,139,250,.7)}
+#bthLbx{position:fixed;inset:0;z-index:100000;background:rgba(4,3,10,.96);display:flex;flex-direction:column}
+#bthLbx .lb-top{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#e9e4ff;font:600 .85rem system-ui,sans-serif;flex-wrap:wrap}
+#bthLbx .lb-top b{margin-right:auto}
+#bthLbx .lb-top button,#bthLbx .lb-top a{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 12px;font:600 .8rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+#bthLbx .lb-top button:hover,#bthLbx .lb-top a:hover{background:#7c3aed}
+#bthLbx .lb-st{flex:1;overflow:auto;display:flex;touch-action:pan-x pan-y pinch-zoom}
+#bthLbx .lb-st img{margin:auto;display:block;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;image-rendering:auto}
+#bthLbx.z .lb-st img{max-width:none;max-height:none;cursor:zoom-out}
+#bthLbx .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(20,16,40,.8);color:#fff;font-size:1.4rem;cursor:pointer}
+#bthLbx .lb-p{left:12px}#bthLbx .lb-n{right:12px}
+#bthLbx{background:#05040b}
+.bth-md.wide{max-width:min(1100px,94vw)!important;width:min(1100px,94vw)!important}
+@media(max-width:640px){#bthLbx .lb-top{gap:6px;padding:8px}#bthLbx .lb-top b{flex-basis:100%}#bthLbx .lb-top button{padding:7px 9px;font-size:.74rem}#bthLbx .lb-top [data-a=tab]{display:none}#bthLbx .lb-nav{width:38px;height:38px}}
 .bth-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);z-index:9100;opacity:0;pointer-events:none;background:#1c1236;border:1px solid rgba(236,72,153,.5);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);font-weight:600;font-size:.9rem;max-width:90vw;transition:opacity .2s,transform .2s}
 .bth-toast.show{opacity:1;transform:translateX(-50%)}
 /* team */
@@ -22067,7 +22084,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var f = o.querySelector('input:not([type=file]),textarea,button.bth-opt'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 40);
     return o;
   }
-  function escKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); closeM(); } }
+  function escKey(e){ if(e.key === 'Escape' && !document.getElementById('bthLbx')){ e.stopPropagation(); closeM(); } }   /* the full-screen viewer closes first */
   function closeM(){ var o = document.getElementById('bthOv'); if(o) o.remove(); document.removeEventListener('keydown', escKey, true); document.removeEventListener('paste', onPaste, true); }
   window.bthClose = closeM;
   function x(){ return '<button type="button" class="bth-x" onclick="bthClose()" aria-label="Close">✕</button>'; }
@@ -22096,12 +22113,15 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
         var im = new Image();
         im.onerror = function(){ rej(new Error('That file isn\'t an image we can read.')); };
         im.onload = function(){
-          var tries = [[1500, .82], [1300, .7], [1100, .6], [900, .55]];
+          /* Screenshots are mostly text, so keep them big: WebP keeps small text sharp at a fraction of
+             JPEG's size. Try full size first and only step down if it won't fit the 680 KB limit. */
+          var tries = [[2560, .9], [2560, .82], [2200, .8], [1900, .76], [1600, .72], [1300, .66], [1000, .6]];
           for(var i = 0; i < tries.length; i++){
             var sc = Math.min(1, tries[i][0] / Math.max(im.width, im.height)), c = document.createElement('canvas');
             c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
-            var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
-            var u = c.toDataURL('image/jpeg', tries[i][1]);
+            var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+            var u = c.toDataURL('image/webp', tries[i][1]);
+            if(u.indexOf('data:image/webp') !== 0) u = c.toDataURL('image/jpeg', Math.min(.9, tries[i][1] + .04));
             if(u.length < 680000) return res(u);
           }
           rej(new Error('That screenshot is too big. Try cropping it.'));
@@ -22190,10 +22210,63 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   };
   async function loadGal(kind, ref){
     var g = document.getElementById('bthGal');
-    try{ var r = await api('/api/booth/proof?kind=' + kind + '&ref=' + ref); if(g) g.innerHTML = r.images.length ? r.images.map(function(s, i){ return '<img src="' + s + '" alt="Proof ' + (i + 1) + '">'; }).join('') : '<div class="bth-empty">No screenshots.</div>'; }
+    try{ var r = await api('/api/booth/proof?kind=' + kind + '&ref=' + ref); window._bthLbImgs = r.images || []; if(g) g.innerHTML = r.images.length ? r.images.map(function(s, i){ return '<button type="button" class="bth-gi" onclick="bthLb(' + i + ')"><img src="' + s + '" alt="Proof ' + (i + 1) + '"><span>🔍 Tap to view full size</span></button>'; }).join('') : '<div class="bth-empty">No screenshots.</div>'; }
     catch(e){ if(g) g.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
   }
-  window.bthProofs = function(kind, ref, title){ modal('<h3>' + esc(title || 'Proof') + ' ' + x() + '</h3><div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>'); loadGal(kind, ref); };
+  /* Full-screen screenshot viewer: fits the screen first, tap/click (or Z) for actual size with
+     scrolling, +/- to zoom further, arrows for the next screenshot, Esc to close. */
+  window.bthLb = function(i){
+    var imgs = window._bthLbImgs || []; if(!imgs.length) return;
+    var cur = i || 0, zoom = 0, el = document.getElementById('bthLbx');
+    if(el) el.remove();
+    el = document.createElement('div'); el.id = 'bthLbx';
+    el.innerHTML = '<div class="lb-top"><b id="bthLbT"></b><button type="button" data-a="fit">Fit screen</button><button type="button" data-a="one">Actual size</button><button type="button" data-a="in">＋</button><button type="button" data-a="out">－</button><button type="button" data-a="tab">Open in new tab</button><button type="button" data-a="x">✕ Close</button></div>'
+      + '<div class="lb-st" id="bthLbS"><img id="bthLbI" alt="Proof screenshot"></div>'
+      + (imgs.length > 1 ? '<button type="button" class="lb-nav lb-p" data-a="prev">‹</button><button type="button" class="lb-nav lb-n" data-a="next">›</button>' : '');
+    document.body.appendChild(el);
+    var im = el.querySelector('#bthLbI'), st = el.querySelector('#bthLbS');
+    function size(){
+      if(!zoom){ el.classList.remove('z'); im.style.width = ''; return; }
+      el.classList.add('z'); im.style.width = Math.round(im.naturalWidth * zoom) + 'px';
+    }
+    function show(){
+      im.onload = function(){ size(); }; im.src = imgs[cur];
+      el.querySelector('#bthLbT').textContent = 'Screenshot ' + (cur + 1) + ' of ' + imgs.length;
+    }
+    function setZoom(z, cx, cy){
+      var r = st.getBoundingClientRect(), fx = cx == null ? .5 : (cx - r.left + st.scrollLeft) / Math.max(1, st.scrollWidth), fy = cy == null ? .5 : (cy - r.top + st.scrollTop) / Math.max(1, st.scrollHeight);
+      zoom = z; size();
+      st.scrollLeft = fx * st.scrollWidth - (cx == null ? r.width / 2 : cx - r.left);
+      st.scrollTop = fy * st.scrollHeight - (cy == null ? r.height / 2 : cy - r.top);
+    }
+    function close(){ el.remove(); document.removeEventListener('keydown', key, true); }
+    function act(a){
+      if(a === 'x') close();
+      else if(a === 'fit') setZoom(0);
+      else if(a === 'one') setZoom(1);
+      else if(a === 'in') setZoom(Math.min(4, (zoom || (im.clientWidth / im.naturalWidth)) * 1.4));
+      else if(a === 'out'){ var z = (zoom || 1) / 1.4; setZoom(z * im.naturalWidth <= st.clientWidth ? 0 : z); }
+      else if(a === 'prev' || a === 'next'){ cur = (cur + (a === 'next' ? 1 : imgs.length - 1)) % imgs.length; zoom = 0; show(); }
+      else if(a === 'tab'){
+        try{ var b = imgs[cur].split(','), bin = atob(b[1]), u8 = new Uint8Array(bin.length); for(var k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+          window.open(URL.createObjectURL(new Blob([u8], { type: b[0].slice(5, b[0].indexOf(';')) })), '_blank'); }catch(e){}
+      }
+    }
+    function key(e){
+      if(e.key === 'Escape'){ e.stopPropagation(); close(); }
+      else if(e.key === 'ArrowRight') act('next'); else if(e.key === 'ArrowLeft') act('prev');
+      else if(e.key === '+' || e.key === '=') act('in'); else if(e.key === '-') act('out');
+      else if(e.key === 'z' || e.key === 'Z') setZoom(zoom ? 0 : 1);
+    }
+    document.addEventListener('keydown', key, true);
+    el.addEventListener('click', function(e){
+      var a = e.target.closest('[data-a]'); if(a){ act(a.getAttribute('data-a')); return; }
+      if(e.target === im) setZoom(zoom ? 0 : Math.max(1, Math.min(2.5, 1.6 * st.clientWidth / im.naturalWidth)), e.clientX, e.clientY);
+      else if(e.target === st && !zoom) close();
+    });
+    show();
+  };
+  window.bthProofs = function(kind, ref, title){ var o = modal('<h3>' + esc(title || 'Proof') + ' ' + x() + '</h3><div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>'); var md = o && o.querySelector('.bth-md'); if(md) md.classList.add('wide'); loadGal(kind, ref); };
 
   /* ── deposits, posts, reminders ── */
   window.bthDepNew = function(){
