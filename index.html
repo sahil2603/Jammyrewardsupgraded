@@ -7492,7 +7492,7 @@ img.dbl{flex:none;width:auto}
 @media(max-width:1100px){.we-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:780px){.we-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .we-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:18px 16px 16px;border-radius:20px;cursor:pointer;color:#fff;font:inherit;
-  background:linear-gradient(180deg,rgba(29,25,37,.92),rgba(19,16,25,.95));border:1px solid rgba(255,255,255,.08);overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,#1f6142),#17503a 55%,#134430);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -14px rgba(0,0,0,.5);overflow:hidden;
   transition:transform .3s cubic-bezier(.2,1.4,.4,1),border-color .3s,box-shadow .3s;animation:weIn .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d)}
 @keyframes weIn{from{opacity:0;transform:translateY(14px)}}
 .we-c::before{content:"";position:absolute;inset:auto -30% 72% auto;width:150px;height:150px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),transparent);opacity:.55;transition:opacity .3s,transform .4s}
@@ -7501,8 +7501,8 @@ img.dbl{flex:none;width:auto}
 .we-ic{position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.45rem;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 8px 18px -8px var(--c);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
 .we-c:hover .we-ic{transform:rotate(-8deg) scale(1.08)}
 .we-c b{position:relative;font:400 1.18rem/1.1 'Lilita One',sans-serif;letter-spacing:.01em;margin-top:4px}
-.we-tx{position:relative;font:500 .8rem/1.45 'Poppins';color:#c8c0d8;flex:1}
-.we-c em{position:relative;font:700 .74rem 'Poppins';font-style:normal;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,rgba(0,0,0,.2));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:#fff;margin-top:4px}
+.we-tx{position:relative;font:500 .8rem/1.45 'Poppins';color:#d3e7da;flex:1}
+.we-c em{position:relative;font:700 .74rem 'Poppins';font-style:normal;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,rgba(6,30,20,.55));border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:#fff;margin-top:4px}
 @media(max-width:520px){.we-c{padding:14px 12px}.we-ic{width:40px;height:40px;font-size:1.25rem}.we-c b{font-size:1.02rem}.we-tx{font-size:.74rem}.we-c em{font-size:.68rem}}
 .we-cash{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 20px;border-radius:22px;background:linear-gradient(90deg,rgba(251,191,36,.16),rgba(232,63,216,.12) 60%,rgba(139,92,246,.12));border:1px solid rgba(251,191,36,.35)}
 .we-cash-ic img{width:58px;height:58px;display:block;animation:weCoin 3s ease-in-out infinite}
@@ -8922,7 +8922,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <!-- Casino accounts -->
         <div class="pf-card reveal pfx-c" id="pfxAccounts" style="--ac:168,85,247">
           <h3 class="pf-h">🎰 Your Casino Accounts</h3>
-          <p class="pf-sub">Save your username for each casino you play on. An admin verifies it against your Discord — once approved, your wagering counts toward the shared vault, and coins are distributed automatically once it fills.</p>
+          <p class="pf-sub">Save your username for each casino you play on. An admin verifies it against your Discord — once approved, your wagering counts toward Jammmy's leaderboard and your rank.</p>
           <div id="pfCasinoLinks"></div>
         </div>
 
@@ -11476,7 +11476,7 @@ function vaultToggleAll(){
 async function claimCasinoAccount(casino, username){
   var token = localStorage.getItem('jammy_session_token');
   if(!token){ startDiscordLogin(); return; }
-  if(!await jmConfirm('Claim "'+username+'" on '+(CASINO_DISPLAY_NAMES[casino]||casino)+' as your account? An admin will verify this — once approved, your wagering counts toward the shared vault, and coins are distributed automatically when it fills.')) return;
+  if(!await jmConfirm('Claim "'+username+'" on '+(CASINO_DISPLAY_NAMES[casino]||casino)+' as your account? An admin will verify this — once approved, your wagering counts toward Jammmy\'s leaderboard and your rank.')) return;
   try{
     var res = await fetch(AUTH_API + '/api/claim-casino-account', {
       method: 'POST',
@@ -15201,7 +15201,7 @@ async function loadAdminVerifyList(status){
   if(!token || !listEl) return;
   document.querySelectorAll('.admin-verify-filter').forEach(function(b){ b.classList.toggle('active', b.dataset.status === status); });
   if(descEl) descEl.textContent = status === 'pending'
-    ? "Pending casino account claims. Check the claimant's Discord against the casino username and proof screenshot before approving — coins are distributed automatically once the shared vault fills, not immediately on approval."
+    ? "Pending casino account claims. Check the claimant's Discord against the casino username and proof screenshot before approving."
     : (_adminModOnly
         ? 'Already-approved claims. If one looks wrong, tell an admin -- only admins can revoke, since it takes coins back.'
         : 'Already-approved claims. If one turns out to be the wrong person, revoke it — this claws back any coins already distributed to them and resets their vault progress.');
