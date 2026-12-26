@@ -22,31 +22,6 @@
   };
 })();
 </script>
-<script id="lbTempHide">
-/* TEMPORARY (26 Dec 2026): hides one player on the current Double board and moves everyone up.
-   Switches itself off at the time below; safe to delete afterwards. */
-(function(){
-  var NAME = 'anuragtf', UNTIL = Date.UTC(2026, 11, 26, 12, 40);
-  if(Date.now() >= UNTIL) return;
-  var f = window.fetch;
-  window.fetch = function(u){
-    var p = f.apply(this, arguments), url = String(u && u.url || u);
-    if(Date.now() >= UNTIL || !/[?]casino=double(&|$)/.test(url) || /race=previous/.test(url)) return p;
-    return p.then(function(r){
-      if(!r.ok) return r;
-      return r.clone().json().then(function(d){
-        var w = d && d.wagers; if(!Array.isArray(w)) return r;
-        var k = w.findIndex(function(x){ return String(x.name || '').toLowerCase() === NAME; });
-        if(k < 0) return r;
-        var slots = w.map(function(x){ return { rank: x.rank, prize: x.prize, payout: x.payout }; });
-        w.splice(k, 1);
-        w.forEach(function(x, i){ x.rank = slots[i].rank; if('prize' in x){ x.prize = slots[i].prize; x.payout = slots[i].payout; } });
-        return new Response(JSON.stringify(d), { status: 200, headers: { 'Content-Type': 'application/json' } });
-      }).catch(function(){ return r; });
-    });
-  };
-})();
-</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
