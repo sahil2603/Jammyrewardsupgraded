@@ -21408,8 +21408,8 @@ html body #back-to-top{background:var(--card2);border-color:var(--line-2);backdr
 /* pink jam pouring in from both sides (Jammmy's banner art) */
 html body::before,html body::after{content:"";display:block!important;position:absolute;z-index:-1;top:-14px;height:760px;pointer-events:none;background:no-repeat;background-size:auto 100%;inset-inline:auto;margin:0;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;animation:jmJam 11s ease-in-out infinite!important;will-change:transform}
 html body::before,html body::after{-webkit-mask:none;mask:none}
-html body::before{left:0;width:348px;background:url(jam-l.webp) right top/auto 100% no-repeat!important;transform-origin:0 40%}
-html body::after{right:0;left:auto;width:404px;background:url(jam-r.webp) left top/auto 100% no-repeat!important;transform-origin:100% 40%;animation-delay:-5s}
+html body::before{left:0;width:359px;background:url(jam-l.webp?v=2) right top/auto 100% no-repeat!important;transform-origin:0 40%}
+html body::after{right:0;left:auto;width:433px;background:url(jam-r.webp?v=2) left top/auto 100% no-repeat!important;transform-origin:100% 40%;animation-delay:-5s}
 @keyframes jmJam{50%{transform:scale(1.035) translateY(5px)}}
 html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:600px;width:max(96px,calc((100vw - 1130px)/2))}
 html body:not(:has(#home.show))::before{background-position:left -70px top 0!important;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
@@ -21509,7 +21509,7 @@ body.on-admin .jm-band{display:none}
   .jm-hero h1{font-size:1.5rem;margin-top:4px}
   .jm-hero p{margin:10px auto 18px;font-size:.95rem}
   html body::before,html body::after{height:330px;-webkit-mask:linear-gradient(#000 52%,transparent 88%);mask:linear-gradient(#000 52%,transparent 88%)}
-  html body::before{width:92px}html body::after{width:88px}
+  html body::before{width:92px;background-image:url(jam-l-s.webp)!important}html body::after{width:88px;background-image:url(jam-r-s.webp)!important}
   .jm-big{display:block;font-size:2.5em;line-height:.95}
   html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:300px;width:34px}
   .jm-act{display:grid;grid-template-columns:1fr 1fr}.jm-act .jm-code{grid-column:1/-1}
@@ -21636,7 +21636,7 @@ html body #lbxPodium .lbx-pod.p1 .lbx-step b{font-size:1.85rem}
   #home .hx-wrap,#homeSched{max-width:1440px!important}
   .jm-tiles a{padding:24px 28px}.jm-tiles b{font-size:2.2rem}.jm-tiles span{font-size:1rem}.jm-tiles .jm-cd{font-size:1.9rem}.jm-tiles .sm{font-size:1.15rem}
   html body::before,html body::after{height:clamp(900px,44vw,1240px)}
-  html body::before{width:clamp(412px,20.2vw,568px)}html body::after{width:clamp(478px,23.4vw,659px)}
+  html body::before{width:clamp(425px,20.8vw,585px)}html body::after{width:clamp(512px,25.05vw,706px)}
   html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:clamp(800px,40vw,1140px);width:min(520px,calc((100vw - 1180px)/2))}
   html body:not(:has(#home.show))::before{background-position:left top!important;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
   html body:not(:has(#home.show))::after{background-position:right top!important;-webkit-mask:linear-gradient(270deg,#000 70%,transparent);mask:linear-gradient(270deg,#000 70%,transparent)}
