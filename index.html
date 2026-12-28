@@ -1924,7 +1924,7 @@ html.lenis{scroll-behavior:auto!important}
 .hxl-rewsub{font-size:.6rem;flex-wrap:wrap;gap:3px}
 .hxl-kind{max-width:100%}
 .hxl-dots{margin-top:7px;gap:3px}}
-.hw-lite .hxl-ring{animation:none;opacity:.6}
+
 @media (prefers-reduced-motion:reduce){.hxl-ring,.hxl-shine,.hxl-an{animation:none}
 .hx-live .hxl-s{transition:opacity .2s;filter:none}
 .hx-live .hxl-s,.hx-live .hxl-s.off{transform:none}
@@ -3524,8 +3524,8 @@ html body #lbxInfo.lbx-off{display:none!important}
   box-shadow:0 0 0 2px #ffcf55,0 0 0 5px rgba(232,63,160,.55),0 0 0 6px rgba(0,0,0,.35),0 0 50px 4px rgba(232,63,160,.28),0 30px 70px -30px rgba(0,0,0,.9)}
 @media (max-width:700px){#gmPlay.is-slots #gmFrame{border-radius:16px;box-shadow:0 0 0 2px #ffcf55,0 0 0 4px rgba(232,63,160,.55),0 0 30px 2px rgba(232,63,160,.25)}}
 /* top bar: the Socials link made it one item longer, so tighten it on laptop widths */
-@media(min-width:1101px) and (max-width:1540px){html.xmas .xm-cd .xm-cd-t{display:none!important}}
-@media(min-width:1101px) and (max-width:1200px){html.xmas .xm-cd{display:none!important}.nav-links a{padding:8px 5px!important;font-size:.82rem!important}}
+
+@media(min-width:1101px) and (max-width:1200px){.nav-links a{padding:8px 5px!important;font-size:.82rem!important}}
 @media(min-width:1101px) and (max-width:1340px){.nav-links a{padding:8px 6px!important;font-size:.84rem!important}.nav-in{gap:10px!important}}
 /* ===== Socials page (#socials) ===== */
 #socials .sx-wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
@@ -3835,248 +3835,25 @@ a[title="Instagram"] svg{stroke:url(#igGrad2)}
     transition-duration:var(--dur-fast)!important;
   }}
 </style>
-<script>
-var HW_SVG = (function(){
-  var n = 0;
-  function uid(){ return 'hw' + (++n) + Math.random().toString(36).slice(2,6); }
-  function hat(){
-    var u = uid(), hd = (-Math.random()*8).toFixed(2);
-    return '<div class="hw-hi" style="--hd:'+hd+'s"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>'
-      + '<linearGradient id="hc'+u+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98cff"/><stop offset=".26" stop-color="#7c3aed"/><stop offset=".68" stop-color="#4c1d95"/><stop offset="1" stop-color="#1c0838"/></linearGradient>'
-      + '<radialGradient id="hb'+u+'" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#6131a8"/><stop offset=".55" stop-color="#2a0f4d"/><stop offset="1" stop-color="#10041c"/></radialGradient>'
-      + '<linearGradient id="hr'+u+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8b4fe" stop-opacity="0"/><stop offset=".32" stop-color="#f3e8ff" stop-opacity=".95"/><stop offset=".7" stop-color="#c084fc" stop-opacity=".35"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></linearGradient>'
-      + '<linearGradient id="hn'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc47a"/><stop offset=".45" stop-color="#ff7a1a"/><stop offset="1" stop-color="#a63a06"/></linearGradient>'
-      + '<linearGradient id="hg'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#a15c07"/></linearGradient>'
-      + '<clipPath id="hk'+u+'"><rect x="64" y="95" width="32" height="20" rx="4"/></clipPath></defs>'
-      + '<ellipse cx="80" cy="125" rx="64" ry="8" fill="rgba(0,0,0,.3)"/>'
-      + '<path d="M5 114 C 5 101, 40 97, 80 97 C 120 97, 155 101, 155 114 C 155 127, 120 133, 80 133 C 40 133, 5 127, 5 114 Z" fill="url(#hb'+u+')"/>'
-      + '<path d="M9 112 C 20 102, 52 99, 80 99 C 108 99, 140 102, 151 112" fill="none" stroke="url(#hr'+u+')" stroke-width="2.4" stroke-linecap="round"/>'
-      + '<path d="M8 118 C 22 129, 56 132, 80 132 C 104 132, 138 129, 152 118" fill="none" stroke="rgba(255,150,70,.4)" stroke-width="1.4"/>'
-      + '<g class="s1">'
-      +   '<path d="M36 114 C 44 100, 50 88, 56 74 L 102 74 C 108 88, 114 100, 124 114 C 104 121, 56 121, 36 114 Z" fill="url(#hc'+u+')"/>'
-      +   '<path d="M49 105 C 52 95, 56 86, 60 77" stroke="rgba(243,232,255,.5)" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      +   '<path d="M95 79 l13 -2 2 13 -13 2z" fill="#3f6212" stroke="#bef264" stroke-width="1" stroke-dasharray="2 1.6"/>'
-      +   '<g class="s2">'
-      +     '<path d="M56 76 C 60 64, 64 54, 68 42 L 94 42 C 96 54, 99 64, 102 76 Z" fill="url(#hc'+u+')"/>'
-      +     '<path d="M56 76 Q 79 83 102 76" stroke="rgba(16,3,32,.6)" stroke-width="2.2" fill="none"/>'
-      +     '<path d="M63 68 C 65 60, 67 52, 70 45" stroke="rgba(243,232,255,.38)" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-      +     '<g class="s3">'
-      +       '<path d="M68 44 C 71 32, 78 22, 90 15 C 102 9, 116 10, 126 18 C 114 17, 104 21, 98 29 C 95 33, 94 38, 94 44 Z" fill="url(#hc'+u+')"/>'
-      +       '<path d="M68 44 Q 81 50 94 44" stroke="rgba(16,3,32,.6)" stroke-width="2.2" fill="none"/>'
-      +       '<path d="M75 36 C 79 27, 85 21, 93 17" stroke="rgba(243,232,255,.32)" stroke-width="2" fill="none" stroke-linecap="round"/>'
-      +       '<g class="charm"><path d="M126 18 L 127 29" stroke="#e9d5ff" stroke-width="1.1"/><path d="M127 26 l2.7 5.5 6 .9 -4.4 4.2 1 6 -5.3 -2.8 -5.3 2.8 1 -6 -4.4 -4.2 6 -.9z" fill="#9dff6a" stroke="#ecffd9" stroke-width=".6"/></g>'
-      +     '</g>'
-      +   '</g>'
-      +   '<path d="M38 112 C 58 120, 102 120, 122 112 L 117 98 C 100 105, 60 105, 43 98 Z" fill="url(#hn'+u+')"/>'
-      +   '<path d="M41 106 C 60 113, 100 113, 119 106" stroke="#ffe3bd" stroke-width="1" stroke-dasharray="3 2.6" fill="none" opacity=".75"/>'
-      +   '<rect x="64" y="95" width="32" height="20" rx="4" fill="none" stroke="url(#hg'+u+')" stroke-width="4.4"/>'
-      +   '<g clip-path="url(#hk'+u+')"><rect class="gleam" x="52" y="88" width="7" height="34" fill="rgba(255,255,255,.85)"/></g>'
-      + '</g>'
-      + '<path class="spk a" d="M142 2 l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7z" fill="#ffd166"/>'
-      + '<path class="spk b" d="M108 0 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#c6ff8a"/>'
-      + '<path class="spk c" d="M152 40 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" fill="#e9d5ff"/>'
-      + '</svg></div>';
-  }
-  function skull(cls){
-    return '<svg class="'+(cls||'')+'" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 C 9 2, 3 10, 4 20 C 4.6 26, 8 29, 11 31 L 11 37 L 29 37 L 29 31 C 32 29, 35.4 26, 36 20 C 37 10, 31 2, 20 2 Z" fill="#f2ead8" stroke="#bfb194" stroke-width=".8"/>'
-      + '<ellipse cx="13.5" cy="19" rx="5" ry="5.6" fill="#1b0f24"/><ellipse cx="26.5" cy="19" rx="5" ry="5.6" fill="#1b0f24"/>'
-      + '<circle class="eye" cx="13.5" cy="19.5" r="2.2" fill="#7cff4f"/><circle class="eye" cx="26.5" cy="19.5" r="2.2" fill="#7cff4f"/>'
-      + '<path d="M20 25 L 17.6 29.4 L 22.4 29.4 Z" fill="#1b0f24"/>'
-      + '<g class="jaw"><path d="M11 33 L 29 33 L 28 40 C 25 43, 15 43, 12 40 Z" fill="#f2ead8" stroke="#bfb194" stroke-width=".8"/><path d="M14.5 33 V 39.5 M18 33 V 40.6 M22 33 V 40.6 M25.5 33 V 39.5" stroke="#9c8f74" stroke-width=".9"/></g>'
-      + '<path d="M14.5 31.5 V 35 M18 31.5 V 35 M22 31.5 V 35 M25.5 31.5 V 35" stroke="#9c8f74" stroke-width=".9"/></svg>';
-  }
-  function skeleton(){
-    var ribs = '';
-    for(var i = 0; i < 5; i++){
-      var y = 132 + i*14, w = 30 - i*2.5;
-      ribs += '<path d="M66 '+y+' C '+(66-w*.6)+' '+(y-7)+', '+(66-w)+' '+(y+1)+', '+(66-w+2)+' '+(y+11)+'"/><path d="M74 '+y+' C '+(74+w*.6)+' '+(y-7)+', '+(74+w)+' '+(y+1)+', '+(74+w-2)+' '+(y+11)+'"/>';
-    }
-    var spine = '';
-    for(var j = 0; j < 9; j++) spine += '<rect x="66" y="'+(104+j*13)+'" width="8" height="9" rx="2.5"/>';
-    return '<svg viewBox="0 0 140 230" aria-hidden="true"><g fill="#efe7d6" stroke="#b5a88c" stroke-width="1">' + spine + '</g>'
-      + '<g fill="none" stroke="#efe7d6" stroke-width="5" stroke-linecap="round">' + ribs
-      +   '<path d="M70 120 C 58 115, 44 117, 33 123 M70 120 C 82 115, 96 117, 107 123"/>'
-      +   '<path d="M33 123 L 24 172 L 28 214"/>'
-      +   '<g class="arm"><path d="M107 123 L 126 94"/><g class="fore"><path d="M126 94 L 122 62"/>'
-      +     '<g stroke-width="3.2"><path d="M122 62 L 112 46 M122 62 L 118 41 M122 62 L 125 40 M122 62 L 132 45 M122 62 L 136 58"/></g>'
-      +     '<circle cx="122" cy="62" r="5" fill="#efe7d6" stroke="none"/></g></g>'
-      + '</g>'
-      + '<g class="head"><path d="M70 6 C 44 6, 29 24, 31 47 C 32 59, 39 67, 45 71 L 47 84 L 93 84 L 95 71 C 101 67, 108 59, 109 47 C 111 24, 96 6, 70 6 Z" fill="#f2ead8" stroke="#b5a88c" stroke-width="1.2"/>'
-      +   '<path d="M40 30 C 46 18, 58 13, 70 13" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>'
-      +   '<ellipse cx="54" cy="45" rx="10.5" ry="12" fill="#1b0f24"/><ellipse cx="86" cy="45" rx="10.5" ry="12" fill="#1b0f24"/>'
-      +   '<g class="eyes"><circle class="eye" cx="55" cy="46" r="4" fill="#7cff4f"/><circle class="eye" cx="87" cy="46" r="4" fill="#7cff4f"/></g>'
-      +   '<path d="M70 56 L 64 67 L 70 65 L 76 67 Z" fill="#1b0f24"/>'
-      +   '<path d="M52 76 V 84 M58 75 V 85 M64 75 V 85 M70 75 V 85 M76 75 V 85 M82 75 V 85 M88 76 V 84" stroke="#9c8f74" stroke-width="1.2"/>'
-      +   '<g class="jaw"><path d="M48 84 L 92 84 L 90 97 C 86 103, 54 103, 50 97 Z" fill="#f2ead8" stroke="#b5a88c" stroke-width="1.2"/><path d="M54 84 V 93 M60 84 V 95 M66 84 V 96 M74 84 V 96 M80 84 V 95 M86 84 V 93" stroke="#9c8f74" stroke-width="1.2"/></g>'
-      + '</g></svg>';
-  }
-  function hand(){
-    return '<svg viewBox="0 0 60 120" aria-hidden="true"><g fill="none" stroke="#efe7d6" stroke-linecap="round"><path d="M26 120 L 28 62" stroke-width="7"/><path d="M36 120 L 35 64" stroke-width="5"/>'
-      + '<g class="fingers" stroke-width="3.6"><path d="M30 58 L 14 38 L 10 26"/><path d="M31 56 L 22 30 L 21 16"/><path d="M33 55 L 32 26 L 33 11"/><path d="M35 56 L 41 30 L 44 17"/><path d="M36 60 L 50 44 L 55 36"/></g></g>'
-      + '<ellipse cx="32" cy="60" rx="9" ry="7" fill="#efe7d6"/></svg>';
-  }
-  function yard(){
-    var tomb = function(x, w, h, rip, tilt){
-      var r = w/2;
-      return '<g transform="translate('+x+' '+(132-h)+') rotate('+tilt+' '+r+' '+h+')"><path d="M0 '+h+' V '+r+' A '+r+' '+r+' 0 0 1 '+w+' '+r+' V '+h+' Z" fill="url(#yt)" stroke="#5b4785" stroke-width="1.4"/>'
-        + '<path d="M3 '+(r+2)+' A '+(r-3)+' '+(r-3)+' 0 0 1 '+(w*.55)+' 4" stroke="rgba(216,180,254,.35)" stroke-width="2" fill="none"/>'
-        + (rip ? '<text x="'+r+'" y="'+(r+h*.28)+'" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" font-size="'+(w*.26).toFixed(1)+'" fill="#120a1f" opacity=".85">'+rip+'</text>' : '')
-        + '</g>';
-    };
-    var cross = function(x, h, tilt){ return '<g transform="translate('+x+' '+(132-h)+') rotate('+tilt+' 6 '+h+')" fill="#241838" stroke="#5b4785" stroke-width="1.2"><rect x="3" y="0" width="7" height="'+h+'" rx="1.5"/><rect x="-6" y="'+(h*.22)+'" width="25" height="7" rx="1.5"/></g>'; };
-    var pk = function(x, s){ return '<g transform="translate('+x+' '+(130-s)+')"><ellipse cx="'+s*.6+'" cy="'+s*.55+'" rx="'+s*.62+'" ry="'+s*.48+'" fill="#f97316"/><ellipse cx="'+s*.6+'" cy="'+s*.55+'" rx="'+s*.3+'" ry="'+s*.48+'" fill="#fb923c"/><path d="M'+(s*.38)+' '+(s*.5)+' l'+(s*.08)+' -'+(s*.12)+' '+(s*.08)+' '+(s*.12)+'z M'+(s*.66)+' '+(s*.5)+' l'+(s*.08)+' -'+(s*.12)+' '+(s*.08)+' '+(s*.12)+'z M'+(s*.38)+' '+(s*.7)+' q'+(s*.22)+' '+(s*.12)+' '+(s*.44)+' 0" fill="#ffe08a" stroke="#ffe08a" stroke-width="1.2" class="pkf"/><rect x="'+(s*.56)+'" y="'+(s*.02)+'" width="'+(s*.08)+'" height="'+(s*.14)+'" fill="#4d7c0f"/></g>'; };
-    var fence = '';
-    for(var f = 0; f < 9; f++) fence += '<path d="M'+(1080+f*14)+' 132 V 92 l3 -7 3 7 V 132" fill="#160c24"/>';
-    return '<svg viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>'
-      + '<linearGradient id="yt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3868"/><stop offset="1" stop-color="#1c1230"/></linearGradient>'
-      + '<linearGradient id="yg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1030"/><stop offset="1" stop-color="#07030d"/></linearGradient></defs>'
-      + '<path d="M0 140 V 118 C 120 104, 240 112, 360 110 C 520 106, 600 120, 760 116 C 900 112, 1000 104, 1160 110 C 1280 114, 1360 106, 1440 112 V 140 Z" fill="#110820"/>'
-      + '<path d="M1290 132 C 1292 100, 1286 70, 1300 40 M1298 62 C 1310 50, 1322 48, 1334 38 M1293 84 C 1278 72, 1266 70, 1252 58 M1300 46 C 1296 34, 1302 24, 1296 14 M1318 54 L 1330 62" stroke="#120a1e" stroke-width="7" stroke-linecap="round" fill="none"/>'
-      + fence + '<path d="M1078 100 H 1212 M1078 118 H 1212" stroke="#160c24" stroke-width="3"/>'
-      + tomb(150, 46, 62, 'RIP', -4) + cross(232, 58, 6) + tomb(300, 36, 44, '', 3) + tomb(470, 54, 70, 'RIP', 2) + cross(560, 50, -8)
-      + tomb(760, 40, 52, 'BOO', -3) + tomb(930, 58, 74, 'RIP', 4) + cross(1010, 62, -4) + tomb(1240, 42, 50, '', -6) + tomb(1360, 50, 64, 'RIP', 3)
-      + pk(206, 26) + pk(520, 20) + pk(880, 30) + pk(1180, 22)
-      + '<path d="M0 140 V 130 C 200 124, 420 134, 700 128 C 980 122, 1220 134, 1440 128 V 140 Z" fill="url(#yg)"/>'
-      + '</svg>';
-  }
-  function pumpkin(){
-    var u = uid();
-    return '<svg viewBox="0 0 200 180" aria-hidden="true"><defs>'
-      + '<radialGradient id="a'+u+'" cx="45%" cy="38%" r="68%"><stop offset="0" stop-color="#ffb04d"/><stop offset=".6" stop-color="#f97316"/><stop offset="1" stop-color="#9a3412"/></radialGradient>'
-      + '<radialGradient id="b'+u+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#f59e0b"/><stop offset=".7" stop-color="#ea580c"/><stop offset="1" stop-color="#7c2d12"/></radialGradient></defs>'
-      + '<path d="M97 38 C 95 24, 99 11, 113 5 C 115 12, 109 18, 108 38 Z" fill="#4d7c0f"/>'
-      + '<path d="M108 20 C 120 10, 136 14, 138 25" stroke="#65a30d" stroke-width="3" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="56" cy="106" rx="50" ry="62" fill="url(#b'+u+')"/><ellipse cx="144" cy="106" rx="50" ry="62" fill="url(#b'+u+')"/>'
-      + '<ellipse cx="78" cy="106" rx="44" ry="68" fill="url(#a'+u+')"/><ellipse cx="122" cy="106" rx="44" ry="68" fill="url(#a'+u+')"/>'
-      + '<ellipse cx="100" cy="106" rx="40" ry="70" fill="url(#a'+u+')"/>'
-      + '<path d="M100 38 C 89 72, 89 142, 100 174 M100 38 C 111 72, 111 142, 100 174 M66 46 C 48 80, 48 136, 66 166 M134 46 C 152 80, 152 136, 134 166" stroke="rgba(124,45,18,.32)" stroke-width="2" fill="none"/>'
-      + '<g class="hw-face"><path d="M58 90 L86 90 L74 66 Z"/><path d="M114 90 L142 90 L126 66 Z"/><path d="M94 108 L106 108 L100 97 Z"/>'
-      + '<path d="M48 118 Q 100 170 152 118 Q 140 127 131 123 L125 135 L115 127 L107 139 L100 131 L93 139 L85 127 L75 135 L69 123 Q 60 127 48 118 Z"/></g>'
-      + '</svg>';
-  }
-  var BAT = '<svg viewBox="-50 -22 100 44" aria-hidden="true"><g fill="#0d0618" stroke="rgba(255,150,60,.35)" stroke-width=".6">'
-    + '<path class="hwb-w l" d="M-5 -2 C -12 -14, -30 -16, -48 -6 C -41 -3, -39 3, -36 8 C -31 2, -25 2, -21 8 C -17 2, -11 2, -7 6 Z"/>'
-    + '<path class="hwb-w r" d="M5 -2 C 12 -14, 30 -16, 48 -6 C 41 -3, 39 3, 36 8 C 31 2, 25 2, 21 8 C 17 2, 11 2, 7 6 Z"/>'
-    + '<ellipse cx="0" cy="2" rx="6.5" ry="9"/><path d="M-5 -5 L-6 -13 L-1.5 -7 Z M5 -5 L6 -13 L1.5 -7 Z"/></g>'
-    + '<circle cx="-2.4" cy="-1" r="1.3" fill="#ff9a3c"/><circle cx="2.4" cy="-1" r="1.3" fill="#ff9a3c"/></svg>';
-  var SPIDER = '<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#6d3fa3" stroke-width="1.3" fill="none" stroke-linecap="round"><path d="M9 10 L3 6 L1 9 M9 12 L2 12 L0 15 M9 14 L3 17 L2 21 M10 15 L6 21 M15 10 L21 6 L23 9 M15 12 L22 12 L24 15 M15 14 L21 17 L22 21 M14 15 L18 21"/></g><ellipse cx="12" cy="13" rx="4.2" ry="5" fill="#3b1d5c"/><circle cx="12" cy="7.5" r="2.8" fill="#3b1d5c"/><circle cx="11" cy="7" r=".8" fill="#7cff4f"/><circle cx="13" cy="7" r=".8" fill="#7cff4f"/></svg>';
-  function web(){
-    var R = 200, s = '<svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true"><g stroke="rgba(225,215,255,.95)" stroke-width=".8" fill="none">';
-    var sp = [0,14,29,45,61,76,90].map(function(d){ return d*Math.PI/180; });
-    sp.forEach(function(a){ s += '<line x1="0" y1="0" x2="'+(R*Math.cos(a)*1.1).toFixed(1)+'" y2="'+(R*Math.sin(a)*1.1).toFixed(1)+'"/>'; });
-    for(var r = 22; r <= 196; r += 24){
-      var d = '';
-      for(var i = 0; i < sp.length-1; i++){
-        var a1 = sp[i], a2 = sp[i+1], am = (a1+a2)/2, rr = r*(1+((i*7+r)%5-2)*0.015);
-        var p1 = [rr*Math.cos(a1), rr*Math.sin(a1)], p2 = [rr*Math.cos(a2), rr*Math.sin(a2)], c = [rr*0.84*Math.cos(am), rr*0.84*Math.sin(am)];
-        d += (i ? ' ' : 'M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)) + ' Q'+c[0].toFixed(1)+' '+c[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
-      }
-      s += '<path d="'+d+'" stroke-width="'+(r < 120 ? .8 : .6)+'"/>';
-    }
-    s += '</g><circle cx="61" cy="47" r="1.6" fill="#c6ff8a"/><circle cx="118" cy="66" r="1.3" fill="#ffb36b"/><circle cx="34" cy="120" r="1.3" fill="#c084fc"/></svg>';
-    return s;
-  }
-  function cauldron(){
-    var u = uid(), fl = '', bub = '';
-    [[66,0],[86,-.18],[106,-.33],[126,-.1],[142,-.27]].forEach(function(f){
-      fl += '<path class="fl" style="animation-delay:'+f[1]+'s" d="M'+f[0]+' 130 C '+(f[0]-9)+' 116, '+(f[0]+2)+' 106, '+(f[0]-1)+' 94 C '+(f[0]+12)+' 106, '+(f[0]+15)+' 118, '+(f[0]+9)+' 130 Z" fill="url(#f'+u+')"/>';
-    });
-    [[48,3.4,0],[70,4.2,-.7],[92,3,-1.5],[116,4.6,-.3],[136,3.2,-1.1],[154,3.8,-1.9],[60,2.4,-2.1],[128,2.6,-.9]].forEach(function(b){
-      bub += '<circle class="bub" cx="'+b[0]+'" cy="30" r="'+b[1]+'" fill="#d4ffb0" style="animation-delay:'+b[2]+'s"/>';
-    });
-    return '<svg viewBox="0 0 200 132" aria-hidden="true"><defs>'
-      + '<linearGradient id="c'+u+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f55"/><stop offset="1" stop-color="#0e0a16"/></linearGradient>'
-      + '<radialGradient id="p'+u+'" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#eaffd4"/><stop offset=".45" stop-color="#7cff4f"/><stop offset="1" stop-color="#2f8f17"/></radialGradient>'
-      + '<radialGradient id="f'+u+'" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient></defs>'
-      + '<ellipse cx="100" cy="128" rx="62" ry="6" fill="rgba(255,122,26,.35)"/>' + fl
-      + '<path d="M42 110 L35 127 L46 127 L53 113 Z M158 110 L165 127 L154 127 L147 113 Z" fill="#0e0a16"/>'
-      + '<path d="M18 34 C 10 80, 44 118, 100 118 C 156 118, 190 80, 182 34 Z" fill="url(#c'+u+')"/>'
-      + '<path d="M34 52 C 34 74, 48 94, 66 104" stroke="rgba(192,132,252,.4)" stroke-width="4" fill="none" stroke-linecap="round"/>'
-      + '<ellipse cx="100" cy="31" rx="86" ry="15" fill="#1a1426"/>'
-      + '<ellipse cx="100" cy="33" rx="78" ry="12" fill="url(#p'+u+')"/>' + bub
-      + '<path d="M12 31 Q 100 62 188 31 Q 194 37 188 43 Q 100 74 12 43 Q 6 37 12 31 Z" fill="#2a2140" stroke="#5b4785" stroke-width="1.5"/>'
-      + '<path d="M58 49 C 57 60, 65 62, 65 51 Z M118 52 C 117 66, 126 67, 126 52 Z M148 44 C 148 52, 154 53, 154 43 Z" fill="#7cff4f"/>'
-      + '</svg>';
-  }
-  function fixSvg(s){ return s.replace(/<svg([^>]*?) viewBox="(-?[\d.]+) (-?[\d.]+) ([\d.]+) ([\d.]+)"/g, function(m, pre, x, y, w, h){ return /height=|style=/.test(pre) ? m : '<svg' + pre + ' style="aspect-ratio:' + w + '/' + h + '" viewBox="' + x + ' ' + y + ' ' + w + ' ' + h + '"'; }); }
-  function fx(fn){ return function(){ return fixSvg(fn.apply(null, arguments)); }; }
-  pumpkin = fx(pumpkin); BAT = fixSvg(BAT); SPIDER = fixSvg(SPIDER); cauldron = fx(cauldron); skull = fx(skull); skeleton = fx(skeleton); hand = fx(hand);
-  return {hat:hat, pumpkin:pumpkin, BAT:BAT, SPIDER:SPIDER, web:web, cauldron:cauldron, skull:skull, skeleton:skeleton, hand:hand, yard:yard};
-})();
-</script>
-<script>
-/* Halloween theme switch: on for October (visitor's local date), off from 1 Nov.
-   Preview any time with ?halloween=1, turn off with ?halloween=0 (kept for the tab session). */
-(function(){try{
-  var on = false, q = location.search, ss = null;   /* Halloween is over: preview only, with ?halloween=1 */
-  try{ ss = window.sessionStorage; }catch(e){}
-  if(/[?&]halloween=1/.test(q)){ on = true; try{ ss && ss.setItem('hw_force','1'); }catch(e){} }
-  else if(/[?&]halloween=0/.test(q)){ on = false; try{ ss && ss.setItem('hw_force','0'); }catch(e){} }
-  else { var f = null; try{ f = ss && ss.getItem('hw_force'); }catch(e){} if(f) on = f === '1'; }
-  window.isHW = function(){ return document.documentElement.classList.contains('hw'); };
-  if(!on) return;
-  var h = document.documentElement; h.classList.add('hw');
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('hw-rm');
-  if(window.innerWidth < 760 || (window.matchMedia && matchMedia('(hover:none)').matches)) h.classList.add('hw-lite');
-}catch(e){ window.isHW = window.isHW || function(){ return false; }; }})();
-</script>
-<script>
-/* Christmas theme switch: on from 1 Dec to 6 Jan (visitor's local date). ?xmas=0 / ?xmas=1 override for the tab session.
-   Replaces the ice theme while it is on. The admin page keeps the normal look (see xmas.js). */
-(function(){try{
-  var h = document.documentElement, q = location.search, ss = null, d = new Date(), m = d.getMonth(), day = d.getDate();
-  try{ ss = window.sessionStorage; }catch(e){}
-  var on = (m === 11) || (m === 0 && day <= 6);
-  if(/[?&]xmas=0/.test(q)){ on = false; try{ ss && ss.setItem('xmas_force','0'); }catch(e){} }
-  else if(/[?&]xmas=1/.test(q)){ on = true; try{ ss && ss.setItem('xmas_force','1'); }catch(e){} }
-  else { var f = null; try{ f = ss && ss.getItem('xmas_force'); }catch(e){} if(f) on = f === '1'; }
-  window.isXMAS = function(){ return h.classList.contains('xmas'); };
-  if(!on || h.classList.contains('hw')) return;
-  h.classList.add('xmas');
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('xmas-rm');
-  var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  if(window.innerWidth < 760 || (window.matchMedia && matchMedia('(hover:none)').matches) || weak) h.classList.add('xmas-lite');
-  document.write('<link rel="stylesheet" href="xmas-skin.css?v=1"><link rel="stylesheet" href="xmas.css?v=1"><meta name="theme-color" content="#ffffff">');
-}catch(e){ window.isXMAS = window.isXMAS || function(){ return false; }; }})();
-</script>
-<script>
-/* Ice theme switch: on by default from launch (31 Oct 2026). ?ice=0 turns it off for the tab session.
-   ice-lite = phones and weak devices: same look, less motion. */
-(function(){try{
-  var h = document.documentElement, q = location.search, ss = null;
-  try{ ss = window.sessionStorage; }catch(e){}
-  var on = !h.classList.contains('hw') && !h.classList.contains('xmas');
-  if(/[?&]ice=0/.test(q)){ on = false; try{ ss && ss.setItem('ice_force','0'); }catch(e){} }
-  else if(/[?&]ice=1/.test(q)){ on = true; try{ ss && ss.setItem('ice_force','1'); }catch(e){} }
-  else { var f = null; try{ f = ss && ss.getItem('ice_force'); }catch(e){} if(f) on = f === '1'; }
-  window.isICE = function(){ return h.classList.contains('ice'); };
-  if(!on) return;
-  h.classList.add('ice');
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('ice-rm');
-  var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  if(window.innerWidth < 760 || (window.matchMedia && matchMedia('(hover:none)').matches) || weak) h.classList.add('ice-lite');
-}catch(e){ window.isICE = window.isICE || function(){ return false; }; }})();
+<script>/* one permanent theme (Jam). The seasonal themes were removed Dec 2026; these stay so older code can ask. */
+document.documentElement.classList.add('jam');
+window.isHW = window.isXMAS = window.isICE = function(){ return false; };
 </script>
 <style>
-html.hw{--hw-or:255,122,26;--hw-gr:124,255,79}
-html.hw #scroll-bar{background:linear-gradient(90deg,#a855f7,#ff7a1a,#7cff4f)!important;box-shadow:0 0 12px rgba(255,122,26,.7)!important}
-html.hw .aurora{background:
-  radial-gradient(ellipse 130% 65% at 82% -18%,rgba(168,85,247,.5),transparent 58%),
-  radial-gradient(ellipse 90% 55% at -8% 32%,rgba(255,122,26,.2),transparent 52%),
-  radial-gradient(ellipse 110% 65% at 50% 112%,rgba(255,106,0,.26),transparent 58%),
-  radial-gradient(ellipse 70% 45% at 18% 82%,rgba(124,255,79,.14),transparent 52%),
-  radial-gradient(ellipse 50% 35% at 95% 55%,rgba(124,255,79,.09),transparent 50%)}
-html.hw .ambient-glow-blob.b1{background:rgba(255,122,26,.15)}
-html.hw .ambient-glow-blob.b2{background:rgba(124,255,79,.09)}
-html.hw .ambient-glow-blob.b3{background:rgba(168,85,247,.16)}
-html.hw .hx-l{background-image:linear-gradient(90deg,#a855f7,#c084fc,#ff7a1a,#ffd166,#7cff4f,#ff9a3c,#a855f7,#ff5fa2)}
-html.hw .hx-grad{background-image:linear-gradient(100deg,#c084fc,#ff7a1a 55%,#ffd166);filter:drop-shadow(0 0 14px rgba(255,122,26,.3))}
-html.hw .hx-grad.g2{background-image:linear-gradient(100deg,#7cff4f,#c6ff8a 45%,#c084fc);filter:drop-shadow(0 0 14px rgba(124,255,79,.3))}
-html.hw .hx-wm{filter:drop-shadow(0 0 22px rgba(255,122,26,.32)) drop-shadow(0 0 50px rgba(168,85,247,.28))}
-html.hw .hw-flick{animation:hwNeon 9s linear infinite}
+
+
+
+
+
+
+
+
+
+
+
 
 @keyframes hwNeon{0%,40.9%,42.4%,43.9%,79%,80.5%,100%{opacity:1;filter:drop-shadow(0 0 16px rgba(255,122,26,.35))}41.5%,43.2%,79.8%{opacity:.45;filter:none}60%{opacity:1;filter:drop-shadow(0 0 24px rgba(255,140,40,.55))}}
-html.hw .lbx-live,html.hw #navLiveTag.is-live{border-color:rgba(124,255,79,.65)!important;color:#a6ff7a!important;box-shadow:0 0 16px rgba(124,255,79,.35),inset 0 0 10px rgba(124,255,79,.15);animation:hwLive 4.6s linear infinite}
+
 
 @keyframes hwLive{0%,6%,8.5%,52%,54.5%,100%{opacity:1}7%,53%{opacity:.3}30%{opacity:1;filter:brightness(1.3)}}
 .hw-fog{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(to top,#000 25%,transparent);mask:linear-gradient(to top,#000 25%,transparent)}
@@ -4159,7 +3936,7 @@ html.hw .lbx-live,html.hw #navLiveTag.is-live{border-color:rgba(124,255,79,.65)!
 @keyframes hwSpk{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.1;transform:scale(.3) rotate(90deg)}}
 .vfx-jar .hw-hat{left:51%;top:-13%;width:54%;transform:translateX(-50%) rotate(-8deg);z-index:4}
 .hx-jar .hw-hat{left:51%;top:-11%;width:52%;transform:translateX(-50%) rotate(-8deg)}
-html.hw .brand{position:relative}
+
 .brand>.hw-hat{left:3px;top:-11px;width:27px;transform:rotate(-10deg)}
 .brand .hw-hat svg{filter:none}
 .hx-jar.hw-fbjar .hw-hat{left:46%;top:-30%;width:74%;transform:translateX(-50%) rotate(-9deg)}
@@ -4168,7 +3945,7 @@ html.hw .brand{position:relative}
 .hw-vmbox{position:absolute;left:50%;top:50%;width:48%;height:0;padding-top:64%;transform:translate(-50%,-55%);animation:hxBobC 5s ease-in-out infinite;pointer-events:none;z-index:3}
 .hw-vmbox .hw-hat{left:53%;top:-13%;width:56%;transform:translateX(-50%) rotate(-9deg)}
 .hw-vjar .hw-hat{left:51%;top:-11%;width:52%;transform:translateX(-50%) rotate(-8deg)}
-html.hw .hx-jar-v{filter:drop-shadow(0 0 26px rgba(255,122,26,.35))}
+
 .hw-vjar{position:relative;display:inline-block;line-height:0;margin-top:30px}
 .hw-vjar video{position:relative;z-index:2;filter:drop-shadow(0 0 22px rgba(124,255,79,.45))}
 .hw-caul{position:absolute;left:50%;bottom:-30%;width:86%;transform:translateX(-50%);z-index:1;pointer-events:none}
@@ -4183,28 +3960,23 @@ html.hw .hx-jar-v{filter:drop-shadow(0 0 26px rgba(255,122,26,.35))}
 .hw-steam i{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eaffd9,#7cff4f 55%,rgba(60,180,30,.2));box-shadow:0 0 10px rgba(124,255,79,.7);opacity:0;animation:hwSteam 4s ease-out infinite}
 
 @keyframes hwSteam{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx,0),-130px) scale(1.1)}}
-html.hw .vp-bar-fill,html.hw .hx-vbar-fill{background-image:
-   radial-gradient(circle,rgba(255,255,255,.75) 0 1.6px,transparent 2.4px),
-   radial-gradient(circle,rgba(230,255,210,.65) 0 1.2px,transparent 2px),
-   linear-gradient(90deg,#2f9a1a,#7cff4f,#c6ff8a,#7cff4f,#2f9a1a)!important;
-  background-size:38px 18px,26px 14px,200% 100%!important;background-repeat:repeat!important;
-  box-shadow:0 0 16px rgba(124,255,79,.65),inset 0 0 6px rgba(0,60,0,.4)!important;animation:hwPotion 2.4s linear infinite!important}
+
 
 @keyframes hwPotion{from{background-position:0 0,10px 0,0 0}to{background-position:-12px -18px,14px -14px,-200% 0}}
-html.hw .vfx{background:radial-gradient(circle at 50% 45%,rgba(255,122,26,.26),rgba(124,255,79,.06) 40%,rgba(6,3,14,.92) 64%)}
-html.hw .vfx-card{border-color:rgba(255,122,26,.6);box-shadow:0 0 0 1px rgba(124,255,79,.15),0 40px 100px -30px rgba(255,122,26,.7),0 0 80px -20px rgba(124,255,79,.35)}
-html.hw .vfx-title b{color:#ff9a3c;text-shadow:0 0 24px rgba(255,122,26,.7)}
+
+
+
 .vfx-conf i.hwe{background:none!important;width:auto!important;height:auto!important;font-size:22px;line-height:1;border-radius:0}
-html.hw .lbx-pod.p1{--c:255,140,40}
-html.hw .lbx-pod .lbx-card{box-shadow:0 -12px 50px -16px rgba(255,122,26,.8),inset 0 1px 0 rgba(255,190,120,.15)}
-html.hw .lbx-pod .lbx-step{box-shadow:inset 0 0 36px -10px rgba(255,122,26,.55),0 18px 50px -24px rgba(255,122,26,.7)}
-html.hw .lbx-pod .lbx-av::after{background:radial-gradient(closest-side,rgba(255,122,26,.5),transparent)}
-html.hw .lbx-crown{font-size:2.2rem;filter:drop-shadow(0 0 14px rgba(255,122,26,.95)) drop-shadow(0 0 30px rgba(255,170,60,.5));animation:lbxBob 3s ease-in-out infinite,hwPkGlow 2.2s ease-in-out infinite}
+
+
+
+
+
 
 @keyframes hwPkGlow{50%{filter:drop-shadow(0 0 22px rgba(255,140,40,1)) drop-shadow(0 0 44px rgba(255,190,80,.6))}}
-html.hw .lbx-cut{color:#c6ff8a}
-html.hw .lbx-cut::before,html.hw .lbx-cut::after{background:linear-gradient(90deg,transparent,rgba(124,255,79,.55),transparent)}
-html.hw .lbx-cut span{background:rgba(124,255,79,.07);border-color:rgba(124,255,79,.45);box-shadow:0 0 18px -4px rgba(124,255,79,.45)}
+
+
+
 .hw-slime{position:absolute;left:16px;right:16px;top:0;height:0;z-index:5;pointer-events:none}
 .hw-slime::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#c6ff8a,#55cf34);box-shadow:0 0 10px rgba(124,255,79,.55)}
 .hw-slime i{position:absolute;top:1px;left:var(--x);width:var(--w);height:var(--h);border-radius:0 0 999px 999px;background:linear-gradient(180deg,#b4ff7c,#49c42d);box-shadow:0 0 8px rgba(124,255,79,.5);transform-origin:top;animation:hwDrip var(--t) ease-in-out var(--d) infinite}
@@ -4214,15 +3986,15 @@ html.hw .lbx-cut span{background:rgba(124,255,79,.07);border-color:rgba(124,255,
 @keyframes hwDrip{0%,100%{transform:scaleY(.55)}55%{transform:scaleY(1.12)}}
 
 @keyframes hwDrop{0%,52%{opacity:0;transform:translateY(0)}56%{opacity:1}90%{opacity:.9}100%{opacity:0;transform:translateY(54px)}}
-html.hw-lite .hw-slime b{display:none}
-html.hw-lite .hw-slime i{animation-duration:calc(var(--t) * 1.6)}
-html.hw .hw-candle{transition:box-shadow .35s}
-html.hw:not(.hw-lite) .hw-candle:hover{box-shadow:0 0 0 1px rgba(255,150,50,.5),0 20px 56px -14px rgba(255,122,26,.55),0 0 70px -12px rgba(255,180,70,.38)!important}
+
+
+
+
 .hw-cg{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:4;transition:opacity .3s;box-shadow:inset 0 0 0 1px rgba(255,170,70,.5),inset 0 -40px 70px -45px rgba(255,140,40,.55)}
-html.hw:not(.hw-lite) .hw-candle:hover>.hw-cg{opacity:1;animation:hwCg 1.6s ease-in-out infinite}
+
 
 @keyframes hwCg{0%,100%{opacity:1}35%{opacity:.55}65%{opacity:.85}}
-html.hw:not(.hw-lite) .bcard:hover,html.hw:not(.hw-lite) .loy2-card:hover{box-shadow:0 0 0 1px rgba(255,150,50,.55),0 22px 60px -14px rgba(255,122,26,.6),0 0 70px -10px rgba(255,180,70,.4)!important}
+
 .hw-ban{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-radius:999px;
   background:linear-gradient(120deg,rgba(40,16,60,.92),rgba(22,10,30,.94));border:1px solid rgba(255,122,26,.5);color:#fff;font:600 .8rem 'Poppins',sans-serif;
   box-shadow:0 14px 40px -12px rgba(255,122,26,.6),0 0 0 1px rgba(124,255,79,.08) inset;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -4341,12 +4113,12 @@ html.hw:not(.hw-lite) .bcard:hover,html.hw:not(.hw-lite) .loy2-card:hover{box-sh
 @keyframes hwFF{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:1}50%{transform:translate(18px,-22px)}70%{opacity:.8}}
 
 @media(max-width:640px){.hw-yard{height:104px;margin-top:20px}.hw-hand{width:30px;height:62px;bottom:9px}.hw-ghost{width:34px}.hw-skel{width:84px}.hw-skel-say{font-size:.8rem;padding:5px 10px}}
-html.hw-lite .hw-web{width:118px;height:118px;top:60px;opacity:.22}
-html.hw-lite .hw-web.l,html.hw-lite .hw-spider{display:none}
-html.hw-lite .hw-fog i+i{display:none}
-html.hw-lite .hw-fog{height:34vh}
-html.hw-rm .hw-fog i,html.hw-rm .hw-web,html.hw-rm .hw-spider *,html.hw-rm .hw-moon,html.hw-rm .hw-moon::after,html.hw-rm .hw-mb,html.hw-rm .hw-hat,html.hw-rm .hw-hat *,html.hw-rm .hw-caul *,html.hw-rm .hw-steam,html.hw-rm .hw-slime i,html.hw-rm .hw-slime b,html.hw-rm .hw-flick,html.hw-rm .lbx-live,html.hw-rm #navLiveTag,html.hw-rm .hw-ban,html.hw-rm .hw-ban *,html.hw-rm .hw-hi,html.hw-rm .hw-skull-i,html.hw-rm .hw-skull-i *,html.hw-rm .hw-yard *,html.hw-rm .hw-ban::before,html.hw-rm .vp-bar-fill,html.hw-rm .hx-vbar-fill,html.hw-rm .lbx-crown{animation:none!important}
-html.hw-rm .hw-mb,html.hw-rm .hw-steam,html.hw-rm .hw-slime b,html.hw-rm .hw-ghost,html.hw-rm .hw-hand{display:none}
+
+
+
+
+
+
 .hw-ban .hw-face{animation:hwlFace .2s forwards,hwlFaceF 1.3s .2s ease-in-out infinite}
 </style>
 <script>
@@ -4546,28 +4318,24 @@ body.on-admin .ambient-glow-blob{opacity:.35}
 })();
 </script>
 <style>
-html.ice{--ice-w:224,246,255;--ice-b:125,211,252;--ice-d:56,189,248;--ice-p:165,180,252;--ice-g:94,234,212}
-html.ice #scroll-bar{background:linear-gradient(90deg,#a5b4fc,#7dd3fc,#e0f6ff)!important;box-shadow:0 0 12px rgba(125,211,252,.7)!important}
-html.ice .aurora{background:
-  radial-gradient(ellipse 120% 60% at 78% -16%,rgba(125,211,252,.42),transparent 58%),
-  radial-gradient(ellipse 90% 50% at -6% 30%,rgba(94,234,212,.16),transparent 52%),
-  radial-gradient(ellipse 110% 60% at 50% 110%,rgba(56,189,248,.2),transparent 58%),
-  radial-gradient(ellipse 70% 45% at 20% 84%,rgba(165,180,252,.16),transparent 52%)}
-html.ice .ambient-glow-blob.b1{background:rgba(125,211,252,.16)}
-html.ice .ambient-glow-blob.b2{background:rgba(94,234,212,.1)}
-html.ice .ambient-glow-blob.b3{background:rgba(165,180,252,.14)}
-html.ice .hx-l{background-image:linear-gradient(90deg,#e0f6ff,#bae6fd,#7dd3fc,#38bdf8,#818cf8,#a5b4fc,#7dd3fc,#e0f6ff)}
-html.ice .hx-wm{filter:drop-shadow(0 0 22px rgba(125,211,252,.35)) drop-shadow(0 0 46px rgba(129,140,248,.25))}
-html.ice .hx-grad{background-image:linear-gradient(100deg,#e0f6ff,#7dd3fc 55%,#a5b4fc);filter:drop-shadow(0 0 14px rgba(125,211,252,.3))}
-html.ice .hx-grad.g2{background-image:linear-gradient(100deg,#5eead4,#bae6fd 45%,#a5b4fc);filter:drop-shadow(0 0 14px rgba(94,234,212,.3))}
+
+
+
+
+
+
+
+
+
+
 .ice-cicles-wm{display:block;height:34px;margin:-14px auto 0;max-width:min(1120px,92vw);pointer-events:none;position:relative;z-index:1}
 .ice-cicles-wm svg{display:block;width:100%;height:100%;overflow:visible}
 .ice-drop{transform-box:fill-box;transform-origin:center top;animation:iceDrop 5.2s ease-in infinite;opacity:0}
 
 @keyframes iceDrop{0%,70%{opacity:0;transform:translateY(0)}74%{opacity:1}100%{opacity:0;transform:translateY(42px)}}
-html.ice nav:not(.mobbar){border-bottom-color:rgba(186,230,253,.22)!important}
-html.ice nav:not(.mobbar)::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(224,246,255,.75) 30%,rgba(125,211,252,.85) 50%,rgba(224,246,255,.75) 70%,transparent);pointer-events:none}
-html.ice .lbx-live,html.ice #navLiveTag.is-live{border-color:rgba(125,211,252,.7)!important;color:#bae6fd!important;box-shadow:0 0 16px rgba(125,211,252,.35),inset 0 0 10px rgba(125,211,252,.15)}
+
+
+
 .ice-aur{position:absolute;left:50%;top:44%;width:150%;height:120%;transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:.95}
 .ice-aur i{position:absolute;left:0;right:0;top:22%;height:46%;border-radius:50%;filter:blur(26px);transform:rotate(-8deg) scaleY(.55);
   background:linear-gradient(90deg,transparent,rgba(94,234,212,.55) 20%,rgba(125,211,252,.6) 45%,rgba(165,180,252,.55) 70%,transparent);animation:iceAur 14s ease-in-out infinite alternate}
@@ -4580,7 +4348,7 @@ nav .brand{position:relative}
 nav .brand .ice-cap{width:30px;left:6px;top:-4px}
 .ice-frost{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .35s;
   background:linear-gradient(115deg,transparent 35%,rgba(224,246,255,.10) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:120% 0;box-shadow:inset 0 0 0 1px rgba(186,230,253,.35)}
-html.ice:not(.ice-lite) .ice-card:hover>.ice-frost{opacity:1;animation:iceSweep 1.1s ease-out}
+
 
 @keyframes iceSweep{from{background-position:120% 0}to{background-position:-30% 0}}
 .ice-vjar{position:relative;display:inline-block}
@@ -4620,16 +4388,16 @@ body.on-admin .ice-ban,body.on-admin .ice-glacier{display:none!important}
 @keyframes icelSpin{to{transform:rotate(60deg)}}
 .icel-t{margin-top:14px;text-align:center;font:400 1.3rem 'Lilita One',sans-serif;color:#cfe9fb;letter-spacing:.03em}
 .icel-t b{font-weight:400;background:linear-gradient(90deg,#e0f6ff,#7dd3fc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.ice-lite .ice-aur i,html.ice-lite .ice-drop{animation:none!important}
-html.ice-lite .ice-drop{display:none}
-html.ice-lite .ice-aur i{filter:blur(18px)}
-html.ice-rm .ice-aur i,html.ice-rm .ice-drop,html.ice-rm .icel-flake g{animation:none!important}
-html.ice .hx-mesh i:nth-child(1){background:radial-gradient(closest-side,rgba(99,102,241,.36),transparent)}
-html.ice .hx-mesh i:nth-child(2){background:radial-gradient(closest-side,rgba(56,189,248,.26),transparent)}
-html.ice .hx-mesh i:nth-child(3){background:radial-gradient(closest-side,rgba(94,234,212,.2),transparent)}
-html.ice .hx-mesh i:nth-child(4){background:radial-gradient(closest-side,rgba(186,230,253,.14),transparent)}
-html.ice .hx-halo{background:conic-gradient(from 0deg,rgba(125,211,252,.55),rgba(165,180,252,.4),rgba(94,234,212,.4),rgba(224,246,255,.35),rgba(125,211,252,.55))}
-html.ice .hx-wm-glow{background:radial-gradient(ellipse 38% 50% at 28% 55%,rgba(125,211,252,.36),transparent 70%),radial-gradient(ellipse 34% 50% at 55% 50%,rgba(94,234,212,.22),transparent 70%),radial-gradient(ellipse 34% 50% at 80% 55%,rgba(129,140,248,.3),transparent 70%)}
+
+
+
+
+
+
+
+
+
+
 </style>
 <style>
 .gm{padding:34px 0 40px}
@@ -4800,7 +4568,7 @@ html.ice .hx-wm-glow{background:radial-gradient(ellipse 38% 50% at 28% 55%,rgba(
 <style>
 .lbx-tabs .lbt .lbt-jg{display:flex;align-items:center;gap:8px;font:400 1.05rem 'Lilita One',sans-serif;color:#e0f2fe;white-space:nowrap}
 .lbx-tabs .lbt .lbt-jg img{height:30px;width:auto}
-html.ice .lbx-tab-ind{background:linear-gradient(180deg,rgba(56,189,248,.28),rgba(56,189,248,.1));border-color:rgba(125,211,252,.6);box-shadow:0 0 24px rgba(56,189,248,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+
 #leaderboards.lb-coins .lbx-notes,#leaderboards.lb-coins #lbJoinPowerwin,#leaderboards.lb-coins .lbx-cta .lbx-code{display:none!important}
 .lbx-jgplay{display:none}
 #leaderboards.lb-coins .lbx-jgplay{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px 18px;border:0;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font:700 .95rem 'Poppins';cursor:pointer;box-shadow:0 10px 26px -10px rgba(56,189,248,.7)}
@@ -5474,15 +5242,15 @@ body.games-off #gmLobby,body.games-off #gmPlay{display:none!important}
   #games .gx-fl.f7{display:none}
 }
 @media (prefers-reduced-motion:reduce){#games .gx-hero *,#games .gx-scene{animation:none!important}}
-html.ice-rm .bb-tr{animation-duration:calc(var(--bbd,40s) * 3)}
+
 
 @media(max-width:640px){.bb{border-radius:16px;padding:5px;margin-bottom:16px}.bb-l{padding:0 10px}.bb-lt small{display:none}.bb-lt b{font-size:.9rem}.bb-g{width:32px;height:32px;font-size:1rem}.bb-it{padding:6px 10px 6px 6px;gap:9px}}
 </style>
 <style>
-html.ice-lite .hx-wm{filter:none!important}
-html.ice-lite .hx-mesh i{animation:none!important}
-html.ice-lite .ambient-glow-blob{display:none!important}
-html.ice-lite .ice-aur i{animation:none!important}
+
+
+
+
 </style>
 <style id="maintStyles">
 #maintScreen{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at top,#0f2a44 0%,#06121f 70%);color:#e6f4ff;text-align:center;font-family:inherit}
@@ -6068,31 +5836,6 @@ img.dbl{flex:none;width:auto}
 .pt-chip .soon-tag{margin-left:8px}
 
 @media(prefers-reduced-motion:reduce){.soon-tag::before{animation:none}}
-</style>
-<style id="mtn-v2-css">
-.ice-glacier.mtn2{height:340px;margin-bottom:-80px}
-.mtn2 .mtn-row{position:absolute;left:0;right:0;bottom:0;height:86%;display:flex;justify-content:center;transform:translateY(var(--py,0px));will-change:transform}
-.mtn2 .mtn-c{flex:none;height:100%;aspect-ratio:1536/514;background:url(mtn-center.webp) center bottom/100% 100% no-repeat}
-.mtn2 .mtn-l,.mtn2 .mtn-r{flex:1 1 0;min-width:0;height:100%;background-size:auto 100%;background-repeat:repeat-x}
-.mtn2 .mtn-l{background-image:url(mtn-left.webp);background-position:right bottom}
-.mtn2 .mtn-r{background-image:url(mtn-right.webp);background-position:left bottom}
-.mtn2 .mtn-fog{position:absolute;left:-50%;width:200%;height:34%;pointer-events:none;mix-blend-mode:screen;opacity:.5;
-  background:radial-gradient(28% 50% at 12% 55%,rgba(196,181,253,.55),transparent 70%),radial-gradient(22% 45% at 38% 45%,rgba(186,230,253,.45),transparent 70%),radial-gradient(30% 55% at 63% 60%,rgba(216,180,254,.5),transparent 70%),radial-gradient(24% 45% at 88% 48%,rgba(186,230,253,.45),transparent 70%);
-  background-size:50% 100%;background-repeat:repeat-x;animation:mtnFog 70s linear infinite}
-.mtn2 .mtn-fog.f1{bottom:30%}
-.mtn2 .mtn-fog.f2{bottom:12%;opacity:.4;animation-duration:110s;animation-direction:reverse;height:30%}
-
-@keyframes mtnFog{to{transform:translateX(25%)}}
-.mtn2 .mtn-glint{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px rgba(186,230,253,.9),0 0 18px 6px rgba(186,230,253,.35);animation:mtnGl 4.2s ease-in-out infinite;opacity:0}
-
-@keyframes mtnGl{0%,100%{opacity:0;transform:scale(.4)}45%,55%{opacity:1;transform:scale(1)}}
-.mtn2 .mtn-halo{position:absolute;left:50%;bottom:30%;width:min(900px,90vw);height:70%;transform:translateX(-50%);background:radial-gradient(50% 55% at 50% 60%,rgba(167,139,250,.28),transparent 70%);animation:mtnHalo 9s ease-in-out infinite}
-
-@keyframes mtnHalo{0%,100%{opacity:.6}50%{opacity:1}}
-
-@media(max-width:640px){.ice-glacier.mtn2{height:200px;margin-bottom:-46px}.mtn2 .mtn-glint{width:4px;height:4px}}
-
-@media(prefers-reduced-motion:reduce){.mtn2 .mtn-fog,.mtn2 .mtn-glint,.mtn2 .mtn-halo{animation:none}.mtn2 .mtn-glint{opacity:.8}}
 </style>
 <style id="tgx-css">
 .pwx[data-pt="treasuregg"] #pt-sec-treasuregg{display:block;animation:ptxIn .5s cubic-bezier(.2,.9,.3,1) both}
@@ -7927,20 +7670,20 @@ button.bth-cell:hover{filter:brightness(1.25)}
 </style>
 <style id="navColours">
 /* each top-menu item has its own colour; the sliding underline takes the active one's colour */
-html body .nav-links a[data-page="home"]{color:#ff6b6b!important;--nc:#ff6b6b}
-html body .nav-links a[data-page="home"]:hover,html body .nav-links a[data-page="home"].active{color:#ffb3b3!important;text-shadow:0 0 14px #ff6b6b66!important}
-html body .nav-links a[data-page="leaderboards"]{color:#fbbf24!important;--nc:#fbbf24}
-html body .nav-links a[data-page="leaderboards"]:hover,html body .nav-links a[data-page="leaderboards"].active{color:#fde68a!important;text-shadow:0 0 14px #fbbf2466!important}
-html body .nav-links a[data-page="new"]{color:#38bdf8!important;--nc:#38bdf8}
-html body .nav-links a[data-page="new"]:hover,html body .nav-links a[data-page="new"].active{color:#bae6fd!important;text-shadow:0 0 14px #38bdf866!important}
-html body .nav-links a[data-page="ranks"]{color:#c084fc!important;--nc:#c084fc}
-html body .nav-links a[data-page="ranks"]:hover,html body .nav-links a[data-page="ranks"].active{color:#ead5ff!important;text-shadow:0 0 14px #c084fc66!important}
-html body .nav-links a[data-page="games"]{color:#f472b6!important;--nc:#f472b6}
-html body .nav-links a[data-page="games"]:hover,html body .nav-links a[data-page="games"].active{color:#fbcfe8!important;text-shadow:0 0 14px #f472b666!important}
-html body .nav-links a[data-page="live"]{color:#53fc18!important;--nc:#53fc18}
-html body .nav-links a[data-page="live"]:hover,html body .nav-links a[data-page="live"].active{color:#b4ff96!important;text-shadow:0 0 14px #53fc1866!important}
-html body .nav-links a[data-page="socials"]{color:#fb923c!important;--nc:#fb923c}
-html body .nav-links a[data-page="socials"]:hover,html body .nav-links a[data-page="socials"].active{color:#fed7aa!important;text-shadow:0 0 14px #fb923c66!important}
+html body .nav-links a[data-page="home"]{color:#ff6f91!important;--nc:#ff6f91}
+html body .nav-links a[data-page="home"]:hover,html body .nav-links a[data-page="home"].active{color:#ffb3b3!important;text-shadow:0 0 14px #ff6f9166!important}
+html body .nav-links a[data-page="leaderboards"]{color:#ffc46b!important;--nc:#ffc46b}
+html body .nav-links a[data-page="leaderboards"]:hover,html body .nav-links a[data-page="leaderboards"].active{color:#fde68a!important;text-shadow:0 0 14px #ffc46b66!important}
+html body .nav-links a[data-page="new"]{color:#7db8ff!important;--nc:#7db8ff}
+html body .nav-links a[data-page="new"]:hover,html body .nav-links a[data-page="new"].active{color:#bae6fd!important;text-shadow:0 0 14px #7db8ff66!important}
+html body .nav-links a[data-page="ranks"]{color:#b794ff!important;--nc:#b794ff}
+html body .nav-links a[data-page="ranks"]:hover,html body .nav-links a[data-page="ranks"].active{color:#ead5ff!important;text-shadow:0 0 14px #b794ff66!important}
+html body .nav-links a[data-page="games"]{color:#ee8bff!important;--nc:#ee8bff}
+html body .nav-links a[data-page="games"]:hover,html body .nav-links a[data-page="games"].active{color:#fbcfe8!important;text-shadow:0 0 14px #ee8bff66!important}
+html body .nav-links a[data-page="live"]{color:#7df58c!important;--nc:#7df58c}
+html body .nav-links a[data-page="live"]:hover,html body .nav-links a[data-page="live"].active{color:#b4ff96!important;text-shadow:0 0 14px #7df58c66!important}
+html body .nav-links a[data-page="socials"]{color:#ffa27a!important;--nc:#ffa27a}
+html body .nav-links a[data-page="socials"]:hover,html body .nav-links a[data-page="socials"].active{color:#fed7aa!important;text-shadow:0 0 14px #ffa27a66!important}
 html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-links a.active{opacity:1}
 .nav-indicator{background:var(--nav-ind,currentColor)!important;box-shadow:0 0 10px var(--nav-ind,transparent)!important;transition:left .35s cubic-bezier(.2,.9,.3,1),width .35s cubic-bezier(.2,.9,.3,1),background .3s,box-shadow .3s}
 </style>
@@ -8021,57 +7764,9 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 <div id="maintScreen" role="alertdialog" aria-live="polite" aria-labelledby="maintTitle"><div class="mbox"><img src="" id="maintLogo" alt="" onerror="this.style.display='none'"><h2 id="maintTitle">We'll be right back</h2><p id="maintText"></p><button type="button" onclick="startDiscordLogin()">Admin login</button></div></div>
 <div id="maintBar" role="status" onclick="nav('admin');setTimeout(function(){switchAdminTab('adminMaintTab')},200)">🛠 Maintenance mode is on. Only admins can see the site.</div>
 
-<script>
-/* Ice theme loading screen: a snowflake draws itself while the page loads (once per tab session). */
-(function(){try{
-  var h = document.documentElement;
-  if(!h.classList.contains('ice') || h.classList.contains('ice-rm')) return;
-  var ss = null; try{ ss = window.sessionStorage; }catch(e){}
-  try{ if(ss && ss.getItem('ice_loaded')) return; if(ss) ss.setItem('ice_loaded','1'); }catch(e){}
-  var arms = ''; for(var i = 0; i < 6; i++) arms += '<path transform="rotate(' + (i*60) + ' 75 75)" style="animation-delay:' + (i*.08).toFixed(2) + 's" d="M75 75V14M75 34l-13-11M75 34l13-11M75 52l-10-8M75 52l10-8"/>';
-  var L = document.createElement('div');
-  L.id = 'iceLoader'; L.setAttribute('aria-hidden','true');
-  L.innerHTML = '<div><svg class="icel-flake" viewBox="0 0 150 150"><g>' + arms + '</g></svg><div class="icel-t">Freezing <b>Jammmy</b>&hellip;</div></div>';
-  document.body.appendChild(L);
-  var t0 = Date.now(), done = false;
-  function hide(){
-    if(done) return; done = true;
-    var wait = Math.max(0, 1000 - (Date.now() - t0));
-    setTimeout(function(){ L.classList.add('out'); setTimeout(function(){ if(L.parentNode) L.parentNode.removeChild(L); }, 800); }, wait);
-  }
-  if(document.readyState !== 'loading') hide(); else document.addEventListener('DOMContentLoaded', hide);
-  setTimeout(hide, 2400);
-}catch(e){ var x = document.getElementById('iceLoader'); if(x) x.remove(); }})();
-</script>
-<script>
-/* Halloween loading screen: a jack-o'-lantern lights up while the page loads (once per tab session). */
-(function(){try{
-  var h = document.documentElement;
-  if(!h.classList.contains('hw') || h.classList.contains('hw-rm')) return;
-  var ss = null; try{ ss = window.sessionStorage; }catch(e){}
-  try{ if(ss && ss.getItem('hw_loaded')) return; if(ss) ss.setItem('hw_loaded','1'); }catch(e){}
-  var L = document.createElement('div');
-  L.id = 'hwLoader'; L.setAttribute('aria-hidden','true');
-  L.innerHTML = '<div class="hwl-in"><div class="hwl-glow"></div><div class="hwl-orbit"><b><i>' + HW_SVG.BAT + '</i></b><b><i>' + HW_SVG.BAT + '</i></b><b><i>' + HW_SVG.BAT + '</i></b></div><div class="hwl-pk">' + HW_SVG.pumpkin() + '</div>'
-    + '<div class="hwl-t">Summoning <b>Jammmy</b>&hellip;</div><div class="hwl-bar"><i></i></div></div>';
-  document.body.appendChild(L);
-  var t0 = Date.now(), done = false;
-  function hide(){
-    if(done) return; done = true;
-    var wait = Math.max(0, 1000 - (Date.now() - t0));
-    setTimeout(function(){ L.classList.add('out'); setTimeout(function(){ if(L.parentNode) L.parentNode.removeChild(L); }, 800); }, wait);
-  }
-  /* hide as soon as the page itself is ready -- don't wait for every image/video to finish */
-  if(document.readyState !== 'loading') hide(); else document.addEventListener('DOMContentLoaded', hide);
-  setTimeout(hide, 2400); /* hard cap */
-}catch(e){ var x = document.getElementById('hwLoader'); if(x) x.remove(); }})();
-</script>
-<canvas id="bgCanvas"></canvas>
 
 
-<div class="aurora"></div>
 
-<div class="ribbon-wrap" id="ribbons"></div>
 
 <!-- jar mascot defined once, reused -->
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -8133,17 +7828,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
   </a>
 </nav>
 
-<div class="sidetabs">
-  <button type="button" class="sidetab slot gl" onclick="nav('requestslot')" title="Request a Slot">
-    <img class="gl-ic" src="req-slot-icon.webp?v=1" alt="" width="46" height="46">
-    <span class="gl-t"><small>Request a</small><b>Slot</b></span>
-  </button>
-  <button type="button" class="sidetab battle gl" onclick="nav('requestbattle')" title="Request a Battle">
-    <img class="gl-ic" src="req-battle-icon.webp?v=1" alt="" width="46" height="46">
-    <span class="gl-t"><small>Request a</small><b>Battle</b></span>
-  </button>
-</div>
-
 <main class="wrap">
 
   <!-- HOME -->
@@ -8151,104 +7835,34 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
   <div class="hx">
 
     <!-- ===================== HERO ===================== -->
-    <header class="hx-hero" id="hxHero">
-      <div class="hx-hero-bg" aria-hidden="true">
-        <div class="hx-mesh" data-hx-par="-0.12"><i></i><i></i><i></i><i></i></div>
-        <div class="hx-grid"></div>
+    <header class="jm-hero" id="hxHero">
+      <div class="jm-hero-t">
+        <h1><span class="jm-big" id="jmPool">$500</span> leaderboard, every two weeks</h1>
+        <p>Play on Double with code <b>JAMMMY</b>. Every bet counts, the top 10 get paid, and Jammmy gives you 50% of his commission back.</p>
+        <div class="jm-act">
+          <a class="jm-btn p dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Join Double</a>
+          <a class="jm-btn" onclick="goToLeaderboard('double')">See the board</a>
+          <button type="button" class="jm-code" onclick="hxCopyCode(this)" aria-label="Copy code JAMMMY"><span>Code</span><b>JAMMMY</b><em class="hx-code-c">Copy</em></button>
+        </div>
+        <small>18+ only. Please play responsibly.</small>
       </div>
-
-      <div class="hx-hero-c">
-        <span class="hx-eyebrow hx-in" style="--d:.05s"><span class="hx-eyebrow-dot"></span>The future of community rewards</span>
-
-        <h1 class="hx-wm" aria-label="JammmyRewards">
-          <span class="hx-wm-glow" aria-hidden="true"></span>
-          <span class="hx-wm-row" aria-hidden="true"><span class="hx-l j" style="--i:0;background-position:0.0% 50%">J</span><span class="hx-l j" style="--i:1;background-position:8.3% 50%">A</span><span class="hx-l j" style="--i:2;background-position:16.7% 50%">M</span><span class="hx-l j" style="--i:3;background-position:25.0% 50%">M</span><span class="hx-l j" style="--i:4;background-position:33.3% 50%">M</span><span class="hx-l j" style="--i:5;background-position:41.7% 50%">Y</span><span class="hx-wm-gap"></span><span class="hx-l r" style="--i:6;background-position:50.0% 50%">R</span><span class="hx-l r" style="--i:7;background-position:58.3% 50%">E</span><span class="hx-l r" style="--i:8;background-position:66.7% 50%">W</span><span class="hx-l r" style="--i:9;background-position:75.0% 50%">A</span><span class="hx-l r" style="--i:10;background-position:83.3% 50%">R</span><span class="hx-l r" style="--i:11;background-position:91.7% 50%">D</span><span class="hx-l r" style="--i:12;background-position:100.0% 50%">S</span></span>
-        </h1>
-        <div class="hx-tag hx-in" style="--d:.75s"><span>Wager</span><i></i><span>Climb</span><i></i><span class="hx-shine">Get paid</span></div>
-        <p class="hx-lead hx-in" style="--d:.85s">Experience the next generation of online casino rewards, exclusive leaderboards, and community-driven gaming.</p>
-
-        <div class="hx-mstage hx-in" style="--d:.35s" id="hxStage">
-          <div class="hx-stage-par" data-hx-mouse="1">
-            <div class="hx-halo"></div>
-            <svg class="hx-rings ra" viewBox="0 0 400 400" aria-hidden="true">
-              <defs><linearGradient id="hxRg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-              <circle cx="200" cy="200" r="190" fill="none" stroke="url(#hxRg)" stroke-width="1" stroke-dasharray="2 10" opacity=".55"/>
-            </svg>
-            <svg class="hx-rings rb" viewBox="0 0 400 400" aria-hidden="true">
-              <circle cx="200" cy="200" r="158" fill="none" stroke="url(#hxRg)" stroke-width="1.5" stroke-dasharray="120 40 8 40" opacity=".7"/>
-            </svg>
-            <div class="hx-orbit" aria-hidden="true">
-              <img src="jammmy-coin.webp" alt="" class="hx-oc c1"><img src="jammmy-coin.webp" alt="" class="hx-oc c2"><img src="jammmy-coin.webp" alt="" class="hx-oc c3">
-            </div>
-            <div class="hx-jar" title="Jammmy">
-              <video id="homeJarVideo" class="hx-jar-v" autoplay loop muted playsinline preload="auto" poster="jar-7.webp"><source src="jar-7.webm" type="video/webm"></video>
-              <div class="hx-jar-shadow"></div>
-            </div>
-          </div>
-          <div class="hx-fc hx-fc-race hx-live" id="hxLive" data-scene="race" data-hx-mouse="2.2" onclick="hxLiveClick()" aria-live="polite">
-            <span class="hxl-ring" aria-hidden="true"></span><span class="hxl-glow" aria-hidden="true"></span>
-            <div class="hxl-stage">
-              <div class="hxl-s on" data-s="race">
-                <div class="hx-fc-top"><img src="double.svg" alt="" class="hx-fc-pw hx-fc-dbl"><span>Race ends in</span></div>
-                <div class="hx-fc-cd" id="hxRaceCd"><b>--</b>d <b>--</b>h <b>--</b>m</div>
-                <div class="hx-fc-sub"><b id="hxRacePool">$500</b> prize pool</div>
-              </div>
-              <div class="hxl-s" data-s="top3" aria-hidden="true">
-                <div class="hx-fc-top"><span class="hxl-live">LIVE</span><span>Top 3 now</span></div>
-                <ol class="hxl-top" id="hxlTop"></ol>
-              </div>
-              <div class="hxl-s" data-s="given" aria-hidden="true">
-                <div class="hx-fc-top"><span class="hxl-ic">💜</span><span>Given away</span></div>
-                <div class="hxl-big hxl-shine" id="hxlGiven" data-v="$10,000+">$10,000+</div>
-                <div class="hx-fc-sub">to the community</div>
-              </div>
-              <div class="hxl-s" data-s="signup" aria-hidden="true">
-                <div class="hx-fc-top"><span class="hxl-pulse"></span><span>Just joined</span></div>
-                <div class="hxl-user"><span class="hxl-av" id="hxlSignAv">?</span><div class="hxl-uinfo"><div class="hxl-name" id="hxlSignName">—</div><div class="hxl-dc"><svg class="hxl-dcl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14.1 14.1 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.8ZM8 15.5c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.7 8 10.7s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span id="hxlSignSub">joined</span></div></div></div>
-              </div>
-              <div class="hxl-s" data-s="reward" aria-hidden="true">
-                <div class="hx-fc-top"><span class="hxl-ic">✨</span><span>Coins rewarded</span></div>
-                <div class="hxl-rew"><img src="jammmy-coin.webp" alt="" class="hxl-coinbig"><div><div class="hxl-big hxl-gold" id="hxlRewAmt">+0</div></div></div>
-                <div class="hxl-rewsub"><b id="hxlRewName">—</b><span class="hxl-kind" id="hxlRewKind">reward</span></div>
-              </div>
-              <div class="hxl-s" data-s="announce" aria-hidden="true">
-                <div class="hx-fc-top"><span class="hxl-tag" id="hxlAnTag">Coming soon</span></div>
-                <div class="hxl-name hxl-an" id="hxlAnTitle">Exclusive JammmySlot</div>
-                <div class="hx-fc-sub hxl-antext" id="hxlAnText">Launching soon on the website</div>
-              </div>
-            </div>
-            <div class="hxl-dots" id="hxlDots" aria-hidden="true"></div>
-          </div>
-          <div class="hx-fc hx-fc-kick" data-hx-mouse="1.6" onclick="window.open('https://kick.com/jammmyslots','_blank')">
-            <span class="hx-kick-dot" id="hxKickDot"></span>
-            <div><b id="hxKickText">Checking stream…</b><small>kick.com/jammmyslots</small></div>
-          </div>
-        </div>
-
-        <div class="hx-cta center hx-in" style="--d:1s">
-          <button type="button" class="hx-btn hx-btn-p hx-mag" onclick="ptGo('double')"><span>Double offers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="hx-btn hx-btn-g hx-mag" onclick="nav('games')"><span>Play games</span></button>
-          <button type="button" class="hx-btn hx-btn-c hx-mag" onclick="nav('leaderboards')"><span class="hx-live-dot"></span><span>Leaderboards</span></button>
-        </div>
-
-        <div class="hx-code-row center hx-in" style="--d:1.12s">
-          <button type="button" class="hx-code" onclick="hxCopyCode(this)" aria-label="Copy code JAMMMY">
-            <span class="hx-code-k">Use code</span><b>JAMMMY</b><span class="hx-code-c">Copy</span>
-          </button>
-          <div class="hx-trust">
-            <span>Official partners</span>
-            <a class="hx-trust-live hx-trust-dbl" onclick="ptGo('double')" title="Double: live now"><img class="dbl" src="double.svg" alt="Double"></a>
-            <a class="hx-trust-live" onclick="ptGo('swoobz')" title="Swoobz: live now"><img src="swoobz-logo.svg" alt="Swoobz" class="hx-trust-swz"></a>
-          </div>
-        </div>
+      <div class="jm-hero-a" aria-hidden="true">
+        <svg class="jm-waves" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#d94df2" d="M0 34 C 90 8 150 56 240 38 S 420 4 600 36 V300 H0Z"/><path fill="#8f55f2" d="M0 80 C 90 54 150 102 240 84 S 420 50 600 82 V300 H0Z"/><path fill="#5fee72" d="M0 126 C 90 100 150 148 240 130 S 420 96 600 128 V300 H0Z"/><path fill="#569cf0" d="M0 172 C 90 146 150 194 240 176 S 420 142 600 174 V300 H0Z"/><path fill="#ffb24d" d="M0 218 C 90 192 150 240 240 222 S 420 188 600 220 V300 H0Z"/><path fill="#f0456b" d="M0 262 C 90 236 150 284 240 266 S 420 232 600 264 V300 H0Z"/></svg>
+        <video id="homeJarVideo" autoplay loop muted playsinline preload="auto" poster="jar-7.webp"><source src="jar-7.webm" type="video/webm"></video>
       </div>
-
-      <button type="button" class="hx-scroll" onclick="hxScrollTo(document.getElementById('homeSched') && !document.getElementById('homeSched').hidden ? '#homeSched' : '#hxStats')" aria-label="Scroll down"><span></span></button>
     </header>
+
+    <div class="jm-tiles">
+      <a onclick="goToLeaderboard('double')"><span id="jmCdL">Board closes in</span><b class="jm-cd" id="hxRaceCd">--</b></a>
+      <a onclick="goToLeaderboard('double')"><span>First place</span><b class="gold" id="jmFirst">$150</b></a>
+      <a onclick="hxScrollTo('#homeEarn')"><span>Given to players</span><b class="gold" id="hxlGiven">$20,000+</b></a>
+      <a href="https://kick.com/jammmyslots" target="_blank" rel="noopener"><span><i class="hx-kick-dot" id="hxKickDot"></i>Kick stream</span><b class="sm" id="hxKickText">Checking stream…</b></a>
+    </div>
+
 
 
     <div id="homeSched" hidden>
-      <div class="hs-h"><h2>📅 This week on stream</h2><a onclick="nav('live')">Live Room →</a></div>
+      <div class="hs-h"><h2>This week on stream</h2><a onclick="nav('live')">Open Live Room</a></div>
       <div class="hwk" id="homeWeek"></div>
       <div class="lr-sched" id="homeSchedGrid"></div>
     </div>
@@ -8256,103 +7870,46 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <!-- ===================== RECENT POSTS (Dec 2026) ===================== -->
       <section class="jpc hx-rv" id="hpPosts" aria-label="Jammmy's recent posts" hidden>
         <div class="hx-head jpc-head">
-          <span class="hx-kicker">Socials</span>
-          <h2 class="hx-h2">Jammmy's <span class="hx-grad">latest posts</span></h2>
-          <p>New videos and reels from YouTube and Instagram. Comment on a new post to earn Jammmy Coins.</p>
+          <h2 class="hx-h2">Latest posts</h2>
+          <p>Comment on a new one to earn coins.</p>
         </div>
         <div class="jpc-stage">
           <button type="button" class="jpc-arr l" aria-label="Previous post" onclick="hpStep(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="jpc-track" id="hpTrack" tabindex="0" aria-roledescription="carousel"></div>
           <button type="button" class="jpc-arr r" aria-label="Next post" onclick="hpStep(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="jpc-foot"><a class="hx-btn hx-btn-g" onclick="nav('socials')"><span>See all posts &amp; earn coins</span></a></div>
+        <div class="jpc-foot"><a class="hx-btn hx-btn-g" onclick="nav('socials')"><span>See all posts</span></a></div>
       </section>
     </div>
-    <!-- ===================== STATS ===================== -->
+    <!-- ===================== BOARD + REWARDS ===================== -->
     <div class="hx-wrap" id="hxStats">
-      <div class="hx-stats hx-rv">
-        <div class="hx-stat hx-spotlight">
-          <div class="hx-stat-ico" style="--c:34,211,238"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2v9.6M9.3 9.3c0-1.1 1.2-1.9 2.7-1.9s2.7.8 2.7 1.9-1.2 1.5-2.7 1.9c-1.5.4-2.7.8-2.7 1.9s1.2 1.9 2.7 1.9 2.7-.8 2.7-1.9" stroke-linecap="round"/></svg></div>
-          <div class="hx-stat-num display" data-count="134179" data-prefix="$">$0</div>
-          <div class="hx-stat-lbl">Leaderboard wagered</div>
+      <section class="jm-sec" aria-label="Top of the Double leaderboard">
+        <div class="jm-h"><h2>Top 5 right now</h2><a onclick="goToLeaderboard('double')">Full board</a></div>
+        <div class="jm-top" id="jmTop"></div>
+      </section>
+
+      <section class="jm-sec" aria-label="Rewards">
+        <div class="jm-h"><h2>More from Jammmy</h2></div>
+        <div class="jm-more">
+          <button type="button" onclick="nav('profile')"><img src="jammmy-coin.webp" alt="" loading="lazy"><b>Daily coins</b><span>Claim free coins every 24 hours</span></button>
+          <button type="button" onclick="nav('ranks')"><img src="rank-dragonfruit.webp" alt="" loading="lazy"><b>Jammmy Ranks</b><span>Climb from Lemon to Dragon Fruit</span></button>
+          <button type="button" onclick="nav('games')"><img src="games/art/icon-slots.webp?v=20261126" alt="" loading="lazy"><b>Jammmy Games</b><span>Play our own games with your coins</span></button>
+          <button type="button" onclick="ptGo('swoobz')"><img src="swoobz-logo.webp" alt="" loading="lazy"><b>Swoobz</b><span>See the offers on code JAMMMY</span></button>
+          <button type="button" onclick="nav('requestslot')"><img src="req-slot-icon-lg.webp" alt="" loading="lazy"><b>Request a slot</b><span>Jammmy plays it live on stream</span></button>
+          <button type="button" onclick="nav('requestbattle')"><img src="req-battle-icon-lg.webp" alt="" loading="lazy"><b>Request a battle</b><span>Face Jammmy in a case battle</span></button>
         </div>
-        <div class="hx-stat hx-spotlight">
-          <div class="hx-stat-ico" style="--c:168,85,247"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="6" width="17" height="13" rx="2.2"/><path d="M3.5 10.5h17" stroke-linecap="round"/><circle cx="12" cy="14.3" r="2.1"/><path d="M8 6V5a4 4 0 0 1 8 0v1" stroke-linecap="round"/></svg></div>
-          <div class="hx-stat-num display" data-count="11">0</div>
-          <div class="hx-stat-lbl">Ways to earn coins</div>
-        </div>
-        <div class="hx-stat hx-spotlight">
-          <div class="hx-stat-ico" style="--c:244,114,182"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="3"/><path d="M2.8 19c.5-3 2.7-4.9 5.7-4.9s5.2 1.9 5.7 4.9" stroke-linecap="round"/><circle cx="16.8" cy="9.2" r="2.4"/><path d="M15.2 14.4c2.4.2 4 1.9 4.4 4.4" stroke-linecap="round"/></svg></div>
-          <div class="hx-stat-num display" id="homeActivePlayers" data-count="6">0</div>
-          <div class="hx-stat-lbl">Active players</div>
-        </div>
-        <div class="hx-stat hx-spotlight">
-          <div class="hx-stat-ico" style="--c:74,222,128"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 19 6v5.4c0 4.5-2.9 7.7-7 8.4-4.1-.7-7-3.9-7-8.4V6z" stroke-linejoin="round"/><path d="m8.6 12.1 2.3 2.3 4.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="hx-stat-num display" data-count="2">0</div>
-          <div class="hx-stat-lbl">Partners</div>
-        </div>
-      </div>
-
-      <!-- ===================== WHY (BENTO) ===================== -->
-      <div class="hx-head hx-rv">
-        <span class="hx-kicker">Why play with Jammmy</span>
-        <h2 class="hx-h2">More than a code.<br><span class="hx-grad">A whole rewards system.</span></h2>
-        <p>Real rewards, a real community, and offers you won't find by signing up on the casino alone.</p>
-      </div>
-
-      <div class="hx-bento">
-        <article class="hx-b hx-b-bonus hx-rv hx-tilt hx-spotlight" style="--c:59,130,246" onclick="ptGo('double')">
-          <div class="hx-b-txt">
-            <span class="hx-b-tag hx-b-tag-dbl"><img src="double.svg" alt="Double"></span>
-            <h3>Exclusive bonus codes</h3>
-            <p>Instant rakeback, weekly bonuses and a $10,000 weekly race on Double, plus offers from all our partners. Sign up under <b>JAMMMY</b> to unlock everything.</p>
-            <span class="hx-b-link">View Double offers <em>→</em></span>
-          </div>
-          <div class="hx-b-art hx-bonus-art solo" aria-hidden="true">
-            <div class="hx-chip-card c1 dbl-chip"><img class="dbl" src="double.svg" alt=""><b>Instant</b><small>Rakeback</small></div>
-          </div>
-        </article>
-
-        <article class="hx-b hx-b-race hx-rv hx-tilt hx-spotlight" style="--c:251,191,36" onclick="nav('leaderboards')">
-          <span class="hx-b-tag">Leaderboards</span>
-          <h3>Live leaderboards</h3>
-          <p>Wager under code JAMMMY, climb the board and win cash prizes.</p>
-          <div class="hx-podium" aria-hidden="true">
-            <div class="p2"><i>2</i><span></span></div><div class="p1"><i>👑</i><span></span></div><div class="p3"><i>3</i><span></span></div>
-          </div>
-          <span class="hx-b-link">See leaderboard <em>→</em></span>
-        </article>
-
-        <article class="hx-b hx-b-coin hx-rv hx-tilt hx-spotlight" style="--c:250,204,21" onclick="hxScrollTo('#homeEarn')">
-          <div class="hx-coin3d" aria-hidden="true"><img src="jammmy-coin.webp" alt=""></div>
-          <span class="hx-b-tag">Loyalty</span>
-          <h3>Jammmy Coins</h3>
-          <p>Claim daily, earn on stream and in Discord, then redeem for cash, crypto or casino balance.</p>
-          <span class="hx-b-link">Start earning <em>→</em></span>
-        </article>
-
-        <article class="hx-b hx-b-req hx-rv hx-tilt hx-spotlight" style="--c:34,211,238">
-          <span class="hx-b-tag">On stream</span>
-          <h3>You pick the action</h3>
-          <p>Request a slot or a case battle and watch Jammmy play it live.</p>
-          <div class="hx-req-btns">
-            <button type="button" onclick="nav('requestslot')"><span>🎰</span>Request a slot</button>
-            <button type="button" onclick="nav('requestbattle')"><span>⚔️</span>Request a battle</button>
-          </div>
-        </article>
-      </div>
+      </section>
 
       <!-- ===================== WAYS TO EARN (Dec 2026) ===================== -->
       <section class="we hx-rv" id="homeEarn" aria-label="Ways to earn Jammmy Coins">
         <div class="hx-head we-head">
-          <span class="hx-kicker">Jammmy Coins</span>
-          <h2 class="hx-h2">Every way to <span class="hx-grad">earn</span></h2>
-          <p>Being part of the community pays. 100 coins = $1, and the numbers below are live.</p>
+          <h2 class="hx-h2">Ways to earn coins</h2>
+          <p>100 coins = $1.</p>
         </div>
         <div class="we-grid" id="weGrid"></div>
         <div class="we-cash">
           <div class="we-cash-ic"><img src="jammmy-coin.webp" alt=""></div>
-          <div class="we-cash-tx"><b>Then cash out</b><span id="weCashTx">Turn your coins into balance at a partner casino or into crypto. Redeem on your Profile.</span></div>
+          <div class="we-cash-tx"><b>Cash out</b><span id="weCashTx">Turn your coins into balance at a partner casino or into crypto. Redeem on your Profile.</span></div>
           <a class="hx-btn hx-btn-p" onclick="nav('profile')"><span>Redeem coins</span></a>
         </div>
       </section>
@@ -8471,7 +8028,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
   <!-- JAMMMY RANKS -->
   <section class="page" id="ranks">
     <div class="rk-page rx">
-      <div class="rx-float" id="rxFloat" aria-hidden="true"></div>
       <header class="rk-head rk3-head">
         <div class="rk3-copy">
           <h1 class="rk-h1 rk3-h1">Jammmy Ranks</h1>
@@ -8947,6 +8503,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
               <h3 class="pf-h">Redeem</h3>
               <div id="pfRedeemInfo" class="rdx-bal"></div>
             </div>
+            <div class="rdx-cap" id="pfRedeemCap" hidden><b></b><div><i></i></div><span></span></div>
             <button id="pfRedeemLocked" class="pf-btn-locked" style="display:none" disabled></button>
             <div id="pfRedeemForm" style="display:none">
               <div class="rdx-seg">
@@ -9220,8 +8777,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 
   <!-- LIVE ROOM -->
   <section class="page" id="live">
-    <div class="lr-amb" aria-hidden="true"><div class="lr-rays"><i></i><i></i><i></i><i></i><i></i></div><canvas id="lrBubbles"></canvas></div>
-    <div class="lr-wrap">
+        <div class="lr-wrap">
       <div class="lr-head">
         <div>
           <span class="lr-kicker" id="lrHeadK"><i></i><b id="lrHeadState">Checking the stream…</b></span>
@@ -9565,7 +9121,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           </div>
           <div class="bt-card" style="margin-top:14px">
             <h4>🏆 Jammmy Games leaderboard prizes</h4>
-            <p class="ag-note">Monthly, top 20 paid in coins (40,000 total). When a month ends, check the standings below and press <b>Pay prizes</b>. It can only pay once per month.</p>
+            <p class="ag-note">Monthly, top 20 paid in coins (40,000 total for December 2026, 10,000 from January 2027). When a month ends, check the standings below and press <b>Pay prizes</b>. It can only pay once per month.</p>
             <div class="bt-row"><select id="agLbMonth" onchange="agLoadLb()"></select><button class="bt-btn p" id="agLbPay" onclick="agPayLb()">Pay prizes</button><span id="agLbMsg" class="bt-msg" style="margin:0"></span></div>
             <div id="agLb" style="margin-top:10px"></div>
           </div>
@@ -9694,7 +9250,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
               <h4>🎁 New giveaway</h4>
               <p class="ag-note">Viewers join with <b>!join</b> in Kick chat and/or a Join button on the Live Room. When you roll, the reel spins on everyone's screen and lands on the same winner.</p>
               <div class="ach-grid">
-                <label class="bt-f c4">Title<input id="ssGwTitle" maxlength="60" placeholder="e.g. 1,000 coin Christmas giveaway"></label>
+                <label class="bt-f c4">Title<input id="ssGwTitle" maxlength="60" placeholder="e.g. 1,000 coin giveaway"></label>
                 <label class="bt-f">Prize (coins)<input id="ssGwPrize" type="number" min="0" value="1000"></label>
                 <label class="bt-f c12" style="flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center">
                   <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwKick" checked> !join in Kick chat</span>
@@ -10313,13 +9869,14 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 
 </main>
 
+<div class="jm-band" aria-hidden="true"></div>
 <footer>
   <div class="wrap foot-in">
 
     <!-- Col 1: Brand -->
     <div class="foot-brand">
       <div class="brand"><img src="jammmy-logo.webp" alt="JammmyRewards" style="width:32px;height:32px;object-fit:contain"> JammmyRewards</div>
-      <p>The premier destination for casino enthusiasts and slot players.</p>
+      <p>Leaderboards, coins and rewards for Jammmy's community.</p>
       <div class="foot-socials">
         <a title="Discord" href="https://discord.gg/jammmy" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 5a18 18 0 0 0-4.5-1.4l-.2.5A16 16 0 0 1 18 5a16 16 0 0 0-12 0 16 16 0 0 1 2.7-.9l-.2-.5A18 18 0 0 0 4 5C1.6 8.6 1 12.2 1.2 15.7A18 18 0 0 0 6.7 18l.4-.6a12 12 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l.4.6a18 18 0 0 0 5.5-2.3C23.2 11.6 22.4 8 20 5M8.7 14c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8m6.6 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8"/></svg></a>
         <a title="Kick" href="https://kick.com/jammmyslots" target="_blank" style="color:#53fc18"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5l3-5h7l-5 9 5 9h-7l-3-5v5H3z"/></svg></a>
@@ -10339,6 +9896,8 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <a onclick="nav('games')">Games</a>
       <a onclick="nav('live')">Live Room</a>
       <a onclick="nav('socials')">Socials</a>
+      <a class="fl-d" onclick="nav('requestslot')">Request a slot</a>
+      <a class="fl-d" onclick="nav('requestbattle')">Request a battle</a>
     </div>
 
     <!-- Col 3: Resources -->
@@ -10364,24 +9923,6 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
   </div>
 </footer>
 
-<script>
-/* Footer mountains v2: painted range centred on its big peak; mist drifts, snow glints, slight parallax on scroll */
-window.jrMountains2 = function(host){
-  host.classList.add('mtn2');
-  /* glint spots on the centre image, in % of its box (peak + ridges) */
-  var G = [[51.5,6,0],[56,23,1.3],[45.5,20,2.6],[63.5,22,.7],[29.5,22,3.4],[38,10,1.9],[72,20,2.9]];
-  host.innerHTML = '<div class="mtn-halo"></div><div class="mtn-row"><div class="mtn-l"></div><div class="mtn-c">'
-    + G.map(function(g){ return '<i class="mtn-glint" style="left:' + g[0] + '%;top:' + g[1] + '%;animation-delay:' + g[2] + 's"></i>'; }).join('')
-    + '</div><div class="mtn-r"></div></div><div class="mtn-fog f1"></div><div class="mtn-fog f2"></div>';
-  var row = host.querySelector('.mtn-row'), c = host.querySelector('.mtn-c');
-  c.style.position = 'relative';
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var on = false, ticking = false;
-  function upd(){ ticking = false; if(!on) return; var r = host.getBoundingClientRect(), k = (r.top + r.height/2 - innerHeight/2) / innerHeight; row.style.setProperty('--py', Math.max(-1, Math.min(1, k)) * 10 + 'px'); }
-  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ on = es[0].isIntersecting; if(on) upd(); }).observe(host);
-  addEventListener('scroll', function(){ if(on && !ticking){ ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-};
-</script>
 <script>
 /* ============================================================
    NAVIGATION
@@ -10695,7 +10236,7 @@ function shareLeaderboardOnX(){
     + (LB_RACE !== 'previous' && countdown && countdown !== 'ENDED' ? '\u23f0 Ends in ' + countdown + '\n' : '')
     + '\n' + leaderboardUrl;
 
-  var imageUrl = 'https://www.jammmyrewards.com/share-' + casino + (casino === 'powerwin' && window.isHW && isHW() ? '-halloween' : '') + '.png';
+  var imageUrl = 'https://www.jammmyrewards.com/share-' + casino + '' + '.png';
   var xUrl = 'https://x.com/intent/post?text=' + encodeURIComponent(caption);
 
   var overlay = document.createElement('div');
@@ -11003,7 +10544,7 @@ function renderLeaderboardRows(wagers, rewards){
     var av = w && w.avatarUrl ? '<img src="'+pccEsc(w.avatarUrl)+'" alt="" referrerpolicy="no-referrer" data-i="'+pccEsc((w.name||'?').charAt(0).toUpperCase())+'" onerror="this.replaceWith(document.createTextNode(this.dataset.i))">' : (w ? pccEsc((w.name||'?').charAt(0).toUpperCase()) : '?');
     pod.classList.toggle('empty', !w);
     pod.innerHTML = '<div class="lbx-card">'
-        + (rank === 1 ? '<span class="lbx-crown">'+(window.isHW && isHW() ? '🎃' : '👑')+'</span>' : '')
+        + (rank === 1 ? '<span class="lbx-crown">'+'👑'+'</span>' : '')
         + '<div class="lbx-av"><span>'+av+'</span><em class="lbx-rank">#'+rank+'</em></div>'
         + '<div class="lbx-name">'+(w ? pccEsc(maskUsername(w.name)) : 'Awaiting player')+'</div>'
         + '<div class="lbx-wag">'+(w ? '<b>'+lbxVal(w.wager)+'</b>'+(lbxIsPts() ? '' : ' wagered') : 'Could be you')+'</div>'
@@ -11233,7 +10774,6 @@ document.addEventListener('click',function(e){
 
 
 
-/* Background animation replaced by snow canvas */
 
 
 
@@ -12047,148 +11587,6 @@ async function amtSave(){
   if(g && 'MutationObserver' in window) new MutationObserver(sync).observe(g, { attributes: true, attributeFilter: ['class'] });
   sync();
 })();
-/* ===== Snowy mountains above the footer =====
-   Four ranges drawn once per resize (faceted rock, snow caps, light from the upper left), then
-   animated cheaply: drifting fog between the ranges, snow blowing off the peaks, a little
-   parallax as you scroll in. Only runs while it's on screen. */
-window.jrMountains = function(host){
-  var cv = document.createElement('canvas'); host.appendChild(cv);
-  var ctx = cv.getContext('2d'), DPR = Math.min(1.5, window.devicePixelRatio || 1);
-  var W = 0, H = 0, far = null, near = null, peaks = [], fogSpr = null, fog = [], drift = [];
-  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function rng(seed){ return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-  function ridge(r, n, base, amp, rough){
-    var pts = new Array(n + 1); pts[0] = base + (r() - .5) * amp; pts[n] = base + (r() - .5) * amp;
-    (function mid(a, b, d){ if(b - a < 2) return; var m = (a + b) >> 1; pts[m] = (pts[a] + pts[b]) / 2 + (r() - .5) * d; mid(a, m, d * rough); mid(m, b, d * rough); })(0, n, amp);
-    return pts;
-  }
-  /* a range = a handful of big peaks (sharp tops, long slopes) plus fine rocky detail */
-  function heights(r, n, o){
-    var pk = [], k = Math.max(3, Math.round(o.count * Math.min(1, W / DPR / 1300))), i, out = new Array(n + 1);   /* fewer, wider peaks on phones */
-    for(i = 0; i < k; i++) pk.push({ x: (i + .15 + r() * .7) / k * n, h: o.amp * (.38 + Math.pow(r(), .7) * .62), wl: n / k * (.55 + r() * .5), wr: n / k * (.55 + r() * .5) });
-    var noise = ridge(r, n, 0, o.amp * .2, .6); var noise2 = ridge(r, n, 0, o.amp * .07, .8);
-    for(i = 0; i <= n; i++){
-      var top = 0;
-      pk.forEach(function(p){ var d = i < p.x ? (p.x - i) / p.wl : (i - p.x) / p.wr; if(d < 1){ var v = p.h * Math.pow(1 - d, 1.55); if(v > top) top = v; } });
-      out[i] = o.base - top - (Math.abs(noise[i]) * 1.6 + Math.abs(noise2[i])) * (0.25 + .9 * top / o.amp);
-    }
-    return out;
-  }
-  function layer(g, o){
-    var r = rng(o.seed), n = 320, ys = heights(r, n, o), step = W / n, i;
-    var P = ys.map(function(y, k){ return [k * step, Math.max(H * .03, y)]; });
-    /* body */
-    var bg = g.createLinearGradient(0, o.base - o.amp, 0, H);
-    bg.addColorStop(0, o.top); bg.addColorStop(1, o.bottom);
-    g.beginPath(); g.moveTo(0, H); P.forEach(function(p){ g.lineTo(p[0], p[1]); }); g.lineTo(W, H); g.closePath(); g.fillStyle = bg; g.fill();
-    /* snow only above the snow line, thicker the higher the summit, with a ragged lower edge */
-    if(o.snow){
-      var sl = o.base - o.amp * o.snow;
-      g.save(); g.beginPath(); g.moveTo(0, H); P.forEach(function(p){ g.lineTo(p[0], p[1]); }); g.lineTo(W, H); g.closePath(); g.clip();
-      var sg = g.createLinearGradient(0, o.base - o.amp, 0, sl + o.amp * .2);
-      sg.addColorStop(0, 'rgba(250,253,255,' + o.snowA + ')'); sg.addColorStop(.6, 'rgba(214,232,252,' + (o.snowA * .9) + ')'); sg.addColorStop(1, 'rgba(170,200,240,' + (o.snowA * .6) + ')');
-      g.beginPath(); g.moveTo(0, H);
-      var edge = ridge(r, n, 0, o.amp * .12, .7);
-      for(i = 0; i <= n; i++){ var p = P[i], above = sl - p[1]; var y = above > 0 ? p[1] + above * .75 + edge[i] + 4 : p[1] + 1; g.lineTo(p[0], Math.max(p[1], y)); }
-      for(i = n; i >= 0; i--) g.lineTo(P[i][0], P[i][1] - 2);
-      g.closePath(); g.fillStyle = sg; g.fill();
-      /* rock showing through the snow: thin dark gullies running down from the crest */
-      g.strokeStyle = 'rgba(20,32,70,' + (o.snowA * .35) + ')'; g.lineCap = 'round';
-      for(i = 4; i < n - 4; i += 3 + Math.floor(r() * 5)){
-        var c = P[i]; if(c[1] > sl) continue;
-        var len = (sl - c[1]) * (.4 + r() * .7), dx = (r() - .5) * len * .5;
-        g.lineWidth = (.6 + r() * 1.6) * DPR; g.beginPath(); g.moveTo(c[0], c[1] + 2); g.quadraticCurveTo(c[0] + dx * .3, c[1] + len * .5, c[0] + dx, c[1] + len); g.stroke();
-      }
-      g.restore();
-    }
-    /* faces: shadow on the right of every peak, light on the left */
-    var loc = [];
-    for(i = 2; i < n - 1; i++) if(P[i][1] < P[i - 1][1] && P[i][1] <= P[i + 1][1] && P[i][1] < P[i - 2][1] && P[i][1] < P[i + 2][1]) loc.push(i);
-    loc.forEach(function(k){
-      var j = k; while(j < n && P[j + 1][1] >= P[j][1]) j++;
-      var pk = P[k], v = P[j]; if(v[1] - pk[1] < 8) return;
-      var foot = [pk[0] + (v[0] - pk[0]) * .25 + (r() - .5) * 10, Math.min(H, v[1] + (v[1] - pk[1]) * 1.3)];
-      g.beginPath(); g.moveTo(pk[0], pk[1]); for(var q = k + 1; q <= j; q++) g.lineTo(P[q][0], P[q][1]); g.lineTo(foot[0], foot[1]); g.closePath();
-      var sh = g.createLinearGradient(pk[0], pk[1], pk[0], foot[1]); sh.addColorStop(0, 'rgba(10,20,52,' + o.shade + ')'); sh.addColorStop(1, 'rgba(10,20,52,0)');
-      g.fillStyle = sh; g.fill();
-      var jl = k; while(jl > 0 && P[jl - 1][1] >= P[jl][1]) jl--;
-      g.beginPath(); g.moveTo(pk[0], pk[1]); for(q = k - 1; q >= jl; q--) g.lineTo(P[q][0], P[q][1]); g.lineTo(pk[0] - (pk[0] - P[jl][0]) * .15, Math.min(H, P[jl][1] + 30)); g.closePath();
-      var li = g.createLinearGradient(pk[0], pk[1], pk[0], P[jl][1] + 30); li.addColorStop(0, 'rgba(255,255,255,' + o.light + ')'); li.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = li; g.fill();
-      if(o.peaks && pk[1] < o.base - o.amp * .55) peaks.push({ x: pk[0], y: pk[1], z: o.z });
-    });
-    /* rim light along the crest */
-    g.beginPath(); P.forEach(function(p, k){ k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); });
-    g.strokeStyle = 'rgba(220,240,255,' + o.rim + ')'; g.lineWidth = 1.2; g.stroke();
-    /* haze at the foot of the range */
-    var hz = g.createLinearGradient(0, o.base, 0, H); hz.addColorStop(0, 'rgba(120,160,220,0)'); hz.addColorStop(1, 'rgba(120,160,220,' + o.haze + ')');
-    g.fillStyle = hz; g.fillRect(0, o.base, W, H - o.base);
-  }
-  function build(){
-    var w = host.clientWidth, h = host.clientHeight; if(!w || !h) return false;
-    W = Math.round(w * DPR); H = Math.round(h * DPR); cv.width = W; cv.height = H;
-    peaks = [];
-    far = document.createElement('canvas'); far.width = W; far.height = H; near = document.createElement('canvas'); near.width = W; near.height = H;
-    var gf = far.getContext('2d'), gn = near.getContext('2d'), s = H / 300;
-    /* moon glow behind the peaks */
-    var mg = gf.createRadialGradient(W * .72, H * .22, 0, W * .72, H * .22, H * .9);
-    mg.addColorStop(0, 'rgba(186,230,253,.22)'); mg.addColorStop(.4, 'rgba(129,140,248,.08)'); mg.addColorStop(1, 'rgba(129,140,248,0)');
-    gf.fillStyle = mg; gf.fillRect(0, 0, W, H);
-    layer(gf, { seed: 11, base: H * .62, amp: H * .5, count: 10, top: 'rgba(110,140,200,.42)', bottom: 'rgba(60,80,140,.18)', snow: .55, snowA: .38, shade: .28, light: .08, rim: .2, haze: .3, z: 0 });
-    layer(gf, { seed: 23, base: H * .72, amp: H * .48, count: 8, top: 'rgba(58,82,140,.92)', bottom: 'rgba(28,40,86,.8)', snow: .5, snowA: .7, shade: .42, light: .12, rim: .3, haze: .32, z: 1, peaks: true });
-    layer(gn, { seed: 37, base: H * .84, amp: H * .42, count: 6, top: '#1d2d55', bottom: '#0f1832', snow: .55, snowA: .9, shade: .52, light: .14, rim: .4, haze: .2, z: 2, peaks: true });
-    layer(gn, { seed: 53, base: H * .98, amp: H * .2, count: 9, top: '#101a36', bottom: '#0a1024', snow: 0, snowA: 0, shade: .5, light: .06, rim: .18, haze: 0, z: 3 });
-    fogSpr = document.createElement('canvas'); fogSpr.width = 512; fogSpr.height = 128;
-    var fg = fogSpr.getContext('2d'), fr = fg.createRadialGradient(256, 64, 0, 256, 64, 256);
-    fr.addColorStop(0, 'rgba(210,228,255,.5)'); fr.addColorStop(1, 'rgba(210,228,255,0)');
-    fg.setTransform(1, 0, 0, .25, 0, 48); fg.fillStyle = fr; fg.fillRect(0, 0, 512, 512);
-    fog = []; for(var i = 0; i < 6; i++) fog.push({ x: Math.random() * W, y: H * (.5 + Math.random() * .3), w: W * (.35 + Math.random() * .35), h: H * (.16 + Math.random() * .12), v: (.08 + Math.random() * .16) * DPR, a: .25 + Math.random() * .35, z: i % 2 });
-    drift = [];
-    return true;
-  }
-  var vis = false, last = 0, scrollK = 1, raf = 0;
-  function paint(t){
-    ctx.clearRect(0, 0, W, H);
-    var off = (1 - scrollK);
-    ctx.drawImage(far, 0, off * 14 * DPR);
-    fog.forEach(function(f){ if(f.z) return; ctx.globalAlpha = f.a * .6; ctx.drawImage(fogSpr, f.x - f.w / 2, f.y - f.h / 2 + off * 18 * DPR, f.w, f.h); });
-    ctx.globalAlpha = 1;
-    /* snow blowing off the peaks */
-    drift.forEach(function(p){ ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = '#f0f9ff'; ctx.beginPath(); ctx.arc(p.x, p.y + off * 14 * DPR, p.r, 0, 6.283); ctx.fill(); });
-    ctx.globalAlpha = 1;
-    ctx.drawImage(near, 0, off * 30 * DPR);
-    fog.forEach(function(f){ if(!f.z) return; ctx.globalAlpha = f.a * .45; ctx.drawImage(fogSpr, f.x - f.w / 2, f.y - f.h / 2 + off * 30 * DPR, f.w, f.h); });
-    ctx.globalAlpha = 1;
-  }
-  function step(t){
-    raf = 0;
-    if(!vis || document.hidden || document.documentElement.classList.contains('bg-paused')) return;
-    raf = requestAnimationFrame(step);
-    if(t - last < 33) return; last = t;            /* ~30 fps is plenty for fog */
-    var wind = Math.sin(t / 4000) * .3 + .9;
-    fog.forEach(function(f){ f.x += f.v * wind; if(f.x - f.w / 2 > W) f.x = -f.w / 2; });
-    if(peaks.length && drift.length < 90){ for(var k = 0; k < 2; k++){ var pk = peaks[Math.floor(Math.random() * peaks.length)]; drift.push({ x: pk.x + (Math.random() - .5) * 6 * DPR, y: pk.y + Math.random() * 4 * DPR, vx: (.5 + Math.random() * .9) * DPR, vy: (-.05 + Math.random() * .2) * DPR, r: (.5 + Math.random() * 1.1) * DPR, a: .5 + Math.random() * .4 }); } }
-    drift = drift.filter(function(p){ p.x += p.vx * wind; p.y += p.vy; p.vy += .004 * DPR; p.a -= .008; return p.a > 0; });
-    paint(t);
-  }
-  function kick(){ if(!raf && vis && !REDUCE) raf = requestAnimationFrame(step); }
-  function onScroll(){
-    var b = host.getBoundingClientRect(), vh = window.innerHeight;
-    scrollK = Math.max(0, Math.min(1, (vh - b.top) / (vh * .6 + b.height)));
-    if(REDUCE) { scrollK = 1; }
-  }
-  function resize(){ if(build()){ onScroll(); paint(0); } }
-  resize();
-  window.addEventListener('resize', function(){ clearTimeout(resize._t); resize._t = setTimeout(resize, 200); });
-  window.addEventListener('scroll', function(){ if(vis) onScroll(); }, { passive: true });
-  document.addEventListener('visibilitychange', kick);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if(vis){ if(!W) resize(); onScroll(); kick(); } }, { rootMargin: '100px' }).observe(host);
-  } else { vis = true; kick(); }
-  setInterval(kick, 1000);   /* resumes after the Games page un-pauses the background */
-};
-
-
 /* Admin → Jammmy Bot: section tabs and the status tiles at the top */
 (function(){
   function show(id){
@@ -12278,8 +11676,24 @@ function renderProfile(data){
   var lowestMin = Math.min(data.min_redeem_coins_crypto, data.min_redeem_coins_platform);
   _redeemMinCrypto = data.min_redeem_coins_crypto;
   _redeemMinPlatform = data.min_redeem_coins_platform;
-  _redeemBalance = data.user.coin_balance;
-  if(data.user.coin_balance >= lowestMin){
+  /* monthly cap: redeem the balance up to what's left of it this month */
+  var mon = data.redeem_month || null, usd = function(c){ return '$' + (c / data.coins_per_dollar).toFixed(2); };
+  _redeemBalance = mon ? Math.min(data.user.coin_balance, mon.left) : data.user.coin_balance;
+  var capEl = document.getElementById('pfRedeemCap');
+  if(capEl){
+    capEl.hidden = !mon;
+    if(mon){
+      capEl.querySelector('i').style.width = Math.min(100, mon.used / mon.cap * 100) + '%';
+      capEl.querySelector('b').textContent = usd(mon.left) + ' left this month';
+      capEl.querySelector('span').textContent = usd(mon.used) + ' of ' + usd(mon.cap) + ' redeemed. Resets ' + new Date(mon.resets_at).toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }) + '.';
+    }
+  }
+  if(mon && mon.left < lowestMin && data.user.coin_balance >= lowestMin){
+    info.innerHTML = '<b>' + fmtCoins(data.user.coin_balance) + '</b> coins &middot; ' + usd(data.user.coin_balance);
+    form.style.display = 'none';
+    locked.style.display = 'block';
+    locked.textContent = mon.left > 0 ? 'What\'s left this month is under the $' + (lowestMin / data.coins_per_dollar).toFixed(0) + ' minimum. Your coins stay safe until it resets.' : 'You\'ve reached this month\'s limit. Your coins stay safe until it resets.';
+  } else if(data.user.coin_balance >= lowestMin){
     info.innerHTML = '<b>' + fmtCoins(data.user.coin_balance) + '</b> coins &middot; $' + (data.user.coin_balance/data.coins_per_dollar).toFixed(2);
     form.style.display = 'block';
     updateNetworkOptions();
@@ -12815,7 +12229,7 @@ async function dblAddrPaste(){
 }
 function updateRedeemEligibilityNote(){
   var min = _pfRedeemMethod === 'crypto' ? _redeemMinCrypto : _redeemMinPlatform;
-  var minTxt = document.getElementById('pfRedeemMinTxt'); if(minTxt) minTxt.textContent = 'Min $' + Math.round(min / 100).toLocaleString() + (_pfRedeemMethod === 'crypto' ? ' for crypto' : '');
+  var minTxt = document.getElementById('pfRedeemMinTxt'); if(minTxt) minTxt.textContent = 'Min $' + Math.round(min / 100).toLocaleString() + (_pfRedeemMethod === 'crypto' ? ' for crypto' : '') + ', max $50 a month';
   var btn = document.getElementById('pfRedeemBtn');
   var noteEl = document.getElementById('pfRedeemEligibilityNote');
   if(!btn) return;
@@ -12829,7 +12243,7 @@ function updateRedeemEligibilityNote(){
   var blocked = unverified || _redeemBalance < min || noProof || walletMissing;
   if(_redeemBalance < min){
     var needed = min - _redeemBalance;
-    if(noteEl) noteEl.textContent = 'You need ' + needed.toLocaleString() + ' more coins (minimum ' + min.toLocaleString() + ').';
+    if(noteEl) noteEl.textContent = 'You need ' + needed.toLocaleString() + ' more coins to redeem here (minimum ' + min.toLocaleString() + ').';
   } else if(noteEl) noteEl.textContent = '';
   /* The button says what's still missing, so there's no extra hint text. */
   if(btn && !btn.dataset.busy){
@@ -16100,365 +15514,8 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
   </linearGradient>
 </defs></svg>
 
-<!-- Crystalline snowflake + neon lightning background -->
 <div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#a855f7,#22d3ee,#5b8def);z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(168,85,247,.6);pointer-events:none"></div>
 <button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
-<canvas id="neonBg"></canvas>
-<div class="ambient-glow-blob b1"></div>
-<div class="ambient-glow-blob b2"></div>
-<div class="ambient-glow-blob b3"></div>
-<canvas id="skyParticles" style="position:fixed;inset:0;z-index:-2;pointer-events:none"></canvas>
-<script>
-/* Sky-blue floating particle ambient -- adapted from the High Roller Bounty card's
-   drifting-particle technique (jake-rewards' refer page), same simple/cheap approach
-   (plain canvas arc fills, no per-particle complexity) just scaled to cover the whole
-   viewport instead of one card, and in sky blue instead of gold. Capped at a modest count
-   and paused off-screen/tab-hidden, same discipline as everything else on this site. */
-(function(){
-  var cv = document.getElementById('skyParticles');
-  if(!cv) return;
-  var ctx = cv.getContext('2d'), W, H, pts = [];
-  var HWP = document.documentElement.classList.contains('hw'); /* Halloween: drifting embers instead of sky-blue motes */
-  var ICEP = document.documentElement.classList.contains('ice'); /* Ice theme: soft snow drifting down */
-  if(ICEP && document.documentElement.classList.contains('ice-rm')) return;
-  var COUNT = window.innerWidth < 640 ? (HWP ? 18 : 14) : (HWP ? 40 : 26);
-  /* Ice theme snow: three depths. Far flakes are tiny, dim and slow; near flakes are bigger,
-     soft-edged and faster; a few near ones are six-armed crystals that turn as they fall. A slow
-     wind gust leans the whole fall left and right. Every flake is a pre-drawn sprite, so each
-     frame is just drawImage calls. */
-  if(ICEP){
-    var LITE = document.documentElement.classList.contains('ice-lite');
-    COUNT = window.innerWidth < 640 ? 38 : (LITE ? 70 : 110);
-    var SNOW_SPR = (function(){
-      function soft(r, core){ var d = Math.ceil(r*4), c = document.createElement('canvas'); c.width = c.height = d; var x = c.getContext('2d');
-        var g = x.createRadialGradient(d/2,d/2,0,d/2,d/2,d/2); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(core,'rgba(240,249,255,.85)'); g.addColorStop(1,'rgba(186,230,253,0)');
-        x.fillStyle = g; x.fillRect(0,0,d,d); return c; }
-      function crystal(r){ var d = Math.ceil(r*2.8), c = document.createElement('canvas'); c.width = c.height = d; var x = c.getContext('2d');
-        x.translate(d/2,d/2); x.strokeStyle = 'rgba(240,249,255,.95)'; x.lineCap = 'round'; x.shadowColor = 'rgba(125,211,252,.9)'; x.shadowBlur = r*.5;
-        for(var i = 0; i < 6; i++){ x.save(); x.rotate(i*Math.PI/3); x.lineWidth = Math.max(1, r*.11);
-          x.beginPath(); x.moveTo(0,0); x.lineTo(0,-r); x.stroke();
-          x.lineWidth = Math.max(.8, r*.07);
-          [[.45,.3],[.72,.22]].forEach(function(b){ var y = -r*b[0], l = r*b[1]; x.beginPath(); x.moveTo(-l*.8,y-l*.7); x.lineTo(0,y); x.lineTo(l*.8,y-l*.7); x.stroke(); });
-          x.restore(); }
-        return c; }
-      return { far: soft(1.4,.35), mid: soft(2.4,.3), near: soft(4,.18), cry: crystal(9) };
-    })();
-    var wind = 0, windT = Math.random()*100;
-    var snowPt = function(seed){
-      var z = Math.random(), layer = z < .5 ? 0 : z < .85 ? 1 : 2, cry = layer === 2 && Math.random() < .35;
-      var sz = layer === 0 ? .7+Math.random()*.5 : layer === 1 ? .8+Math.random()*.5 : .8+Math.random()*.6;
-      return { x: Math.random()*W, y: seed ? Math.random()*H : -20 - Math.random()*60, layer: layer, cry: cry, s: sz,
-        vy: [.35,.7,1.15][layer] * (.8+Math.random()*.4), drift: [.3,.55,.9][layer],
-        a: [.45,.7,.85][layer] * (.75+Math.random()*.25), sw: Math.random()*6.28, sws: .008+Math.random()*.014,
-        rot: Math.random()*6.28, vr: (Math.random()-.5)*.02, snow: 1 };
-    };
-    var drawSnow = function(p){
-      var t = performance.now() + windT*1000; wind = Math.sin(t/9000)*.6 + Math.sin(t/3700)*.25;
-      p.sw += p.sws * _k; p.x += (wind + Math.sin(p.sw)*.45) * p.drift * _k; p.y += p.vy * _k;
-      if(p.y > H + 20 || p.x < -40 || p.x > W + 40){ Object.assign(p, snowPt()); if(p.x < 0) p.x += W; }
-      var spr = p.cry ? SNOW_SPR.cry : p.layer === 0 ? SNOW_SPR.far : p.layer === 1 ? SNOW_SPR.mid : SNOW_SPR.near, d = spr.width * p.s;
-      ctx.globalAlpha = p.a;
-      if(p.cry){ p.rot += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.drawImage(spr, -d/2, -d/2, d, d); ctx.restore(); }
-      else ctx.drawImage(spr, p.x - d/2, p.y - d/2, d, d);
-      ctx.globalAlpha = 1;
-    };
-  }
-  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-  function mkPt(){
-    if(ICEP) return snowPt();
-    return { x: Math.random()*W, y: H + Math.random()*100,
-      vx: (Math.random()-.5)*.3, vy: -.2-Math.random()*.4,
-      r: .8+Math.random()*1.6, a: .25+Math.random()*.4, life: Math.random(),
-      col: HWP ? ['rgba(255,140,40,','rgba(255,190,90,','rgba(255,110,30,','rgba(124,255,79,'][Math.floor(Math.random()*4)]
-               : (Math.random() > .5 ? 'rgba(56,189,248,' : 'rgba(125,211,252,') };
-  }
-  for(var i=0; i<COUNT; i++) pts.push(ICEP ? snowPt(true) : mkPt());
-  var running = true;
-  /* one loop only: coming back to the tab used to start a second loop, making the snow fall twice as fast */
-  var _rafD = 0, _lastD = 0, _k = 1;
-  function schedDraw(){ if(!_rafD) _rafD = requestAnimationFrame(function(t){ _rafD = 0; draw(t); }); }
-  document.addEventListener('visibilitychange', function(){ running = !document.hidden; _lastD = 0; if(running) schedDraw(); });
-  function draw(t){
-    if(!running) return;
-    /* speed follows real time, not frame count (120 Hz screens no longer fall faster) */
-    _k = _lastD && t ? Math.min(3, (t - _lastD) / 16.667) : 1; _lastD = t || 0;
-    if(document.documentElement.classList.contains('bg-paused')){ ctx.clearRect(0,0,W,H); _lastD = 0; setTimeout(schedDraw, 500); return; }   /* paused while on Jammmy Games */
-    ctx.clearRect(0,0,W,H);
-    pts.forEach(function(p){
-      if(p.snow){ drawSnow(p); return; }
-      p.x += p.vx * _k; p.y += p.vy * _k; p.life += .003 * _k;
-      if(p.life >= 1 || p.y < -20) Object.assign(p, mkPt());
-      var a = p.a * Math.sin(p.life*Math.PI) * (HWP ? .7 + .3*Math.sin(p.life*60) : 1);
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28);
-      ctx.fillStyle = p.col + a.toFixed(2) + ')'; ctx.fill();
-    });
-    schedDraw();
-  }
-  schedDraw();
-})();
-</script>
-<script>
-(function(){
-  var c = document.getElementById('neonBg');
-  var ctx = c.getContext('2d');
-  var W, H, flakes = [], bolts = [], boltTimer = 0, stars = [];
-  /* Snowflakes removed per request -- replaced with a simpler, smoother sky-blue ambient
-     glow instead (see .ambient-glow-blob below). Left COUNT as a variable (rather than
-     deleting every reference to it) so the rest of this shared tick()/render loop, which
-     stars and lightning also run through, doesn't need touching. */
-  var COUNT = 0;
-  var STAR_COUNT = window.innerWidth < 640 ? 16 : 30;
-  var HWS = document.documentElement.classList.contains('hw');
-  var ICES = document.documentElement.classList.contains('ice');
-  var STAR_COLORS = ICES ? [
-    {glow:'rgba(125,211,252,0.95)', core:'rgba(240,250,255,1)', mid:'rgba(186,230,253,0.9)'},
-    {glow:'rgba(165,180,252,0.95)', core:'rgba(240,242,255,1)', mid:'rgba(199,210,254,0.9)'},
-    {glow:'rgba(94,234,212,0.95)',  core:'rgba(236,254,250,1)', mid:'rgba(153,246,228,0.9)'}
-  ] : HWS ? [
-    {glow:'rgba(255,122,26,0.95)',  core:'rgba(255,244,214,1)', mid:'rgba(255,170,80,0.9)'},   /* Halloween: ember orange */
-    {glow:'rgba(124,255,79,0.95)',  core:'rgba(236,255,224,1)', mid:'rgba(170,255,130,0.9)'},  /* toxic green */
-    {glow:'rgba(168,85,247,0.95)',  core:'rgba(245,232,255,1)', mid:'rgba(196,150,255,0.9)'}   /* witch purple */
-  ] : [
-    {glow:'rgba(56,189,248,0.95)',  core:'rgba(224,247,255,1)', mid:'rgba(125,211,252,0.9)'},  /* neon blue */
-    {glow:'rgba(244,114,182,0.95)', core:'rgba(255,235,247,1)', mid:'rgba(249,168,212,0.9)'},  /* pink */
-    {glow:'rgba(74,222,128,0.95)',  core:'rgba(230,255,237,1)', mid:'rgba(134,239,172,0.9)'}   /* light green */
-  ];
-  var SIZES  = [6,8,10,13,16,20]; /* discrete sizes for cache efficiency */
-  var cache  = {};                 /* size -> offscreen canvas sprite */
-  var starCache = [];              /* one sprite per STAR_COLORS entry */
-
-  /* Pre-render one flake sprite per size bucket (called once at startup) */
-  function bakeSprite(r){
-    var pad = r * 3;
-    var dim = Math.ceil(pad * 2);
-    var oc  = document.createElement('canvas');
-    oc.width = oc.height = dim;
-    var ox  = oc.getContext('2d');
-    ox.translate(dim/2, dim/2);
-    ox.lineCap = 'round';
-    /* Single global shadow — baked in, zero cost per frame */
-    ox.shadowColor = 'rgba(140,210,255,0.85)';
-    ox.shadowBlur  = r * 1.6;
-    /* Gradient: bright centre → transparent edge */
-    var grd = ox.createRadialGradient(0,0,0, 0,0,r*1.1);
-    grd.addColorStop(0,   'rgba(240,252,255,1)');
-    grd.addColorStop(0.5, 'rgba(190,235,255,0.9)');
-    grd.addColorStop(1,   'rgba(100,195,255,0)');
-    ox.strokeStyle = grd;
-    /* 6 arms */
-    for(var arm=0; arm<6; arm++){
-      ox.save();
-      ox.rotate(arm * Math.PI/3);
-      ox.lineWidth = Math.max(0.6, r*0.08);
-      ox.beginPath(); ox.moveTo(0,0); ox.lineTo(0,-r); ox.stroke();
-      /* 3 branch pairs */
-      var bd = [[0.3,0.34,44],[0.54,0.27,40],[0.76,0.18,36]];
-      bd.forEach(function(b){
-        var bl=r*b[1], bp=-r*b[0], ag=b[2]*Math.PI/180;
-        ox.lineWidth = Math.max(0.4, r*0.048);
-        ox.beginPath(); ox.moveTo(0,bp); ox.lineTo(Math.sin(-ag)*bl, bp-Math.cos(ag)*bl); ox.stroke();
-        ox.beginPath(); ox.moveTo(0,bp); ox.lineTo(Math.sin(ag)*bl,  bp-Math.cos(ag)*bl); ox.stroke();
-      });
-      /* Tip facets */
-      ox.lineWidth = Math.max(0.35, r*0.055);
-      ox.beginPath(); ox.moveTo(0,-r); ox.lineTo( r*0.08,-r+r*0.12); ox.stroke();
-      ox.beginPath(); ox.moveTo(0,-r); ox.lineTo(-r*0.08,-r+r*0.12); ox.stroke();
-      ox.restore();
-    }
-    return oc;
-  }
-
-  function getSprite(r){
-    /* Snap to nearest discrete size for maximum cache reuse */
-    var bucket = SIZES.reduce(function(prev,curr){ return Math.abs(curr-r)<Math.abs(prev-r)?curr:prev; });
-    if(!cache[bucket]) cache[bucket] = bakeSprite(bucket);
-    return cache[bucket];
-  }
-
-  /* Four-point sparkle sprite for the twinkling stars — distinct from the snowflake shape,
-     one pre-baked sprite per colour so per-frame drawing is still just a cheap drawImage. */
-  function bakeStar(colorSet){
-    var r = 11, pad = r*2.4, dim = Math.ceil(pad*2);
-    var oc = document.createElement('canvas');
-    oc.width = oc.height = dim;
-    var ox = oc.getContext('2d');
-    ox.translate(dim/2, dim/2);
-    ox.shadowColor = colorSet.glow;
-    ox.shadowBlur = r*1.8;
-    var grd = ox.createRadialGradient(0,0,0, 0,0,r);
-    grd.addColorStop(0, colorSet.core);
-    grd.addColorStop(0.45, colorSet.mid);
-    grd.addColorStop(1, 'rgba(255,255,255,0)');
-    ox.fillStyle = grd;
-    /* Four-point sparkle: a tall thin diamond crossed with a shorter one */
-    function point(len, wid){
-      ox.beginPath();
-      ox.moveTo(0,-len); ox.lineTo(wid,0); ox.lineTo(0,len); ox.lineTo(-wid,0);
-      ox.closePath(); ox.fill();
-    }
-    point(r, r*0.16);
-    point(r*0.55, r*0.55*0.16);
-    ox.save(); ox.rotate(Math.PI/2);
-    point(r, r*0.16);
-    point(r*0.55, r*0.55*0.16);
-    ox.restore();
-    return oc;
-  }
-
-  function mkStar(){
-    var cs = STAR_COLORS[Math.floor(Math.random()*STAR_COLORS.length)];
-    var ci = STAR_COLORS.indexOf(cs);
-    return {
-      x: Math.random()*W, y: Math.random()*H,
-      scale: 0.45+Math.random()*0.85,
-      colorIdx: ci,
-      phase: Math.random()*Math.PI*2,
-      speed: 0.015+Math.random()*0.025,
-      driftX: (Math.random()-.5)*0.06,
-      driftY: (Math.random()-.5)*0.06
-    };
-  }
-
-  function mkFlake(randomY){
-    var r = SIZES[Math.floor(Math.random()*SIZES.length)];
-    return {
-      x: Math.random()*W, y: randomY ? Math.random()*H : -r*3,
-      r: r, rot: Math.random()*Math.PI*2,
-      speed: 0.2+Math.random()*0.6,
-      drift: (Math.random()-.5)*0.28,
-      rotSpd: (Math.random()-.5)*0.004,
-      wobble: Math.random()*Math.PI*2,
-      wobbleSpd: 0.006+Math.random()*0.009,
-      alpha: 0.28+Math.random()*0.5
-    };
-  }
-
-  /* Neon bolt */
-  function mkBolt(){
-    var sx=0.05*W+Math.random()*0.9*W, segs=[], cx=sx, cy=0;
-    var steps=10+Math.floor(Math.random()*7);
-    for(var i=0;i<steps;i++){
-      var nx=cx+(Math.random()-.44)*W*0.12, ny=cy+H/steps*(0.6+Math.random()*0.8);
-      segs.push({x1:cx,y1:cy,x2:nx,y2:ny,fork:false});
-      if(Math.random()>.65){
-        var fx=nx,fy=ny;
-        for(var f=0;f<3+Math.floor(Math.random()*3);f++){
-          var fnx=fx+(Math.random()-.5)*W*0.07, fny=fy+H/steps*(0.4+Math.random()*0.5);
-          segs.push({x1:fx,y1:fy,x2:fnx,y2:fny,fork:true});
-          fx=fnx;fy=fny;
-        }
-      }
-      cx=nx;cy=ny;
-    }
-    return {segs:segs, life:1, decay:0.05+Math.random()*0.06};
-  }
-
-  function drawBolt(lt){
-    ctx.lineCap='round';
-    /* Was using ctx.shadowBlur (up to 55px) TWICE per segment to fake a glow -- shadowBlur
-       is one of the most expensive Canvas 2D operations there is (a real blur convolution
-       computed fresh on every single stroke call), and with 10-25+ segments per bolt this
-       ran up to ~50 shadowBlur passes, every frame, for the bolt's whole fade-out. That's a
-       sharp, real CPU spike exactly when lightning strikes -- confirmed by direct user
-       observation of the lag timing. Replaced with the standard cheap alternative: a wider,
-       softer, low-opacity stroke UNDERNEATH a thin bright one, no shadow/blur at all. Same
-       "glowing bolt" look, just plain strokes instead of blur convolutions. */
-    lt.segs.forEach(function(seg){
-      var a=lt.life*(seg.fork?.45:.85);
-      ctx.beginPath(); ctx.moveTo(seg.x1,seg.y1); ctx.lineTo(seg.x2,seg.y2);
-      ctx.strokeStyle=(HWS?'rgba(168,85,247,':'rgba(30,150,255,')+Math.min(a*.28,.26)+')';
-      ctx.lineWidth=seg.fork?lt.life*5:lt.life*(lt.life>.6?12:6);
-      ctx.stroke();
-      ctx.strokeStyle=(HWS?'rgba(236,220,255,':'rgba(215,242,255,')+Math.min(a,.9)+')';
-      ctx.lineWidth=seg.fork?lt.life*1.2:lt.life*(lt.life>.6?3:1.8);
-      ctx.stroke();
-    });
-  }
-
-  function resize(){
-    W=c.width=window.innerWidth;
-    H=c.height=window.innerHeight;
-  }
-
-  /* Pre-bake all sprites at startup */
-  SIZES.forEach(function(s){ cache[s] = bakeSprite(s); });
-  STAR_COLORS.forEach(function(cs){ starCache.push(bakeStar(cs)); });
-  resize();
-  window.addEventListener('resize', resize);
-  for(var i=0;i<COUNT;i++) flakes.push(mkFlake(true));
-  for(var j=0;j<STAR_COUNT;j++) stars.push(mkStar());
-
-  var lastTs=0;
-  var FRAME_GAP = 33; /* ~30fps cap — half the CPU cost of 60fps, still looks smooth */
-  var _rafT = 0;
-  function schedTick(){ if(!_rafT) _rafT = requestAnimationFrame(function(t){ _rafT = 0; tick(t); }); }
-  function tick(ts){
-    /* Stop entirely while the browser tab itself isn't visible (switched to another tab,
-       window minimized) — same "don't animate what nobody can see" principle as the
-       per-page display:none toggling already does internally, just at the tab level. Simply
-       not rescheduling requestAnimationFrame breaks the loop with zero ongoing cost; the
-       visibilitychange listener below kicks it back off once the tab is visible again. */
-    if(document.hidden) return;
-    if(document.documentElement.classList.contains('bg-paused')){ ctx.clearRect(0,0,W,H); setTimeout(schedTick, 500); return; }   /* paused while on Jammmy Games */
-    if(ts - lastTs < FRAME_GAP){ schedTick(); return; }
-    var dt=Math.min(ts-lastTs,80); lastTs=ts;
-    ctx.clearRect(0,0,W,H);
-
-    /* Twinkling stars — stationary-ish with a slow drift, opacity pulses via sine wave for
-       the twinkle effect. Drawn before snow so falling flakes pass in front of them. */
-    stars.forEach(function(s){
-      s.phase += s.speed;
-      s.x += s.driftX; s.y += s.driftY;
-      if(s.x<-20) s.x=W+20; if(s.x>W+20) s.x=-20;
-      if(s.y<-20) s.y=H+20; if(s.y>H+20) s.y=-20;
-      var tw = (Math.sin(s.phase)+1)/2; /* 0..1 */
-      var sprite = starCache[s.colorIdx], half = sprite.width/2*s.scale;
-      ctx.save();
-      ctx.translate(s.x,s.y);
-      ctx.globalAlpha = 0.15+tw*0.75;
-      ctx.drawImage(sprite, -half, -half, sprite.width*s.scale, sprite.height*s.scale);
-      ctx.restore();
-    });
-
-    /* Snow — cheap drawImage only */
-    flakes.forEach(function(f){
-      f.wobble+=f.wobbleSpd;
-      f.x+=f.drift+Math.sin(f.wobble)*0.25;
-      f.y+=f.speed; f.rot+=f.rotSpd;
-      if(f.y>H+f.r*3) Object.assign(f,mkFlake(false));
-      var sprite=getSprite(f.r), half=sprite.width/2;
-      ctx.save();
-      ctx.translate(f.x,f.y); ctx.rotate(f.rot); ctx.globalAlpha=f.alpha;
-      ctx.drawImage(sprite,-half,-half);
-      ctx.restore();
-    });
-
-    /* Lightning */
-    boltTimer+=dt;
-    if(boltTimer>6000+Math.random()*1000){
-      boltTimer=0;
-      bolts.push(mkBolt());
-      if(Math.random()>.5) setTimeout(function(){ bolts.push(mkBolt()); },90);
-    }
-    bolts=bolts.filter(function(lt){
-      lt.life-=lt.decay;
-      if(lt.life<=0) return false;
-      drawBolt(lt);
-      return true;
-    });
-
-    schedTick();
-  }
-  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-    schedTick();
-    document.addEventListener('visibilitychange', function(){
-      if(!document.hidden){ lastTs = 0; schedTick(); }
-    });
-  }
-})();
-</script>
 
 <!-- UPDATE 6: Mascot 3D tilt on hover -->
 <script>
@@ -16749,133 +15806,40 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     el.innerHTML = '<b>' + d + '</b>d <b>' + String(h).padStart(2, '0') + '</b>h <b>' + String(m).padStart(2, '0') + '</b>m';
   }
   hxKickRace(); setInterval(hxKickRace, 20000);
-  /* ===== live card rotation ===== */
+  /* ===== home numbers: countdown, prizes, top 5, given away ===== */
   (function(){
-    var card = document.getElementById('hxLive'); if(!card) return;
-    var DUR = 5500, feed = {signups:[], rewards:[], announce:null, given:'$10,000+'}, top3 = [];
-    var order = ['race','top3','given','signup','reward','announce'], idx = 0, timer = null, paused = false, si = 0, ri = 0;
+    var box = document.getElementById('jmTop'); if(!box) return;
+    var PR = [150, 100, 75, 50, 35];
     function api(){ return (typeof AUTH_API !== 'undefined' ? AUTH_API : 'https://jammy-lb-proxy.sahil-sah2603.workers.dev'); }
     function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-    function ago(t){
-      if(!t) return '';
-      var s = String(t); if(!/[zZ]|[+-]\d\d:?\d\d$/.test(s)) s = s.replace(' ', 'T') + 'Z';
-      var d = (Date.now() - new Date(s).getTime()) / 1000; if(!isFinite(d)) return '';
-      if(d < 60) return 'just now'; if(d < 3600) return Math.floor(d/60) + 'm ago'; if(d < 86400) return Math.floor(d/3600) + 'h ago'; return Math.floor(d/86400) + 'd ago';
-    }
-    function has(k){
-      if(k === 'top3') return top3.length > 0;
-      if(k === 'signup') return feed.signups.length > 0;
-      if(k === 'reward') return feed.rewards.length > 0;
-      if(k === 'announce') return !!(feed.announce && feed.announce.title);
-      if(k === 'given') return !!feed.given;
-      return true;
-    }
-    function avail(){ return order.filter(has); }
-    function fill(k){
-      if(k === 'signup'){
-        var s = feed.signups[si++ % feed.signups.length], hue = 0;
-        for(var c = 0; c < s.name.length; c++) hue = (hue * 31 + s.name.charCodeAt(c)) % 360;
-        var av = document.getElementById('hxlSignAv'); av.textContent = s.name.replace(/[^a-z0-9]/gi, '').slice(0, 2) || '?'; av.style.setProperty('--h', hue);
-        document.getElementById('hxlSignName').textContent = s.name;
-        document.getElementById('hxlSignSub').textContent = ago(s.at);
-      }
-      if(k === 'reward'){
-        var r = feed.rewards[ri++ % feed.rewards.length];
-        document.getElementById('hxlRewName').textContent = r.name;
-        document.getElementById('hxlRewKind').textContent = r.kind;
-        countUp(document.getElementById('hxlRewAmt'), '+', Number(r.amount) || 0, '', Number(r.amount) % 1 ? 2 : 0);
-      }
-      if(k === 'given'){
-        var g = document.getElementById('hxlGiven'), m = String(g.getAttribute('data-v') || '').match(/^([^0-9]*)([0-9][0-9,.]*)(.*)$/);
-        if(m) countUp(g, m[1], Number(m[2].replace(/,/g, '')), m[3], 0); else g.textContent = g.getAttribute('data-v') || '';
-      }
-    }
-    function countUp(el, pre, to, post, dec){
-      if(!el) return;
-      var fmt = function(v){ return pre + v.toLocaleString(undefined, {minimumFractionDigits:dec, maximumFractionDigits:dec}) + post; };
-      var reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-      if(reduce || !(to > 0)){ el.textContent = fmt(to); return; }
-      var t0 = 0, D = 1100;
-      el.textContent = fmt(0);
-      setTimeout(function(){
-        requestAnimationFrame(function tick(t){
-          if(!t0) t0 = t; var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmt(dec ? Math.round(to * e * 100) / 100 : Math.round(to * e));
-          if(p < 1) requestAnimationFrame(tick);
-        });
-      }, 220);
-    }
-    function dots(list, cur){
-      var el = document.getElementById('hxlDots'); if(!el) return;
-      el.style.setProperty('--hxl-t', DUR + 'ms');
-      el.innerHTML = list.map(function(k, i){ return '<i class="' + (i < cur ? 'done' : (i === cur ? 'cur' : '')) + '"></i>'; }).join('');
-    }
-    function show(k){
-      var list = avail(), i = list.indexOf(k); if(i < 0){ k = list[0]; i = 0; }
-      fill(k);
-      card.setAttribute('data-scene', k);
-      card.querySelectorAll('.hxl-s').forEach(function(el){
-        var on = el.getAttribute('data-s') === k;
-        if(el.classList.contains('on') && !on){ el.classList.add('off'); (function(x){ setTimeout(function(){ x.classList.remove('off'); }, 600); })(el); }
-        el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true');
-      });
-      dots(list, i);
-    }
-    function step(){
-      if(paused || document.hidden) return;
-      var list = avail(), cur = list.indexOf(card.getAttribute('data-scene') || 'race');
-      show(list[(cur + 1) % list.length]);
-    }
-    function start(){ clearInterval(timer); timer = setInterval(step, DUR); }
-    card.addEventListener('mouseenter', function(){ paused = true; card.classList.add('paused'); });
-    card.addEventListener('mouseleave', function(){ paused = false; card.classList.remove('paused'); start(); });
-    window.hxLiveClick = function(){
-      var k = card.getAttribute('data-scene') || 'race';
-      if(k === 'race' || k === 'top3') return goToLeaderboard('double');
-      if(k === 'given' || k === 'reward' || k === 'signup') return hxScrollTo('#homeEarn');
-    };
-    function renderTop(){
-      var el = document.getElementById('hxlTop'); if(!el) return;
-      var short = function(v){ v = Number(v) || 0; return '$' + (v >= 1e6 ? (v/1e6).toFixed(1).replace(/\.0$/, '') + 'M' : v >= 1e4 ? Math.round(v/1e3) + 'k' : v >= 1e3 ? (v/1e3).toFixed(1).replace(/\.0$/, '') + 'k' : Math.round(v)); };
-      el.innerHTML = top3.map(function(w, i){
-        var name = typeof maskUsername === 'function' ? maskUsername(w.name) : w.name;
-        return '<li class="r' + (i + 1) + '"><span class="rk">' + (i + 1) + '</span><span class="n">' + esc(name) + '</span><span class="w">' + short(w.wager) + '</span></li>';
+    function usd(v){ return '$' + Math.round(Number(v) || 0).toLocaleString('en-US'); }
+    function paint(rows){
+      box.innerHTML = '<div class="jm-tr h"><span>Place</span><span>Player</span><span>Wagered</span><span>Prize</span></div>' + PR.map(function(p, i){
+        var w = rows[i];
+        return '<div class="jm-tr' + (w ? '' : ' open') + '"><span class="pl p' + (i + 1) + '">' + (i + 1) + '</span><span class="nm">' + (w ? esc(typeof maskUsername === 'function' ? maskUsername(w.name) : w.name) : 'Open spot') + '</span><span>' + (w ? usd(w.wager) : '') + '</span><span class="gold">' + usd(p) + '</span></div>';
       }).join('');
     }
+    paint([]);
     function loadFeed(){
       fetch(api() + '/api/live-feed').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-        if(!d) return;
-        feed.signups = Array.isArray(d.signups) ? d.signups : [];
-        feed.rewards = Array.isArray(d.rewards) ? d.rewards : [];
-        feed.announce = d.announce || null;
-        feed.given = d.given || '';
-        var g = document.getElementById('hxlGiven'); if(g && feed.given){ g.setAttribute('data-v', feed.given); g.textContent = feed.given; }
-        if(feed.announce){
-          document.getElementById('hxlAnTag').textContent = feed.announce.tag || 'Announcement';
-          document.getElementById('hxlAnTitle').textContent = feed.announce.title || '';
-          document.getElementById('hxlAnText').textContent = feed.announce.text || '';
-        }
-        dots(avail(), avail().indexOf(card.getAttribute('data-scene') || 'race'));
+        var g = document.getElementById('hxlGiven'); if(d && d.given && g) g.textContent = d.given;
       }).catch(function(){});
     }
     function loadTop(){
       if(typeof LB_PROXY_URL === 'undefined') return;
       fetch(LB_PROXY_URL + '?casino=double').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
         if(!d || d.waiting || !Array.isArray(d.wagers)) return;
-        var m = d.meta || {}, end = Date.parse(m.endDate || '');
-        if(end){ window._hxRaceEnd = end; hxKickRace(); }
-        var rw = m.leaderboard && m.leaderboard.leaderboardRewards, pool = (rw || []).reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0);
-        var pe = document.getElementById('hxRacePool'); if(pe && pool > 0 && Math.abs(pool - 500) > 5) pe.textContent = '$' + Math.round(pool).toLocaleString();
-        top3 = d.wagers.filter(function(w){ return Number(w.wager) > 0; }).slice(0, 3); renderTop();
-        dots(avail(), avail().indexOf(card.getAttribute('data-scene') || 'race'));
+        var m = d.meta || {}, start = Date.parse(m.startDate || ''), end = Date.parse(m.endDate || ''), soon = start && start > Date.now();
+        if(soon || end){ window._hxRaceEnd = soon ? start : end; document.getElementById('jmCdL').textContent = soon ? 'Board opens in' : 'Board closes in'; hxKickRace(); }
+        var rw = (m.leaderboard && m.leaderboard.leaderboardRewards) || [], pool = rw.reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0);
+        if(rw.length >= 5) PR = rw.slice(0, 5).map(function(x){ return Number(x.winnings) || 0; });
+        if(pool > 0 && Math.abs(pool - 500) > 5) document.getElementById('jmPool').textContent = usd(pool);
+        document.getElementById('jmFirst').textContent = usd(PR[0]);
+        paint(d.wagers.filter(function(w){ return Number(w.wager) > 0; }).slice(0, 5));
       }).catch(function(){});
     }
-    card.setAttribute('data-scene', 'race');
-    dots(avail(), 0);
-    /* wait for the page to settle before the extra requests */
-    setTimeout(function(){ loadFeed(); loadTop(); }, 400);
-    setInterval(loadFeed, 90000); setInterval(loadTop, 180000);
-    start();
+    setTimeout(function(){ loadFeed(); loadTop(); }, 300);
+    setInterval(function(){ if(!document.hidden){ loadFeed(); loadTop(); } }, 180000);
   })();
   window.hxCopyCode = function(btn){
     try{ navigator.clipboard && navigator.clipboard.writeText('JAMMMY'); }catch(e){}
@@ -16891,411 +15855,6 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     var s=Math.max(0,Math.floor((currentPowerwinPeriod().end-Date.now())/1000));
     el.textContent=Math.floor(s/86400)+'d '+(Math.floor(s/3600)%24)+'h '+(Math.floor(s/60)%60)+'m'; }
   t(); setInterval(t,30000);
-})();
-</script>
-<script>
-/* ================= HALLOWEEN THEME: live decorations =================
-   Everything here only runs when <html> has .hw (October, or ?halloween=1). It only ADDS
-   decoration elements; it never changes leaderboards, vault, coins or requests logic. */
-(function(){
-  var H = document.documentElement;
-  if(!H.classList.contains('hw')) return;
-  var RM = H.classList.contains('hw-rm'), LITE = H.classList.contains('hw-lite');
-  function mk(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html) e.innerHTML = html; return e; }
-  function safe(fn){ try{ fn(); }catch(e){ if(window.console) console.warn('[halloween]', e); } }
-
-  /* 1. Fog + spider webs + dangling spider */
-  safe(function(){
-    var fog = mk('div','hw-fog','<i></i><i></i>'); fog.setAttribute('aria-hidden','true'); document.body.appendChild(fog);
-    var wl = mk('div','hw-web l', HW_SVG.web()), wr = mk('div','hw-web r', HW_SVG.web());
-    wr.style.animationDelay = '-3.5s';
-    document.body.appendChild(wl); document.body.appendChild(wr);
-    document.body.appendChild(mk('div','hw-spider','<span class="th"></span>' + HW_SVG.SPIDER));
-  });
-
-  /* 2. Moon (with bats crossing it) behind the home jar */
-  safe(function(){
-    var par = document.querySelector('#hxStage .hx-stage-par');
-    if(!par) return;
-    var moon = mk('div','hw-moonbox','<div class="hw-moon"></div><div class="hw-mb"><span>' + HW_SVG.BAT + '</span><span>' + HW_SVG.BAT + '</span></div>');
-    par.insertBefore(moon, par.firstChild);
-  });
-
-  /* 3. Witch hats on the Jammmy jar everywhere it appears */
-  function wrapWithHat(el, wrapCls){
-    if(!el || el.parentNode.classList.contains('hw-wrap')) return null;
-    var w = mk('span','hw-wrap ' + (wrapCls || ''));
-    el.parentNode.insertBefore(w, el); w.appendChild(el);
-    w.appendChild(mk('div','hw-hat', HW_SVG.hat()));
-    return w;
-  }
-  safe(function(){
-    var br = document.querySelector('nav .brand'); if(br && br.querySelector('img') && !br.querySelector('.hw-hat')) br.insertBefore(mk('div','hw-hat', HW_SVG.hat()), br.firstChild);
-    var jar = document.querySelector('.hx-jar');
-    if(jar && !jar.querySelector('.hw-hat')){
-      if(!jar.querySelector('video')) jar.classList.add('hw-fbjar'); /* iPhone/Safari: still-image jar has a different framing */
-      jar.appendChild(mk('div','hw-hat', HW_SVG.hat()));
-    }
-    /* home vault ring mascot: the wrapper takes over its positioning class so the hat bobs with it */
-    var vm = document.querySelector('img.hx-vault-mascot');
-    if(vm && !vm.parentNode.querySelector('.hw-vmbox')){
-      var box = mk('div','hw-vmbox'); box.appendChild(mk('div','hw-hat', HW_SVG.hat()));
-      vm.parentNode.insertBefore(box, vm.nextSibling);
-      vm.style.animation = 'none'; void vm.offsetWidth; vm.style.animation = ''; /* restart so jar and hat bob in sync */
-    }
-  });
-
-  /* 4. Vault page: jar floats over a bubbling cauldron */
-  var fitCauldron = function(){};
-  safe(function(){
-    var v = document.getElementById('vaultMascotVideo') || document.getElementById('vaultJarFb');
-    if(!v) return;
-    var w = mk('span','hw-vjar' + (v.tagName === 'VIDEO' ? '' : ' hw-fb'));
-    v.parentNode.insertBefore(w, v); w.appendChild(v);
-    w.appendChild(mk('span','hw-caul', HW_SVG.cauldron()));
-    w.appendChild(mk('div','hw-hat', HW_SVG.hat()));
-    {
-      var st = mk('span','hw-steam'), s = '';
-      for(var i = 0; i < (LITE ? 6 : 11); i++){
-        s += '<i style="left:'+(14+Math.random()*72).toFixed(1)+'%;--dx:'+((Math.random()-.5)*50).toFixed(0)+'px;animation-delay:'+(-Math.random()*4).toFixed(2)+'s;animation-duration:'+(3+Math.random()*2.4).toFixed(2)+'s;width:'+(5+Math.random()*7).toFixed(0)+'px;height:auto;aspect-ratio:1"></i>';
-      }
-      st.innerHTML = s; w.appendChild(st);
-    }
-    fitCauldron = function(){ if(v.offsetWidth) w.style.marginBottom = Math.round(v.offsetWidth * 0.34) + 'px'; };
-    fitCauldron(); window.addEventListener('resize', fitCauldron);
-    var p = v.play && v.play(); if(p && p.catch) p.catch(function(){});
-    if(window._lastVaultPct != null && window.jarFbSet) window.jarFbSet(window._lastVaultPct);
-  });
-
-  /* 5. Flickering neon headings (only ones that aren't already animated) */
-  function flick(){
-    document.querySelectorAll('.lbx-title,.pwx-h1,.loy2-title,.vp-title,.rsx-title,.rbx-title,.hx-h2,.vfx-title').forEach(function(e){
-      if(e.classList.contains('hw-flick') || e.dataset.hwf) return;
-      e.dataset.hwf = '1';
-      var an = getComputedStyle(e).animationName;
-      if(an && an !== 'none') return;
-      e.classList.add('hw-flick');
-      e.style.animationDelay = (-Math.random()*9).toFixed(2) + 's';
-    });
-  }
-
-  /* 6. Slime drips on card edges + candle-glow hover */
-  var CARD_SEL = '.hx-p,.prc,.bcard,.loy2-card,.pwx-card,.pf-card,.vp-link-card,.battle-card,.rsx-card,.rbx-card,.pcc-card,.lbx-board';
-  var CANDLE_SEL = '.hx-p,.prc,.pwx-card,.pf-card,.vp-link-card,.battle-card,.pcc-card';
-  function slime(){
-    document.querySelectorAll(CARD_SEL).forEach(function(c){
-      if(c.dataset.hws || c.closest('#admin')) return;   /* admin panel stays plain */
-      if(!c.offsetWidth) return; /* hidden page: try again when it's shown */
-      c.dataset.hws = '1';
-      if(getComputedStyle(c).position === 'static') c.style.position = 'relative';
-      var n = Math.max(2, Math.min(6, Math.round(c.offsetWidth / 95))), s = '';
-      for(var i = 0; i < n; i++){
-        var x = ((i + .2 + Math.random()*.6) / n * 100).toFixed(1);
-        var w = (5 + Math.random()*6).toFixed(0), hh = (9 + Math.random()*22).toFixed(0);
-        s += '<i style="--x:'+x+'%;--w:'+w+'px;--h:'+hh+'px;--t:'+(3.2+Math.random()*3).toFixed(2)+'s;--d:'+(-Math.random()*5).toFixed(2)+'s"></i>'
-           + (Math.random() < .55 ? '<b style="--x:'+x+'%;--w:'+w+'px;--h:'+hh+'px;--t:'+(3.2+Math.random()*3).toFixed(2)+'s;--d:'+(-Math.random()*5).toFixed(2)+'s"></b>' : '');
-      }
-      c.appendChild(mk('span','hw-slime', s)).setAttribute('aria-hidden','true');
-    });
-    /* Candle glow lives on its own child layer, so it never replaces a card's own
-       animation (replacing it re-ran entrance fades and could leave cards invisible). */
-    document.querySelectorAll(CANDLE_SEL).forEach(function(c){
-      if(c.dataset.hwc || c.closest('#admin')) return; c.dataset.hwc = '1';
-      if(getComputedStyle(c).position === 'static') c.style.position = 'relative';
-      c.classList.add('hw-candle');
-      c.appendChild(mk('span','hw-cg')).setAttribute('aria-hidden','true');
-    });
-  }
-
-  /* Hat placement measured from the jar element itself (px), so every browser -- including iPhone
-     Safari -- puts the hat exactly on the lid. Videos are the square 1080 frame; the still-image jar
-     (iPhone/Safari) fills its whole box. */
-  window.hwFitHats = function(){
-    try{
-      document.querySelectorAll('.hx-jar > .hw-hat, .hw-vjar > .hw-hat, .vfx-jar > .hw-hat').forEach(function(h){
-        var p = h.parentNode, el = p.querySelector('video, img.hx-jar-img, .jar-fb');
-        if(!el || !el.offsetWidth) return;
-        var k = el.tagName === 'VIDEO' ? {cx:.51, ly:.26, w:.53} : {cx:.47, ly:.075, w:.8};
-        var w = el.offsetWidth, ht = el.offsetHeight, hw = w * k.w;
-        h.style.width = hw + 'px';
-        h.style.left = (el.offsetLeft + w * k.cx) + 'px';
-        h.style.top = (el.offsetTop + ht * k.ly - hw * .875 * .81) + 'px';
-      });
-    }catch(e){}
-  };
-  
-  function decorate(){ safe(flick); safe(slime); safe(fitCauldron); window.hwFitHats(); }
-  window.addEventListener('resize', function(){ window.hwFitHats(); });
-  window.addEventListener('load', function(){ window.hwFitHats(); });
-  document.addEventListener('loadedmetadata', function(){ window.hwFitHats(); }, true);
-  document.addEventListener('load', function(e){ if(e.target && e.target.tagName === 'IMG') window.hwFitHats(); }, true);
-  decorate();
-  setTimeout(decorate, 1200); setTimeout(decorate, 3500);
-  var _sp = window.showPage;
-  if(typeof _sp === 'function'){
-    window.showPage = function(){ var r = _sp.apply(this, arguments); setTimeout(decorate, 60); setTimeout(decorate, 900); return r; };
-  }
-  var moT = null;
-  try{ new MutationObserver(function(){ if(moT) return; moT = setTimeout(function(){ moT = null; decorate(); }, 500); }).observe(document.body, {childList:true, subtree:true}); }catch(e){}
-
-  /* 7. Bats flying across now and then */
-  if(!RM) safe(function(){
-    function flock(){
-      if(!document.hidden){
-        var n = LITE ? 1 + (Math.random() < .35 ? 1 : 0) : 1 + Math.floor(Math.random()*3);
-        var ltr = Math.random() < .5, W = window.innerWidth, Hh = window.innerHeight;
-        var baseY = Hh * (.14 + Math.random()*.45), rise = (Math.random()*.5 + .1) * Hh * (Math.random() < .5 ? -1 : .4);
-        for(var i = 0; i < n; i++) (function(i){
-          var b = mk('div','hw-bat', HW_SVG.BAT), sz = (LITE ? 24 : 30) + Math.random()*(LITE ? 16 : 30);
-          b.style.width = sz + 'px'; b.setAttribute('aria-hidden','true');
-          document.body.appendChild(b);
-          var x0 = ltr ? -90 : W + 30, x1 = ltr ? W + 30 : -90, y0 = baseY + (Math.random()-.5)*90;
-          var amp = 18 + Math.random()*40, ph = Math.random()*6.28, fr = 1.2 + Math.random()*1.6, kf = [];
-          for(var s = 0; s <= 20; s++){
-            var t = s/20, x = x0 + (x1-x0)*t, y = y0 + Math.sin(t*6.28*fr + ph)*amp + rise*t*t;
-            kf.push({transform:'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+(Math.cos(t*6.28*fr+ph)*12).toFixed(1)+'deg) scale('+(.8+.2*Math.sin(t*3.14))+')', offset:t});
-          }
-          var a = b.animate(kf, {duration:(LITE ? 7600 : 6200) + Math.random()*3800, delay:i*280 + Math.random()*240, easing:'linear', fill:'both'});
-          a.onfinish = function(){ b.remove(); };
-        })(i);
-      }
-      setTimeout(flock, (LITE ? 17000 : 9000) + Math.random()*(LITE ? 14000 : 9000));
-    }
-    setTimeout(flock, 2600);
-  });
-
-  /* 7b. Graveyard strip above the footer: tombstones, skeleton hands, a floating skull ghost, fireflies */
-  safe(function(){
-    var ft = document.querySelector('footer');
-    if(!ft || document.querySelector('.hw-yard')) return;
-    var y = mk('div','hw-yard', HW_SVG.yard());
-    y.setAttribute('aria-hidden','true');
-    var h1 = mk('div','hw-hand', HW_SVG.hand()), h2 = mk('div','hw-hand', HW_SVG.hand());
-    h1.style.left = '27%'; h2.style.left = '72%'; h2.style.transform = 'scaleX(-1)';
-    y.appendChild(h1); y.appendChild(h2);
-    var g = mk('div','hw-ghost','<span>' + HW_SVG.skull() + '</span>'); y.appendChild(g);
-    for(var i = 0; i < (LITE ? 6 : 12); i++){
-      var ff = mk('i','hw-ff'); ff.style.cssText = 'left:'+(Math.random()*96+2).toFixed(1)+'%;top:'+(20+Math.random()*60).toFixed(0)+'%;animation-delay:'+(-Math.random()*5).toFixed(2)+'s;animation-duration:'+(4+Math.random()*3).toFixed(2)+'s';
-      y.appendChild(ff);
-    }
-    ft.parentNode.insertBefore(y, ft);
-  });
-
-  /* 7c. A skeleton peeks in from the side of the screen now and then, waves and says something */
-  if(!RM) safe(function(){
-    var LINES = ['Boo! 👻','Use code JAMMMY 💀','Spooky wins!','Rattle rattle…','I’m on the leaderboard!','Bone appétit 🦴','Trick or treat? 🎃'];
-    var busy = false;
-    function peek(){
-      if(!document.hidden && !busy && !document.getElementById('vaultFullFx') && !document.getElementById('shareXModal')){
-        busy = true;
-        var side = Math.random() < .5 ? 'l' : 'r', sg = side === 'l' ? -1 : 1;
-        var s = mk('div','hw-skel ' + side, HW_SVG.skeleton() + '<span class="hw-skel-say">' + LINES[Math.floor(Math.random()*LINES.length)] + '</span>');
-        s.setAttribute('aria-hidden','true');
-        var minB = window.innerWidth <= 820 ? 96 : 30;
-        s.style.bottom = Math.round(minB + Math.random() * window.innerHeight * .28) + 'px';
-        document.body.appendChild(s);
-        var out = 'translateX(' + (sg*112) + '%) rotate(' + (-sg*34) + 'deg)', mid = 'translateX(' + (sg*24) + '%) rotate(' + (-sg*12) + 'deg)', inn = 'translateX(' + (sg*30) + '%) rotate(' + (-sg*15) + 'deg)';
-        var a = s.animate([{transform:out},{transform:mid,offset:.13},{transform:inn,offset:.19},{transform:inn,offset:.84},{transform:out}],
-                          {duration:5600, easing:'cubic-bezier(.45,.05,.35,1)', fill:'both'});
-        setTimeout(function(){ s.classList.add('talk'); }, 1000);
-        setTimeout(function(){ s.classList.remove('talk'); }, 4300);
-        a.onfinish = function(){ s.remove(); busy = false; };
-      }
-      setTimeout(peek, (LITE ? 42000 : 26000) + Math.random()*(LITE ? 30000 : 20000));
-    }
-    setTimeout(peek, LITE ? 14000 : 8000);
-  });
-
-  /* 8. "Happy Halloween from Jammmy" banner with a live countdown to 31 Oct */
-  safe(function(){
-    var ls = null; try{ ls = window.localStorage; }catch(e){}
-    var KEY = 'hw_ban_min_' + new Date().getFullYear();
-    var b = mk('div','hw-ban');
-    b.setAttribute('role','status');
-    b.innerHTML = '<button type="button" class="hw-ban-pk" aria-label="Happy Halloween">' + HW_SVG.pumpkin() + '</button>'
-      + '<div class="hw-ban-t"><b>Happy Halloween from Jammmy</b><span id="hwBanCd">&nbsp;</span></div>'
-      + '<button type="button" class="hw-ban-x" aria-label="Minimise">&times;</button>';
-    document.body.appendChild(b);
-    var cd = b.querySelector('#hwBanCd'), timer = null;
-    function pad(n){ return (n < 10 ? '0' : '') + n; }
-    function tick(){
-      var now = new Date(), tg = new Date(now.getFullYear(), 9, 31, 0, 0, 0), ms = tg - now;
-      if(ms > 0){
-        var s = Math.floor(ms/1000), d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
-        cd.innerHTML = 'Halloween in <em>' + d + 'd ' + pad(hh) + 'h ' + pad(m) + 'm ' + pad(s%60) + 's</em>';
-      } else cd.innerHTML = '<em>It&rsquo;s Halloween!</em> Have a spooky one &#129415;';
-    }
-    function run(){ if(timer) clearInterval(timer); timer = null; if(!b.classList.contains('min')){ tick(); timer = setInterval(function(){ if(!document.hidden) tick(); }, 1000); } }
-    function setMin(m, save){ b.classList.toggle('min', m); b.querySelector('.hw-ban-pk').setAttribute('aria-expanded', String(!m)); if(save){ try{ ls && (m ? ls.setItem(KEY,'1') : ls.removeItem(KEY)); }catch(e){} } run(); }
-    var wasMin = false; try{ wasMin = !!(ls && ls.getItem(KEY)); }catch(e){}
-    setMin(wasMin, false);
-    b.querySelector('.hw-ban-x').onclick = function(){ setMin(true, true); };
-    b.querySelector('.hw-ban-pk').onclick = function(){ setMin(!b.classList.contains('min'), true); };
-    setTimeout(function(){ b.classList.add('in'); }, document.getElementById('hwLoader') ? 2600 : 1200);
-    if(LITE && !wasMin) setTimeout(function(){ if(!b.classList.contains('min')) setMin(true, false); }, 7000);
-  });
-
-  /* 9. Ember trail behind the mouse (desktop only) */
-  if(!RM && !LITE && window.matchMedia && matchMedia('(pointer:fine)').matches) safe(function(){
-    var cv = mk('canvas'); cv.id = 'hwEmbers'; cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'), P = [], on = false, W, Hh;
-    function rs(){ W = cv.width = window.innerWidth; Hh = cv.height = window.innerHeight; }
-    rs(); window.addEventListener('resize', rs);
-    var COLS = ['255,140,40','255,140,40','255,190,90','124,255,79','192,132,252'];
-    window.addEventListener('pointermove', function(e){
-      if(e.pointerType && e.pointerType !== 'mouse') return;
-      if(P.length > 70 || Math.random() > .6) return;
-      P.push({x:e.clientX + (Math.random()-.5)*6, y:e.clientY + (Math.random()-.5)*6, vx:(Math.random()-.5)*.7, vy:-.3 - Math.random()*.9, l:1, r:1 + Math.random()*2.1, c:COLS[Math.floor(Math.random()*COLS.length)]});
-      if(!on){ on = true; requestAnimationFrame(loop); }
-    }, {passive:true});
-    function loop(){
-      ctx.clearRect(0, 0, W, Hh);
-      ctx.globalCompositeOperation = 'lighter';
-      for(var i = P.length - 1; i >= 0; i--){
-        var p = P[i]; p.x += p.vx + Math.sin(p.l*12)*.25; p.y += p.vy; p.vy -= .012; p.l -= .022;
-        if(p.l <= 0){ P.splice(i,1); continue; }
-        ctx.fillStyle = 'rgba(' + p.c + ',' + (p.l*.22).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r*3.2, 0, 6.283); ctx.fill();
-        ctx.fillStyle = 'rgba(' + p.c + ',' + (p.l*.95).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r*p.l + .3, 0, 6.283); ctx.fill();
-      }
-      ctx.globalCompositeOperation = 'source-over';
-      if(P.length) requestAnimationFrame(loop); else { on = false; ctx.clearRect(0, 0, W, Hh); }
-    }
-  });
-})();
-</script>
-<script>
-/* ================= ICE / GLACIER THEME: decorations =================
-   Runs only when <html> has .ice. It only ADDS decoration elements; it never changes
-   leaderboards, vault, coins, games or requests logic. Everything is static art except a
-   few cheap CSS animations, and lite mode (phones / weak devices) switches those off. */
-(function(){
-  var H = document.documentElement;
-  if(!H.classList.contains('ice')) return;
-  var LITE = H.classList.contains('ice-lite');
-  function mk(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html) e.innerHTML = html; return e; }
-  function safe(fn){ try{ fn(); }catch(e){ if(window.console) console.warn('[ice]', e); } }
-  var R = function(a, b){ return a + Math.random() * (b - a); };
-
-  var ICE = window.ICE_SVG = {
-    cap: '<svg viewBox="0 0 160 74" aria-hidden="true"><defs><linearGradient id="iceCapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>'
-      + '<linearGradient id="iceCicG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f9ff"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".2"/></linearGradient></defs>'
-      + '<path d="M30 48 l4 18 l4-18z M62 52 l3 13 l3-13z M98 52 l4 20 l4-20z M126 48 l3 12 l3-12z" fill="url(#iceCicG)"/>'
-      + '<path d="M8 46C5 31 22 19 42 21C50 8 72 3 86 11C101 3 124 8 132 20C150 18 159 33 153 46C141 53 124 50 113 55C100 50 87 57 74 53C60 57 47 51 34 55C23 51 12 53 8 46Z" fill="url(#iceCapG)" stroke="#bae6fd" stroke-width="1.2"/>'
-      + '<path d="M38 28C48 22 60 22 66 26M92 18C102 14 114 16 120 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
-      + '<circle cx="132" cy="34" r="2" fill="#fff"/><circle cx="24" cy="40" r="1.6" fill="#fff"/></svg>',
-    flake: function(c){ var p = ''; for(var i = 0; i < 6; i++) p += '<g transform="rotate(' + (i * 60) + ' 12 12)"><path d="M12 12V2.5M12 6l-2.6-2M12 6l2.6-2M12 9l-2-1.4M12 9l2-1.4"/></g>';
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (c || '#fff') + '" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' + p + '</svg>'; },
-    block: '<svg viewBox="0 0 200 92" aria-hidden="true"><defs><linearGradient id="iceBlkT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f9ff" stop-opacity=".95"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".8"/></linearGradient>'
-      + '<linearGradient id="iceBlkF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".55"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#1e3a8a" stop-opacity=".55"/></linearGradient></defs>'
-      + '<path d="M18 24L100 6L182 24L100 42Z" fill="url(#iceBlkT)"/><path d="M18 24L100 42V90L18 70Z" fill="url(#iceBlkF)"/><path d="M182 24L100 42V90L182 70Z" fill="url(#iceBlkF)" opacity=".75"/>'
-      + '<path d="M18 24L100 42L182 24M100 42V90" fill="none" stroke="#e0f2fe" stroke-opacity=".8" stroke-width="1.4"/><path d="M40 40L62 60M140 44L126 66M70 22L118 14" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/></svg>',
-    glacier: '<svg viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="iceDr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".16"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient><linearGradient id="iceDr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd" stop-opacity=".26"/><stop offset=".7" stop-color="#93c5fd" stop-opacity=".05"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></linearGradient><linearGradient id="iceDr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f9ff" stop-opacity=".5"/><stop offset=".35" stop-color="#bae6fd" stop-opacity=".16"/><stop offset="1" stop-color="#bae6fd" stop-opacity="0"/></linearGradient></defs><path d="M0 70C140 40 260 48 380 66S620 96 760 70 1020 30 1160 52 1360 84 1440 64V170H0Z" fill="url(#iceDr1)"/><path d="M0 104C120 84 230 80 350 96S560 124 700 104 950 68 1090 86 1330 118 1440 98V170H0Z" fill="url(#iceDr2)"/><path d="M0 104C120 84 230 80 350 96S560 124 700 104 950 68 1090 86 1330 118 1440 98" fill="none" stroke="#e0f2fe" stroke-opacity=".35" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M0 138C160 120 300 116 460 130S760 152 920 134 1220 112 1440 132V170H0Z" fill="url(#iceDr3)"/><path d="M0 138C160 120 300 116 460 130S760 152 920 134 1220 112 1440 132" fill="none" stroke="#f0f9ff" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'
-      + '<linearGradient id="iceGl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f6ff" stop-opacity=".42"/><stop offset=".35" stop-color="#2a5f8f" stop-opacity=".7"/><stop offset="1" stop-color="#0a1f38"/></linearGradient></defs>'
-      + '<path d="M0 150V80L90 46L170 74L260 30L360 70L450 40L540 78L640 34L740 72L820 44L930 80L1030 36L1130 70L1220 42L1320 76L1440 50V150Z" fill="url(#iceGl1)"/>'
-      + '<path d="M248 35L260 30L276 40L262 44ZM628 39L640 34L656 44L642 47ZM1018 41L1030 36L1046 46L1032 49ZM440 44L450 40L464 49L452 51Z" fill="#e0f6ff" opacity=".55"/>'
-      + '<path d="M0 150V108L120 84L210 102L330 74L430 104L560 82L670 106L790 78L900 102L1010 86L1130 108L1250 82L1360 100L1440 90V150Z" fill="url(#iceGl2)"/></svg>'
-  };
-
-  /* icicles hanging under the big JAMMMYREWARDS wordmark */
-  function wmIcicles(){
-    /* uneven on purpose: a few long ones, many stubs, gaps here and there */
-    var s = '<svg viewBox="0 0 1000 44" preserveAspectRatio="none"><defs><linearGradient id="iceWmG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f9ff" stop-opacity=".95"/><stop offset=".5" stop-color="#bae6fd" stop-opacity=".7"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></linearGradient></defs>'
-      + '<path d="M40 2Q500 -1 960 2L960 4.5Q740 7 500 5.5Q260 7 40 4.5Z" fill="#e0f6ff" opacity=".8"/>';
-    var x = 52, k = 0;
-    while(x < 950){
-      var big = Math.random() < .22, w = big ? R(11, 17) : R(5, 10), h = big ? R(26, 42) : R(7, 17);
-      s += '<path d="M' + (x - w / 2).toFixed(1) + ' 3Q' + (x - w / 5).toFixed(1) + ' ' + (h * .5).toFixed(1) + ' ' + x.toFixed(1) + ' ' + h.toFixed(1) + 'Q' + (x + w / 5).toFixed(1) + ' ' + (h * .5).toFixed(1) + ' ' + (x + w / 2).toFixed(1) + ' 3Z" fill="url(#iceWmG)"/>';
-      if(big && !LITE && k++ % 2 === 0) s += '<circle class="ice-drop" style="animation-delay:' + R(-5, 0).toFixed(2) + 's" cx="' + x.toFixed(1) + '" cy="' + (h + 2).toFixed(1) + '" r="2" fill="#e0f6ff"/>';
-      x += w + R(6, 30);
-    }
-    return s + '</svg>';
-  }
-
-  /* 1. hero: icicles under the wordmark + aurora behind the jar */
-  safe(function(){
-    var wm = document.querySelector('.hx-wm');
-    if(wm && !document.querySelector('.ice-cicles-wm')){ var c = mk('div','ice-cicles-wm', wmIcicles()); c.setAttribute('aria-hidden','true'); wm.parentNode.insertBefore(c, wm.nextSibling); }
-    var par = document.querySelector('#hxStage .hx-stage-par');
-    if(par && !par.querySelector('.ice-aur')){ var a = mk('div','ice-aur','<i></i><i></i>'); a.setAttribute('aria-hidden','true'); par.insertBefore(a, par.firstChild); }
-  });
-
-  /* 2. snow caps on the Jammmy jar (nav brand, home jar, home vault mascot) */
-  safe(function(){
-    /* removed: the snow caps read as a cloud on the logo and the jar */
-  });
-  /* place each cap on the jar's lid, measured from the jar element (video = square frame, image = full box) */
-  window.iceFitCaps = function(){
-    try{
-      document.querySelectorAll('.hx-jar > .ice-cap, .ice-vjar > .ice-cap').forEach(function(c){
-        var p = c.parentNode, el = p.querySelector('video, img.hx-jar-img, .jar-fb');
-        if(!el || !el.offsetWidth) return;
-        var k = el.tagName === 'VIDEO' ? {cx:.51, ly:.27, w:.5} : {cx:.47, ly:.085, w:.74};
-        var w = el.offsetWidth, ht = el.offsetHeight, cw = w * k.w, ch = cw * 74 / 160;
-        c.style.width = cw + 'px';
-        c.style.left = (el.offsetLeft + w * k.cx - cw / 2) + 'px';
-        c.style.top = (el.offsetTop + ht * k.ly - ch * .62) + 'px';
-      });
-    }catch(e){}
-  };
-
-  /* 3. vault page: the jar stands on a block of ice */
-  safe(function(){
-    var v = document.getElementById('vaultMascotVideo') || document.getElementById('vaultJarFb');
-    if(!v || v.parentNode.classList.contains('ice-vjar')) return;
-    return; /* removed: the ice block under the vault jar */
-  });
-
-  /* 4. icicles on card edges + a frost sweep on hover */
-  var CARD_SEL = '.hx-p,.prc,.bcard,.loy2-card,.pwx-card,.pf-card,.vp-link-card,.battle-card,.rsx-card,.rbx-card,.pcc-card,.lbx-board,.gm-card,.rk-card,.gd-card,.pt-card';
-  function edges(){
-    document.querySelectorAll(CARD_SEL).forEach(function(c){
-      if(c.dataset.ice || c.closest('#admin')) return;
-      if(!c.offsetWidth) return;
-      c.dataset.ice = '1';
-      if(getComputedStyle(c).position === 'static') c.style.position = 'relative';
-      var n = Math.max(2, Math.min(7, Math.round(c.offsetWidth / 80))), s = '';
-      for(var i = 0; i < n; i++){
-        s += '<i style="--x:' + ((i + .2 + Math.random() * .6) / n * 100).toFixed(1) + '%;--w:' + R(6, 12).toFixed(0) + 'px;--h:' + R(8, 22).toFixed(0) + 'px"></i>';
-      }
-      c.classList.add('ice-card');
-      c.appendChild(mk('span','ice-frost')).setAttribute('aria-hidden','true');
-    });
-  }
-
-  /* 5. glacier strip above the footer, with a few twinkling ice crystals */
-  safe(function(){
-    var ft = document.querySelector('footer');
-    if(!ft || document.querySelector('.ice-glacier')) return;
-    var g = mk('div','ice-glacier', ''); g.setAttribute('aria-hidden','true');
-    ft.parentNode.insertBefore(g, ft);
-    if(window.jrMountains2) window.jrMountains2(g); else if(window.jrMountains) window.jrMountains(g);
-  });
-
-  /* 6. launch banner: points people at the new Games page (dismiss = gone for good on this device) */
-  safe(function(){
-    var KEY = 'ice_ban_v1';
-    try{ if(localStorage.getItem(KEY)) return; }catch(e){}
-    var b = mk('div','ice-ban','<span class="ice-ban-ic">' + ICE.flake('#0b2540') + '</span><span class="ice-ban-t"><b>Winter is here</b><span>New Jammmy Games, ranks and more</span></span><button type="button" class="ice-ban-go">Play now</button><button type="button" class="ice-ban-x" aria-label="Close">×</button>');
-    b.setAttribute('role','status');
-    document.body.appendChild(b);
-    function close(){ b.classList.remove('in'); try{ localStorage.setItem(KEY, '1'); }catch(e){} setTimeout(function(){ b.remove(); }, 700); }
-    b.querySelector('.ice-ban-x').onclick = close;
-    b.querySelector('.ice-ban-go').onclick = function(){ close(); if(typeof nav === 'function' && document.getElementById('games')) nav('games'); };
-    setTimeout(function(){ b.classList.add('in'); }, 2200);
-  });
-
-  function decorate(){ safe(edges); window.iceFitCaps(); }
-  window.addEventListener('resize', window.iceFitCaps);
-  window.addEventListener('load', window.iceFitCaps);
-  document.addEventListener('loadedmetadata', window.iceFitCaps, true);
-  document.addEventListener('load', function(e){ if(e.target && e.target.tagName === 'IMG') window.iceFitCaps(); }, true);
-  decorate(); setTimeout(decorate, 1200); setTimeout(decorate, 3500);
-  var _sp = window.showPage;
-  if(typeof _sp === 'function') window.showPage = function(){ var r = _sp.apply(this, arguments); setTimeout(decorate, 60); setTimeout(decorate, 900); return r; };
-  var moT = null;
-  try{ new MutationObserver(function(){ if(moT) return; moT = setTimeout(function(){ moT = null; safe(edges); }, 600); }).observe(document.querySelector('main') || document.body, {childList:true, subtree:true}); }catch(e){}
 })();
 </script>
 <script>
@@ -17383,7 +15942,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
       + '<span class="c-m">' + m.toFixed(2) + '×</span>'
       + '<span class="c-r">' + res + '</span></div>';
   }
-  var FEED_HEAD = '<div class="gm-row gm-rhead"><span class="c-g">Game</span><span class="c-u">Player</span><span class="c-t">Time</span><span class="c-b">Bet</span><span class="c-m">Multiplier</span><span class="c-r">Profit</span></div>';
+  var FEED_HEAD = '<div class="gm-row gm-rhead"><span class="c-g">Game</span><span class="c-u">Player</span><span class="c-t">Time</span><span class="c-b">Bet</span><span class="c-m">Multiplier</span><span class="c-r">Result</span></div>';
   async function pollFeed(){
     clearTimeout(FEED_T);
     var pg = $('games'); if(!pg || !pg.classList.contains('show') || document.hidden){ FEED_T = setTimeout(pollFeed, 8000); return; }
@@ -17489,7 +16048,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     _rows(wagers, rewards);
     if(!COINS()) return;
     /* prizes and pool in coins */
-    var pool = document.getElementById('lbxPool'); if(pool) pool.textContent = '40,000';
+    var pool = document.getElementById('lbxPool'); if(pool) pool.textContent = (rewards || []).reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0).toLocaleString('en-US');
     document.querySelectorAll('#lbxPodium .lbx-step b, #lbFullRows .lbx-row .p em').forEach(function(el){
       el.innerHTML = el.innerHTML.replace(/\$([\d,]+)/, '<span class="lbx-coin">' + COIN_IMG + '$1</span>');
     });
@@ -18633,7 +17192,7 @@ window.fruitSvg = function(key){
   ];
   var MED = ['🥇', '🥈', '🥉'];
   var LOOKS = [
-    { name: 'Glacier', bg: ['#04223f', '#0b3d6b', '#071426'], acc: '#7dd3fc', acc2: '#e0f6ff', glow: 'rgba(125,211,252,.55)', snow: true },
+    { name: 'Blueberry', bg: ['#0b1640', '#23348f', '#0b0f2a'], acc: '#8fb4ff', acc2: '#e4ecff', glow: 'rgba(120,160,255,.5)' },
     { name: 'Aurora', bg: ['#071a2b', '#0f2f46', '#140b2e'], acc: '#5eead4', acc2: '#a5b4fc', glow: 'rgba(94,234,212,.5)', aurora: true },
     { name: 'Gold rush', bg: ['#1a1205', '#3a2507', '#0f0a03'], acc: '#fbbf24', acc2: '#fde68a', glow: 'rgba(251,191,36,.5)', rays: true },
     { name: 'Neon', bg: ['#14062b', '#2a0b4d', '#08030f'], acc: '#e879f9', acc2: '#a5b4fc', glow: 'rgba(232,121,249,.5)', grid: true }
@@ -18651,7 +17210,6 @@ window.fruitSvg = function(key){
     if(look.aurora){ for(var a = 0; a < 3; a++){ x.save(); x.globalAlpha = .22; x.filter = 'blur(30px)'; x.fillStyle = a % 2 ? look.acc2 : look.acc; x.beginPath(); x.ellipse(W * (.3 + a * .25), 120 + a * 40, 360, 50, -.15 + a * .12, 0, 6.28); x.fill(); x.restore(); } }
     if(look.rays){ x.save(); x.translate(W * .72, H * .22); for(var r = 0; r < 18; r++){ x.rotate(Math.PI / 9); x.fillStyle = 'rgba(251,191,36,.05)'; x.beginPath(); x.moveTo(0, 0); x.lineTo(900, -60); x.lineTo(900, 60); x.fill(); } x.restore(); }
     if(look.grid){ x.save(); x.strokeStyle = 'rgba(232,121,249,.08)'; x.lineWidth = 1; for(var gx = 0; gx < W; gx += 40){ x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); } for(var gy = 0; gy < H; gy += 40){ x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); } x.restore(); }
-    if(look.snow){ x.fillStyle = 'rgba(240,249,255,.7)'; for(var s = 0; s < 70; s++){ x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 2.4 + .6, 0, 6.28); x.fill(); } }
     /* header */
     var jar = await loadImg('jar-clean.webp'), coin = await loadImg('jammmy-coin.webp');
     if(jar) x.drawImage(jar, 48, 34, 74, 74);
@@ -19766,7 +18324,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   if(first) lbTab(first, 'double');
 })();
 </script>
-<script src="xmas.js?v=1" defer></script>
 <script>
 /* ===== Stream Studio + Live Room ===== */
 (function(){
@@ -19820,7 +18377,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       + '<g class="bulbs">' + bulbs + '</g></svg>';
   }
   function mkWheel(el){
-    el.setAttribute('data-xm-keep', '');   /* the Christmas skin must not recolour the banner */
     el.innerHTML = '<svg class="ssw-ptr" viewBox="0 0 46 62"><defs><linearGradient id="sswPg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3ee"/><stop offset=".5" stop-color="#e83fd8"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="sswPg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>'
       + '<path d="M23 59C15 46 4 33 4 21a19 19 0 1 1 38 0c0 12-11 25-19 38z" fill="url(#sswPg2)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
       + '<ellipse cx="15" cy="16" rx="5" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 15 16)"/><circle cx="23" cy="21" r="7.5" fill="url(#sswPg3)" stroke="#fff" stroke-width="1.5"/><circle cx="21" cy="19" r="2.2" fill="#fff" opacity=".85"/></svg>'
@@ -20104,7 +18660,10 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   /* home page strip */
   async function homeSched(){
     try{ var r = await fetch(API + '/api/stream/state'); if(!r.ok) return; var st = await r.json(); var h = schedHTML(st.schedule);
-      if(h){ $('homeSchedGrid').outerHTML = h.replace('class="lr-sched"', 'class="lr-sched" id="homeSchedGrid"'); homeWeek(st.schedule); $('homeSched').hidden = false; } }catch(e){}
+      if(h){ $('homeSchedGrid').outerHTML = h.replace('class="lr-sched"', 'class="lr-sched" id="homeSchedGrid"'); homeWeek(st.schedule); $('homeSched').hidden = false;
+        /* the saved week is over and the next one isn't up yet: don't call it "this week" */
+        var ws = st.schedule && st.schedule.start ? new Date(st.schedule.start + 'T00:00:00').getTime() : 0, hh = document.querySelector('#homeSched h2');
+        if(ws && Date.now() > ws + 7 * 864e5 && hh) hh.textContent = 'Last week on stream'; } }catch(e){}
   }
   /* phones: the whole week in one line; tap a day to see that stream underneath */
   function homeWeek(sc){
@@ -20139,7 +18698,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     { name: 'Bonus Buy Wheel', slices: [['$50 bonus buy','#3b82f6'],['$100 bonus buy','#ef4444'],['$250 bonus buy','#a855f7',.5],['Super bonus buy','#f59e0b',.6],['Double it','#22c55e',.5],['Skip, next slot','#64748b',.8],['Chat picks the buy','#ec4899'],['$25 bonus buy','#14b8a6']] },
     { name: 'Slot Picker', slices: [['Le Bandit','#ef4444'],['Sweet Bonanza 1000','#ec4899'],['Gates of Olympus 1000','#f59e0b'],['Wanted Dead or a Wild','#78350f'],['Sugar Rush 1000','#f472b6'],['Big Bass Bonanza','#0ea5e9'],['Dog House Megaways','#a16207'],['Starlight Princess','#a855f7'],['Fruit Party','#22c55e'],['Chaos Crew 2','#64748b'],['Hand of Anubis','#b45309'],['RIP City','#991b1b'],['Duel at Dawn','#d97706'],['Mental','#4b5563'],['Fire in the Hole','#ea580c'],['San Quentin','#334155'],['Zeus vs Hades','#2563eb'],['Wild West Gold','#ca8a04'],['Madame Destiny','#7c3aed'],['Book of Dead','#a3a3a3']] },
     { name: 'Punishment Wheel', slices: [['Min bet for 10 spins','#64748b'],['Bonus buys only','#ef4444'],['Chat picks the slot','#ec4899'],['Max bet x5','#f59e0b',.5],['No bonus buys for 15 min','#334155'],['Play a slot you hate','#78350f'],['Sing for chat','#a855f7',.6],['Free pass','#22c55e',.4]] },
-    { name: 'Christmas Wheel', slices: [['🎄 $100 bonus buy','#16a34a'],['🎅 Coin drop for chat','#dc2626'],['❄️ 10 spins at max bet','#0ea5e9'],['🎁 Giveaway roll','#b91c1c'],['⛄ Chat picks the slot','#e2e8f0'],['🔔 $250 bonus buy','#15803d',.5],['🍪 Double or nothing','#d97706'],['🦌 Christmas slot only','#7f1d1d']] },
     { name: 'Blackjack Wheel', slices: [['1 hand $50','#16a34a'],['1 hand $100','#15803d'],['3 hands $25','#0ea5e9'],['Double down only','#f59e0b',.6],['21+3 side bet','#a855f7'],['Perfect Pairs side bet','#ec4899'],['All in hand','#dc2626',.3],['Skip blackjack','#64748b']] },
     { name: 'Coin Giveaway Wheel', slices: [['100 coins','#64748b'],['250 coins','#3b82f6'],['500 coins','#22c55e'],['1,000 coins','#f59e0b',.5],['2,500 coins','#ef4444',.2],['Spin again','#a855f7',.6]] }
   ].map(function(p){ return { name: p.name, ready: true, slices: p.slices.map(function(s){ return { t: s[0], c: s[1], w: s[2] || 1 }; }) }; });
@@ -20147,7 +18705,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     'Big wins': ['100× hit','250× hit','500× hit','1,000×+ win','Max multiplier lands','Big win screen','Mega win screen','Epic win screen','Win over $500','Win over $1,000','Retrigger','5 scatters','4 scatters','Full screen of one symbol','Bonus pays over 50×','Two 100× in a row','Sticky wilds','Tumble chain of 5+','x10 multiplier','x100 multiplier','Bonus in 10 spins','Jammmy celebrates','Chat spams "W"','New personal record','Hunt total over start'],
     'Pragmatic': ['Gates of Olympus','Sweet Bonanza','Sugar Rush','Starlight Princess','Big Bass Bonanza','Dog House','Fruit Party','Zeus vs Hades','Wild West Gold','Madame Destiny','Tumble chain of 5+','x500 multiplier orb','Retrigger','4 scatters','Super bonus buy','Bonus under 10×','100× hit','Lollipop bomb','Zeus multiplier','Max win screen','Money fish','Wild in the bonus','Pragmatic drops win','Ante bet on','Free spins in base game'],
     'Hacksaw': ['Le Bandit','Wanted Dead or a Wild','Chaos Crew','Hand of Anubis','RIP City','Duel at Dawn','Stack \'em','Cubes 2','Le Pharaoh','Dork Unit','Rainbow bonus','Golden squares','Duel feature','Dead or alive bonus','Gold coin','Bonus hunt slot','100× hit','Super bonus','Bonus under 20×','Retrigger','Max win','Xtra feature','4 scatters','Multiplier over x50','Bonus buy'],
-    'Christmas': ['Christmas slot played','Santa symbol lands','Snow feature','Gift bonus','Jammmy says "Merry Christmas"','Christmas song in chat','Reindeer wild','100× hit','250× hit','Retrigger','Bonus buy','Super bonus buy','Coin drop for chat','Giveaway rolled','Wheel spun','Dead bonus','Big win screen','4 scatters','Chat spams 🎄','Jammmy dances','New slot','Blackjack hand','Hunt opened','x10 multiplier','Balance under $100']
   };
   /* pegs on the rim + the pointer clicks against them while it spins (synced to the real rotation) */
   function pegSVG(slices){
@@ -21724,7 +20281,6 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   ];
   var i = 0, root = null, mascot = null;
   function build(){
-    root = document.createElement('div'); root.className = 'jt'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Site tour'); root.setAttribute('data-xm-keep', '');
     root.innerHTML = '<div class="jt-back"></div><div class="jt-spot"></div><div class="jt-card" tabindex="-1"><div class="jt-mas"></div><div class="jt-body"><span class="jt-k"></span><h3></h3><p class="jt-p"></p><div class="jt-earn"></div><p class="jt-small"></p>'
       + '<div class="jt-foot"><div class="jt-dots">' + STEPS.map(function(){ return '<i></i>'; }).join('') + '</div><span class="grow"></span><button type="button" class="jt-skip">Skip</button><button type="button" class="jt-prev">Back</button><button type="button" class="jt-next">Next</button></div></div></div>';
     document.body.appendChild(root);
@@ -21825,7 +20381,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     grid.innerHTML = items(g || {}).map(function(e, i){
       return '<button type="button" class="we-c" style="--c:' + e[1] + ';--d:' + (i * 45) + 'ms" onclick="' + e[5] + '"><span class="we-ic">' + e[0] + '</span><b>' + esc(e[2]) + '</b><span class="we-tx">' + esc(e[3]) + '</span><em>' + esc(e[4]) + '</em></button>';
     }).join('');
-    if(g && g.redeem_min_platform) document.getElementById('weCashTx').innerHTML = 'From <b>' + n(g.redeem_min_platform) + ' coins</b> as partner casino balance, or <b>' + n(g.redeem_min_crypto) + ' coins</b> as crypto. Redeem on your Profile.';
+    if(g && g.redeem_min_platform) document.getElementById('weCashTx').innerHTML = 'From <b>' + n(g.redeem_min_platform) + ' coins</b> as partner casino balance, or <b>' + n(g.redeem_min_crypto) + ' coins</b> as crypto.' + (g.redeem_month_cap ? ' Up to <b>$' + n(g.redeem_month_cap / 100) + '</b> a month.' : '');
   }
   paint(null);
   var loaded = false;
@@ -22733,6 +21289,177 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   document.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.lr-day .im')){ e.preventDefault(); open(src(e.target)); } });
 })();
 </script>
+<style id="jamTheme">
+/* ===== JAM: the one permanent look (Dec 2026) =====
+   Flat plum page, plain cards, strawberry for buttons, gold only for money and coins,
+   and the stripes from Jammmy's jar as the single decoration. */
+:root{
+  --bg:#100a18;--bg2:#100a18;--panel:#1a1226;--panel-2:#231833;--line:#2c203d;--line-2:#3d2d54;
+  --text:#f7f2fc;--muted:#bdb1cd;--faint:#9a8dac;
+  --purple:#ff4f93;--purple-d:#e93d80;--neon-purple:#ff7fb0;--neon-pink:#ff4f93;--pink:#ff4f93;
+  --gold:#ffc94d;--neon-gold:#ffc94d;--green:#5fdc82;--neon-green:#5fdc82;
+  --pg:#ff4f93;--pg2:#ff4f93;--glow-purple:none;--glow-gold:none;--glow-cyan:none;
+  --jam:#ff4f93;--jam-ink:#22040f;--card:#1a1226;--card2:#231833;--ln:#2c203d}
+html,html body{background:#100a18!important}
+html body::before,html body::after{display:none!important}
+#scroll-bar{display:none!important}
+html ::selection{background:#ff4f93;color:#22040f}
+html .page h1,html .page h2,html .page h3{text-shadow:none!important}
+
+/* top bar */
+html body nav:not(.mobbar){background:#100a18!important;border:0!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body nav:not(.mobbar)::before,html body nav:not(.mobbar)::after{display:none!important}
+nav .brand img{filter:none!important;animation:none!important}
+nav .brand span{background:none!important;-webkit-text-fill-color:currentColor!important;color:#fff!important}
+html body .nav-links a,html body .nav-links a:hover,html body .nav-links a.active{text-shadow:none!important}
+.nav-indicator{box-shadow:none!important;height:3px!important;border-radius:3px!important}
+html body .login{background:var(--card2)!important;border:1px solid var(--line-2)!important;box-shadow:none!important;color:#fff!important}
+html body .login:hover{background:#2e2142!important}
+html body #back-to-top{background:var(--card2);border-color:var(--line-2);backdrop-filter:none;box-shadow:none;color:#fff}
+#back-to-top::before{border-color:#fff}
+.mobbar{background:#140d1e!important;border-top:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important}
+
+/* home hero */
+#home .hx{overflow:visible}
+.jm-hero,.jm-tiles{width:min(1132px,100% - 48px);margin-inline:auto}
+.jm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:52px 0 36px}
+.jm-hero h1{font:400 clamp(1.9rem,3.4vw,2.9rem)/1.08 'Lilita One',sans-serif;color:#fff;text-wrap:balance}
+.jm-big{display:block;font-size:clamp(5.4rem,11.5vw,9.6rem);line-height:.92;color:var(--gold);margin-bottom:10px}
+.jm-hero p{margin:18px 0 26px;max-width:46ch;font-size:1.06rem;color:var(--muted)}
+.jm-hero p b{color:#fff}
+.jm-act{display:flex;flex-wrap:wrap;gap:10px}
+.jm-btn,.jm-code{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 1rem 'Poppins',sans-serif;cursor:pointer;border:1px solid var(--line-2);background:var(--card);color:#fff;transition:background .15s,transform .15s}
+.jm-btn:hover,.jm-code:hover{background:var(--card2)}
+.jm-btn:active,.jm-code:active{transform:scale(.98)}
+.jm-btn.p{background:var(--jam);border-color:var(--jam);color:var(--jam-ink)}
+.jm-btn.p:hover{background:#ff6da5}
+.jm-code span{font-weight:500;color:var(--faint);font-size:.9rem}.jm-code b{letter-spacing:.04em;color:var(--gold)}
+.jm-code em{font:600 .82rem 'Poppins';color:#fff;padding:5px 10px;border-radius:8px;background:var(--line-2)}
+.jm-hero small{display:block;margin-top:18px;color:var(--faint);font-size:.84rem}
+.jm-hero-a{position:relative;aspect-ratio:1.12;border-radius:32px;overflow:hidden;background:#231833}
+.jm-waves{position:absolute;inset:auto 0 0;width:100%;height:58%}
+.jm-hero-a video{position:absolute;left:50%;bottom:2%;height:92%;transform:translateX(-50%);object-fit:contain}
+
+.jm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.jm-tiles a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--ln);color:inherit;cursor:pointer;transition:background .15s}
+.jm-tiles a:hover{background:var(--card2)}
+.jm-tiles span{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.jm-tiles b{font:400 1.75rem/1.1 'Lilita One',sans-serif;color:#fff}
+.jm-tiles .jm-cd{font-size:1.5rem;color:var(--faint)}.jm-tiles .jm-cd b{color:#fff}
+.jm-tiles .sm{font:600 1rem/1.35 'Poppins',sans-serif}
+.gold{color:var(--gold)!important}
+
+.jm-sec{margin-top:64px}
+.jm-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.jm-h h2,#homeSched .hs-h h2{font:400 clamp(1.5rem,2.5vw,1.95rem)/1.1 'Lilita One',sans-serif;color:#fff}
+.jm-h a,#homeSched .hs-h a{font:600 .92rem 'Poppins';color:var(--muted);cursor:pointer;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px}
+.jm-h a:hover,#homeSched .hs-h a:hover{color:#fff}
+.jm-top{border-radius:22px;background:var(--card);border:1px solid var(--ln);overflow:hidden}
+.jm-tr{display:grid;grid-template-columns:86px minmax(0,1fr) 150px 110px;align-items:center;padding:14px 22px;border-top:1px solid var(--ln);font-weight:600;font-variant-numeric:tabular-nums}
+.jm-tr>:nth-child(n+3){text-align:right}
+.jm-tr.h{border-top:0;padding-block:12px;font-size:.82rem;font-weight:500;color:var(--faint)}
+.jm-tr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jm-tr.open .nm{color:var(--faint);font-weight:500}
+.jm-tr .pl{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--line-2);font-size:.9rem}
+.jm-tr .p1{background:#ffc94d;color:#2a1b00}.jm-tr .p2{background:#d5cfe0;color:#1f1a29}.jm-tr .p3{background:#e59a63;color:#2b1200}
+.jm-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jm-more button{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--ln);cursor:pointer;font-family:'Poppins',sans-serif;transition:background .15s}
+.jm-more button:hover{background:var(--card2)}
+.jm-more img{grid-row:1/3;width:64px;height:64px;object-fit:contain}
+.jm-more b{align-self:end;font-size:1.04rem;color:#fff}.jm-more span{align-self:start;font-size:.87rem;line-height:1.4;color:var(--muted)}
+
+/* home: week, posts, ways to earn */
+#homeSched{margin-top:52px!important}
+html #home .hx-h2{font-size:clamp(1.5rem,2.5vw,1.95rem)!important;color:#fff!important}
+#home .hx-head{margin-bottom:18px!important}
+#hpPostsWrap{margin-top:64px!important}
+#homeEarn{margin-top:64px!important}
+.we-head{text-align:left!important;margin-inline:0!important;max-width:none!important}
+.we-head p{margin:4px 0 0!important}
+html #home .we-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 36px!important;padding:8px 24px;border-radius:22px;background:var(--card);border:1px solid var(--ln)}
+html #home .we-grid .we-c{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;align-items:center;min-height:0!important;padding:15px 0!important;background:none!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;text-align:left!important}
+html #home .we-grid .we-c::before,html #home .we-grid .we-c::after{display:none!important}
+
+/* cards everywhere: flat */
+html body :is(.lbx-tile,.lbx-board,.lbx-info,.lbx-note,.lbx-terms,.rk-card,.rk-tier,.rk4-step,.rk4-calc,.rk3-feed>*,.gm-ch,.gm-feed,.gx-live,.chc,.sx-card,.sx-acc,.sx-how,.lr-card,.lr-day,.lrs,.pf-card,.pf-sec,.bth-card,.hwk-x,.hwk-d,.we-cash,.dbx-pk,.dbx-lb,.dbx-steps,.drk,.swx-card,.swx-lb,.swx-guild,.swx-stats>div,.rsx-card){box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+html #home .we-grid .we-c .we-ic{grid-area:1/1/3/2;width:44px;height:44px;margin:0;box-shadow:none!important}
+html #home .we-grid .we-c b{grid-area:1/2;margin:0;font:600 1rem/1.3 'Poppins',sans-serif;text-align:left}
+html #home .we-grid .we-c .we-tx{grid-area:2/2;font-size:.85rem;line-height:1.4;color:var(--muted);text-align:left}
+html #home .we-grid .we-c em{grid-area:1/3/3/4;max-width:128px;text-align:right;background:none;border:0;padding:0;font:600 .84rem/1.35 'Poppins',sans-serif;color:var(--gold)}
+html #home .we-cash{background:var(--card)!important;border:1px solid var(--ln)!important}
+html #home .hx-head{text-align:left;max-width:none!important;margin-inline:0!important}
+html #home .we-grid .we-c{align-content:center}
+html body .sx-media{background:#140d1e!important}
+
+/* shared inner-page surfaces */
+html body :is(.lbx-how,.lbx-notice,.lbx-tile,.lbx-board,.lbx-tc,.lbx-tabs,.lbx-race-tog,.rx-hero,.rk-tier,.rk4-step,.rk4-calc,.rk-row,.gm-ch,.gm-feed,.chc,.bb,.sx-acc,.sx-p,.lrwk,.rsx-card,.rsx-step,.rsx-req,.rs-slot-card,.rbx-card,.rbx-step,.pfx-hero,.pf-card.pfx-c,.bth-card,.pcc-card,.lr-tick){background:var(--card)!important;border-color:var(--ln)!important;box-shadow:none!important}
+html body :is(.lbx-code,.lbx-search,#lbxSearch,.rx-hero .rx-src>div,.rk4-res,.rk4-out>div,.sx-login,.pfx-wallet,.bb-it,.bb-l,.gm-row.w,.gm-row.l,.rsx-input,.rbx-input,.rb-chip,.rbx-toggle,.rsx-lock,.bth-qi,.bth-item,.lbx-cdg>div){background:#140d1e!important;border-color:var(--ln)!important;box-shadow:none!important}
+html body :is(.lbx-board-glow,.rx-float,.rsx-art-glow,.rbx-art-glow,.lbx-pool::after,.lbx-pool::before,.pfx-foil,.pfx-glint,.rx-aura){display:none!important}
+html body :is(.lbx-tab-ind,.lbx-race-tog button.active,.lbx-race-tog button.on,.lbx-race-tog button[aria-selected=true]){background:var(--line-2)!important;border-color:transparent!important;box-shadow:none!important}
+/* one button colour */
+html body :is(.lbx-join,.gx-cta,.gm-card .gm-play,.chc .go,.rsx-submit,.rbx-submit,.rsx-bump,.bth-btn.bul-go,.we-cash a,.we-cash button,.pf-btn-claim){background:var(--jam)!important;color:var(--jam-ink)!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+html body :is(.lbx-join,.rsx-submit,.rbx-submit) img{filter:brightness(0)}
+.rdx-cap{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#140d1e;border:1px solid var(--ln)}
+.rdx-cap b{font-size:.98rem;color:#fff}.rdx-cap div{height:8px;margin:10px 0 8px;border-radius:8px;background:var(--line-2);overflow:hidden}.rdx-cap i{display:block;height:100%;border-radius:8px;background:var(--gold)}.rdx-cap span{font-size:.82rem;color:var(--muted)}
+/* Live Room: one plain frame around the screen */
+html body #live .lrs.lrs3{background:var(--card)!important;border:1px solid var(--ln)!important;padding:0!important;box-shadow:none!important}
+html body #live .lrs.lrs3::before,html body #live .lrs.lrs3::after{display:none!important}
+html body #live .jm-glow{opacity:.35}
+html body :is(.lr-day,.hwk-d,.hwk-x){background:var(--card)!important;border-color:var(--ln)!important}
+html body .lr-day .tt{color:var(--muted)}html body .lr-day.off .tm{color:var(--faint)}
+html body #lrStudio.lrs3 .lrs-screen{box-shadow:none!important;border:1px solid var(--line-2)!important}
+html body #lrStudio.lrs3 .lrs-off{background:#231833!important}html body #lrStudio.lrs3 .lrs-off::before{display:none}
+html body #lrStudio.lrs3 .lrs-prog{background:none!important}
+html body #profile :is(.pfx-c,.rdx,.rdx *){min-width:0}
+html body #profile .pfx-tabs a.on,html body #profile .pfx-tabs a.active{background:#fff!important;color:#22182f!important}
+html body #profile .rdx-seg{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+html body :is(.lbx-jgplay,.pp-yes,.admin-btn-primary:not(:disabled),#lbxJoin,.lbx-cta .lbx-join,.lbx-cta a.lbx-join,#pushBtn,.ntf-go){background:var(--jam)!important;color:var(--jam-ink)!important;box-shadow:none!important}
+/* podium and prizes keep medal colours, without the glow */
+html body .lbx-card{box-shadow:none!important}
+#ranks .rx-t,#ranks h1{filter:none!important}
+.gm-card,.gx-scene{box-shadow:none!important}
+
+/* footer */
+.jm-band{height:34px;margin-top:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34' viewBox='0 0 240 34'%3E%3Cg fill='none' stroke-width='6.5'%3E%3Cpath stroke='%23d94df2' d='M-60 4q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%238f55f2' d='M-60 10q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%235fee72' d='M-60 16q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23569cf0' d='M-60 22q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23ffb24d' d='M-60 28q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23f0456b' d='M-60 34q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x center}
+html body footer{margin-top:0!important;background:#140d1e!important;border:0!important}
+html body footer::before{display:none!important}
+body.on-admin .jm-band{display:none}
+
+@media(max-width:980px){.jm-hero{gap:28px}.jm-more{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .jm-hero,.jm-tiles{width:calc(100% - 32px)}
+  .jm-hero{grid-template-columns:1fr;gap:22px;padding:18px 0 22px;text-align:center}
+  .jm-hero-a{order:-1;aspect-ratio:1.9;border-radius:24px}
+  .jm-hero-a video{height:96%}
+  .jm-big{font-size:5.6rem;margin-bottom:6px}
+  .jm-hero h1{font-size:1.65rem}
+  .jm-hero p{margin:12px auto 18px;font-size:.96rem}
+  .jm-act{display:grid;grid-template-columns:1fr 1fr}.jm-act .jm-code{grid-column:1/-1}
+  .jm-btn{padding:0 10px}
+  .jm-tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .jm-tiles a{padding:14px 10px;align-items:center;text-align:center;border-radius:16px}
+  .jm-tiles b{font-size:1.45rem}.jm-tiles .jm-cd{font-size:1.15rem}.jm-tiles .sm{font-size:.86rem}
+  .jm-sec{margin-top:46px}
+  .jm-h{flex-direction:column;gap:4px;text-align:center}
+  .jm-tr{grid-template-columns:44px minmax(0,1fr) auto 66px;gap:8px;padding:12px 14px;font-size:.9rem}
+  .jm-more{gap:10px}
+  .jm-more button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:16px 8px;align-content:start}
+  .jm-more img{grid-row:auto}.jm-more span{font-size:.79rem}
+  .we-head,html #home .hx-head{text-align:center!important}
+  html #home .we-grid .we-c{padding:12px 0!important;grid-template-columns:40px minmax(0,1fr)}
+  html #home .we-grid .we-c .we-ic{width:40px;height:40px}
+  html #home .we-grid .we-c .we-tx{display:none}
+  html #home .we-grid .we-c b{align-self:end}
+  html #home .we-grid .we-c em{grid-area:2/2;max-width:none;text-align:left;align-self:start;font-size:.84rem}
+  html #home .we-grid .we-c:last-child{border-bottom:0!important}
+  html #home .we-grid{grid-template-columns:1fr!important;padding:4px 16px}
+  .jm-band{margin-top:56px}
+  html body #profile .pfx-tabs a{padding:8px 10px;font-size:.8rem}
+  footer .fl-d{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.jm-hero-t>*,.jm-hero-a{animation:jmIn .5s cubic-bezier(.2,.8,.2,1) both}.jm-hero-a{animation-delay:.08s}@keyframes jmIn{from{opacity:0;transform:translateY(14px)}}}
+</style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
 .hwk{display:none}
