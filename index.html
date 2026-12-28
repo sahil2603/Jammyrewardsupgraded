@@ -28,17 +28,17 @@
 <title>JammmyRewards | Jammmy's Casino Rewards, Leaderboards & Code JAMMMY</title>
 <meta name="description" content="JammmyRewards is the official rewards site of Kick streamer Jammmy. Use code JAMMMY for exclusive casino bonuses, leaderboards, Jammmy Ranks, Jammmy Coins, games and giveaways.">
 <link rel="canonical" href="https://jammmyrewards.com/">
-<meta name="theme-color" content="#0a0613">
+<meta name="theme-color" content="#1a0430">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jammmyrewards.com/#website","url":"https://jammmyrewards.com/","name":"JammmyRewards","alternateName":["Jammmy Rewards","Jammy Rewards","JammmySlots"],"description":"Official rewards site of Kick streamer Jammmy: casino bonuses with code JAMMMY, leaderboards, ranks and giveaways.","inLanguage":"en","publisher":{"@id":"https://jammmyrewards.com/#org"}},{"@type":"Organization","@id":"https://jammmyrewards.com/#org","name":"JammmyRewards","url":"https://jammmyrewards.com/","logo":"https://jammmyrewards.com/favicon-512.png","sameAs":["https://kick.com/jammmyslots","https://youtube.com/@jammmyslots","https://x.com/jammmyslots","https://www.instagram.com/code_jammmy","https://discord.gg/jammmy"]}]}</script>
 
 <!-- Favicon -->
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=2">
 <link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 
 <!-- Open Graph / social share preview -->
@@ -46,7 +46,7 @@
 <meta property="og:url" content="https://jammmyrewards.com/">
 <meta property="og:title" content="JammmyRewards — Community Casino Rewards">
 <meta property="og:description" content="Now live on Double: 50% of Jammmy's commission back and a $500 bi-weekly leaderboard. Also live on Swoobz: 100% welcome match up to 1,000 USDC. Use code JAMMMY.">
-<meta property="og:image" content="https://jammmyrewards.com/og-share.jpg?v=9">
+<meta property="og:image" content="https://jammmyrewards.com/og-share.jpg?v=10">
 <meta property="og:image:width" content="1731">
 <meta property="og:image:height" content="909">
 <meta property="og:site_name" content="JammmyRewards">
@@ -55,7 +55,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JammmyRewards — Community Casino Rewards">
 <meta name="twitter:description" content="Now live on Double: 50% of Jammmy's commission back and a $500 bi-weekly leaderboard. Also live on Swoobz: 100% welcome match up to 1,000 USDC. Use code JAMMMY.">
-<meta name="twitter:image" content="https://jammmyrewards.com/og-share.jpg?v=9">
+<meta name="twitter:image" content="https://jammmyrewards.com/og-share.jpg?v=10">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7836,6 +7836,11 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 
     <!-- ===================== HERO ===================== -->
     <header class="jm-hero" id="hxHero">
+      <canvas id="jmRain" aria-hidden="true"></canvas>
+      <div class="jm-lock"><div class="jm-lock-i">
+        <img src="jr-logo.webp" alt="JammmyRewards" width="1672" height="941" fetchpriority="high"><div class="jm-sweep" aria-hidden="true"></div>
+        <div class="jm-mas" aria-hidden="true"><img src="jr-mascot.webp" alt="" width="618" height="666"><img src="jr-blink.webp" alt=""></div>
+      </div></div>
       <div class="jm-hero-t">
         <h1><span class="jm-big" id="jmPool">$500</span> leaderboard, every two weeks</h1>
         <p>Play on Double with code <b>JAMMMY</b>. Every bet counts, the top 10 get paid, and Jammmy gives you 50% of his commission back.</p>
@@ -7846,11 +7851,42 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         </div>
         <small>18+ only. Please play responsibly.</small>
       </div>
-      <div class="jm-hero-a" aria-hidden="true">
-        <svg class="jm-waves" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#d94df2" d="M0 34 C 90 8 150 56 240 38 S 420 4 600 36 V300 H0Z"/><path fill="#8f55f2" d="M0 80 C 90 54 150 102 240 84 S 420 50 600 82 V300 H0Z"/><path fill="#5fee72" d="M0 126 C 90 100 150 148 240 130 S 420 96 600 128 V300 H0Z"/><path fill="#569cf0" d="M0 172 C 90 146 150 194 240 176 S 420 142 600 174 V300 H0Z"/><path fill="#ffb24d" d="M0 218 C 90 192 150 240 240 222 S 420 188 600 220 V300 H0Z"/><path fill="#f0456b" d="M0 262 C 90 236 150 284 240 266 S 420 232 600 264 V300 H0Z"/></svg>
-        <video id="homeJarVideo" autoplay loop muted playsinline preload="auto" poster="jar-7.webp"><source src="jar-7.webm" type="video/webm"></video>
-      </div>
     </header>
+    <script>
+    /* Coin rain behind the logo: Jammmy's real spinning coin, drawn from one sheet of 45 frames.
+       Big coins fall down the sides, small faint ones in the middle, and it stops when off screen. */
+    (function(){
+      var cv = document.getElementById('jmRain'), hero = document.getElementById('hxHero'), x = cv.getContext('2d');
+      if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var W = 0, H = 0, D = 1, C = [], on = false, raf = 0, last = 0, im = new Image();
+      function rnd(a, b){ return a + Math.random() * (b - a); }
+      function spawn(c, first){
+        var side = c.i % 3 !== 2, phone = W < 760;
+        c.s = side ? (phone ? rnd(20, 34) : rnd(40, 78)) : (phone ? rnd(12, 18) : rnd(18, 30));
+        var edge = phone ? .16 : .25; c.x = (side ? (c.i % 2 ? rnd(.02, edge) : rnd(1 - edge, .98)) : rnd(edge, 1 - edge)) * W;
+        c.y = first ? rnd(-.1, 1) * H : -c.s - rnd(0, 120); c.v = c.s * (phone ? 1.5 : 1.15) + 22; c.f = rnd(0, 45); c.fs = rnd(20, 34) * (Math.random() < .5 ? -1 : 1);
+        c.r = rnd(-.5, .5); c.rs = rnd(-.25, .25); c.a = side ? 1 : .42; return c;
+      }
+      function size(){ var r = hero.getBoundingClientRect(); if(!r.width) return; var w = r.width, h = r.height; D = Math.min(2, devicePixelRatio || 1); cv.width = w * D; cv.height = h * D; var fresh = Math.abs(w - W) > 40; W = w; H = h;
+        if(fresh){ C = []; for(var i = 0; i < (W < 760 ? 10 : 18); i++) C.push(spawn({ i: i }, true)); C.sort(function(a, b){ return a.s - b.s; }); } }
+      function draw(t){
+        raf = 0; if(!on) return; var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+        x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
+        C.forEach(function(c){
+          c.y += c.v * dt; c.f = (c.f + c.fs * dt + 45) % 45; c.r += c.rs * dt; if(c.y > H + c.s) spawn(c);
+          var f = Math.floor(c.f) % 45, k = Math.min(1, Math.max(0, (H - c.y) / 110)) * Math.min(1, Math.max(0, (c.y + c.s) / 60)); if(k <= 0) return;
+          x.globalAlpha = c.a * k; x.save(); x.translate(c.x, c.y); x.rotate(c.r); x.drawImage(im, f % 9 * 200, Math.floor(f / 9) * 200, 200, 200, -c.s / 2, -c.s / 2, c.s, c.s); x.restore();
+        });
+        raf = requestAnimationFrame(draw);
+      }
+      function set(v){ on = v && !document.hidden; if(on && !raf){ last = performance.now(); raf = requestAnimationFrame(draw); } }
+      im.onload = function(){ size(); var vis = true;
+        if('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else addEventListener('resize', size);
+        if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis = e[e.length - 1].isIntersecting; set(vis); }).observe(hero); else set(true);
+        document.addEventListener('visibilitychange', function(){ set(vis); }); };
+      im.src = 'coin-spin.webp';
+    })();
+    </script>
 
     <div class="jm-tiles">
       <a onclick="goToLeaderboard('double')"><span id="jmCdL">Board closes in</span><b class="jm-cd" id="hxRaceCd">--</b></a>
@@ -7884,7 +7920,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
     <!-- ===================== BOARD + REWARDS ===================== -->
     <div class="hx-wrap" id="hxStats">
       <section class="jm-sec" aria-label="Top of the Double leaderboard">
-        <div class="jm-h"><h2>Top 5 right now</h2><a onclick="goToLeaderboard('double')">Full board</a></div>
+        <div class="jm-h"><h2><img src="jar-king.webp" alt="">Top 5 right now</h2><a onclick="goToLeaderboard('double')">Full board</a></div>
         <div class="jm-top" id="jmTop"></div>
       </section>
 
@@ -10948,7 +10984,7 @@ function jmReward(o){
     var old = document.getElementById('jmRwd'); if(old) old.remove();
     var el = document.createElement('div'); el.id = 'jmRwd'; el.className = 'rwd'; el.setAttribute('role', 'status');
     el.innerHTML = '<div class="rwd-card"><div class="rwd-rays"></div><div class="rwd-ring"></div><div class="rwd-ring b"></div>'
-      + '<div class="rwd-coin"><img src="jammmy-coin.webp" alt=""></div>'
+      + '<div class="rwd-coin"><img src="' + (RM ? 'jammmy-coin.webp' : 'coin-pop.webp?t=' + Date.now()) + '" alt=""></div>'
       + '<div class="rwd-lbl">' + (o.label || 'Reward') + '</div>'
       + '<div class="rwd-amt">+<span>0</span></div><div class="rwd-unit">Jammmy Coins</div>'
       + (to != null ? '<div class="rwd-sub">New balance <b>' + fmtCoins(to) + '</b></div>' : '') + '</div>';
@@ -19356,7 +19392,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       if(el) el.remove(); X.rainId = R.id;
       el = document.createElement('div'); el.className = 'lr-rain'; var coins = '';
       for(var i = 0; i < 26; i++) coins += '<img class="c" src="jammmy-coin.webp" alt="" style="left:' + (Math.random() * 96) + '%;--s:' + (26 + Math.random() * 30) + 'px;--d:' + (2.2 + Math.random() * 2.4) + 's;--dl:' + (-Math.random() * 4) + 's;--r:' + (Math.random() > .5 ? '' : '-') + (200 + Math.random() * 400) + 'deg">';
-      el.innerHTML = coins + '<button type="button" class="grab" onclick="lrGrab(this)"><span>Grab ' + n2(R.each) + ' coins</span><small id="lrRainLeft"></small></button>';
+      el.innerHTML = '<img class="art" src="coin-rain.webp" alt="Jammmy Coin Rain" width="1600" height="900">' + coins + '<button type="button" class="grab" onclick="lrGrab(this)"><span>Grab ' + n2(R.each) + ' coins</span><small id="lrRainLeft"></small></button>';
       document.body.appendChild(el);
       clearInterval(X.rainT); X.rainT = setInterval(function(){ var s = LR.st && LR.st.rain; if(!s){ return; } var n2_ = Date.now() + (LR.st.now - LR._recv); var l = $('lrRainLeft'); if(l) l.textContent = Math.max(0, s.max - s.claimed) + ' left · ' + Math.max(0, Math.ceil((s.ends_at - n2_) / 1000)) + 's'; if(n2_ > s.ends_at){ var e = document.querySelector('.lr-rain'); if(e) e.remove(); clearInterval(X.rainT); } }, 500);
     }
@@ -21294,51 +21330,71 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
    Flat plum page, plain cards, strawberry for buttons, gold only for money and coins,
    and the stripes from Jammmy's jar as the single decoration. */
 :root{
-  --bg:#100a18;--bg2:#100a18;--panel:#1a1226;--panel-2:#231833;--line:#2c203d;--line-2:#3d2d54;
-  --text:#f7f2fc;--muted:#bdb1cd;--faint:#9a8dac;
-  --purple:#ff4f93;--purple-d:#e93d80;--neon-purple:#ff7fb0;--neon-pink:#ff4f93;--pink:#ff4f93;
-  --gold:#ffc94d;--neon-gold:#ffc94d;--green:#5fdc82;--neon-green:#5fdc82;
-  --pg:#ff4f93;--pg2:#ff4f93;--glow-purple:none;--glow-gold:none;--glow-cyan:none;
-  --jam:#ff4f93;--jam-ink:#22040f;--card:#1a1226;--card2:#231833;--ln:#2c203d}
-html,html body{background:#100a18!important}
-html body::before,html body::after{display:none!important}
+  --bg:#1a0430;--bg2:#1a0430;--panel:#2b0b4a;--panel-2:#3a1262;--line:#45196f;--line-2:#5b2592;
+  --text:#f7f2fc;--muted:#d2bfe8;--faint:#ab92cb;
+  --purple:#ff1f93;--purple-d:#e0007a;--neon-purple:#ff7fb0;--neon-pink:#ff1f93;--pink:#ff1f93;
+  --gold:#ffc81f;--neon-gold:#ffc81f;--green:#5fdc82;--neon-green:#5fdc82;
+  --pg:#ff1f93;--pg2:#ff1f93;--glow-purple:none;--glow-gold:none;--glow-cyan:none;
+  --jam:#ff1f93;--jam-ink:#ffffff;--card:linear-gradient(180deg,#34105a,#280945);--card2:linear-gradient(180deg,#43167a,#34105c);--jamg:linear-gradient(180deg,#ff3fa6,#e0007a);--btnsh:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #8d004f;--ln:#45196f}
+html{background:#1a0430 radial-gradient(1100px 760px at 50% -60px,#5a0c7e 0,rgba(58,6,92,.75) 45%,rgba(26,4,48,0) 100%) no-repeat!important}
+html body{background:none!important;position:relative}
 #scroll-bar{display:none!important}
-html ::selection{background:#ff4f93;color:#22040f}
+html ::selection{background:#ff1f93;color:#fff}
 html .page h1,html .page h2,html .page h3{text-shadow:none!important}
 
 /* top bar */
-html body nav:not(.mobbar){background:#100a18!important;border:0!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body nav:not(.mobbar){background:#1a0430!important;border:0!important;border-bottom:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body nav:not(.mobbar)::before,html body nav:not(.mobbar)::after{display:none!important}
 nav .brand img{filter:none!important;animation:none!important}
 nav .brand span{background:none!important;-webkit-text-fill-color:currentColor!important;color:#fff!important}
 html body .nav-links a,html body .nav-links a:hover,html body .nav-links a.active{text-shadow:none!important}
 .nav-indicator{box-shadow:none!important;height:3px!important;border-radius:3px!important}
 html body .login{background:var(--card2)!important;border:1px solid var(--line-2)!important;box-shadow:none!important;color:#fff!important}
-html body .login:hover{background:#2e2142!important}
+html body .login:hover{background:#481a78!important}
 html body #back-to-top{background:var(--card2);border-color:var(--line-2);backdrop-filter:none;box-shadow:none;color:#fff}
 #back-to-top::before{border-color:#fff}
-.mobbar{background:#140d1e!important;border-top:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important}
+.mobbar{background:#160229!important;border-top:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important}
 
 /* home hero */
 #home .hx{overflow:visible}
-.jm-hero,.jm-tiles{width:min(1132px,100% - 48px);margin-inline:auto}
-.jm-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding:52px 0 36px}
-.jm-hero h1{font:400 clamp(1.9rem,3.4vw,2.9rem)/1.08 'Lilita One',sans-serif;color:#fff;text-wrap:balance}
-.jm-big{display:block;font-size:clamp(5.4rem,11.5vw,9.6rem);line-height:.92;color:var(--gold);margin-bottom:10px}
-.jm-hero p{margin:18px 0 26px;max-width:46ch;font-size:1.06rem;color:var(--muted)}
+.jm-tiles{width:min(1132px,100% - 48px);margin-inline:auto;position:relative}
+.jm-hero{position:relative;width:100%;padding:26px 24px 34px;text-align:center}
+#jmRain{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.jm-hero>:not(canvas){position:relative}
+.jm-lock{width:min(700px,62vw);aspect-ratio:1672/800;margin:0 auto;overflow:visible}
+.jm-lock-i{position:absolute;left:0;right:0;top:-6%;aspect-ratio:1672/941;animation:jmFloat 6s ease-in-out infinite}
+.jm-lock-i>img{position:absolute;inset:0;width:100%;height:100%}
+.jm-sweep{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(jr-logo.webp) center/100% 100%;mask:url(jr-logo.webp) center/100% 100%}
+.jm-sweep::before{content:"";position:absolute;inset:-10% auto -10% 0;width:16%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(150%) skewX(-18deg);animation:jmSweep 6.5s ease-in-out 1.6s infinite both}
+.jm-mas{position:absolute;left:2.27%;top:14.67%;width:36.96%;transform-origin:52% 96%;animation:jmHop 4.2s cubic-bezier(.45,0,.4,1) infinite}
+.jm-mas img{display:block;width:100%;height:auto}.jm-mas img+img{position:absolute;inset:0;opacity:0;animation:jmBlink 4.2s step-end infinite}
+@keyframes jmFloat{50%{transform:translateY(-1.3%)}}
+@keyframes jmSweep{0%{transform:translateX(150%) skewX(-18deg)}28%,100%{transform:translateX(760%) skewX(-18deg)}}
+@keyframes jmHop{0%,46%,100%{transform:none}12%{transform:rotate(-2.4deg)}30%{transform:rotate(2deg)}52%{transform:scale(1.07,.92)}60%{transform:translateY(-9%) scale(.96,1.05) rotate(3deg)}69%{transform:scale(1.08,.92)}76%{transform:scale(.98,1.03)}83%{transform:none}}
+@keyframes jmBlink{0%{opacity:0}20%{opacity:1}23.5%{opacity:0}90%{opacity:1}93%{opacity:0}}
+.jm-hero h1{font:400 clamp(1.7rem,3.2vw,2.6rem)/1.1 'Lilita One',sans-serif;color:#fff}
+.jm-big{color:var(--gold);font-size:1.45em;line-height:1;vertical-align:-.06em}
+.jm-hero p{margin:12px auto 22px;max-width:56ch;font-size:1.04rem;color:#e6d8f5}
 .jm-hero p b{color:#fff}
-.jm-act{display:flex;flex-wrap:wrap;gap:10px}
-.jm-btn,.jm-code{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 1rem 'Poppins',sans-serif;cursor:pointer;border:1px solid var(--line-2);background:var(--card);color:#fff;transition:background .15s,transform .15s}
-.jm-btn:hover,.jm-code:hover{background:var(--card2)}
-.jm-btn:active,.jm-code:active{transform:scale(.98)}
-.jm-btn.p{background:var(--jam);border-color:var(--jam);color:var(--jam-ink)}
-.jm-btn.p:hover{background:#ff6da5}
-.jm-code span{font-weight:500;color:var(--faint);font-size:.9rem}.jm-code b{letter-spacing:.04em;color:var(--gold)}
-.jm-code em{font:600 .82rem 'Poppins';color:#fff;padding:5px 10px;border-radius:8px;background:var(--line-2)}
-.jm-hero small{display:block;margin-top:18px;color:var(--faint);font-size:.84rem}
-.jm-hero-a{position:relative;aspect-ratio:1.12;border-radius:32px;overflow:hidden;background:#231833}
-.jm-waves{position:absolute;inset:auto 0 0;width:100%;height:58%}
-.jm-hero-a video{position:absolute;left:50%;bottom:2%;height:92%;transform:translateX(-50%);object-fit:contain}
+.jm-act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.jm-btn,.jm-code{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:16px;font:700 1.02rem 'Poppins',sans-serif;cursor:pointer;border:0;color:#fff;background:#4a1a86;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 #22063f;transition:transform .12s,filter .15s}
+.jm-btn:hover,.jm-code:hover{filter:brightness(1.12)}
+.jm-btn:active,.jm-code:active{transform:translateY(3px)}
+.jm-btn.p{background:var(--jamg);box-shadow:var(--btnsh)}
+.jm-code{background:#1d0538;box-shadow:inset 0 0 0 2px var(--gold);padding-right:12px}
+.jm-code span{font-weight:500;color:#cdb6e6;font-size:.9rem}.jm-code b{letter-spacing:.04em;color:var(--gold)}
+.jm-code em{font:700 .84rem 'Poppins';color:#3a1a00;padding:8px 13px;border-radius:10px;background:linear-gradient(180deg,#ffdc4a,#f9a800)}
+.jm-hero small{display:block;margin-top:16px;color:#c3abdf;font-size:.84rem}
+/* pink jam pouring in from both sides (Jammmy's banner art) */
+html body::before,html body::after{content:"";display:block!important;position:absolute;z-index:-1;top:-14px;height:760px;pointer-events:none;background:no-repeat;background-size:auto 100%;inset-inline:auto;margin:0;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;animation:jmJam 11s ease-in-out infinite!important;will-change:transform}
+html body::before,html body::after{-webkit-mask:none;mask:none}
+html body::before{left:0;width:348px;background:url(jam-l.webp) right top/auto 100% no-repeat!important;transform-origin:0 40%}
+html body::after{right:0;left:auto;width:404px;background:url(jam-r.webp) left top/auto 100% no-repeat!important;transform-origin:100% 40%;animation-delay:-5s}
+@keyframes jmJam{50%{transform:scale(1.035) translateY(5px)}}
+html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:600px;width:max(96px,calc((100vw - 1130px)/2))}
+html body:not(:has(#home.show))::before{background-position:left -70px top 0!important;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
+html body:not(:has(#home.show))::after{background-position:right -110px top 0!important;-webkit-mask:linear-gradient(270deg,#000 55%,transparent);mask:linear-gradient(270deg,#000 55%,transparent)}
+html body.on-admin::before,html body.on-admin::after{display:none!important}
 
 .jm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
 .jm-tiles a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--ln);color:inherit;cursor:pointer;transition:background .15s}
@@ -21361,7 +21417,7 @@ html body #back-to-top{background:var(--card2);border-color:var(--line-2);backdr
 .jm-tr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jm-tr.open .nm{color:var(--faint);font-weight:500}
 .jm-tr .pl{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--line-2);font-size:.9rem}
-.jm-tr .p1{background:#ffc94d;color:#2a1b00}.jm-tr .p2{background:#d5cfe0;color:#1f1a29}.jm-tr .p3{background:#e59a63;color:#2b1200}
+.jm-tr .p1{background:#ffc81f;color:#2a1b00}.jm-tr .p2{background:#d5cfe0;color:#1f1a29}.jm-tr .p3{background:#e59a63;color:#2b1200}
 .jm-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .jm-more button{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--ln);cursor:pointer;font-family:'Poppins',sans-serif;transition:background .15s}
 .jm-more button:hover{background:var(--card2)}
@@ -21390,17 +21446,16 @@ html #home .we-grid .we-c em{grid-area:1/3/3/4;max-width:128px;text-align:right;
 html #home .we-cash{background:var(--card)!important;border:1px solid var(--ln)!important}
 html #home .hx-head{text-align:left;max-width:none!important;margin-inline:0!important}
 html #home .we-grid .we-c{align-content:center}
-html body .sx-media{background:#140d1e!important}
+html body .sx-media{background:#160229!important}
 
 /* shared inner-page surfaces */
 html body :is(.lbx-how,.lbx-notice,.lbx-tile,.lbx-board,.lbx-tc,.lbx-tabs,.lbx-race-tog,.rx-hero,.rk-tier,.rk4-step,.rk4-calc,.rk-row,.gm-ch,.gm-feed,.chc,.bb,.sx-acc,.sx-p,.lrwk,.rsx-card,.rsx-step,.rsx-req,.rs-slot-card,.rbx-card,.rbx-step,.pfx-hero,.pf-card.pfx-c,.bth-card,.pcc-card,.lr-tick){background:var(--card)!important;border-color:var(--ln)!important;box-shadow:none!important}
-html body :is(.lbx-code,.lbx-search,#lbxSearch,.rx-hero .rx-src>div,.rk4-res,.rk4-out>div,.sx-login,.pfx-wallet,.bb-it,.bb-l,.gm-row.w,.gm-row.l,.rsx-input,.rbx-input,.rb-chip,.rbx-toggle,.rsx-lock,.bth-qi,.bth-item,.lbx-cdg>div){background:#140d1e!important;border-color:var(--ln)!important;box-shadow:none!important}
+html body :is(.lbx-code,.lbx-search,#lbxSearch,.rx-hero .rx-src>div,.rk4-res,.rk4-out>div,.sx-login,.pfx-wallet,.bb-it,.bb-l,.gm-row.w,.gm-row.l,.rsx-input,.rbx-input,.rb-chip,.rbx-toggle,.rsx-lock,.bth-qi,.bth-item,.lbx-cdg>div){background:#160229!important;border-color:var(--ln)!important;box-shadow:none!important}
 html body :is(.lbx-board-glow,.rx-float,.rsx-art-glow,.rbx-art-glow,.lbx-pool::after,.lbx-pool::before,.pfx-foil,.pfx-glint,.rx-aura){display:none!important}
 html body :is(.lbx-tab-ind,.lbx-race-tog button.active,.lbx-race-tog button.on,.lbx-race-tog button[aria-selected=true]){background:var(--line-2)!important;border-color:transparent!important;box-shadow:none!important}
 /* one button colour */
-html body :is(.lbx-join,.gx-cta,.gm-card .gm-play,.chc .go,.rsx-submit,.rbx-submit,.rsx-bump,.bth-btn.bul-go,.we-cash a,.we-cash button,.pf-btn-claim){background:var(--jam)!important;color:var(--jam-ink)!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
-html body :is(.lbx-join,.rsx-submit,.rbx-submit) img{filter:brightness(0)}
-.rdx-cap{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#140d1e;border:1px solid var(--ln)}
+html body :is(.lbx-join,.gx-cta,.gm-card .gm-play,.chc .go,.rsx-submit,.rbx-submit,.rsx-bump,.bth-btn.bul-go,.we-cash a,.we-cash button,.pf-btn-claim){background:var(--jamg)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--btnsh)!important;text-shadow:none!important}
+.rdx-cap{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#160229;border:1px solid var(--ln)}
 .rdx-cap b{font-size:.98rem;color:#fff}.rdx-cap div{height:8px;margin:10px 0 8px;border-radius:8px;background:var(--line-2);overflow:hidden}.rdx-cap i{display:block;height:100%;border-radius:8px;background:var(--gold)}.rdx-cap span{font-size:.82rem;color:var(--muted)}
 /* Live Room: one plain frame around the screen */
 html body #live .lrs.lrs3{background:var(--card)!important;border:1px solid var(--ln)!important;padding:0!important;box-shadow:none!important}
@@ -21409,32 +21464,34 @@ html body #live .jm-glow{opacity:.35}
 html body :is(.lr-day,.hwk-d,.hwk-x){background:var(--card)!important;border-color:var(--ln)!important}
 html body .lr-day .tt{color:var(--muted)}html body .lr-day.off .tm{color:var(--faint)}
 html body #lrStudio.lrs3 .lrs-screen{box-shadow:none!important;border:1px solid var(--line-2)!important}
-html body #lrStudio.lrs3 .lrs-off{background:#231833!important}html body #lrStudio.lrs3 .lrs-off::before{display:none}
+html body #lrStudio.lrs3 .lrs-off{background:#3a1262!important}html body #lrStudio.lrs3 .lrs-off::before{display:none}
 html body #lrStudio.lrs3 .lrs-prog{background:none!important}
 html body #profile :is(.pfx-c,.rdx,.rdx *){min-width:0}
-html body #profile .pfx-tabs a.on,html body #profile .pfx-tabs a.active{background:#fff!important;color:#22182f!important}
+html body #profile .pfx-tabs a.on,html body #profile .pfx-tabs a.active{background:#fff!important;color:#2a0848!important}
 html body #profile .rdx-seg{grid-template-columns:1fr 1fr;grid-auto-flow:row}
-html body :is(.lbx-jgplay,.pp-yes,.admin-btn-primary:not(:disabled),#lbxJoin,.lbx-cta .lbx-join,.lbx-cta a.lbx-join,#pushBtn,.ntf-go){background:var(--jam)!important;color:var(--jam-ink)!important;box-shadow:none!important}
+html body :is(.lbx-jgplay,.pp-yes,.admin-btn-primary:not(:disabled),#lbxJoin,.lbx-cta .lbx-join,.lbx-cta a.lbx-join,#pushBtn,.ntf-go){background:var(--jamg)!important;color:#fff!important;box-shadow:var(--btnsh)!important}
 /* podium and prizes keep medal colours, without the glow */
 html body .lbx-card{box-shadow:none!important}
 #ranks .rx-t,#ranks h1{filter:none!important}
 .gm-card,.gx-scene{box-shadow:none!important}
 
 /* footer */
-.jm-band{height:34px;margin-top:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='34' viewBox='0 0 240 34'%3E%3Cg fill='none' stroke-width='6.5'%3E%3Cpath stroke='%23d94df2' d='M-60 4q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%238f55f2' d='M-60 10q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%235fee72' d='M-60 16q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23569cf0' d='M-60 22q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23ffb24d' d='M-60 28q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath stroke='%23f0456b' d='M-60 34q30 7 60 0t60 0 60 0 60 0 60 0 60 0'/%3E%3C/g%3E%3C/svg%3E") repeat-x center}
-html body footer{margin-top:0!important;background:#140d1e!important;border:0!important}
+.jm-band{height:5px;margin-top:90px;background:linear-gradient(90deg,#ff6a00,#ff1f93 18%,#8a17f0 38%,#8ddc12 56%,#14a7f5 72%,#ffc81f 88%,#f0142e)}
+html body footer{margin-top:0!important;background:#160229!important;border:0!important}
 html body footer::before{display:none!important}
 body.on-admin .jm-band{display:none}
 
 @media(max-width:980px){.jm-hero{gap:28px}.jm-more{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
-  .jm-hero,.jm-tiles{width:calc(100% - 32px)}
-  .jm-hero{grid-template-columns:1fr;gap:22px;padding:18px 0 22px;text-align:center}
-  .jm-hero-a{order:-1;aspect-ratio:1.9;border-radius:24px}
-  .jm-hero-a video{height:96%}
-  .jm-big{font-size:5.6rem;margin-bottom:6px}
-  .jm-hero h1{font-size:1.65rem}
-  .jm-hero p{margin:12px auto 18px;font-size:.96rem}
+  .jm-tiles{width:calc(100% - 32px)}
+  .jm-hero{padding:10px 16px 22px}
+  .jm-lock{width:min(100%,440px)}
+  .jm-hero h1{font-size:1.5rem;margin-top:4px}
+  .jm-hero p{margin:10px auto 18px;font-size:.95rem}
+  html body::before,html body::after{height:330px;-webkit-mask:linear-gradient(#000 52%,transparent 88%);mask:linear-gradient(#000 52%,transparent 88%)}
+  html body::before{width:92px}html body::after{width:88px}
+  .jm-big{display:block;font-size:2.5em;line-height:.95}
+  html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:300px;width:34px}
   .jm-act{display:grid;grid-template-columns:1fr 1fr}.jm-act .jm-code{grid-column:1/-1}
   .jm-btn{padding:0 10px}
   .jm-tiles{grid-template-columns:1fr 1fr;gap:10px}
@@ -21458,7 +21515,11 @@ body.on-admin .jm-band{display:none}
   html body #profile .pfx-tabs a{padding:8px 10px;font-size:.8rem}
   footer .fl-d{display:none}
 }
-@media(prefers-reduced-motion:no-preference){.jm-hero-t>*,.jm-hero-a{animation:jmIn .5s cubic-bezier(.2,.8,.2,1) both}.jm-hero-a{animation-delay:.08s}@keyframes jmIn{from{opacity:0;transform:translateY(14px)}}}
+@media(prefers-reduced-motion:reduce){.jm-lock *,.jm-sweep::before,html body::before,html body::after{animation:none!important}}
+.jm-h h2 img{width:46px;height:auto;vertical-align:-12px;margin-right:10px}
+nav .brand img{width:48px!important;height:48px!important}
+.lr-rain .art{position:absolute;left:50%;top:14vh;width:min(560px,86vw);height:auto;transform:translateX(-50%);border-radius:24px;border:3px solid #ffc81f;animation:jmIn2 .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes jmIn2{from{opacity:0;transform:translateX(-50%) scale(.6)}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
