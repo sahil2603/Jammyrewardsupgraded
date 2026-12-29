@@ -7929,7 +7929,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <div class="jm-h"><h2>More from Jammmy</h2></div>
         <div class="jm-more">
           <button type="button" onclick="nav('profile')"><img src="jammmy-coin.webp" alt="" loading="lazy"><b>Daily coins</b><span>Claim free coins every 24 hours</span></button>
-          <button type="button" onclick="nav('ranks')"><img src="rank-dragonfruit.webp?v=4" alt="" loading="lazy"><b>Jammmy Ranks</b><span>Climb from Lemon to Dragon Fruit</span></button>
+          <button type="button" onclick="nav('ranks')"><img src="rank-dragonfruit.webp?v=5" alt="" loading="lazy"><b>Jammmy Ranks</b><span>Climb from Lemon to Dragon Fruit</span></button>
           <button type="button" onclick="nav('games')"><img src="games/art/icon-slots.webp?v=20261126" alt="" loading="lazy"><b>Jammmy Games</b><span>Play our own games with your coins</span></button>
           <button type="button" onclick="ptGo('swoobz')"><img src="swoobz-logo.webp" alt="" loading="lazy"><b>Swoobz</b><span>See the offers on code JAMMMY</span></button>
           <button type="button" onclick="nav('requestslot')"><img src="req-slot-icon-lg.webp" alt="" loading="lazy"><b>Request a slot</b><span>Jammmy plays it live on stream</span></button>
@@ -8546,6 +8546,9 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             <button class="pf-btn-claim claim-daily-btn" onclick="claimDaily()"><img class="ji" src="icons/gift.webp" alt=""> Checking claim…</button>
           </div>
         </div>
+
+        <!-- Your rank (30 Dec 2026) -->
+        <section class="pfr" id="pfRank" aria-label="Your rank"><div class="pfr-load">Loading your rank…</div></section>
 
         <nav class="pfx-tabs" id="pfxTabs" aria-label="Profile sections">
           <a href="#pfxAccounts" data-t="pfxAccounts">Accounts</a>
@@ -11595,13 +11598,36 @@ async function amtSave(){
     var t0 = performance.now(), dur = 1100, final = el.textContent;
     (function step(t){ var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = k < 1 ? Math.round(to * e).toLocaleString('en-US') : final; if(k < 1) requestAnimationFrame(step); })(t0);
   }
+  /* the last rank figures are kept on this device, so the card shows straight away and then refreshes */
+  var _rkBusy = false;
   async function paintRank(){
-    var tk = null; try{ tk = localStorage.getItem('jammy_session_token'); }catch(e){} if(!tk) return;
-    var me = null, cfg = null;
-    try{
-      var r = await Promise.all([fetch(AUTH_API + '/api/my-rank', { headers: { 'Authorization': 'Bearer ' + tk } }), fetch(AUTH_API + '/api/ranks')]);
-      if(r[0].ok) me = await r[0].json(); if(r[1].ok) cfg = await r[1].json();
-    }catch(e){ return; }
+    var tk = null; try{ tk = localStorage.getItem('jammy_session_token'); }catch(e){} if(!tk || _rkBusy) return;
+    _rkBusy = true;
+    var KEY = 'jr_rk2', tag = tk.slice(-12), old = null, me = null, cfg = null;
+    try{ old = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+    if(old && old.t === tag && old.me && old.cfg) showRank(old.me, old.cfg);
+    async function get(u, h){ for(var i = 0; i < 3; i++){ try{ var r = await fetch(AUTH_API + u, h); if(r.ok) return await r.json(); if(r.status === 401) return null; }catch(e){} await new Promise(function(z){ setTimeout(z, 1200 * (i + 1)); }); } return null; }
+    var r = await Promise.all([get('/api/my-rank', { headers: { 'Authorization': 'Bearer ' + tk } }), get('/api/ranks')]);
+    me = r[0]; cfg = r[1]; _rkBusy = false;
+    if(me && cfg){ try{ localStorage.setItem(KEY, JSON.stringify({ t: tag, me: me, cfg: { enabled: cfg.enabled, tiers: cfg.tiers, resets_at: cfg.resets_at, games_count: cfg.games_count } })); }catch(e){} showRank(me, cfg); }
+    else if(!(old && old.t === tag)){ var b = $('pfRank'); if(b) b.innerHTML = '<div class="pfr-load">Your rank didn\'t load. <button type="button" id="pfrTry">Try again</button></div>'; if($('pfrTry')) $('pfrTry').onclick = paintRank; }
+  }
+  function rankCard(me, cfg){
+    var b = $('pfRank'); if(!b) return;
+    if(!me.enabled || !cfg.tiers){ b.hidden = true; return; }
+    b.hidden = false;
+    var T = cfg.tiers, t = T.filter(function(x){ return x.key === me.rank; })[0], nx = me.next && T.filter(function(x){ return x.key === me.next.key; })[0];
+    var lo = t ? t.min_usd : 0, p = me.next ? Math.max(0, Math.min(1, (me.wager_usd - lo) / Math.max(1, me.next.min_usd - lo))) : 1;
+    var c = RK_RGB[me.rank || (nx && nx.key)] || '192,132,252', end = me.resets_at ? new Date(me.resets_at) : null, d = end ? Math.max(0, Math.ceil((end - Date.now()) / 864e5)) : null, k = me.keep, kt = k && T.filter(function(x){ return x.key === k.rank; })[0];
+    b.style.setProperty('--rk', c);
+    b.innerHTML = '<div class="pfr-art">' + (window.glassFruit ? glassFruit(t ? t.key : nx ? nx.key : 'lemon', t ? 34 + p * 62 : 5 + p * 80) : '') + '</div>'
+      + '<div class="pfr-main"><small>Your rank</small><h3>' + esc(t ? t.name : 'No rank yet') + '</h3>'
+      + (me.next ? '<div class="pfr-bar"><i style="width:' + Math.max(p > 0 ? 2 : 0, p * 100).toFixed(1) + '%"></i></div><p><b>' + usd(me.next.need_usd) + '</b> more to reach <b>' + esc(me.next.name) + '</b>' + (nx ? ', which pays ' + Number(nx.reward).toLocaleString() + ' coins and ' + nx.daily + ' a day' : '') + '</p>' : '<p>Top rank reached. Legend.</p>') + '</div>'
+      + '<div class="pfr-stats"><div><span>Total wagered</span><b>' + usd(me.wager_usd) + '</b></div><div><span>Partner casinos</span><b>' + usd(me.partner_usd) + '</b></div>' + (me.games_count === false ? '' : '<div><span>Jammmy Games</span><b>' + usd(me.games_usd) + '</b></div>') + '<div><span>Daily claim</span><b>' + me.daily + ' coins</b></div></div>'
+      + '<div class="pfr-foot"><span>' + (end ? 'Ranks reset in <b>' + d + (d === 1 ? ' day' : ' days') + '</b>. ' + (k ? (kt ? 'You\'re keeping <b>' + esc(kt.name) + '</b> with ' + usd(k.usd) + ' in the last 7 days.' : 'You\'ve wagered ' + usd(k.usd) + ' in the last 7 days; ' + usd(Math.max(0, T[0].min_usd - k.usd)) + ' more keeps ' + esc(T[0].name) + '.') : '') : '') + '</span><button type="button" onclick="nav(\'ranks\')">See all ranks</button></div>';
+  }
+  function showRank(me, cfg){
+    rankCard(me, cfg);
     var hero = $('pfxHero'), chips = $('pfxChips'); if(!hero || !me) return;
     var html = [];
     if(me.enabled && cfg && cfg.tiers){
@@ -11614,21 +11640,20 @@ async function amtSave(){
       if(me.next){
         var prevMin = t ? t.min_usd : 0, span = Math.max(1, me.next.min_usd - prevMin), rp = Math.max(0, Math.min(100, (me.wager_usd - prevMin) / span * 100)), pct = rp > 0 ? Math.max(2, rp) : 0;
         $('pfxNext').innerHTML = '<b>' + usd(me.next.need_usd) + '</b> more wagered to reach ' + esc(me.next.name);
-        prog.hidden = false; setTimeout(function(){ $('pfxBar').style.width = pct.toFixed(1) + '%'; }, 60);
+        prog.hidden = true; setTimeout(function(){ $('pfxBar').style.width = pct.toFixed(1) + '%'; }, 60);
       } else if(t){
-        $('pfxNext').textContent = 'Top rank reached'; prog.hidden = false; setTimeout(function(){ $('pfxBar').style.width = '100%'; }, 60);
+        $('pfxNext').textContent = 'Top rank reached'; prog.hidden = true; setTimeout(function(){ $('pfxBar').style.width = '100%'; }, 60);
       }
     }
     html.push('<span class="pfx-chip"><img class="ji" src="icons/gift.webp" alt=""> ' + (me.daily || 5) + ' coins a day</span>');
-    if(me.wager_usd) html.push('<span class="pfx-chip">' + usd(me.wager_usd) + ' wagered</span>');
     chips.innerHTML = html.join('');
   }
   var _lp = window.loadProfile;
   if(typeof _lp === 'function'){
     window.loadProfile = async function(){
+      paintRank();   /* alongside the rest of the profile, not after it */
       var r = await _lp.apply(this, arguments);
       try{ var el = $('pfCoinsNum'); var v = Number(String(el.textContent).replace(/[^0-9.]/g, '')) || 0; if(v) countUp(el, v); }catch(e){}
-      paintRank();
       return r;
     };
   }
@@ -16244,55 +16269,21 @@ window.FRUIT_SVG = {
 /* the five rank badges (lemon to dragon fruit) are painted artwork; the SVGs above stay as a fallback */
 window.FRUIT_BADGE = { lemon: 1, orange: 1, watermelon: 1, pineapple: 1, dragonfruit: 1 };
 window.fruitSvg = function(key){
-  if(window.FRUIT_BADGE[key]) return '<svg viewBox="0 0 96 96" class="fr-badge" aria-hidden="true"><image href="rank-' + key + '.webp?v=4" width="96" height="96"/></svg>';
+  if(window.FRUIT_BADGE[key]) return '<svg viewBox="0 0 96 96" class="fr-badge" aria-hidden="true"><image href="rank-' + key + '.webp?v=5" width="96" height="96"/></svg>';
   return (window.FRUIT_SVG[key] || window.FRUIT_SVG.none);
 };
 </script>
 <script>
-/* ===== Glass fruits (30 Dec 2026): each rank is a glass fruit filled with glowing jam =====
-   glassFruit(key, level 0-100): the jam level shows progress. window.fruitSvg uses the small still pictures. */
+/* ===== Glass fruits (30 Dec 2026): modelled and rendered in Blender, two pictures each (empty / full of jam) =====
+   glassFruit(key, level 0-100): the full picture is uncovered up to a moving wave, so any level can be shown. */
 (function(){
-  var uid = 0;
-  var LEAF = function(d, id){ return '<path d="' + d + '" fill="url(#' + id + 'lf)" stroke="#e6ffb0" stroke-opacity=".75" stroke-width="2.5" stroke-linejoin="round"/>'; };
-  var F = {
-    lemon: { c: ['#fff27a', '#ffd21f', '#f09a00'], body: 'M18 120C30 113 33 104 41 91C56 67 77 57 101 57C126 57 146 68 159 89C165 100 170 108 182 116C171 123 167 133 159 145C146 165 125 175 101 175C77 175 56 164 43 143C36 132 31 126 18 120Z', y0: 57, y1: 175, rot: -9, fx: 100, fy: 122,
-      top: function(id){ return LEAF('M104 58C96 34 112 18 146 18C144 44 128 58 104 58Z', id) + '<path d="M108 54C116 42 126 32 138 25" stroke="#f3ffd6" stroke-opacity=".7" stroke-width="2.5" fill="none"/>'; } },
-    orange: { c: ['#ffc05a', '#ff8a10', '#e04a00'], body: 'M100 44C142 44 172 74 172 113C172 153 142 182 100 182C58 182 28 153 28 113C28 74 58 44 100 44Z', y0: 44, y1: 182, rot: 0, fx: 100, fy: 116,
-      top: function(id){ return '<path d="M98 47C97 36 99 29 104 22" stroke="#9adf3a" stroke-width="7" stroke-linecap="round" fill="none"/>' + LEAF('M104 40C108 18 130 8 160 14C154 38 132 50 104 40Z', id) + LEAF('M96 42C84 26 64 24 46 34C58 50 78 54 96 42Z', id); },
-      inn: '<g stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"><path d="M100 60V84M56 82L76 96M144 82L124 96M50 132L74 126M150 132L126 126M76 164L88 146M124 164L112 146"/></g>' },
-    watermelon: { c: ['#ff8a9c', '#ff2f55', '#c3062f'], body: 'M12 62C12 57 16 54 21 54H179C184 54 188 57 188 62C186 117 150 156 100 156C50 156 14 117 12 62Z', y0: 40, y1: 150, rot: -10, fx: 100, fy: 88, rind: 1,
-      top: function(){ return ''; }, inn: '<g fill="#2a0410"><path d="M52 84c5 7 5 13 0 14s-7-7 0-14ZM148 84c5 7 5 13 0 14s-7-7 0-14ZM68 116c5 7 5 13 0 14s-7-7 0-14ZM132 116c5 7 5 13 0 14s-7-7 0-14Z"/></g>' },
-    pineapple: { c: ['#ffe36a', '#ffb80a', '#d97a00'], body: 'M100 62C134 62 154 88 154 122C154 159 132 186 100 186C68 186 46 159 46 122C46 88 66 62 100 62Z', y0: 62, y1: 186, rot: 0, fx: 100, fy: 126,
-      top: function(id){ return LEAF('M96 66C70 62 52 48 44 28C68 30 88 42 100 62Z', id) + LEAF('M104 66C130 62 148 48 156 28C132 30 112 42 100 62Z', id) + LEAF('M94 66C76 50 70 30 74 10C92 22 101 42 101 64Z', id) + LEAF('M106 66C124 50 130 30 126 10C108 22 99 42 99 64Z', id) + LEAF('M100 68C86 48 88 22 100 2C112 22 114 48 100 68Z', id); },
-      inn: '<g stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none"><path d="M50 98L104 186M66 74L142 172M96 62L154 134M150 98L96 186M134 74L58 172M104 62L46 134"/></g>' },
-    dragonfruit: { c: ['#ff8fd6', '#ff1f9c', '#b1007a'], body: 'M100 48C138 48 160 78 160 116C160 156 136 186 100 186C64 186 40 156 40 116C40 78 62 48 100 48Z', y0: 48, y1: 186, rot: 0, fx: 100, fy: 120,
-      back: function(id){ return ['M48 84C28 78 16 62 14 40C36 44 52 58 60 76Z', 'M152 84C172 78 184 62 186 40C164 44 148 58 140 76Z', 'M42 132C24 134 10 126 2 110C20 104 36 110 46 122Z', 'M158 132C176 134 190 126 198 110C180 104 164 110 154 122Z', 'M56 170C44 180 28 182 14 174C24 160 40 154 54 160Z', 'M144 170C156 180 172 182 186 174C176 160 160 154 146 160Z'].map(function(d){ return LEAF(d, id); }).join(''); },
-      top: function(id){ return LEAF('M88 54C70 42 64 26 68 8C86 16 97 32 99 52Z', id) + LEAF('M112 54C130 42 136 26 132 8C114 16 103 32 101 52Z', id) + LEAF('M100 58C88 40 90 18 100 0C110 18 112 40 100 58Z', id); },
-      inn: '<g fill="#3d0230" opacity=".75"><circle cx="62" cy="98" r="3"/><circle cx="138" cy="98" r="3"/><circle cx="58" cy="134" r="3"/><circle cx="142" cy="136" r="3"/><circle cx="80" cy="166" r="3"/><circle cx="120" cy="166" r="3"/><circle cx="100" cy="76" r="3"/><circle cx="74" cy="80" r="2.4"/><circle cx="126" cy="80" r="2.4"/></g>' }
-  };
+  var uid = 0, J = {"lemon":[198,523,33,566],"orange":[130,572,51,548],"watermelon":[144,416,95,525],"pineapple":[203,588,144,461],"dragonfruit":[174,570,127,476]}, V = '.webp?v=1';   /* where the jam starts and ends in each picture: top, bottom, left, right */
   window.glassFruit = function(key, level){
-    var f = F[key]; if(!f) return (window.FRUIT_SVG && FRUIT_SVG.none) || '';
-    var id = 'gf' + (++uid), lv = Math.max(6, Math.min(100, level == null ? 86 : level)), H = f.y1 - f.y0, y = f.y1 - H * (0.06 + 0.84 * lv / 100), c = f.c, happy = lv > 60;
-    var wave = function(o, dy){ return '<path class="gf-w ' + o + '" d="M-200 ' + (y + dy) + 'q25 -9 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V230H-200Z" fill="url(#' + id + (o === 'a' ? 'j2' : 'j') + ')"/>'; };
-    var bub = ''; [[62, 5, 3.4, 0], [84, 3.5, 4.2, 1.1], [118, 6, 3.8, 2], [140, 4, 3.1, .6], [100, 3, 4.6, 2.8]].forEach(function(b){ bub += '<circle class="gf-b" cx="' + b[0] + '" cy="' + (f.y1 - 14) + '" r="' + b[1] + '" style="--h:' + (-(f.y1 - y) + 22).toFixed(0) + 'px;--d:' + b[2] + 's;--l:-' + b[3] + 's"/>'; });
-    var ey = f.fy, eye = function(x){ return '<g class="gf-eye"><ellipse cx="' + x + '" cy="' + ey + '" rx="8.5" ry="11" fill="#1b0410"/><circle cx="' + (x - 2.4) + '" cy="' + (ey - 4.4) + '" r="3.4" fill="#fff"/><circle cx="' + (x + 3) + '" cy="' + (ey + 3) + '" r="1.7" fill="#fff"/></g>'; };
-    return '<svg viewBox="-6 -8 212 204" class="fr-badge gf gf-' + key + '" aria-hidden="true"><defs>'
-      + '<clipPath id="' + id + 'c"><path d="' + f.body + '"/></clipPath>'
-      + '<linearGradient id="' + id + 'j" x1="0" y1="' + y + '" x2="0" y2="' + f.y1 + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".4" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
-      + '<linearGradient id="' + id + 'j2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".12" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient>'
-      + '<radialGradient id="' + id + 'g" cx=".5" cy=".62" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="' + c[0] + '" stop-opacity="0"/></radialGradient>'
-      + '<linearGradient id="' + id + 'gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#d9b8ff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>'
-      + '<linearGradient id="' + id + 'st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d7bdf5" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>'
-      + '<linearGradient id="' + id + 'lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8ff6a" stop-opacity=".95"/><stop offset="1" stop-color="#3fae12" stop-opacity=".9"/></linearGradient></defs>'
-      + '<g transform="rotate(' + f.rot + ' 100 110)">' + (f.back ? f.back(id) : '')
-      + '<path d="' + f.body + '" fill="#1d0538" fill-opacity=".62"/><g clip-path="url(#' + id + 'c)">' + wave('a', -5) + wave('b', 2)
-      + '<rect x="0" y="' + y + '" width="200" height="' + (f.y1 - y) + '" fill="url(#' + id + 'g)"/>' + (f.inn || '') + bub
-      + (f.rind ? '<path d="' + f.body + '" fill="none" stroke="#1f8a1a" stroke-width="30"/><path d="' + f.body + '" fill="none" stroke="#8ddc12" stroke-width="20"/><path d="' + f.body + '" fill="none" stroke="#eaffc4" stroke-width="32" stroke-opacity=".28"/><rect x="0" y="40" width="200" height="' + (22) + '" fill="#fff" opacity=".16"/>' : '')
-      + '<path d="' + f.body + '" fill="url(#' + id + 'gl)"/></g>'
-      + eye(f.fx - 21) + eye(f.fx + 21) + (happy ? '<path d="M' + (f.fx - 11) + ' ' + (ey + 9) + 'Q' + f.fx + ' ' + (ey + 13) + ' ' + (f.fx + 11) + ' ' + (ey + 9) + 'Q' + (f.fx + 9) + ' ' + (ey + 25) + ' ' + f.fx + ' ' + (ey + 25) + 'Q' + (f.fx - 9) + ' ' + (ey + 25) + ' ' + (f.fx - 11) + ' ' + (ey + 9) + 'Z" fill="#3a0716"/><ellipse cx="' + f.fx + '" cy="' + (ey + 21) + '" rx="5.5" ry="3.4" fill="#ff6f9f"/>' : '<path d="M' + (f.fx - 8) + ' ' + (ey + 13) + 'q8 6 16 0" fill="none" stroke="#1b0410" stroke-width="3.6" stroke-linecap="round"/>')
-      + '<path d="' + f.body + '" fill="none" stroke="#2a0a4a" stroke-width="9" stroke-opacity=".55"/><path d="' + f.body + '" fill="none" stroke="url(#' + id + 'st)" stroke-width="5"/>'
-      + (f.rind ? '<path d="M34 76C40 104 56 126 78 138" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>' : '<path d="M' + (f.fx - 48) + ' ' + (ey - 2) + 'C' + (f.fx - 47) + ' ' + (ey - 26) + ' ' + (f.fx - 34) + ' ' + (ey - 43) + ' ' + (f.fx - 18) + ' ' + (ey - 51) + '" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="8" stroke-linecap="round"/><circle cx="' + (f.fx - 47) + '" cy="' + (ey + 15) + '" r="4" fill="#fff" opacity=".7"/>')
-      + (f.top ? f.top(id) : '') + '</g></svg>';
+    var b = J[key]; if(!b) return (window.FRUIT_SVG && FRUIT_SVG.none) || '';
+    var id = 'gf' + (++uid), lv = Math.max(4, Math.min(100, level == null ? 100 : level)), H = b[1] - b[0], y = b[1] - H * lv / 100, full = lv >= 95, im = function(t, x){ return '<image href="glass-' + key + '-' + t + V + '" width="600" height="600"' + (x || '') + '/>'; };
+    var wave = function(c, dy){ return '<clipPath id="' + id + c + '"><path class="gf-w ' + c + '" d="M-600 ' + (y + dy).toFixed(0) + 'q75 -22 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V640H-600Z"/></clipPath>'; };
+    var bub = ''; [[.3, 9, 3.6, 0], [.44, 6, 4.4, 1.4], [.6, 10, 4, 2.3], [.7, 7, 3.3, .7]].forEach(function(q){ bub += '<circle class="gf-b" cx="' + (b[2] + (b[3] - b[2]) * q[0]).toFixed(0) + '" cy="' + (b[1] - H * .16).toFixed(0) + '" r="' + q[1] + '" style="--h:' + (-Math.max(0, H * (full ? .84 : lv / 100) - H * .24)).toFixed(0) + 'px;--d:' + q[2] + 's;--l:-' + q[3] + 's"/>'; });
+    return '<svg viewBox="0 0 600 600" class="fr-badge gf gf-' + key + '" aria-hidden="true">' + (full ? im('full') : '<defs>' + wave('a', -10) + wave('b', 4) + '</defs>' + im('empty') + '<g clip-path="url(#' + id + 'a)">' + im('full', ' opacity=".55"') + '</g><g clip-path="url(#' + id + 'b)">' + im('full') + '</g>') + bub + '</svg>';
   };
 })();
 </script>
@@ -18123,7 +18114,7 @@ function lbHoldSync(){
     var o = document.createElement('div'); o.className = 'rk3-cel' + (calm ? ' calm' : ''); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'You ranked up to ' + t.name);
     var bits = ''; if(!calm) for(var i = 0; i < 26; i++) bits += '<i style="--x:' + (Math.random()*100).toFixed(1) + 'vw;--d:' + (2.4 + Math.random()*2).toFixed(2) + 's;--dl:' + (Math.random()*1.2).toFixed(2) + 's;--r:' + Math.round(Math.random()*720 - 360) + 'deg;--s:' + Math.round(18 + Math.random()*18) + 'px"></i>';
     o.innerHTML = '<div class="rk3-cel-rays" aria-hidden="true"></div><div class="rk3-cel-bits" aria-hidden="true">' + bits + '</div>'
-      + '<div class="rk3-cel-box"><span class="rk3-cel-k">Rank up!</span><div class="rk3-cel-badge"><img src="rank-' + t.key + '.webp?v=4" alt=""></div>'
+      + '<div class="rk3-cel-box"><span class="rk3-cel-k">Rank up!</span><div class="rk3-cel-badge"><img src="rank-' + t.key + '.webp?v=5" alt=""></div>'
       + '<h2>You reached <b>' + t.name + '</b></h2>'
       + '<p><span>+' + Number(coins || 0).toLocaleString() + ' coins</span> added and your daily claim is now <span>' + t.daily + ' coins</span>. Your ' + t.name + ' role is on its way in Discord.</p>'
       + '<button type="button">Let\'s go</button></div>';
@@ -18133,7 +18124,7 @@ function lbHoldSync(){
     o.querySelector('button').addEventListener('click', close); o.addEventListener('click', function(e){ if(e.target === o) close(); });
     document.addEventListener('keydown', key);
     setTimeout(function(){ var b = o.querySelector('button'); if(b) b.focus(); }, 600);
-    o.querySelectorAll('.rk3-cel-bits i').forEach(function(i, n){ i.style.backgroundImage = 'url(rank-' + ORDER[n % 5] + '.webp?v=4)'; });
+    o.querySelectorAll('.rk3-cel-bits i').forEach(function(i, n){ i.style.backgroundImage = 'url(rank-' + ORDER[n % 5] + '.webp?v=5)'; });
   }
   /* for testing from the browser console: rkCelebrateTest('pineapple') */
   window.rkCelebrateTest = function(key){ fetch(AUTH_API + '/api/ranks').then(function(r){ return r.json(); }).then(function(c){ var t = c.tiers.filter(function(x){ return x.key === (key || 'orange'); })[0]; if(t) show(t, t.reward); }); };
@@ -22079,7 +22070,7 @@ html body #lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(180deg,#54209a,
 #games .gx-cta{display:inline-flex;align-items:center;justify-content:center}#games .gx-cta .gx-cta-in{display:inline-flex;align-items:center;gap:8px}
 
 /* glass fruits on the Ranks page */
-.gf{overflow:visible}.gf-w{animation:gfW 5s linear infinite}.gf-w.a{animation-duration:7.5s;animation-direction:reverse;opacity:.75}@keyframes gfW{to{transform:translateX(100px)}}
+.gf{overflow:visible}.gf-w{animation:gfW 5s linear infinite}.gf-w.a{animation-duration:7.5s;animation-direction:reverse;opacity:.75}@keyframes gfW{to{transform:translateX(300px)}}
 .gf-b{fill:#fff;opacity:0;animation:gfB var(--d) ease-in var(--l) infinite}@keyframes gfB{10%{opacity:.55}80%{opacity:.5}100%{opacity:0;transform:translateY(var(--h))}}
 .gf-eye{animation:gfE 4.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes gfE{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
 #ranks .rx-fruit:has(.gf){width:200px;height:200px;filter:drop-shadow(0 0 26px rgba(var(--fc),.6))}
@@ -22113,6 +22104,23 @@ html body #back-to-top::before,html body #back-to-top::after{display:none!import
 .btt-d{position:fixed;z-index:9999;width:10px;height:10px;border-radius:50%;pointer-events:none}
 @media(max-width:560px){html body #back-to-top{width:46px;height:57px}}
 @media(prefers-reduced-motion:reduce){#back-to-top *{animation:none!important;transition:none!important}}
+
+/* profile: rank card */
+.pfr{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(260px,340px);gap:14px 26px;align-items:center;margin:0 0 22px;padding:22px 28px 18px;border-radius:26px;background:radial-gradient(420px 260px at 90px 45%,rgba(var(--rk,192,132,252),.3),transparent 70%),var(--card);border:1px solid var(--line-2)}
+.pfr[hidden]{display:none!important}.pfr-load{grid-column:1/-1;padding:16px;text-align:center;color:#d8c6ee}.pfr-load button{border:0;background:none;color:var(--gold);font:600 1em Poppins;text-decoration:underline;cursor:pointer}
+.pfr-art{display:grid;place-items:center}.pfr-art>*{width:166px;height:166px}
+.pfr-main small{color:#cbb6e4;font-size:.86rem}.pfr-main h3{margin:0 0 10px;font:400 clamp(1.9rem,3.4vw,2.6rem)/1.05 'Lilita One',sans-serif;color:#fff}.pfr-main p{margin:8px 0 0;color:#d8c6ee;font-size:.92rem;line-height:1.5}.pfr-main p b{color:#fff}
+.pfr-bar{height:13px;border-radius:99px;background:#1d0538;overflow:hidden}.pfr-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(var(--rk),.65),rgb(var(--rk)))}
+.pfr-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfr-stats div{padding:11px 13px;border-radius:16px;background:#1d0538}.pfr-stats span{display:block;font-size:.78rem;color:#cbb6e4}.pfr-stats b{font:400 1.2rem/1.2 'Lilita One',sans-serif;color:#fff}.pfr-stats div:last-child:nth-child(odd){grid-column:1/-1}
+.pfr-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);color:#d8c6ee;font-size:.9rem}.pfr-foot b{color:var(--gold)}
+.pfr-foot button{flex:none;min-height:42px;padding:0 20px;border:0;border-radius:14px;background:var(--jamg);box-shadow:var(--btnsh);color:#fff;font:700 .9rem Poppins;cursor:pointer}
+@media(max-width:980px){.pfr{grid-template-columns:140px minmax(0,1fr)}.pfr-art>*{width:136px;height:136px}.pfr-stats{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.pfr{grid-template-columns:minmax(0,1fr);text-align:center;padding:18px 16px}.pfr-stats{grid-template-columns:1fr 1fr}.pfr-foot{flex-direction:column}.pfr-foot button{width:100%}}
+
+/* 3D glass fruits */
+.gf{filter:drop-shadow(0 0 14px rgba(var(--tc,var(--fc,var(--rk,255,31,147))),.45))}
+#ranks .rx-fruit:has(.gf){width:212px;height:212px}#ranks .rx-ladder .rk-tier .f:has(.gf),#ranks .rx-ladder .rk-tier .f .gf{width:156px;height:156px}
+@media(max-width:760px){#ranks .rx-fruit:has(.gf){width:180px;height:180px}#ranks .rx-ladder .rk-tier .f:has(.gf),#ranks .rx-ladder .rk-tier .f .gf{width:120px;height:120px}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
