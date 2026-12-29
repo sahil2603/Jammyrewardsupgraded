@@ -15617,7 +15617,28 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
 </defs></svg>
 
 <div id="scroll-bar" style="position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#a855f7,#22d3ee,#5b8def);z-index:9999;transition:width .1s linear;box-shadow:0 0 10px rgba(168,85,247,.6);pointer-events:none"></div>
-<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+<button type="button" id="back-to-top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 68 84"><defs><clipPath id="bttK"><rect x="6" y="19" width="56" height="60" rx="16"/></clipPath><linearGradient id="bttJ" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6bb8"/><stop offset=".4" stop-color="#ff1f93"/><stop offset="1" stop-color="#b8006b"/></linearGradient><linearGradient id="bttM" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc81f"/><stop offset="1" stop-color="#d98a00"/></linearGradient></defs>
+<rect x="6" y="19" width="56" height="60" rx="16" fill="#2a0a4a"/><g clip-path="url(#bttK)"><g class="jam"><path class="wv" d="M0 22q10-6 20 0t20 0 20 0 20 0 20 0 20 0V90H0Z" fill="url(#bttJ)"/></g><rect x="13" y="28" width="6" height="32" rx="3" fill="#fff" opacity=".45"/></g><rect x="6" y="19" width="56" height="60" rx="16" fill="none" stroke="#e9dcff" stroke-width="3.5"/><path d="M25 53l9-10 9 10M34 44v18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="lid"><rect x="9" y="7" width="50" height="13" rx="6" fill="url(#bttM)" stroke="#5a2a00" stroke-width="2"/></g></svg></button>
+<script>
+/* Back to top: a mini jam jar that fills as you scroll; tap it and the lid pops (30 Dec 2026) */
+(function(){
+  var b = document.getElementById('back-to-top'), jam = b.querySelector('.jam'), q = 0, t = 0;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fill(){ q = 0; var h = document.documentElement.scrollHeight - innerHeight, k = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0; jam.style.transform = 'translateY(' + (58 * (1 - k)).toFixed(1) + 'px)'; }
+  function ask(){ if(!q) q = requestAnimationFrame(fill); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); fill();
+  b.onclick = function(){
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); if(calm) return;
+    b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); clearTimeout(t); t = setTimeout(function(){ b.classList.remove('go'); }, 950);
+    var r = b.getBoundingClientRect(), C = ['#ff1f93', '#ffc81f', '#8ddc12', '#14a7f5'];
+    for(var i = 0; i < 12; i++){
+      var d = document.createElement('span'), x = -Math.random() * 90 + 25, y = -50 - Math.random() * 70; d.className = 'btt-d';
+      d.style.cssText = 'left:' + (r.left + r.width / 2 - 5) + 'px;top:' + r.top + 'px;background:' + C[i % 4]; document.body.appendChild(d);
+      (function(d){ d.animate([{ transform: 'none' }, { transform: 'translate(' + x + 'px,' + y + 'px)', offset: .5, easing: 'ease-in' }, { transform: 'translate(' + x * 1.2 + 'px,70px)', opacity: 0 }], { duration: 900 }).onfinish = function(){ d.remove(); }; })(d);
+    }
+  };
+})();
+</script>
 
 <!-- UPDATE 6: Mascot 3D tilt on hover -->
 <script>
@@ -21588,8 +21609,6 @@ html body .nav-links a,html body .nav-links a:hover,html body .nav-links a.activ
 .nav-indicator{box-shadow:none!important;height:3px!important;border-radius:3px!important}
 html body .login{background:var(--card2)!important;border:1px solid var(--line-2)!important;box-shadow:none!important;color:#fff!important}
 html body .login:hover{background:#481a78!important}
-html body #back-to-top{background:var(--card2);border-color:var(--line-2);backdrop-filter:none;box-shadow:none;color:#fff}
-#back-to-top::before{border-color:#fff}
 .mobbar{background:#160229!important;border-top:1px solid var(--ln)!important;box-shadow:none!important;backdrop-filter:none!important}
 
 /* home hero */
@@ -22080,6 +22099,20 @@ html body #lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(180deg,#54209a,
 #ranks .rx-ladder .rk-tier.locked .f .gf{filter:brightness(.88) drop-shadow(0 0 12px rgba(var(--tc),.35))!important;opacity:1!important}
 #ranks .rx-ladder .rk-tier.nxt .f .gf{filter:drop-shadow(0 0 18px rgba(var(--tc),.6))!important}#ranks .rx-ladder .rk-tier.locked .f{opacity:1!important;filter:none!important}
 #ranks .rx-next .fr-badge{filter:none!important;opacity:1!important}
+
+/* back to top: mini jam jar */
+html body #back-to-top{width:60px;height:74px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;filter:drop-shadow(0 6px 12px rgba(255,31,147,.5))}
+html body #back-to-top::before,html body #back-to-top::after{display:none!important}
+#back-to-top svg{display:block;width:100%;height:100%;overflow:visible}#back-to-top .jam{transition:transform .2s ease-out}
+#back-to-top.visible .wv{animation:bttW 2.6s linear infinite}@keyframes bttW{to{transform:translateX(-40px)}}
+#back-to-top .lid{transform-box:fill-box;transform-origin:85% 100%;transition:transform .2s}
+@media(hover:hover){#back-to-top:hover .lid{transform:rotate(9deg) translateY(-2px)}}
+#back-to-top.go{opacity:1}#back-to-top.go .lid{animation:bttL .95s cubic-bezier(.3,.7,.4,1)}@keyframes bttL{30%{transform:translate(8px,-46px) rotate(150deg)}65%{transform:translate(2px,-14px) rotate(330deg)}100%{transform:rotate(360deg)}}
+#back-to-top.go svg{animation:bttS .5s}@keyframes bttS{25%{transform:scale(1.14,.84)}60%{transform:scale(.94,1.08)}}
+#back-to-top:focus-visible{outline:3px solid #ffc81f;outline-offset:4px;border-radius:16px}
+.btt-d{position:fixed;z-index:9999;width:10px;height:10px;border-radius:50%;pointer-events:none}
+@media(max-width:560px){html body #back-to-top{width:46px;height:57px}}
+@media(prefers-reduced-motion:reduce){#back-to-top *{animation:none!important;transition:none!important}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
