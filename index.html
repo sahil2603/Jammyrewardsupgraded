@@ -12454,6 +12454,7 @@ var BOT_FIELDS = [
   ['Kick command replies', [
     ['kick_txt_double','area','!double  (also !code)','What the bot posts. Clear a box and save to go back to the default.'],
     ['kick_txt_swoobz','area','!swoobz'],
+    ['kick_txt_viper','area','!viper  (also !viperdraw)'],
     ['kick_txt_lb','area','!lb  (also !leaderboard, !top)','{top} is replaced with the current top 3 (or last race\'s winners between races).'],
     ['kick_txt_live','area','!live'],
     ['kick_txt_rewards','area','!rewards  (also !site)'],
@@ -16496,7 +16497,7 @@ window.fruitSvg = function(key){
     ['⭐', 'Sub rewards', 'New subs, resubs and gifted subs on Kick get coins automatically.', 'kick_on'],
     ['🎰', 'Slot requests from Kick', 'Viewers type <code>!sr Sweet Bonanza</code> and it lands in Requests.', 'kick_sr_on'],
     ['🎯', 'Guess the win', 'Open guessing below. Viewers type <code>!guess 1450</code> on Kick or just the number in the Discord guesses channel. Enter the final amount, the closest guess wins.', 'kick_guess_on'],
-    ['🤖', 'Kick commands', '<code>!link</code> <code>!balance</code> <code>!claim</code> <code>!join</code> <code>!vote</code> <code>!sr</code> <code>!guess</code> <code>!lb</code> <code>!live</code> <code>!rewards</code> <code>!double</code> <code>!swoobz</code> <code>!discord</code> <code>!insta</code> <code>!x</code> <code>!yt</code> <code>!commands</code>. Mods: <code>!drop</code> and <code>!hunt open / close / result</code>.', 'kick_cmds_on'],
+    ['🤖', 'Kick commands', '<code>!link</code> <code>!balance</code> <code>!claim</code> <code>!join</code> <code>!vote</code> <code>!sr</code> <code>!guess</code> <code>!lb</code> <code>!live</code> <code>!rewards</code> <code>!double</code> <code>!swoobz</code> <code>!viper</code> <code>!discord</code> <code>!insta</code> <code>!x</code> <code>!yt</code> <code>!commands</code>. Mods: <code>!drop</code> and <code>!hunt open / close / result</code>.', 'kick_cmds_on'],
     ['🔑', 'Code drops', 'Press <b>Post code drop</b>: a code goes to Kick and/or Discord, the first players to enter it on the site win.', null],
     ['📣', 'Announcements', 'Write a message once, post it to Kick chat and the Discord announcements channel.', null],
     ['🔴', 'Live alert + live claim', 'When Jammmy goes live the bot posts in Discord with a <b>Claim</b> button for free coins.', 'dc_on'],
@@ -18817,7 +18818,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       ['!song', 'Blinding Lights', '🎵', 'Request a song for Jammmy to play', '{song} coins, only taken if he plays it · !songs shows the queue'],
       ['!prio', 'Le Bandit', '<img class="ji" src="icons/bolt.webp" alt="">', 'Put your slot request at the front of the queue', '{prio} coins · works on a request you already sent too']] },
     { k: 'links', t: '🔗 Handy links', s: 'Jammmy Bot replies in chat with the link.', l: [
-      ['!double', '', '🎲', 'Double · code JAMMMY'], ['!swoobz', '', '🃏', 'Swoobz · code JAMMMY'], ['!rewards', '', '<img class="ji" src="icons/home.webp" alt="">', 'This website'], ['!live', '', '<img class="ji" src="icons/tv.webp" alt="">', 'This Live Room'],
+      ['!double', '', '🎲', 'Double · code JAMMMY'], ['!swoobz', '', '🃏', 'Swoobz · code JAMMMY'], ['!viper', '', '📦', 'ViperDraw packs · 5% bonus'], ['!rewards', '', '<img class="ji" src="icons/home.webp" alt="">', 'This website'], ['!live', '', '<img class="ji" src="icons/tv.webp" alt="">', 'This Live Room'],
       ['!discord', '', '<img class="ji" src="icons/chat.webp" alt="">', 'Discord server'], ['!insta', '', '<img class="ji" src="icons/camera.webp" alt="">', 'Instagram'], ['!x', '', '🐦', 'X / Twitter'], ['!yt', '', '▶️', 'YouTube'], ['!commands', '', '📜', 'Every command']] }
   ];
 
