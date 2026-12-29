@@ -2960,7 +2960,7 @@ html.lenis{scroll-behavior:auto!important}
 .rsx-art img{position:relative;width:100%;display:block;filter:drop-shadow(0 20px 40px rgba(147,51,234,.5))}
 .rsx-art-glow{position:absolute;inset:8% 6%;border-radius:40px;background:radial-gradient(closest-side,rgba(192,38,211,.55),transparent);filter:blur(30px);animation:rbxGlow 3.2s ease-in-out infinite}
 .rsx-art-shine{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none;
-  -webkit-mask-image:url(request-a-slot.webp?v=5);mask-image:url(request-a-slot.webp?v=5);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+  -webkit-mask-image:url(request-a-slot.webp?v=6);mask-image:url(request-a-slot.webp?v=6);-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .rsx-art-shine::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;transform:skewX(-18deg);
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:rsxSweep 4.5s ease-in-out infinite}
 
@@ -7929,7 +7929,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <div class="jm-h"><h2>More from Jammmy</h2></div>
         <div class="jm-more">
           <button type="button" onclick="nav('profile')"><img src="jammmy-coin.webp" alt="" loading="lazy"><b>Daily coins</b><span>Claim free coins every 24 hours</span></button>
-          <button type="button" onclick="nav('ranks')"><img src="rank-dragonfruit.webp?v=5" alt="" loading="lazy"><b>Jammmy Ranks</b><span>Climb from Lemon to Dragon Fruit</span></button>
+          <button type="button" onclick="nav('ranks')"><img src="rank-dragonfruit.webp?v=6" alt="" loading="lazy"><b>Jammmy Ranks</b><span>Climb from Lemon to Dragon Fruit</span></button>
           <button type="button" onclick="nav('games')"><img src="games/art/icon-slots.webp?v=20261126" alt="" loading="lazy"><b>Jammmy Games</b><span>Play our own games with your coins</span></button>
           <button type="button" onclick="ptGo('swoobz')"><img src="swoobz-logo.webp" alt="" loading="lazy"><b>Swoobz</b><span>See the offers on code JAMMMY</span></button>
           <button type="button" onclick="nav('requestslot')"><img src="req-slot-icon-lg.webp" alt="" loading="lazy"><b>Request a slot</b><span>Jammmy plays it live on stream</span></button>
@@ -15961,11 +15961,21 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     function api(){ return (typeof AUTH_API !== 'undefined' ? AUTH_API : 'https://jammy-lb-proxy.sahil-sah2603.workers.dev'); }
     function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
     function usd(v){ return '$' + Math.round(Number(v) || 0).toLocaleString('en-US'); }
+    var POOL = 500;
     function paint(rows){
-      box.innerHTML = '<div class="jm-tr h"><span>Place</span><span>Player</span><span>Wagered</span><span>Prize</span></div>' + PR.map(function(p, i){
-        var w = rows[i];
-        return '<div class="jm-tr' + (w ? '' : ' open') + '"><span class="pl p' + (i + 1) + '">' + (i + 1) + '</span><span class="nm">' + (w ? esc(typeof maskUsername === 'function' ? maskUsername(w.name) : w.name) : 'Open spot') + '</span><span>' + (w ? usd(w.wager) : '') + '</span><span class="gold">' + usd(p) + '</span></div>';
-      }).join('');
+      var top = rows[0] ? Number(rows[0].wager) || 1 : 1, nm = function(w){ return esc(typeof maskUsername === 'function' ? maskUsername(w.name) : w.name); }, last = rows[4], left = Math.max(0, (window._hxRaceEnd || 0) - Date.now());
+      var card = function(i){
+        var w = rows[i], n = w ? nm(w) : 'Open spot';
+        return '<div class="t5-c c' + (i + 1) + (w ? '' : ' open') + '"><div class="t5-av">' + (i === 0 ? '<img class="t5-cr" src="jr-crown.webp" alt="" width="140" height="91">' : '') + '<b>' + (w ? n.charAt(0).toUpperCase() : '?') + '</b><em>#' + (i + 1) + '</em></div><strong>' + n + '</strong><span>' + (w ? usd(w.wager) + ' wagered' : 'Could be you') + '</span><i>' + usd(PR[i]) + '</i></div>';
+      };
+      var row = function(i){
+        var w = rows[i], pct = w ? Math.max(3, Math.min(100, Number(w.wager) / top * 100)) : 0;
+        return '<div class="t5-r' + (w ? '' : ' open') + '"><b class="pl">' + (i + 1) + '</b><div><strong>' + (w ? nm(w) : 'Open spot') + '</strong><u><s style="width:' + pct.toFixed(1) + '%"></s></u></div><span>' + (w ? usd(w.wager) : '') + '</span><i>' + usd(PR[i]) + '</i></div>';
+      };
+      box.innerHTML = '<div class="t5-l"><div class="t5-p">' + card(1) + card(0) + card(2) + '</div>' + row(3) + row(4) + '</div>'
+        + '<aside class="t5-s"><small>Up for grabs</small><b class="t5-pool">' + usd(POOL) + '</b><p>Top 10 get paid on Double' + (left ? '. <strong>' + Math.floor(left / 864e5) + 'd ' + Math.floor(left / 36e5) % 24 + 'h</strong> left' : '') + '.</p>'
+        + '<div class="t5-g">' + (last ? 'Wager over <b>' + usd(Math.ceil(Number(last.wager) || 0)) + '</b> to break into the top 5' : 'There\'s still an <b>open spot</b> in the top 5') + '</div>'
+        + '<a class="t5-j dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Join Double</a><button type="button" class="t5-code" onclick="copy(this.querySelector(\'b\'),\'JAMMMY\')">Code <b>JAMMMY</b><span>Copy</span></button></aside>';
     }
     paint([]);
     function loadFeed(){
@@ -15982,7 +15992,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
         var rw = (m.leaderboard && m.leaderboard.leaderboardRewards) || [], pool = rw.reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0);
         if(rw.length >= 5) PR = rw.slice(0, 5).map(function(x){ return Number(x.winnings) || 0; });
         if(pool > 0 && Math.abs(pool - 500) > 5) document.getElementById('jmPool').textContent = usd(pool);
-        document.getElementById('jmFirst').textContent = usd(PR[0]);
+        document.getElementById('jmFirst').textContent = usd(PR[0]); if(pool > 0) POOL = Math.abs(pool - 500) > 5 ? pool : 500;
         paint(d.wagers.filter(function(w){ return Number(w.wager) > 0; }).slice(0, 5));
       }).catch(function(){});
     }
@@ -16269,21 +16279,31 @@ window.FRUIT_SVG = {
 /* the five rank badges (lemon to dragon fruit) are painted artwork; the SVGs above stay as a fallback */
 window.FRUIT_BADGE = { lemon: 1, orange: 1, watermelon: 1, pineapple: 1, dragonfruit: 1 };
 window.fruitSvg = function(key){
-  if(window.FRUIT_BADGE[key]) return '<svg viewBox="0 0 96 96" class="fr-badge" aria-hidden="true"><image href="rank-' + key + '.webp?v=5" width="96" height="96"/></svg>';
+  if(window.FRUIT_BADGE[key]) return '<svg viewBox="0 0 96 96" class="fr-badge" aria-hidden="true"><image href="rank-' + key + '.webp?v=6" width="96" height="96"/></svg>';
   return (window.FRUIT_SVG[key] || window.FRUIT_SVG.none);
 };
 </script>
 <script>
-/* ===== Glass fruits (30 Dec 2026): modelled and rendered in Blender, two pictures each (empty / full of jam) =====
-   glassFruit(key, level 0-100): the full picture is uncovered up to a moving wave, so any level can be shown. */
+/* ===== Glass fruits (30 Dec 2026): Sahil's art, split into layers (glass, jam, leaves, face) =====
+   glassFruit(key, level 0-100): the jam is uncovered up to a moving wave; leaves sway, eyes blink, bubbles rise.
+   J: jam box (top, bottom, left, right), eyes, mouth, leaves (x, y, w, h, pivot x, pivot y), on a 600 x 600 canvas. */
 (function(){
-  var uid = 0, J = {"lemon":[198,523,33,566],"orange":[130,572,51,548],"watermelon":[144,416,95,525],"pineapple":[203,588,144,461],"dragonfruit":[174,570,127,476]}, V = '.webp?v=1';   /* where the jam starts and ends in each picture: top, bottom, left, right */
+  var uid = 0, V = '.webp?v=1', J = {"orange":{"j":[238,588,64,540],"e":[[226,359],[375,359]],"m":[300,421],"l":[[0,0,300,245,290,170],[300,0,300,245,300,170]]},"lemon":{"j":[257,555,33,562],"e":[[232,369],[367,369]],"m":[299,424],"l":[[0,0,600,300,310,170]]},"watermelon":{"j":[185,422,94,517],"e":[[370,261],[253,264]],"m":[312,311]},"pineapple":{"j":[281,591,126,479],"e":[[361,376],[243,377]],"m":[302,427],"l":[[0,0,600,300,300,205]]},"dragonfruit":{"j":[238,588,110,481],"e":[[363,371],[231,372]],"m":[297,424],"l":[[180,0,240,175,300,165],[0,120,150,345,130,300],[450,120,150,345,470,300]]}};
   window.glassFruit = function(key, level){
-    var b = J[key]; if(!b) return (window.FRUIT_SVG && FRUIT_SVG.none) || '';
-    var id = 'gf' + (++uid), lv = Math.max(4, Math.min(100, level == null ? 100 : level)), H = b[1] - b[0], y = b[1] - H * lv / 100, full = lv >= 95, im = function(t, x){ return '<image href="glass-' + key + '-' + t + V + '" width="600" height="600"' + (x || '') + '/>'; };
-    var wave = function(c, dy){ return '<clipPath id="' + id + c + '"><path class="gf-w ' + c + '" d="M-600 ' + (y + dy).toFixed(0) + 'q75 -22 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V640H-600Z"/></clipPath>'; };
-    var bub = ''; [[.3, 9, 3.6, 0], [.44, 6, 4.4, 1.4], [.6, 10, 4, 2.3], [.7, 7, 3.3, .7]].forEach(function(q){ bub += '<circle class="gf-b" cx="' + (b[2] + (b[3] - b[2]) * q[0]).toFixed(0) + '" cy="' + (b[1] - H * .16).toFixed(0) + '" r="' + q[1] + '" style="--h:' + (-Math.max(0, H * (full ? .84 : lv / 100) - H * .24)).toFixed(0) + 'px;--d:' + q[2] + 's;--l:-' + q[3] + 's"/>'; });
-    return '<svg viewBox="0 0 600 600" class="fr-badge gf gf-' + key + '" aria-hidden="true">' + (full ? im('full') : '<defs>' + wave('a', -10) + wave('b', 4) + '</defs>' + im('empty') + '<g clip-path="url(#' + id + 'a)">' + im('full', ' opacity=".55"') + '</g><g clip-path="url(#' + id + 'b)">' + im('full') + '</g>') + bub + '</svg>';
+    var f = J[key]; if(!f) return (window.FRUIT_SVG && FRUIT_SVG.none) || '';
+    var b = f.j, id = 'gf' + (++uid), lv = Math.max(5, Math.min(100, level == null ? 100 : level)), H = b[1] - b[0], y = b[1] - H * lv / 100, full = lv >= 95, d = '', seed = (uid * 1.7 % 5).toFixed(1);
+    var im = function(t, x){ return '<image href="fruit-' + key + '-' + t + V + '" width="600" height="600"' + (x || '') + '/>'; };
+    var box = function(n, x, yy, w, h){ d += '<clipPath id="' + id + n + '"><rect x="' + x + '" y="' + yy + '" width="' + w + '" height="' + h + '"/></clipPath>'; return ' clip-path="url(#' + id + n + ')"'; };
+    var wave = function(n, dy){ d += '<clipPath id="' + id + n + '"><path class="gf-w ' + n + '" d="M-600 ' + (y + dy).toFixed(0) + 'q75 -20 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V640H-600Z"/></clipPath>'; return ' clip-path="url(#' + id + n + ')"'; };
+    var jam = full ? im('jam') : '<g' + wave('a', -10) + '>' + im('jam', ' opacity=".5"') + '</g><g' + wave('b', 4) + '>' + im('jam') + '</g>', bub = '';
+    [[.3, 8, 3.6, 0], [.42, 5, 4.4, 1.4], [.6, 9, 4, 2.3], [.7, 6, 3.3, .7]].forEach(function(q){ bub += '<circle class="gf-b" cx="' + (b[2] + (b[3] - b[2]) * q[0]).toFixed(0) + '" cy="' + (b[1] - H * .16).toFixed(0) + '" r="' + q[1] + '" style="--h:' + (-Math.max(0, H * (full ? .9 : lv / 100) - H * .24)).toFixed(0) + 'px;--d:' + q[2] + 's;--l:-' + q[3] + 's"/>'; });
+    var leaves = (f.l || []).map(function(q, i){ return '<g class="gf-l l' + i + '" style="transform-origin:' + q[4] + 'px ' + q[5] + 'px;animation-delay:-' + seed + 's"><g' + box('l' + i, q[0], q[1], q[2], q[3]) + '>' + im('leaf') + '</g></g>'; }).join('');
+    var ey = (f.e[0][1] + f.e[1][1]) / 2, my = f.m[1], cut = Math.round((ey + 45 + my) / 2 - 8);
+    var face = f.e.map(function(q, i){ return '<g class="gf-eye" style="transform-origin:' + q[0] + 'px ' + q[1] + 'px;animation-delay:-' + seed + 's"><g' + box('e' + i, q[0] - 46, q[1] - 58, 92, 104) + '>' + im('face') + '</g></g>'; }).join('')
+      + '<g class="gf-m" style="transform-origin:' + f.m[0] + 'px ' + (my - 26) + 'px"><g' + box('m', f.m[0] - 52, my - 32, 104, 78) + '>' + im('face') + '</g></g>';
+    /* watermelon seeds live in the face picture: everything outside the eyes and mouth stays still */
+    if(key === 'watermelon'){ d += '<clipPath id="' + id + 's"><path clip-rule="evenodd" d="M0 0H600V600H0Z' + f.e.map(function(q){ return 'M' + (q[0] - 46) + ' ' + (q[1] - 58) + 'h92v104h-92Z'; }).join('') + 'M' + (f.m[0] - 52) + ' ' + (my - 32) + 'h104v78h-104Z"/></clipPath>'; face = '<g clip-path="url(#' + id + 's)">' + im('face') + '</g>' + face; }
+    return '<svg viewBox="0 0 600 600" class="fr-badge gf gf-' + key + '" aria-hidden="true"><defs>' + d + '</defs>' + im('glass') + jam + bub + leaves + face + '</svg>';
   };
 })();
 </script>
@@ -18114,7 +18134,7 @@ function lbHoldSync(){
     var o = document.createElement('div'); o.className = 'rk3-cel' + (calm ? ' calm' : ''); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'You ranked up to ' + t.name);
     var bits = ''; if(!calm) for(var i = 0; i < 26; i++) bits += '<i style="--x:' + (Math.random()*100).toFixed(1) + 'vw;--d:' + (2.4 + Math.random()*2).toFixed(2) + 's;--dl:' + (Math.random()*1.2).toFixed(2) + 's;--r:' + Math.round(Math.random()*720 - 360) + 'deg;--s:' + Math.round(18 + Math.random()*18) + 'px"></i>';
     o.innerHTML = '<div class="rk3-cel-rays" aria-hidden="true"></div><div class="rk3-cel-bits" aria-hidden="true">' + bits + '</div>'
-      + '<div class="rk3-cel-box"><span class="rk3-cel-k">Rank up!</span><div class="rk3-cel-badge"><img src="rank-' + t.key + '.webp?v=5" alt=""></div>'
+      + '<div class="rk3-cel-box"><span class="rk3-cel-k">Rank up!</span><div class="rk3-cel-badge"><img src="rank-' + t.key + '.webp?v=6" alt=""></div>'
       + '<h2>You reached <b>' + t.name + '</b></h2>'
       + '<p><span>+' + Number(coins || 0).toLocaleString() + ' coins</span> added and your daily claim is now <span>' + t.daily + ' coins</span>. Your ' + t.name + ' role is on its way in Discord.</p>'
       + '<button type="button">Let\'s go</button></div>';
@@ -18124,7 +18144,7 @@ function lbHoldSync(){
     o.querySelector('button').addEventListener('click', close); o.addEventListener('click', function(e){ if(e.target === o) close(); });
     document.addEventListener('keydown', key);
     setTimeout(function(){ var b = o.querySelector('button'); if(b) b.focus(); }, 600);
-    o.querySelectorAll('.rk3-cel-bits i').forEach(function(i, n){ i.style.backgroundImage = 'url(rank-' + ORDER[n % 5] + '.webp?v=5)'; });
+    o.querySelectorAll('.rk3-cel-bits i').forEach(function(i, n){ i.style.backgroundImage = 'url(rank-' + ORDER[n % 5] + '.webp?v=6)'; });
   }
   /* for testing from the browser console: rkCelebrateTest('pineapple') */
   window.rkCelebrateTest = function(key){ fetch(AUTH_API + '/api/ranks').then(function(r){ return r.json(); }).then(function(c){ var t = c.tiers.filter(function(x){ return x.key === (key || 'orange'); })[0]; if(t) show(t, t.reward); }); };
@@ -22121,6 +22141,31 @@ html body #back-to-top::before,html body #back-to-top::after{display:none!import
 .gf{filter:drop-shadow(0 0 14px rgba(var(--tc,var(--fc,var(--rk,255,31,147))),.45))}
 #ranks .rx-fruit:has(.gf){width:212px;height:212px}#ranks .rx-ladder .rk-tier .f:has(.gf),#ranks .rx-ladder .rk-tier .f .gf{width:156px;height:156px}
 @media(max-width:760px){#ranks .rx-fruit:has(.gf){width:180px;height:180px}#ranks .rx-ladder .rk-tier .f:has(.gf),#ranks .rx-ladder .rk-tier .f .gf{width:120px;height:120px}}
+
+/* layered fruits */
+.gf-l{animation:gfL 3.8s ease-in-out infinite}.gf-l.l1{animation-name:gfL2}.gf-l.l2{animation-name:gfL}@keyframes gfL{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(3deg)}}@keyframes gfL2{0%,100%{transform:rotate(2.6deg)}50%{transform:rotate(-2.8deg)}}
+.gf .gf-eye{transform-box:view-box;animation:gfE 4.6s infinite}.gf-m{transform-box:view-box;animation:gfM 4.6s ease-in-out infinite}.gf-l{transform-box:view-box}@keyframes gfM{0%,60%,100%{transform:none}70%{transform:scaleY(1.16)}80%{transform:scaleY(.92)}}
+/* home: top 5 */
+.jm-top{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;background:none;border:0;border-radius:0;overflow:visible}
+.t5-l,.t5-s{border-radius:26px;background:var(--card);border:1px solid var(--line-2)}.t5-l{padding:30px 24px 16px}
+.t5-p{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:14px;align-items:end;margin-bottom:18px}
+.t5-c{--c:223,230,241;display:flex;flex-direction:column;align-items:center;gap:3px;padding:18px 10px 18px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(var(--c),.28),rgba(var(--c),.05));border:1px solid rgba(var(--c),.4)}
+.t5-c.c1{--c:255,200,31;padding:26px 10px 26px;box-shadow:0 0 44px -12px rgba(255,200,31,.6)}.t5-c.c3{--c:232,146,86}
+.t5-av{position:relative;margin-bottom:12px}.t5-av>b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px solid rgb(var(--c));background:linear-gradient(180deg,#ff5db4,#c20068);font:400 1.8rem/1 'Lilita One',sans-serif;color:#fff}.c1 .t5-av>b{width:80px;height:80px;font-size:2.2rem;background:linear-gradient(180deg,#ffdc4a,#f08a00)}.c3 .t5-av>b{background:linear-gradient(180deg,#5cc4ff,#0a5fc8)}
+.t5-av em{position:absolute;left:50%;bottom:-9px;translate:-50% 0;padding:1px 10px;border-radius:99px;background:rgb(var(--c));color:#25083f;font:700 .8rem Poppins}.t5-cr{position:absolute;left:50%;top:-30px;width:58px;height:auto;translate:-50% 0;z-index:1}
+.t5-c strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 1.22rem 'Lilita One',sans-serif;color:#fff}.t5-c span{font-size:.86rem;color:#d8c6ee}.t5-c i{margin-top:8px;padding:5px 18px;border-radius:99px;background:rgb(var(--c));color:#25083f;font:400 1.2rem 'Lilita One',sans-serif}
+.t5-c.open{opacity:.75}
+.t5-r{display:grid;grid-template-columns:38px minmax(0,1fr) auto 64px;gap:14px;align-items:center;padding:13px 8px;border-top:1px solid rgba(255,255,255,.09);font-variant-numeric:tabular-nums}
+.t5-r .pl{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#6d2cc0;font:400 1.05rem 'Lilita One',sans-serif}.t5-r strong{display:block;color:#fff}.t5-r u{display:block;height:7px;margin-top:6px;border-radius:9px;background:#1d0538;overflow:hidden;text-decoration:none}.t5-r s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff1f93,#ffc81f)}
+.t5-r span{color:#fff;font-weight:600}.t5-r i{text-align:right;font:400 1.15rem 'Lilita One',sans-serif;color:var(--gold)}
+.t5-s{display:flex;flex-direction:column;justify-content:center;padding:26px 24px;text-align:center;background:radial-gradient(90% 60% at 50% 0,rgba(255,31,147,.34),transparent 70%),var(--card)}
+.t5-s small{color:#d8c6ee;font-size:.92rem}.t5-pool{font:400 3.8rem/1 'Lilita One',sans-serif;color:var(--gold);text-shadow:0 4px 0 #6a2b00}.t5-s p{margin:8px 0 14px;color:#d8c6ee;font-size:.94rem}.t5-s p strong{color:#fff}
+.t5-g{margin-bottom:14px;padding:12px 14px;border-radius:16px;background:#1d0538;font-size:.92rem;line-height:1.45;color:#e9dcf8}.t5-g b{color:#8ddc12}
+.t5-j{display:grid;place-items:center;min-height:52px;border-radius:16px;background:var(--jamg);box-shadow:var(--btnsh);color:#fff!important;font-weight:700;text-decoration:none}
+.t5-code{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin-top:12px;border:2px solid var(--gold);border-radius:16px;background:#1d0538;color:#fff;font:600 .9rem Poppins;cursor:pointer}.t5-code b{font:400 1.25rem 'Lilita One',sans-serif;color:var(--gold)}.t5-code span{padding:5px 11px;border-radius:9px;background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00;font-size:.8rem}
+@media(max-width:900px){.jm-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.t5-l{padding:30px 10px 8px}.t5-p{gap:7px}.t5-c{padding:14px 5px;border-radius:18px}.t5-c.c1{padding:20px 5px}.t5-av>b{width:50px;height:50px;font-size:1.4rem}.c1 .t5-av>b{width:62px;height:62px;font-size:1.7rem}.t5-cr{width:46px;top:-23px}.t5-c strong{font-size:1rem}.t5-c span{font-size:.74rem}.t5-c i{font-size:1.02rem;padding:4px 13px}.t5-r{grid-template-columns:34px minmax(0,1fr) auto 46px;gap:10px}}
+#ranks .rx-ladder .rk-tier .f:has(.gf){margin-top:6px}@media(max-width:760px){#ranks .rx-ladder .rk-tier .f:has(.gf){margin-top:8px}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
