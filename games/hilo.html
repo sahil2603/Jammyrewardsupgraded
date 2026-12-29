@@ -354,7 +354,7 @@ function jgGate(why, name) {
   else if (why === 'blocked') { t = 'You can\'t play right now'; p = 'Your account can\'t play Jammmy Games. Contact a mod on Discord if you think this is a mistake.'; btn = ''; }
   else if (why === 'net') { t = 'Couldn\'t reach the server'; p = 'Check your connection and try again.'; btn = '<button type="button" onclick="location.reload()">Try again</button>'; }
   else { t = 'Log in to play'; p = 'Jammmy Games are played with your Jammmy Coins. Log in with Discord to start playing.'; btn = '<a href="../" target="_top" onclick="return jgLogin()">' + dc + 'Log in with Discord</a>'; }
-  g.insertAdjacentHTML('beforeend', '<div class="jg-gate" role="dialog" aria-label="' + t + '"><div class="jg-gate-card"><img src="../jar-clean.webp" alt=""><h3>' + t + '</h3><p>' + p + '</p>' + btn + '</div></div>');
+  g.insertAdjacentHTML('beforeend', '<div class="jg-gate" role="dialog" aria-label="' + t + '"><div class="jg-gate-card"><img src="../jr-mascot.webp" alt=""><h3>' + t + '</h3><p>' + p + '</p>' + btn + '</div></div>');
   var n = document.getElementById('notices'); if (n) n.innerHTML = '';
 }
 /* no playing behind the gate with the keyboard */
@@ -422,10 +422,11 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
 @media (min-width:901px){.guessrow,.mainrow{display:contents}.panel>*{order:5}.panel>.betf{order:1}#mainBtn{order:2}.guess{order:3}#skipBtn{order:4}}
 </style>
 <link rel="stylesheet" href="candy.css?v=20261126b">
+<link rel="stylesheet" href="jam.css?v=20261230">
 </head>
-<body class="candy">
+<body class="candy" data-game="hilo">
 <header class="top">
-  <a class="brand" href="./" title="All Jammmy Originals"><img src="../jar-clean.webp" alt=""><b>HiLo</b></a>
+  <a class="brand" href="./" title="All Jammmy Originals"><img src="../jr-mascot.webp" alt=""><b>HiLo</b></a>
   <div class="top-sp"></div>
   <div class="bal" id="bal" title="Your balance"><img src="../jammmy-coin.webp" alt=""><span id="balNum">0</span><small>DEMO</small></div>
   <button class="ibtn" id="sndBtn" type="button" aria-label="Sound on" title="Sound"></button>
@@ -940,7 +941,7 @@ function fillFairLive() {
     + '<div class="seedrow"><label for="fClient">Your client seed</label><div class="v"><input id="fClient" maxlength="64" autocomplete="off" value="' + esc(sd.client_seed || '') + '"><button class="sbtn" type="button" onclick="newClientSeed()">Random</button></div></div>'
     + '<div class="seedrow"><label>Bets made with this seed pair (nonce)</label><div class="v"><code>' + (sd.nonce || 0) + '</code></div></div>'
     + '<button class="sbtn p wide" type="button" id="rotBtn" onclick="rotateSeeds()">Rotate seed pair</button>'
-    + '<p class="fine">Rotating reveals the active server seed, makes the next one active and saves your client seed. It works for all four games at once.</p>'
+    + '<p class="fine">Rotating reveals the active server seed, makes the next one active and saves your client seed. It works for this game only.</p>'
     + '<h3>Check a bet</h3><div id="fCheck"><p>Open <b>My bets</b> below and tap a bet to check it.</p></div>'
     + (REVEALED.length ? '<h3>Revealed server seeds</h3>' + REVEALED.slice(0, 5).map(function (r) {
       return '<div class="seedrow"><label>' + new Date(r.rotated_at).toLocaleString() + ' · ' + r.nonces + ' bet' + (r.nonces === 1 ? '' : 's') + '</label><div class="v"><code>' + esc(r.server_seed) + '</code></div></div>';
@@ -1053,7 +1054,7 @@ function renderBets(newId) {
   if (!list.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">' + (BETS.tab === 'all' ? 'No bets yet. Be the first to play.' : 'Your last 10 bets show up here.') + '</td></tr>'; return; }
   tb.innerHTML = list.map(function (b) {
     var profit = b.payout > b.wagered, zero = !b.payout;
-    return '<tr class="' + (b.id === newId ? 'new' : '') + (b.rid && BETS.tab === 'mine' ? ' chk' : '') + '"' + (b.rid && BETS.tab === 'mine' ? ' onclick="checkBet2(\'' + b.id + '\')" title="Check this bet"' : '') + '><td><span class="who"><img src="../jar-clean.webp" alt="">' + esc(b.user) + '</span></td>'
+    return '<tr class="' + (b.id === newId ? 'new' : '') + (b.rid && BETS.tab === 'mine' ? ' chk' : '') + '"' + (b.rid && BETS.tab === 'mine' ? ' onclick="checkBet2(\'' + b.id + '\')" title="Check this bet"' : '') + '><td><span class="who"><img src="../jr-mascot.webp" alt="">' + esc(b.user) + '</span></td>'
       + '<td class="hm" style="color:var(--faint)">' + ago(b.at) + '</td>'
       + '<td class="r"><span class="coin">' + fmt(b.wagered) + '<img src="../jammmy-coin.webp" alt=""></span></td>'
       + '<td class="r m' + (b.mult >= 2 ? ' hi' : '') + '">' + b.mult.toFixed(2) + '×</td>'

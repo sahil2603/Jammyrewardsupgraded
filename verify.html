@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{text-align:left;
 <h1>Seed checker</h1>
 <p class="lead">Check any Jammmy Games bet yourself. Paste the revealed server seed, your client seed and the nonce. This page works it out in your browser from scratch, and shows every step so you can repeat it with any SHA-256 / HMAC-SHA256 tool.</p>
 <div class="card"><div class="grid">
-  <label>Game<select id="game"><option value="mines">Mines</option><option value="plinko">Plinko</option><option value="hilo">HiLo</option><option value="keno">Keno</option><option value="blackjack">Blackjack</option></select></label>
+  <label>Game<select id="game"><option value="mines">Mines</option><option value="plinko">Plinko</option><option value="hilo">HiLo</option><option value="keno">Keno</option><option value="blackjack">Blackjack</option><option value="coinflip">Coin Flip</option></select></label>
   <label>Nonce (bet number)<input id="nonce" type="number" min="0" value="1"></label>
   <label class="full">Server seed (revealed, unhashed)<input id="server" placeholder="64 characters, shown after you rotate your seed pair" spellcheck="false"></label>
   <label class="full">Server seed hash you were shown before playing (optional)<input id="hash" spellcheck="false"></label>
@@ -39,6 +39,8 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{text-align:left;
   <label id="pMines">Mines<input id="mines" type="number" min="1" max="24" value="3"></label>
   <label id="pRows" hidden>Rows<input id="rows" type="number" min="8" max="16" value="8"></label>
   <label id="pRisk" hidden>Risk<select id="risk"><option>low</option><option>medium</option><option>high</option></select></label>
+  <label id="pSide" hidden>You called<select id="side"><option value="heads">Heads</option><option value="tails">Tails</option></select></label>
+  <label id="pFlips" hidden>Flips in a row<input id="flips" type="number" min="1" max="10" value="1"></label>
   <label id="pPicks" hidden>Your numbers (1–40, up to 10)<input id="picks" placeholder="e.g. 3, 11, 17, 25, 40" spellcheck="false"></label>
   <label id="pKRisk" hidden>Risk<select id="krisk"><option value="low">Low</option><option value="classic" selected>Classic</option><option value="medium">Medium</option><option value="high">High</option></select></label>
 </div><button id="go" type="button">Check this bet</button></div>
@@ -106,6 +108,11 @@ async function run(){
     if (picks.length) html += '<p class="note" style="margin-top:10px">You picked ' + picks.length + ': ' + picks.join(', ') + '<br>Hits: <b>' + hits.length + '</b>' + (hits.length ? ' (' + hits.join(', ') + ')' : '') + ' → <b>' + KENO[kr][picks.length][hits.length] + '×</b> on ' + $('krisk').selectedOptions[0].textContent + '</p>';
     else html += '<p class="note" style="margin-top:10px">Type the numbers you picked to see your hits and payout.</p>';
     html += '<p class="note">Blue = drawn, outlined = your pick, green = a hit. The draw does not depend on your picks or risk, so it\'s the same whatever you chose.</p>';
+  } else if (g === 'coinflip'){
+    var nf = Math.max(1, Math.min(10, Math.floor(+$('flips').value || 1))), sd = $('side').value, seq = [];
+    for (var z = 0; z < nf; z++){ seq.push(f[z] < 0.5 ? 'heads' : 'tails'); if (seq[z] !== sd) break; }
+    var wonC = seq.length === nf && seq[nf - 1] === sd;
+    html += '<p class="note">Under 0.5 is heads, 0.5 or more is tails. The round stops at the first miss.<br>The coin landed: <b>' + seq.join(', ') + '</b> → <b>' + (wonC ? 'win at ' + (Math.round(0.98 * Math.pow(2, nf) * 100) / 100) + '×' : 'no win') + '</b></p>';
   } else if (g === 'hilo'){
     html += '<p class="note">Cards after you bet, in order (one per guess or skip):</p><div class="cards">' + f.slice(0, 12).map(function(x){ return card(Math.floor(x * 52)); }).join('') + '</div>';
   } else {
@@ -117,8 +124,8 @@ async function run(){
   out.innerHTML = html + '</div>';
 }
 function $(id){ return document.getElementById(id); }
-function sync(){ var g = $('game').value; $('pMines').hidden = g !== 'mines'; $('pRows').hidden = $('pRisk').hidden = g !== 'plinko'; $('pPicks').hidden = $('pKRisk').hidden = g !== 'keno'; }
+function sync(){ var g = $('game').value; $('pMines').hidden = g !== 'mines'; $('pRows').hidden = $('pRisk').hidden = g !== 'plinko'; $('pPicks').hidden = $('pKRisk').hidden = g !== 'keno'; $('pSide').hidden = $('pFlips').hidden = g !== 'coinflip'; }
 $('game').onchange = sync; $('go').onclick = run;
-var q = new URLSearchParams(location.search); ['game','server','hash','client','nonce','mines','rows','risk','picks','krisk'].forEach(function(k){ if (q.get(k) !== null) $(k).value = q.get(k); });
+var q = new URLSearchParams(location.search); ['game','server','hash','client','nonce','mines','rows','risk','picks','krisk','side','flips'].forEach(function(k){ if (q.get(k) !== null) $(k).value = q.get(k); });
 sync(); if (q.get('server')) run();
 </script></main></body></html>

@@ -1,0 +1,54 @@
+/* ═════ JAM SKIN (30 Dec 2026) ═════ the rebrand's colours for every Jammmy Game. Loaded last, on top of candy.css.
+   --ga / --gb: each game's own accent, set on <body data-game>. */
+body.candy{--bg:#1c0533;--panel:#2c0d55;--panel2:#45187f;--well:#1b0532;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.18);--muted:#d8c6ee;--faint:#a78fc6;--gold:#ffc81f;--pink:#ff1f93;--green:#8ddc12;--red:#ff4a5e;--ga:255,31,147;--gb:138,23,240;
+  background:radial-gradient(1000px 620px at 82% -10%,rgba(255,31,147,.30),transparent 62%),radial-gradient(900px 560px at -6% 108%,rgba(120,40,255,.36),transparent 60%),#270849}
+body.candy.has-bg{background:linear-gradient(180deg,rgba(62,18,118,.62),rgba(28,5,51,.86)),var(--candy-bg) center bottom/cover fixed,#270849}
+body[data-game=coinflip]{--ga:255,200,31;--gb:255,106,0}body[data-game=mines]{--ga:255,31,147;--gb:138,23,240}body[data-game=plinko]{--ga:20,167,245;--gb:138,23,240}
+body[data-game=hilo]{--ga:141,220,18;--gb:20,167,245}body[data-game=keno]{--ga:255,140,20;--gb:255,31,147}body[data-game=blackjack]{--ga:240,40,110;--gb:138,23,240}
+body.candy .top{background:rgba(30,5,54,.86);border-bottom:0;box-shadow:none;position:relative}
+body.candy .top::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff6a00,#ff1f93 18%,#8a17f0 38%,#8ddc12 56%,#14a7f5 72%,#ffc81f 88%,#f0142e)}
+body.candy .brand b{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+body.candy .bal{background:#1b0532;border:2px solid #ffc81f;box-shadow:none}body.candy .bal small{color:#ffc81f}
+body.candy .ibtn{background:#45187f;border-color:rgba(255,255,255,.14)}body.candy .ibtn:hover{background:#5a259c}
+/* side panel and controls */
+body.candy .panel{background:linear-gradient(180deg,#4a1a8a,#2a0b52);border:1px solid rgba(255,255,255,.13);box-shadow:0 20px 44px -28px #0a0014}
+body.candy .amt,body.candy .sel select,body.candy .ro,body.candy .seg{background:#1e0638;border-color:rgba(255,255,255,.13);box-shadow:none}
+body.candy .amt:focus-within,body.candy .sel select:focus{border-color:#ffc81f;box-shadow:0 0 0 3px rgba(255,200,31,.2)}
+body.candy .amt .q{background:#5a259c;box-shadow:0 2px 0 #2c0c58}body.candy .amt .q:hover{background:#7033bd}body.candy .amt .q.qmax{color:#ffd84d}
+body.candy .seg button.on{background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00;box-shadow:0 3px 0 #a86200;text-shadow:none}
+body.candy .stat{background:rgba(20,2,38,.42);border-color:rgba(255,255,255,.09)}body.candy .stat b.g{color:#ffc81f}
+body.candy .deal{background:linear-gradient(180deg,#ff5db4,#ff1f93 55%,#e0007c);box-shadow:0 6px 0 #8f0052,0 16px 30px -12px rgba(255,31,147,.8),inset 0 2px 0 rgba(255,255,255,.4)}
+body.candy .deal:active:not([disabled]){box-shadow:0 2px 0 #8f0052,inset 0 2px 0 rgba(255,255,255,.35)}
+body.candy .deal.cash{background:linear-gradient(180deg,#b6f03a,#83d10c 55%,#5fa800);box-shadow:0 6px 0 #356200,0 16px 30px -12px rgba(141,220,18,.75),inset 0 2px 0 rgba(255,255,255,.45);text-shadow:0 2px 0 rgba(40,80,0,.4)}
+body.candy .deal[disabled]{filter:saturate(.55) brightness(.8);opacity:.7}
+body.candy .btn2{background:#5a259c;border:0;box-shadow:0 4px 0 #2c0c58}body.candy .btn2:hover:not([disabled]){background:#7033bd}
+/* the stage: lit from behind in the game's colour, with jam dripping from the top edge */
+body.candy .stage,body.candy .table{border:1px solid rgba(255,255,255,.14);
+  background:radial-gradient(70% 62% at 50% 44%,rgba(var(--ga),.26),transparent 70%),radial-gradient(90% 70% at 50% 112%,rgba(var(--gb),.42),transparent 72%),linear-gradient(180deg,#5a20a0,#36106a 55%,#22083f);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 26px 60px -36px #0a0014}
+body.candy .stage::before,body.candy .table::before{content:'';position:absolute;left:0;right:0;top:0;height:clamp(20px,5.2%,42px);z-index:0;pointer-events:none;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#ff5db4,#f0148c 60%,#c20068);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 42' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C590 9 586 22 575 22S562 8 548 9 536 34 523 34 512 8 496 8 480 17 468 16 452 6 436 8 424 27 411 27 398 9 382 8 352 13 338 12 326 40 312 40 300 9 284 8 262 19 248 18 232 7 216 8 204 30 190 30 178 9 162 8 138 15 124 14 112 24 99 24 88 8 72 8 56 36 43 36 32 9 16 8 0 12 0 12Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 42' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V9C590 9 586 22 575 22S562 8 548 9 536 34 523 34 512 8 496 8 480 17 468 16 452 6 436 8 424 27 411 27 398 9 382 8 352 13 338 12 326 40 312 40 300 9 284 8 262 19 248 18 232 7 216 8 204 30 190 30 178 9 162 8 138 15 124 14 112 24 99 24 88 8 72 8 56 36 43 36 32 9 16 8 0 12 0 12Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+body.candy .cur,body.candy .totx{background:none;color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 3px 0 #1b0532}
+body.candy .nextp,body.candy .hintp{background:#1e0638;border:1px solid rgba(255,255,255,.16);color:#ffd9f0}
+body.candy .banner{background:#2a0b52;border:2px solid rgba(255,255,255,.18)}
+body.candy .bets{background:linear-gradient(180deg,#3d1475,#260a4b);border-color:rgba(255,255,255,.12)}
+body.candy .tab.on{background:#ff1f93;color:#fff}body.candy .grid .m.hi{color:#ffc81f}
+body.candy .modal .box,body.candy .jx-pop,body.candy .jg-gate-card{background:linear-gradient(180deg,#4a1a8a,#270a4a)}
+/* Mines: the jar's own stripes, one jelly colour per column */
+body.candy .mgrid{background:#1e0638;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+body.candy .mgrid .t:not(.open):not(.sel){background:linear-gradient(180deg,var(--j1),var(--j2) 60%,var(--j3));box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -5px 0 rgba(0,0,0,.14),0 5px 0 var(--j4),0 12px 18px -8px rgba(0,0,0,.6)}
+body.candy .mgrid .t:nth-child(5n+1){--j1:#ff7cc4;--j2:#ff1f93;--j3:#e0007c;--j4:#8f0052}body.candy .mgrid .t:nth-child(5n+2){--j1:#b56bff;--j2:#8a17f0;--j3:#7209d1;--j4:#430584}
+body.candy .mgrid .t:nth-child(5n+3){--j1:#c4f55a;--j2:#8ddc12;--j3:#74bd05;--j4:#3f6d00}body.candy .mgrid .t:nth-child(5n+4){--j1:#6fd0ff;--j2:#14a7f5;--j3:#078ad4;--j4:#04508a}
+body.candy .mgrid .t:nth-child(5n+5){--j1:#ffb066;--j2:#ff7a10;--j3:#ea5f00;--j4:#8f3500}
+body.candy .mgrid .t.press{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 var(--j4)!important}body.candy .mgrid .t.pend{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 2px 0 var(--j4)!important}
+body.candy .mgrid .t.sel:not(.open){background:linear-gradient(180deg,#fff,#ffe9a0);box-shadow:inset 0 0 0 3px #ffc81f,0 5px 0 #a86200}
+body.candy .mgrid .t.open{background:#16032b;box-shadow:inset 0 3px 10px rgba(0,0,0,.6)}
+/* Keno: bright jelly numbers */
+body.candy .kgrid{background:#1e0638}
+body.candy .kt:not(.on):not(.sel):not(.pick):not(.hit):not(.miss):not(.drawn){background:linear-gradient(180deg,#8448d8,#5b22a8);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 4px 0 #2f0c60}
+/* HiLo */
+body.candy .guess.up{background:linear-gradient(180deg,#b6f03a,#83d10c 60%,#5fa800);border:0;color:#1f3d00;box-shadow:0 5px 0 #356200}
+body.candy .guess.down{background:linear-gradient(180deg,#ff8092,#f0344c 60%,#cf1530);border:0;color:#fff;box-shadow:0 5px 0 #7d0516}
+body.candy .guess[disabled]{filter:saturate(.5) brightness(.72);opacity:.75}
+body.candy .hands button.on,body.candy #seatSeg button.on{background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00}
+@media (max-width:900px){body.candy .stage::before,body.candy .table::before{height:18px;border-radius:20px 20px 0 0}}

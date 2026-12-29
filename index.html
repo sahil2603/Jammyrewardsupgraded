@@ -7995,12 +7995,12 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         </div>
         <div class="gx-sec"><h2>Pick a game</h2><span>Tap a card to play. New games land here first.</span></div>
         <div class="gm-grid">
-          <button type="button" class="gm-card gm-bj" data-game="blackjack">
+          <button type="button" class="gm-card gm-coin" data-game="coinflip">
             <span class="gm-art" aria-hidden="true">
-              <img class="gm-cover" src="games/art/icon-blackjack.webp?v=20261126" alt="" loading="lazy" decoding="async">
+              <img class="gm-cover" src="games/art/icon-coinflip.webp?v=20261126" alt="" loading="lazy" decoding="async">
             </span>
-            <span class="gx-txt"><span class="gm-name">Blackjack</span><span class="gm-meta">Beat the dealer to 21. Side bets and up to 3 hands at once.</span><span class="gx-chips"><i>Pays 3:2</i><i>Up to 3 hands</i></span></span>
-            <span class="gm-tag" data-tag="blackjack">Play</span>
+            <span class="gx-txt"><span class="gm-name">Coin Flip</span><span class="gm-meta">Heads or tails? Call up to 10 in a row and double it every time.</span><span class="gx-chips"><i class="new">New</i><i>98% RTP</i><i>Up to 1,003×</i></span></span>
+            <span class="gm-tag" data-tag="coinflip">Play</span>
           </button>
           <button type="button" class="gm-card gm-mines" data-game="mines">
             <span class="gm-art" aria-hidden="true">
@@ -8015,6 +8015,13 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             </span>
             <span class="gx-txt"><span class="gm-name">Plinko</span><span class="gm-meta">Drop the ball and watch it bounce into a multiplier.</span><span class="gx-chips"><i>Up to 1,000×</i><i>3 risk levels</i></span></span>
             <span class="gm-tag" data-tag="plinko">Play</span>
+          </button>
+          <button type="button" class="gm-card gm-bj" data-game="blackjack">
+            <span class="gm-art" aria-hidden="true">
+              <img class="gm-cover" src="games/art/icon-blackjack.webp?v=20261126" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="gx-txt"><span class="gm-name">Blackjack</span><span class="gm-meta">Beat the dealer to 21. Side bets and up to 3 hands at once.</span><span class="gx-chips"><i>Pays 3:2</i><i>Up to 3 hands</i></span></span>
+            <span class="gm-tag" data-tag="blackjack">Play</span>
           </button>
           <button type="button" class="gm-card gm-hilo" data-game="hilo">
             <span class="gm-art" aria-hidden="true">
@@ -8144,6 +8151,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <div class="lbx-tabs" id="lbxTabs">
           <span class="lbx-tab-ind" id="lbxTabInd"></span>
           <button class="lbt lbt-dbl active" onclick="lbTab(this,'double')"><img src="double.svg" alt="Double" class="dbl"></button>
+          <button class="lbt" onclick="lbTab(this,'viperdraw')"><img src="viperdraw-logo.svg" alt="ViperDraw" class="vdr"></button>
           <button class="lbt" onclick="lbTab(this,'swoobz')"><img src="swoobz-logo.svg" alt="Swoobz" class="swz"><span class="lbt-soon">Soon</span></button>
           <button class="lbt" onclick="lbTab(this,'jammmygames')"><span class="lbt-jg"><img src="jar-clean.webp" alt="">Jammmy Games</span></button>
         </div>
@@ -8160,6 +8168,12 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <button type="button" class="lb-hold-btn" onclick="lbRace('previous')">See the last race's results</button>
         </div>
         <div class="lbx-notice" id="lbxNotice"></div>
+        <div class="vd-lb" id="vdLb">
+          <a class="vd-ban " href="https://viperdraw.com/en/join?ref=JAMMMY" target="_blank" rel="noopener" aria-label="ViperDraw: mystery boxes and case battles. Use code JAMMMY. 18+, play responsibly"><img src="viperdraw-banner.webp" width="1920" height="480" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" width="1920" height="480"></video></a>
+          <div class="vd-lb-soon" role="status"><h3>Leaderboard coming soon</h3><p>Jammmy's ViperDraw standings show up here as soon as they're connected. Sign up with code <b>JAMMMY</b> now so your play counts.</p></div>
+          <p class="vd-lb-n" id="vdLbN"></p>
+          <div class="vd-lb-a"><a class="swx-go" href="https://viperdraw.com/en/join?ref=JAMMMY" target="_blank" rel="noopener">Join ViperDraw <span aria-hidden="true">↗</span></a><button type="button" class="swx-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Code</span><b>JAMMMY</b><span>Copy</span></button></div>
+        </div>
         <div id="lbSoon" role="status">
           <img class="lbs-art" src="swoobz-header.webp" width="1500" height="500" alt="Swoobz: where communities come to play">
           <h3>Leaderboard coming soon</h3>
@@ -8275,6 +8289,36 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <div class="pwx-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="pt-switch" id="ptSwitch"></div>
 
+      <!-- LIVE partner: ViperDraw (#partners/viperdraw) -->
+      <section class="swx vdx pt-view" id="pt-sec-viperdraw" aria-label="ViperDraw, live partner">
+        <a class="vd-ban vd-top" href="https://viperdraw.com/en/join?ref=JAMMMY" target="_blank" rel="noopener" aria-label="ViperDraw: mystery boxes and case battles. Use code JAMMMY. 18+, play responsibly"><img src="viperdraw-banner.webp" width="1920" height="480" alt="" loading="lazy"><video muted loop playsinline preload="none" aria-hidden="true" width="1920" height="480"></video></a>
+        <header class="swx-hero">
+          <span class="swx-pill"><i></i>Official partner · Live now</span>
+          <h1 class="swx-h1">Open boxes. Battle for the big pulls.</h1>
+          <p class="swx-lead">Mystery boxes and case battles in one place. Sign up with code <b>JAMMMY</b> for a <b>5% welcome deposit bonus</b>, deposit bonuses up to <b>400%</b> and up to <b>35% loss back</b> every week.</p>
+          <div class="swx-acts">
+            <a class="swx-go" href="https://viperdraw.com/en/join?ref=JAMMMY" target="_blank" rel="noopener">Sign up on ViperDraw <span aria-hidden="true">↗</span></a>
+            <button type="button" class="swx-code" onclick="dblCopy(this)" aria-label="Copy code JAMMMY"><span>Code</span><b>JAMMMY</b><span>Copy</span></button>
+          </div>
+        </header>
+        <div class="vdx-of">
+          <div><img src="icons/gift.webp" alt="" loading="lazy"><small>Up to</small><b>400%</b><h3>deposit bonus</h3><p>Deposit bonuses for players on code JAMMMY.</p></div>
+          <div><img src="icons/heart.webp" alt="" loading="lazy"><small>Up to</small><b>35%</b><h3>loss back, weekly</h3><p>A share of your losses comes back every week.</p></div>
+          <div><img src="icons/bolt.webp" alt="" loading="lazy"><small>Extra</small><b>5%</b><h3>welcome deposit bonus</h3><p>Added to your welcome deposit with code JAMMMY.</p></div>
+          <div><img src="icons/target.webp" alt="" loading="lazy"><small>Up to</small><b>150K</b><h3>wager bounty</h3><p>Wager and work your way up to the bounty.</p></div>
+          <div><img src="icons/trophy.webp" alt="" loading="lazy"><small>Up to</small><b>70K</b><h3>wager milestones</h3><p>Rewards as you pass each wager milestone.</p></div>
+        </div>
+        <div class="swx-lb">
+          <div><h2>Jammmy's ViperDraw leaderboard</h2><p>See who's on top among the players on code JAMMMY.</p></div>
+          <button type="button" class="swx-go" onclick="goToLeaderboard('viperdraw')">See the leaderboard</button>
+        </div>
+        <ol class="swx-steps">
+          <li><b>Sign up with code JAMMMY</b><span>Use <a href="https://viperdraw.com/en/join?ref=JAMMMY" target="_blank" rel="noopener">Jammmy's ViperDraw link</a> so the code is applied.</span></li>
+          <li><b>Make a deposit</b><span>Code JAMMMY adds the 5% welcome deposit bonus.</span></li>
+          <li><b>Open and battle</b><span>Your play on code JAMMMY counts toward the leaderboard.</span></li>
+        </ol>
+        <p class="swx-fine">18+ only. Play responsibly. Offers follow the live terms on viperdraw.com.</p>
+      </section>
       <!-- LIVE partner: Swoobz (#partners/swoobz) -->
       <section class="swx pt-view" id="pt-sec-swoobz" aria-label="Swoobz, live partner">
         <header class="swx-hero">
@@ -9099,7 +9143,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
               <div class="gf-title"><span class="gf-live" id="gfLive"><i></i>Live</span><h4>Jammmy's balance from games</h4></div>
               <div class="gf-ctrl">
                 <div class="gf-seg" id="gfRange" role="tablist" aria-label="Time range"><button data-r="1h">1H</button><button data-r="24h" class="on">24H</button><button data-r="7d">7D</button><button data-r="30d">30D</button><button data-r="all">All</button></div>
-                <div class="gf-seg gf-games" id="gfGame" aria-label="Game"><button data-g="" class="on">All games</button><button data-g="blackjack">Blackjack</button><button data-g="mines">Mines</button><button data-g="plinko">Plinko</button><button data-g="hilo">HiLo</button><button data-g="keno">Keno</button><button data-g="slots">Jammin Slots</button></div>
+                <div class="gf-seg gf-games" id="gfGame" aria-label="Game"><button data-g="" class="on">All games</button><button data-g="blackjack">Blackjack</button><button data-g="mines">Mines</button><button data-g="plinko">Plinko</button><button data-g="hilo">HiLo</button><button data-g="keno">Keno</button><button data-g="slots">Jammin Slots</button><button data-g="coinflip">Coin Flip</button></div>
               </div>
             </div>
             <div class="gf-top">
@@ -9159,7 +9203,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           </div>
           <div class="bt-card" style="margin-top:14px">
             <h4>🏆 Jammmy Games leaderboard prizes</h4>
-            <p class="ag-note">Monthly, top 20 paid in coins (40,000 total for December 2026, 10,000 from January 2027). When a month ends, check the standings below and press <b>Pay prizes</b>. It can only pay once per month.</p>
+            <p class="ag-note">Monthly, top 20 paid in coins (10,000 total). When a month ends, check the standings below and press <b>Pay prizes</b>. It can only pay once per month.</p>
             <div class="bt-row"><select id="agLbMonth" onchange="agLoadLb()"></select><button class="bt-btn p" id="agLbPay" onclick="agPayLb()">Pay prizes</button><span id="agLbMsg" class="bt-msg" style="margin:0"></span></div>
             <div id="agLb" style="margin-top:10px"></div>
           </div>
@@ -9192,7 +9236,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             <p class="ag-note"><b>Jammmy Games</b> challenges are checked and paid the moment a player hits the target. <b>Slot</b> challenges (at a partner casino) need a screenshot from the player, which you approve below. The bot posts every new challenge and every winner in the Discord announcements channel.</p>
             <div class="ach-grid">
               <label class="bt-f c4">Type<select id="achKind" data-seg onchange="achKindChange()"><option value="mult">Jammmy Games</option><option value="slot">Slot screenshot</option></select></label>
-              <label class="bt-f c4" id="achGameW">Game<select id="achGame"><option value="any">Any game</option><option value="plinko">Plinko</option><option value="mines">Mines</option><option value="hilo">HiLo</option><option value="blackjack">Blackjack</option><option value="keno">Keno</option><option value="slots">Jammin Slots</option></select></label>
+              <label class="bt-f c4" id="achGameW">Game<select id="achGame"><option value="any">Any game</option><option value="plinko">Plinko</option><option value="mines">Mines</option><option value="hilo">HiLo</option><option value="blackjack">Blackjack</option><option value="keno">Keno</option><option value="slots">Jammin Slots</option><option value="coinflip">Coin Flip</option></select></label>
               <label class="bt-f c4" style="display:none" id="achSlotW">Slot name<input id="achSlot" placeholder="e.g. Sweet Bonanza"></label>
               <label class="bt-f c4">Target multiplier (×)<input id="achX" type="number" min="1.01" step="0.01" value="100"></label>
               <label class="bt-f">Min bet (coins)<input id="achMin" type="number" min="0" value="0"></label>
@@ -9949,6 +9993,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
       <h4>Partners</h4>
       <div class="foot-partners">
         <a class="foot-partner-row" onclick="ptGo('double')"><img loading="lazy" class="dbl" src="double.svg" alt="Double"></a>
+        <a class="foot-partner-row" onclick="ptGo('viperdraw')"><img loading="lazy" class="vdr" src="viperdraw-logo.svg" alt="ViperDraw" style="height:19px;width:auto"></a>
         <a class="foot-partner-row" onclick="ptGo('swoobz')"><img loading="lazy" class="swz" src="swoobz-logo.svg" alt="Swoobz" style="height:14px;width:auto"></a>
 
 
@@ -10265,6 +10310,7 @@ function shareLeaderboardOnX(){
 
   var dates = document.getElementById('lb2-dates') ? document.getElementById('lb2-dates').textContent : '';
   var countdown = document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';
+  if(casino === 'viperdraw') dates = countdown = '';   /* ViperDraw sends no dates */
   var leaderboardUrl = 'https://jammmyrewards.com/#leaderboards';
 
   var caption = casinoLabel + (LB_RACE === 'previous' ? ' LEADERBOARD \u2014 FINAL RESULTS \ud83c\udfc1\n\n' : ' LEADERBOARD \ud83c\udfc6\n\n')
@@ -10274,7 +10320,7 @@ function shareLeaderboardOnX(){
     + (LB_RACE !== 'previous' && countdown && countdown !== 'ENDED' ? '\u23f0 Ends in ' + countdown + '\n' : '')
     + '\n' + leaderboardUrl;
 
-  var imageUrl = 'https://www.jammmyrewards.com/share-' + casino + '' + '.png';
+  var imageUrl = casino === 'viperdraw' ? 'viperdraw-banner.webp' : 'https://www.jammmyrewards.com/share-' + casino + '' + '.png';
   var xUrl = 'https://x.com/intent/post?text=' + encodeURIComponent(caption);
 
   var overlay = document.createElement('div');
@@ -10513,6 +10559,7 @@ async function loadLeaderboard(casino){
     var res = await fetch(apiUrl);
     var data = await res.json();
     if(myRequest !== lbRequestSeq) return; /* a newer tab switch has already superseded this one */
+    if(casino === 'viperdraw' && window.vdrState && !vdrState(data)) return;   /* not connected yet: the "coming soon" card */
     if(data.error){
       var msg = String(data.error);
       if(msg.indexOf('429') !== -1 || msg.indexOf('rate') !== -1){
@@ -10575,9 +10622,10 @@ function renderLeaderboardRows(wagers, rewards){
   var _wh = document.querySelector('#lbxHeadRow .w'); if(_wh) _wh.textContent = lbxIsPts() ? 'Points' : 'Wagered';
   var fixedPrizes = lbPrizeTable(CURRENT_LB_CASINO);
   if(fixedPrizes) rewards = Object.keys(fixedPrizes).map(function(k){ return {place:Number(k), winnings:fixedPrizes[k]}; });
+  window._lbRewards = rewards || [];
   var prizeByRank = {};
   (rewards||[]).forEach(function(r){ prizeByRank[r.place] = r.winnings; });
-  var prizeFor = function(rank){ var p = prizeByRank[rank]; return p ? ('$'+Number(p).toLocaleString()) : (LB_STATIC_PRIZES[rank] || null); };
+  var prizeFor = function(rank){ var p = prizeByRank[rank]; return p ? ('$'+Number(p).toLocaleString()) : (CURRENT_LB_CASINO !== 'viperdraw' && LB_STATIC_PRIZES[rank] || null); };
   /* prize pool tile */
   var poolEl = document.getElementById('lbxPool');
   if(poolEl){
@@ -10609,7 +10657,7 @@ function renderLeaderboardRows(wagers, rewards){
   }
   var top = Number(wagers[0].wager) || 1;
   var prev = LB_RACE === 'previous';
-  var paidRanks = Object.keys(prizeByRank).length ? Math.max.apply(null, Object.keys(prizeByRank).map(Number)) : 3;
+  var paidRanks = Object.keys(prizeByRank).length ? Math.max.apply(null, Object.keys(prizeByRank).map(Number)) : CURRENT_LB_CASINO === 'viperdraw' ? 0 : 3;
   var lineWager = (wagers.find(function(w){ return (w.rank||0) === paidRanks; }) || {}).wager || 0;
   _lbxPaidRanks = paidRanks; _lbxFresh = true;
   _lbxAll = wagers.map(function(w){
@@ -10692,7 +10740,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.query
    Shared helpers (the Community Vault that used to live here was retired on 21 Dec 2026)
 ============================================================ */
 /* includes former partners (RustMafia, DegenCity...) so OLD records (past claims/redemptions) still show a proper name */
-var CASINO_DISPLAY_NAMES = {double:'Double', upgrader:'Upgrader', rustmagic:'RustMagic', rustmafia:'RustMafia', degencity:'DegenCity', powerwin:'Power.win', rbxwin:'RBXWIN', treasuregg:'TreasureGG'};
+var CASINO_DISPLAY_NAMES = {double:'Double', upgrader:'Upgrader', rustmagic:'RustMagic', rustmafia:'RustMafia', degencity:'DegenCity', powerwin:'Power.win', rbxwin:'RBXWIN', treasuregg:'TreasureGG', viperdraw:'ViperDraw'};
 
 /* Shared empty-state block for every admin list -- was previously just a bare line of plain
    text with no visual weight at all, which is a big part of why the admin panel looked
@@ -15914,10 +15962,10 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
    Lobby of the four games; a game opens in a frame (games/<name>.html, same site, so it shares
    the login). Each game sends its balance up here, so the coins at the top always match. */
 (function(){
-  var GAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
-  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓' };
+  var GAMES = { coinflip: 'Coin Flip', mines: 'Mines', plinko: 'Plinko', blackjack: 'Blackjack', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓', coinflip: '🪙' };
   /* what a switched-off game says on its card (admins still see "Admin test" and can play) */
-  var LAUNCH = { keno: 'Launching 1 Dec', slots: 'Launching soon' };
+  var LAUNCH = { coinflip: 'Launching soon', keno: 'Launching soon', slots: 'Launching soon' };
   var CUR = null, ENABLED = null, IS_ADMIN = false, FEED_T = 0;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -15938,7 +15986,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     w.onclick = function(){ if(typeof startDiscordLogin === 'function') startDiscordLogin(); };
   }
   /* hero button: cycles through the games you can play, one every 5 seconds */
-  var CTA_ORDER = ['mines', 'plinko', 'hilo', 'blackjack', 'keno', 'slots'], ctaI = 0;
+  var CTA_ORDER = ['coinflip', 'mines', 'plinko', 'hilo', 'blackjack', 'keno', 'slots'], ctaI = 0;
   function ctaList(){ return CTA_ORDER.filter(function(k){ return ENABLED ? !!ENABLED[k] : !LAUNCH[k]; }); }
   function ctaShow(k, animate){
     var b = $('gxCta'); if(!b || !GAMES[k]) return;
@@ -16009,7 +16057,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
   }
 
   function paintSwitch(){
-    $('gmSwitch').innerHTML = Object.keys(GAMES).map(function(k){ return '<button type="button" class="' + (k === CUR ? 'on' : '') + '" data-g="' + k + '">' + GAMES[k] + '</button>'; }).join('');
+    $('gmSwitch').innerHTML = Object.keys(GAMES).map(function(k){ return '<button type="button" class="' + (k === CUR ? 'on' : '') + '" data-g="' + k + '"><img src="games/art/icon-' + k + '.webp?v=20261126" alt="">' + GAMES[k] + '</button>'; }).join('');
     $('gmSwitch').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ gmOpen(b.dataset.g); }; });
   }
   window.gmOpen = function(k, fromHistory){
@@ -16017,7 +16065,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     document.documentElement.classList.add('bg-paused');
     CUR = k;
     $('gmLobby').hidden = true; $('gmPlay').hidden = false; $('games').classList.add('playing');
-    var f = $('gmFrame'), src = 'games/' + k + '.html?v=20261201a';   /* bump when a game file changes so browsers fetch the new one */
+    var f = $('gmFrame'), src = 'games/' + k + '.html?v=20261230a';   /* bump when a game file changes so browsers fetch the new one */
     if(f.getAttribute('src') !== src) f.setAttribute('src', src);
     paintSwitch();
     if(!fromHistory && window.history && history.pushState && location.hash !== '#games/' + k) history.pushState({ page: 'games/' + k }, '', '#games/' + k);
@@ -16075,7 +16123,8 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
 /* Jammmy Games leaderboard: amounts are Jammmy Coins, not dollars; it runs per calendar month. */
 (function(){
   if(typeof LB_CASINO_PRIZES === 'undefined') return;
-  LB_CASINO_PRIZES.jammmygames = {1:10000,2:8000,3:6000,4:4000,5:2000,6:1000,7:1000,8:1000,9:1000,10:1000,11:500,12:500,13:500,14:500,15:500,16:500,17:500,18:500,19:500,20:500};
+  LB_CASINO_PRIZES.jammmygames = {1:2500,2:2000,3:1500,4:1000,5:500,6:250,7:250,8:250,9:250,10:250,11:125,12:125,13:125,14:125,15:125,16:125,17:125,18:125,19:125,20:125};   /* 10,000 coins from the December 2026 board; must match GLB_PRIZES_NEW in the worker */
+  LB_CASINO_PRIZES_OLD.jammmygames = { before: Date.UTC(2026, 11, 1), prizes: {1:10000,2:8000,3:6000,4:4000,5:2000,6:1000,7:1000,8:1000,9:1000,10:1000,11:500,12:500,13:500,14:500,15:500,16:500,17:500,18:500,19:500,20:500} };
   CASINO_DISPLAY_NAMES.jammmygames = 'Jammmy Games';
   var COINS = function(){ return CURRENT_LB_CASINO === 'jammmygames'; };
   var COIN_IMG = '<img src="jammmy-coin.webp" alt="" aria-hidden="true">';
@@ -16100,7 +16149,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
     _rows(wagers, rewards);
     if(!COINS()) return;
     /* prizes and pool in coins */
-    var pool = document.getElementById('lbxPool'); if(pool) pool.textContent = (rewards || []).reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0).toLocaleString('en-US');
+    var pool = document.getElementById('lbxPool'); if(pool) pool.textContent = (window._lbRewards || []).reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0).toLocaleString('en-US');
     document.querySelectorAll('#lbxPodium .lbx-step b, #lbFullRows .lbx-row .p em').forEach(function(el){
       el.innerHTML = el.innerHTML.replace(/\$([\d,]+)/, '<span class="lbx-coin">' + COIN_IMG + '$1</span>');
     });
@@ -16370,7 +16419,7 @@ window.fruitSvg = function(key){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function n0(v){ return Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   async function call(path, body){ return botFetch(path, body); }
-  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots', coinflip: 'Coin Flip' };
 
   /* ── Games ── */
   window.agSeeds = async function(){
@@ -16397,9 +16446,9 @@ window.fruitSvg = function(key){
     $('agPageOn').checked = !S.page_off; $('agPageMsg').value = S.page_msg || '';
     $('agPageMsgOut').textContent = S.page_off ? 'Off: players see your message.' : 'On: players can play.';
     $('agGames').innerHTML = Object.keys(NAMES).map(function(k){
-      var g = S.games[k], x = st[k] || { rounds: 0, wagered: 0, paid: 0, wagered_today: 0, paid_today: 0 };
+      var g = S.games[k] || { enabled: false, max_bet: 0 }, x = st[k] || { rounds: 0, wagered: 0, paid: 0, wagered_today: 0, paid_today: 0 };
       var profit = x.wagered - x.paid, today = x.wagered_today - x.paid_today;
-      return '<div class="bt-card ag-g"><h4>' + NAMES[k] + ((k === 'keno' || k === 'slots') && !g.enabled ? ' <small style="font:600 .72rem Poppins;color:#fbbf24">Players see “' + (k === 'slots' ? 'Launching soon' : 'Launching 1 Dec') + '”</small>' : '') + '<label class="bt-f sw sw2"><input type="checkbox" ' + (g.enabled ? 'checked' : '') + ' onchange="agSet(\'' + k + '\',{enabled:this.checked})"> Open to players</label></h4>'
+      return '<div class="bt-card ag-g"><h4>' + NAMES[k] + ((k === 'keno' || k === 'slots' || k === 'coinflip') && !g.enabled ? ' <small style="font:600 .72rem Poppins;color:#fbbf24">Players see “' + 'Launching soon' + '”</small>' : '') + '<label class="bt-f sw sw2"><input type="checkbox" ' + (g.enabled ? 'checked' : '') + ' onchange="agSet(\'' + k + '\',{enabled:this.checked})"> Open to players</label></h4>'
         + '<div class="bt-row"><label class="bt-f" style="flex:1">Max bet (coins)<input type="number" min="1" value="' + g.max_bet + '" onchange="agSet(\'' + k + '\',{max_bet:this.value})"></label>' + (k === 'slots' ? '<small style="flex:1 1 100%;font:500 .74rem Poppins;color:var(--faint)">Bets come in steps (5, 10, 20, 50, 100, 200, 500, 1,000) up to this. A bonus buy costs up to 100× the bet and the max win is 5,000× it.</small>' : '')
         + (k === 'blackjack' ? '<label class="bt-f" style="flex:1">Max side bet (coins)<input type="number" min="1" value="' + g.max_side + '" onchange="agSet(\'' + k + '\',{max_side:this.value})"></label>' : '') + '</div>'
         + '<div class="ag-stats"><div><span>Rounds</span><b>' + n0(x.rounds) + '</b></div><div><span>Wagered</span><b>' + n0(x.wagered) + '</b></div><div><span>Paid out</span><b>' + n0(x.paid) + '</b></div>'
@@ -16968,7 +17017,7 @@ window.fruitSvg = function(key){
   var TX_NAMES = { rank_reward: 'Rank rewards', rank_reward_reversal: 'Rank rewards taken back', redemption: 'Redeemed', redemption_refund: 'Redemption refunds',
     vault_distribution: 'Vault payouts', wager_revoked: 'Vault wager taken back', challenge: 'Challenges', games_lb_prize: 'Games leaderboard prizes',
     slot_request_reward: 'Slot request rewards', daily: 'Daily claims', daily_claim: 'Daily claims', admin: 'Staff changes', admin_adjust: 'Staff changes', manual: 'Staff changes' };
-  var GAME = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var GAME = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots', coinflip: 'Coin Flip' };
   function e(v){ return pccEsc(v == null ? '' : v); }
   function c(n){ return fmtCoins(Number(n) || 0); }
   function usd(n){ return '$' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -17150,9 +17199,11 @@ window.fruitSvg = function(key){
   /* each partner has its own view; the chips switch between them and the address follows (#partners/double) */
   function paintSwitch(){
     var sw = document.getElementById('ptSwitch'); if(!sw) return;
-    function on(k){ return CUR === k ? ' on' : ''; }
+    var rt = document.querySelector('#new .pwx'), dp = rt && rt.getAttribute('data-pt'), cur = dp === 'viperdraw' || dp === 'swoobz' ? dp : CUR;
+    function on(k){ return cur === k ? ' on' : ''; }
     sw.innerHTML = '<h1 class="jth"><span class="jt" data-t="Jammmy">Jammmy</span> <span class="jt y" data-t="Partners">Partners</span></h1>'
       + '<button type="button" class="pt-chip' + on('double') + '" data-k="double"><img class="dbl" src="double.svg" alt="Double"><em class="live-tag">Live</em></button>'
+      + '<button type="button" class="pt-chip' + on('viperdraw') + '" data-k="viperdraw"><img class="vdr" src="viperdraw-logo.svg" alt="ViperDraw"><em class="live-tag">Live</em></button>'
       + '<button type="button" class="pt-chip' + on('swoobz') + '" data-k="swoobz"><img class="swz" src="swoobz-logo.svg" alt="Swoobz"><em class="live-tag">Live</em></button>'
       + P.map(function(p){ return '<button type="button" class="pt-chip' + on(p.key) + '" data-k="' + esc(p.key) + '">' + (p.logo ? '<img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '">' : esc(p.name)) + '</button>'; }).join('');
     sw.querySelectorAll('.pt-chip').forEach(function(b){ b.onclick = function(){ ptShow(b.dataset.k); }; });
@@ -17227,89 +17278,122 @@ window.fruitSvg = function(key){
 (function(){
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
   function money(v, coins){ return coins ? Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' coins' : '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  /* {CTA} = "Code JAMMMY", or "Play Jammmy Games" on our own board. Lines whose value is missing are skipped. */
   var CAPS = [
-    '🏆 {CASINO} LEADERBOARD 🏆\n\n{TOP}\n\n💰 {POOL} up for grabs\n⏰ Ends in {ENDS}\n🔑 Code: JAMMMY\n\n{URL}',
-    '❄️ The {CASINO} race is heating up ❄️\n\n{TOP}\n\nStill time to climb: {ENDS} left!\nCode JAMMMY 👉 {URL}',
-    'Who\'s taking the crown this time? 👑\n\n{TOP}\n\n{CASINO} leaderboard · {POOL} prize pool\nUse code JAMMMY\n{URL}',
-    '📊 Live standings, {CASINO}\n\n{TOP}\n\n⏳ {ENDS} to go. Wager under JAMMMY and get on the board!\n{URL}',
-    'The leaderboard doesn\'t lie 🔥\n\n{TOP}\n\n{POOL} on the line · code JAMMMY\n{URL}',
-    '🎰 {CASINO} x Jammmy\n\n{TOP}\n\nThink you can beat them? {ENDS} left ⏰\nCode: JAMMMY\n{URL}',
-    'Top 3 right now 👀\n\n{TOP}\n\n🏁 Race ends in {ENDS}\n💎 {POOL} prize pool\n🔑 JAMMMY\n{URL}',
-    'Frozen at the top? Not for long 🧊\n\n{TOP}\n\n{CASINO} leaderboard · code JAMMMY · {ENDS} left\n{URL}'
+    '🏆 {CASINO} LEADERBOARD 🏆\n\n{TOP}\n\n💰 {POOL} up for grabs\n⏰ Ends in {ENDS}\n🔑 {CTA}\n\n{URL}',
+    '🍓 The {CASINO} leaderboard is heating up\n\n{TOP}\n\n⏳ {ENDS} left to climb\n{CTA} 👉 {URL}',
+    'Who\'s taking the crown this time? 👑\n\n{TOP}\n\n🎁 {CASINO} · {POOL} prize pool\n{CTA}\n{URL}',
+    '📊 Live standings: {CASINO}\n\n{TOP}\n\n⏳ {ENDS} to go\n{CTA} and get on the board!\n{URL}',
+    'The leaderboard doesn\'t lie 🔥\n\n{TOP}\n\n💰 {POOL} on the line\n{CTA}\n{URL}',
+    'Think you can beat them? 👀\n\n{TOP}\n\n🎰 {CASINO} leaderboard\n⏰ {ENDS} left\n{CTA}\n{URL}',
+    'Top 3 right now 🫙\n\n{TOP}\n\n🏁 Ends in {ENDS}\n💎 {POOL} prize pool\n🔑 {CTA}\n{URL}',
+    'It\'s getting sticky at the top 🍯\n\n{TOP}\n\n🏆 {CASINO} leaderboard\n{CTA}\n{URL}'
   ];
   var FINAL = [
-    '🏁 {CASINO} LEADERBOARD: FINAL RESULTS 🏁\n\n{TOP}\n\nGG to everyone who played! Next race is live now.\nCode JAMMMY 👉 {URL}',
-    'And the winners are… 🥁\n\n{TOP}\n\n{CASINO} race is done. New one already started, code JAMMMY!\n{URL}',
-    '👑 Congrats to our {CASINO} champions!\n\n{TOP}\n\nYour turn next: code JAMMMY\n{URL}'
+    '🏁 {CASINO} LEADERBOARD: FINAL RESULTS 🏁\n\n{TOP}\n\nGG to everyone who played! {CTA} for the next one 👉 {URL}',
+    'And the winners are… 🥁\n\n{TOP}\n\nThe {CASINO} leaderboard is done. {CTA} for the next one!\n{URL}',
+    '👑 Congrats to our {CASINO} champions!\n\n{TOP}\n\nYour turn next: {CTA}\n{URL}'
   ];
   var MED = ['🥇', '🥈', '🥉'];
   var LOOKS = [
-    { name: 'Blueberry', bg: ['#0b1640', '#23348f', '#0b0f2a'], acc: '#8fb4ff', acc2: '#e4ecff', glow: 'rgba(120,160,255,.5)' },
-    { name: 'Aurora', bg: ['#071a2b', '#0f2f46', '#140b2e'], acc: '#5eead4', acc2: '#a5b4fc', glow: 'rgba(94,234,212,.5)', aurora: true },
-    { name: 'Gold rush', bg: ['#1a1205', '#3a2507', '#0f0a03'], acc: '#fbbf24', acc2: '#fde68a', glow: 'rgba(251,191,36,.5)', rays: true },
-    { name: 'Neon', bg: ['#14062b', '#2a0b4d', '#08030f'], acc: '#e879f9', acc2: '#a5b4fc', glow: 'rgba(232,121,249,.5)', grid: true }
+    { name: 'Berry jam', bg: ['#8a17c8', '#3d0f78', '#1a0530'], glow: '255,31,147' },
+    { name: 'Golden jar', bg: ['#a3336b', '#4a1070', '#1c0530'], glow: '255,190,40' },
+    { name: 'Blue raspberry', bg: ['#3b3fd6', '#35107c', '#150534'], glow: '40,170,255' },
+    { name: 'Lime pop', bg: ['#6b1fb8', '#2f0f70', '#120530'], glow: '150,230,40' }
   ];
-  function loadImg(src){ return new Promise(function(r){ var i = new Image(); i.onload = function(){ r(i); }; i.onerror = function(){ r(null); }; i.src = src; }); }
+  function loadImg(src, cors){ return new Promise(function(r){ var i = new Image(); if(cors) i.crossOrigin = 'anonymous'; i.onload = function(){ r(i); }; i.onerror = function(){ r(null); }; if(cors) setTimeout(function(){ r(null); }, 3500); i.src = src; }); }
   function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function out(x, t, px, py, fill, lw){ x.lineJoin = 'round'; x.lineWidth = lw; x.strokeStyle = '#1b0430'; x.strokeText(t, px, py); x.fillStyle = fill; x.fillText(t, px, py); }
+  function fit(x, t, max, size, font){ do{ x.font = font.replace('$', size); size -= 1; }while(x.measureText(t).width > max && size > 12); }
+  function vg(x, y0, y1, a){ var g = x.createLinearGradient(0, y0, 0, y1); a.forEach(function(c, i){ g.addColorStop(i / (a.length - 1), c); }); return g; }
+  /* a jam jar like the ones on the leaderboard page */
+  function jar(x, cx, y, w, h, col, star){
+    var l = cx - w / 2;
+    x.save(); rr(x, l, y + 16, w, h - 16, 34); x.fillStyle = 'rgba(20,4,40,.55)'; x.fill(); x.clip();
+    x.fillStyle = vg(x, y + 40, y + h, col); x.beginPath(); x.moveTo(l, y + 50);
+    x.bezierCurveTo(l + w * .3, y + 34, l + w * .6, y + 66, l + w, y + 46); x.lineTo(l + w, y + h); x.lineTo(l, y + h); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.28)'; [[.8, .84, 6], [.16, .74, 5], [.68, .42, 7], [.36, .88, 4]].forEach(function(b){ x.beginPath(); x.arc(l + w * b[0], y + h * b[1], b[2], 0, 6.29); x.fill(); });
+    x.fillStyle = 'rgba(255,255,255,.34)'; rr(x, l + 18, y + 42, 15, h * .5, 8); x.fill(); rr(x, l + 40, y + 46, 7, h * .28, 4); x.fill();
+    x.restore();
+    rr(x, l, y + 16, w, h - 16, 34); x.lineWidth = 5; x.strokeStyle = 'rgba(235,220,255,.6)'; x.stroke();
+    rr(x, l + 8, y, w - 16, 24, 12); x.fillStyle = vg(x, y, y + 24, ['#f4f1fb', '#a9a2bd', '#6d6685']); x.fill();
+    var fy = y + h * .58; [-1, 1].forEach(function(k){
+      x.fillStyle = '#1a0610'; x.beginPath(); x.ellipse(cx + k * 34, fy, 13, 17, 0, 0, 6.29); x.fill();
+      if(star){ x.fillStyle = '#ffe14a'; x.save(); x.translate(cx + k * 34, fy); x.beginPath(); for(var i = 0; i < 8; i++){ var q = i % 2 ? 3.4 : 11; x.lineTo(Math.sin(i * Math.PI / 4) * q, -Math.cos(i * Math.PI / 4) * q); } x.fill(); x.restore(); }
+      else { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx + k * 34 - 3, fy - 7, 5, 0, 6.29); x.fill(); x.beginPath(); x.arc(cx + k * 34 + 4, fy + 4, 2.4, 0, 6.29); x.fill(); }
+    });
+    x.fillStyle = '#3a0716'; x.beginPath(); x.moveTo(cx - 19, fy + 14); x.quadraticCurveTo(cx, fy + 20, cx + 19, fy + 14); x.quadraticCurveTo(cx + 17, fy + 42, cx, fy + 42); x.quadraticCurveTo(cx - 17, fy + 42, cx - 19, fy + 14); x.fill();
+    x.fillStyle = '#ff5b93'; x.beginPath(); x.ellipse(cx, fy + 35, 10, 6, 0, 0, 6.29); x.fill();
+  }
   async function draw(look, d){
-    var W = 1200, H = 675, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x = c.getContext('2d');
-    try{ await document.fonts.load('400 40px "Lilita One"'); await document.fonts.load('700 20px Poppins'); }catch(e){}
-    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, look.bg[0]); g.addColorStop(.55, look.bg[1]); g.addColorStop(1, look.bg[2]);
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-    var rg = x.createRadialGradient(W * .72, H * .2, 20, W * .72, H * .2, 520); rg.addColorStop(0, look.glow); rg.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = rg; x.fillRect(0, 0, W, H);
-    if(look.aurora){ for(var a = 0; a < 3; a++){ x.save(); x.globalAlpha = .22; x.filter = 'blur(30px)'; x.fillStyle = a % 2 ? look.acc2 : look.acc; x.beginPath(); x.ellipse(W * (.3 + a * .25), 120 + a * 40, 360, 50, -.15 + a * .12, 0, 6.28); x.fill(); x.restore(); } }
-    if(look.rays){ x.save(); x.translate(W * .72, H * .22); for(var r = 0; r < 18; r++){ x.rotate(Math.PI / 9); x.fillStyle = 'rgba(251,191,36,.05)'; x.beginPath(); x.moveTo(0, 0); x.lineTo(900, -60); x.lineTo(900, 60); x.fill(); } x.restore(); }
-    if(look.grid){ x.save(); x.strokeStyle = 'rgba(232,121,249,.08)'; x.lineWidth = 1; for(var gx = 0; gx < W; gx += 40){ x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); } for(var gy = 0; gy < H; gy += 40){ x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); } x.restore(); }
-    /* header */
-    var jar = await loadImg('jar-clean.webp'), coin = await loadImg('jammmy-coin.webp');
-    if(jar) x.drawImage(jar, 48, 34, 74, 74);
-    x.fillStyle = '#fff'; x.font = '400 46px "Lilita One"'; x.textBaseline = 'middle';
-    x.fillText('JammmyRewards', 136, 72);
-    x.font = '700 22px Poppins'; x.fillStyle = look.acc2; x.fillText(d.title, 138, 112);
-    /* code pill */
-    x.save(); rr(x, W - 300, 44, 252, 64, 18); x.fillStyle = 'rgba(0,0,0,.35)'; x.fill(); x.setLineDash([7, 6]); x.strokeStyle = look.acc; x.lineWidth = 2; x.stroke(); x.restore();
-    x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 16px Poppins'; x.fillText('CODE', W - 278, 77);
-    x.fillStyle = look.acc; x.font = '400 34px "Lilita One"'; x.fillText('JAMMMY', W - 214, 78);
+    var W = 1200, H = 675, K = 1.6, c = document.createElement('canvas'); c.width = W * K; c.height = H * K;
+    var x = c.getContext('2d'); x.scale(K, K); x.imageSmoothingQuality = 'high';
+    try{ await document.fonts.load('400 40px "Lilita One"'); await document.fonts.load('700 20px Poppins'); await document.fonts.load('600 20px Poppins'); }catch(e){}
+    var im = await Promise.all([loadImg('jr-logo.webp?v=3'), loadImg('jammmy-coin.webp'), loadImg('jr-crown.webp'), loadImg('jam-l.webp'), loadImg('jam-r.webp'), loadImg('jr-mascot.webp')].concat(d.top.map(function(t){ return t.av ? loadImg(t.av, true) : null; })));
+    var logo = im[0], coin = im[1], crown = im[2], mas = im[5], av = im.slice(6);
+    var g = x.createRadialGradient(W / 2, 250, 40, W / 2, 300, 780); look.bg.forEach(function(q, i){ g.addColorStop(i / 2, q); }); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    /* sun rays and glow behind the winner */
+    x.save(); x.translate(W / 2, 250); x.fillStyle = 'rgba(255,255,255,.045)'; x.rotate(Math.random()); for(var i = 0; i < 16; i++){ x.rotate(Math.PI / 8); x.beginPath(); x.moveTo(0, 0); x.lineTo(1000, -90); x.lineTo(1000, 90); x.fill(); } x.restore();
+    g = x.createRadialGradient(W / 2, 230, 10, W / 2, 230, 330); g.addColorStop(0, 'rgba(' + look.glow + ',.55)'); g.addColorStop(1, 'rgba(' + look.glow + ',0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    [[im[3], 0], [im[4], 1]].forEach(function(q){ if(!q[0]) return; var h = 560, w = h * q[0].naturalWidth / q[0].naturalHeight; x.globalAlpha = .95; x.drawImage(q[0], q[1] ? W - w * .58 : -w * .42, 70, w, h); x.globalAlpha = 1; });
+    if(coin) [[250, 150], [965, 165], [345, 200], [850, 135]].forEach(function(q){ var s = 22 + Math.random() * 20; x.save(); x.translate(q[0] + Math.random() * 30, q[1] + Math.random() * 40); x.rotate(Math.random() * 1.2 - .6); x.drawImage(coin, -s / 2, -s / 2, s, s); x.restore(); });
+    /* header: logo, title, code */
+    x.textBaseline = 'middle';
+    if(logo) x.drawImage(logo, 22, 4, 236, 236 * logo.naturalHeight / logo.naturalWidth);
+    x.textAlign = 'center'; fit(x, d.name1, 520, 50, '400 $px "Lilita One"'); out(x, d.name1, W / 2, 46, vg(x, 24, 68, ['#fff08a', '#ffd21f', '#f59a00']), 10);
+    x.font = '700 18px Poppins'; x.fillStyle = '#fff'; x.fillText(d.final ? 'LEADERBOARD · FINAL RESULTS' : 'LEADERBOARD · LIVE', W / 2, 88);
+    if(mas) x.drawImage(mas, 14, 26, 92, 92 * mas.naturalHeight / mas.naturalWidth);
+    rr(x, W - 268, 30, 236, 66, 18); x.fillStyle = '#1d0538'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#ffc81f'; x.stroke();
+    if(d.coins){ x.font = '700 13px Poppins'; x.fillStyle = '#e3d3f7'; x.fillText('PLAY FREE AT', W - 150, 50); x.font = '700 18px Poppins'; x.fillStyle = '#ffc81f'; x.fillText('jammmyrewards.com', W - 150, 74); }
+    else { x.textAlign = 'left'; x.font = '700 15px Poppins'; x.fillStyle = '#e3d3f7'; x.fillText('CODE', W - 246, 64); x.font = '400 32px "Lilita One"'; x.fillStyle = '#ffc81f'; x.fillText('JAMMMY', W - 192, 65); x.textAlign = 'center'; }
     /* podium */
-    var P = [{ i: 1, cx: 270, top: 300, h: 230 }, { i: 0, cx: 600, top: 240, h: 290 }, { i: 2, cx: 930, top: 330, h: 200 }];
-    var tone = ['#fbbf24', '#cbd5e1', '#e0915c'];
+    var P = [{ i: 1, cx: 300, y: 212, col: ['#ff6bb8', '#ff1f93', '#a80064'], ring: '#dfe6f1' }, { i: 0, cx: 600, y: 168, col: ['#ffdf4a', '#ffb800', '#d97b00'], ring: '#ffc81f' }, { i: 2, cx: 900, y: 232, col: ['#5cc4ff', '#14a0f5', '#0a4fb8'], ring: '#e8985c' }];
+    var noPrize = !d.top.some(function(t){ return t.prize; });
     P.forEach(function(p){
-      var w = d.top[p.i]; var bw = 290;
-      x.save(); rr(x, p.cx - bw / 2, p.top, bw, p.h, 24);
-      var pg = x.createLinearGradient(0, p.top, 0, p.top + p.h); pg.addColorStop(0, 'rgba(255,255,255,.13)'); pg.addColorStop(1, 'rgba(255,255,255,.03)');
-      x.fillStyle = pg; x.fill(); x.lineWidth = 2; x.strokeStyle = tone[p.i]; x.globalAlpha = .9; x.stroke(); x.restore();
-      x.textAlign = 'center';
-      x.font = '400 64px "Lilita One"'; x.fillStyle = tone[p.i]; x.fillText('#' + (p.i + 1), p.cx, p.top + 54);
-      x.font = '700 30px Poppins'; x.fillStyle = '#fff'; x.fillText(w ? w.name : 'Could be you', p.cx, p.top + 116);
-      x.font = '400 34px "Lilita One"'; x.fillStyle = look.acc2; x.fillText(w ? w.amount : '—', p.cx, p.top + 164);
-      if(w && w.prize){ x.font = '700 20px Poppins'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText('Prize ' + w.prize, p.cx, p.top + 204); }
-      x.textAlign = 'left';
+      var w = d.top[p.i], R = p.i ? 40 : 48, y = p.y + R, bw = p.i ? 220 : 250;
+      if(!p.i && crown){ var cw = 84, ch = cw * crown.naturalHeight / crown.naturalWidth; x.drawImage(crown, p.cx - cw / 2, y - R - ch + 14, cw, ch); }
+      x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 18; x.beginPath(); x.arc(p.cx, y, R + 5, 0, 6.29); x.fillStyle = p.ring; x.fill(); x.restore();
+      x.save(); x.beginPath(); x.arc(p.cx, y, R, 0, 6.29); x.clip();
+      var a = av[p.i];
+      if(a){ var m = Math.min(a.naturalWidth, a.naturalHeight); x.drawImage(a, (a.naturalWidth - m) / 2, (a.naturalHeight - m) / 2, m, m, p.cx - R, y - R, R * 2, R * 2); }
+      else { x.fillStyle = vg(x, y - R, y + R, p.col); x.fillRect(p.cx - R, y - R, R * 2, R * 2); x.font = '400 ' + (R + 4) + 'px "Lilita One"'; x.fillStyle = '#fff'; x.fillText(w ? w.name.charAt(0).toUpperCase() : '?', p.cx, y + 2); }
+      x.restore();
+      rr(x, p.cx - 24, y + R - 10, 48, 26, 13); x.fillStyle = p.ring; x.fill(); x.font = '700 16px Poppins'; x.fillStyle = '#25083f'; x.fillText('#' + (p.i + 1), p.cx, y + R + 4);
+      var ty = y + R + 36; fit(x, w ? w.name : 'Open spot', bw, p.i ? 28 : 32, '400 $px "Lilita One"'); out(x, w ? w.name : 'Open spot', p.cx, ty, '#fff', 6);
+      if(w){ x.font = '700 18px Poppins'; x.fillStyle = '#f0e4ff'; x.fillText(w.amount, p.cx, ty + 30); }
+      var jy = ty + 52;
+      if(!noPrize){ var pt = w && w.prize || '—'; x.font = '400 25px "Lilita One"'; var ic = d.coins && coin ? 32 : 0, pw = x.measureText(pt).width + 38 + ic; rr(x, p.cx - pw / 2, jy - 2, pw, 40, 20); x.fillStyle = vg(x, jy, jy + 38, [p.col[0], p.col[1]]); x.fill();
+        x.fillStyle = p.i === 1 || p.i === 2 ? '#fff' : '#3a1a00'; if(ic) x.drawImage(coin, p.cx - pw / 2 + 13, jy + 4, 28, 28); x.fillText(pt, p.cx + ic / 2, jy + 19); jy += 48; }
+      jar(x, p.cx, jy, bw, 596 - jy, p.col, !p.i);
     });
     /* footer */
-    x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(0, H - 82, W, 82);
-    if(coin) x.drawImage(coin, 48, H - 62, 42, 42);
-    x.font = '700 24px Poppins'; x.fillStyle = '#fff'; x.fillText(d.pool + ' prize pool', 102, H - 40);
-    x.textAlign = 'right'; x.fillStyle = look.acc2; x.fillText(d.ends ? (d.final ? d.ends : 'Ends in ' + d.ends) : 'jammmyrewards.com', W - 48, H - 40); x.textAlign = 'left';
+    x.fillStyle = '#19042c'; x.fillRect(0, H - 66, W, 66);
+    var rb = x.createLinearGradient(0, 0, W, 0); ['#ff6a00', '#ff1f93', '#8a17f0', '#8ddc12', '#14a7f5', '#ffc81f', '#f0142e'].forEach(function(q, k){ rb.addColorStop(k / 6, q); }); x.fillStyle = rb; x.fillRect(0, H - 69, W, 4);
+    x.textAlign = 'left'; x.font = '400 25px "Lilita One"'; x.fillStyle = '#ffc81f';
+    if(d.pool){ if(coin) x.drawImage(coin, 36, H - 50, 36, 36); x.fillText(d.pool, 82, H - 31); var pwid = x.measureText(d.pool).width; x.font = '600 18px Poppins'; x.fillStyle = '#fff'; x.fillText('prize pool', 92 + pwid, H - 31); }
+    else { x.font = '700 18px Poppins'; x.fillStyle = '#fff'; x.fillText('jammmyrewards.com', 36, H - 31); }
+    if(!d.coins){ x.textAlign = 'center'; x.font = '600 15px Poppins'; x.fillStyle = '#b9a4d3'; x.fillText('18+ · Play responsibly', W / 2, H - 31); }
+    x.textAlign = 'right'; x.font = '700 19px Poppins'; x.fillStyle = '#fff'; x.fillText(d.ends ? (d.final ? d.ends : 'Ends in ' + d.ends) : (d.pool ? 'jammmyrewards.com' : ''), W - 36, H - 31); x.textAlign = 'left';
     return c;
   }
   function data(){
     var casino = CURRENT_LB_CASINO, coins = casino === 'jammmygames', name = (CASINO_DISPLAY_NAMES[casino] || casino);
-    var top = (_lastLbWagers || []).slice(0, 3), prizes = lbPrizeTable(casino) || {};
+    var top = (_lastLbWagers || []).slice(0, 3), prizes = {};
+    (window._lbRewards || []).forEach(function(p){ prizes[p.place] = p.winnings; });
     var pool = 0; Object.keys(prizes).forEach(function(k){ pool += Number(prizes[k]) || 0; });
-    var cd = document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';
+    var cd = casino !== 'viperdraw' && document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';   /* ViperDraw sends no end date */
     var final = LB_RACE === 'previous';
     return { casino: name, coins: coins, final: final,
-      title: name.toUpperCase() + (final ? ' LEADERBOARD · FINAL RESULTS' : ' LEADERBOARD · LIVE'),
-      pool: coins ? pool.toLocaleString() + ' coins' : '$' + pool.toLocaleString(),
+      name1: name.toUpperCase(),
+      pool: !pool ? '' : coins ? pool.toLocaleString() + ' coins' : '$' + pool.toLocaleString(),
       ends: final ? 'Final results' : (cd && cd !== 'ENDED' ? cd : ''),
-      top: top.map(function(w, i){ return { name: maskUsername(w.name), amount: money(w.wager, coins), prize: prizes[i + 1] ? (coins ? Number(prizes[i + 1]).toLocaleString() + ' coins' : '$' + Number(prizes[i + 1]).toLocaleString()) : '' }; }) };
+      top: top.map(function(w, i){ return { name: maskUsername(w.name), av: w.avatarUrl || '', amount: (coins ? money(w.wager, coins) : lbxVal(w.wager)) + (!coins && lbxIsPts() ? '' : ' wagered'), prize: prizes[i + 1] ? (coins ? Number(prizes[i + 1]).toLocaleString() : '$' + Number(prizes[i + 1]).toLocaleString()) : '' }; }) };
   }
   function caption(d){
     var pool = d.final ? FINAL : CAPS, tpl = pick(pool), n = 0;
     while(tpl === _lastTpl && n++ < 6) tpl = pick(pool);
     _lastTpl = tpl;
+    tpl = tpl.split('\n').filter(function(l){ return !(l.indexOf('{POOL}') >= 0 && !d.pool) && !(l.indexOf('{ENDS}') >= 0 && !d.ends); }).join('\n').replace(/\{CTA\}/g, d.coins ? 'Play Jammmy Games' : 'Code JAMMMY');
     var top = d.top.map(function(t, i){ return MED[i] + ' ' + t.name + ' · ' + t.amount; }).join('\n');
     return tpl.replace(/\{CASINO\}/g, d.casino.toUpperCase() === d.casino ? d.casino : d.casino).replace('{TOP}', top).replace(/\{POOL\}/g, d.pool).replace(/\{ENDS\}/g, d.ends || 'soon').replace(/\{URL\}/g, 'https://jammmyrewards.com/#leaderboards');
   }
@@ -17325,7 +17409,7 @@ window.fruitSvg = function(key){
     m.querySelector('.sx-img').src = CUR.url;
     m.querySelector('.sx-cap').value = cap;
     m.querySelector('.sx-dl').href = CUR.url; m.querySelector('.sx-dl').setAttribute('download', CUR.file);
-    m.querySelector('.sx-look').textContent = look.name + ' look';
+    m.querySelector('.sx-look').textContent = look.name;
     return true;
   }
   window.shareLeaderboardOnX = shareLeaderboardOnX = async function(){
@@ -17333,7 +17417,7 @@ window.fruitSvg = function(key){
     var o = document.createElement('div'); o.id = 'shareXModal'; o.className = 'sx-o';
     o.onclick = function(e){ if(e.target === o) closeShareXModal(); };
     o.innerHTML = '<div class="sx-box" role="dialog" aria-label="Share on X"><button class="sx-x" onclick="closeShareXModal()" aria-label="Close">✕</button>'
-      + '<div class="sx-h">Share the leaderboard</div><div class="sx-imgw"><img class="sx-img" alt="Leaderboard picture"><span class="sx-look"></span></div>'
+      + '<div class="sx-h">Share the leaderboard <span class="sx-look"></span></div><div class="sx-imgw"><img class="sx-img" alt="Leaderboard picture"></div>'
       + '<textarea class="sx-cap" rows="6" aria-label="Post text"></textarea>'
       + '<div class="sx-btns"><button type="button" class="sx-b sx-shuffle" onclick="sxShuffle()">🎲 New look</button><a class="sx-b sx-dl">⬇ Download picture</a>'
       + '<button type="button" class="sx-b sx-native" onclick="sxNative()" hidden>📤 Share</button><button type="button" class="sx-b sx-post" onclick="sxPost()">Post on 𝕏</button></div>'
@@ -17420,7 +17504,7 @@ window.fruitSvg = function(key){
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(n){ return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function left(ms){ var s = Math.max(0, Math.floor((ms - Date.now()) / 1000)); if(s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h'; if(s >= 3600) return Math.floor(s / 3600) + 'h ' + Math.floor(s / 60) % 60 + 'm'; return Math.floor(s / 60) + 'm'; }
-  var GN = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var GN = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots', coinflip: 'Coin Flip' };
   var CH = null, SENT = {};
   try{ SENT = JSON.parse(localStorage.getItem('jr_ch_sent') || '{}') || {}; }catch(e){}
   async function loadCh(){ try{ var r = await fetch(AUTH_API + '/api/challenges'); CH = await r.json(); }catch(e){} return CH; }
@@ -17472,7 +17556,7 @@ window.fruitSvg = function(key){
   window.addEventListener('message', function(e){ if(e.origin === location.origin && e.data && e.data.type === 'jg-challenge') setTimeout(function(){ loadCh().then(paintCh); }, 1500); });
 
   /* Live wins strip on the Games lobby: today's biggest wins + latest wins + challenge winners */
-  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓' };
+  var ICON = { blackjack: '🃏', mines: '💎', plinko: '🟡', hilo: '🔼', keno: '🎱', slots: '🍓', coinflip: '🪙' };
   async function bb(){
     var home = $('games'); if(!home || !home.classList.contains('show') || document.hidden) return;
     try{
@@ -17697,7 +17781,7 @@ window.fruitSvg = function(key){
 /* Admin → Games: live running total from Jammmy's side (coins bet minus coins paid back). */
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots' };
+  var NAMES = { blackjack: 'Blackjack', mines: 'Mines', plinko: 'Plinko', hilo: 'HiLo', keno: 'Keno', slots: 'Jammin Slots', coinflip: 'Coin Flip' };
   var S = { range: '24h', game: '', pts: [], cur: null, tot: { wagered: 0, paid: 0, rounds: 0 }, from: 0, busy: false, gen: 0, loadedAt: 0 };
   var V = { yMin: -1, yMax: 1, shown: 0, numFrom: 0, numTo: 0, numAt: 0, tail: null, hover: -1 };
   var cv, ctx, W = 0, H = 0, DPR = 1, raf = 0, pollT = 0;
@@ -19744,7 +19828,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   if(!_t) return;
   window.lbTab = lbTab = function(btn, casino){
     if(casino === 'powerwin' || casino === 'treasuregg'){ casino = 'double'; btn = document.querySelector('.lbt[onclick*="\'double\'"]'); }
-    var nm = { double: 'Double', treasuregg: 'TreasureGG', jammmygames: 'Jammmy Games' }[casino] || 'Double';
+    var nm = { double: 'Double', treasuregg: 'TreasureGG', jammmygames: 'Jammmy Games', viperdraw: 'ViperDraw' }[casino] || 'Double';
     document.querySelectorAll('.lbx-site').forEach(function(el){ el.textContent = nm; });
     return _t(btn, casino);
   };
@@ -19797,6 +19881,50 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     if(c !== 'swoobz') return _g(c);
     nav('leaderboards'); setTimeout(function(){ lbTab(document.querySelector('.lbt[onclick*="swoobz"]'), 'swoobz'); }, 60);
   };
+})();
+</script>
+<script>
+/* ViperDraw (30 Dec 2026): partners-page view, leaderboard tab (their Streamer API via the worker) and the animated banner */
+(function(){
+  var _pv = window.ptView;
+  if(_pv) window.ptView = function(k){
+    if(k !== 'viperdraw') return _pv(k);
+    var root = document.querySelector('#new .pwx'); if(!root) return;
+    _pv('double'); root.setAttribute('data-pt', 'viperdraw');
+    document.querySelectorAll('#ptSwitch .pt-chip').forEach(function(c){ c.classList.toggle('on', c.dataset.k === 'viperdraw'); });
+  };
+  if(/viperdraw/.test(location.hash) && window.ptView) setTimeout(function(){ ptView('viperdraw'); }, 80);
+  var sec = document.getElementById('leaderboards'), note = document.getElementById('vdLbN'), _t = window.lbTab;
+  if(_t) window.lbTab = lbTab = function(btn, casino){
+    var v = casino === 'viperdraw';
+    if(sec){ sec.classList.toggle('lb-vdr', v); sec.classList.remove('vdr-soon', 'vdr-life'); }
+    if(v && LB_RACE === 'previous'){ CURRENT_LB_CASINO = 'viperdraw'; lbRace('current'); }   /* ViperDraw only sends one board */
+    var out = _t(btn, casino);
+    if(v){ var s = document.getElementById('lbxSub'); if(s) s.innerHTML = 'Play on ViperDraw under code <b>JAMMMY</b> and climb the board.'; }
+    return out;
+  };
+  /* called with every ViperDraw reply; false = nothing to draw yet */
+  window.vdrState = function(d){
+    var m = d.meta || {}, soon = !!(d.error || m.comingSoon), life = m.source !== 'campaign';
+    if(sec){ sec.classList.toggle('vdr-soon', soon); sec.classList.toggle('vdr-life', !soon && life); }
+    if(note) note.innerHTML = soon ? '' : life ? 'All-time wagering on code <b>JAMMMY</b>. Prizes show up here when a leaderboard is running.' : 'Standings and prizes come straight from ViperDraw.';
+    var n = ((m.leaderboard && m.leaderboard.leaderboardRewards) || []).length, pn = document.getElementById('lbxPaidN');
+    if(pn && n) pn.textContent = n === 1 ? 'First place paid' : 'Top ' + n + ' paid';
+    return !soon;
+  };
+  var _g = window.goToLeaderboard;
+  if(_g) window.goToLeaderboard = goToLeaderboard = function(c){
+    if(c !== 'viperdraw') return _g(c);
+    nav('leaderboards'); setTimeout(function(){ lbTab(document.querySelector('.lbt[onclick*="viperdraw"]'), 'viperdraw'); }, 60);
+  };
+  /* banner plays while it is on screen; the still picture stays underneath until it does */
+  if(!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var b = e.target, v = b.querySelector('video');
+    if(e.isIntersecting){ if(!v.src) v.src = b.offsetWidth * (window.devicePixelRatio || 1) > 1300 ? 'viperdraw-banner.mp4' : 'viperdraw-banner-s.mp4'; var p = v.play(); if(p && p.then) p.then(function(){ b.classList.add('vid'); }).catch(function(){}); }
+    else v.pause();
+  }); }, { threshold: .2 });
+  document.querySelectorAll('.vd-ban').forEach(function(el){ io.observe(el); });
 })();
 </script>
 <script>
@@ -21795,6 +21923,67 @@ html body #lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(180deg,#54209a,
 .jt-card::before{background:linear-gradient(90deg,#ff6a00,#ff1f93 18%,#8a17f0 38%,#8ddc12 56%,#14a7f5 72%,#ffc81f 88%,#f0142e)}
 .jt-next{background:var(--jamg)!important;box-shadow:var(--btnsh)!important}.jt-dots i.on{background:#ff1f93}.jt-k{color:#ff9ed0}.jt-p b,.jt-cash b{color:var(--gold)}
 .jt-card.hero .jt-skip{width:100%;text-align:center}
+
+/* ViperDraw partner (30 Dec 2026) */
+.vd-ban{position:relative;display:block;aspect-ratio:4/1;border-radius:clamp(10px,1.6vw,20px);overflow:hidden;background:#150b28;border:1px solid var(--line-2);transition:transform .25s}
+.vd-ban:hover{transform:translateY(-3px)}.vd-ban:focus-visible{outline:3px solid #cdb4ff;outline-offset:3px}
+.vd-ban img,.vd-ban video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vd-ban video{opacity:0;transition:opacity .3s}.vd-ban.vid video{opacity:1}
+.pwx[data-pt="viperdraw"] #pt-sec-viperdraw{display:block;animation:ptxIn .5s cubic-bezier(.2,.9,.3,1) both}
+.pwx[data-pt="viperdraw"]{min-height:70vh}
+#new .vdx{--sz-o:#a06bff;--sz-o2:#c4a1ff}
+#new .vdx .vd-top{margin-bottom:22px}
+#new .vdx .swx-hero{background:linear-gradient(120deg,#4a1a8c,#2a0a4e 70%)!important;text-align:center;padding:34px 22px 38px}
+#new .vdx .vdx-logo{display:block;width:min(300px,70%);height:auto;margin:22px auto 18px}
+#new .vdx .swx-h1{max-width:22ch;margin-inline:auto}#new .vdx .swx-lead{margin-inline:auto}#new .vdx .swx-acts{justify-content:center}
+#new .vdx .swx-stats b{color:#fff;white-space:normal}#new .vdx .swx-lb .swx-go{border:0;cursor:pointer;font-family:'Poppins',sans-serif;flex:none}
+.pt-switch .pt-chip[data-k="viperdraw"]{--pc:160,107,255}
+.pt-switch .pt-chip img.vdr{height:27px;max-width:150px}
+.lbx-tabs .lbt img.vdr{height:24px;width:auto}
+@media(max-width:640px){.pt-switch .pt-chip img.vdr{height:auto;width:100%;max-width:88px}.lbx-tabs .lbt img.vdr{height:auto!important;width:100%;max-width:78px}}
+.vd-lb{display:none;max-width:860px;margin:22px auto 0}
+#leaderboards.lb-vdr .vd-lb{display:block}
+.vd-lb-soon{display:none;margin-top:22px}.vd-lb-soon h3{margin:0 0 6px;font:400 1.8rem/1.1 'Lilita One',sans-serif;color:#fff}.vd-lb-soon p{margin:0 auto;max-width:50ch;color:#d8c6ee;line-height:1.6}
+.vd-lb-n{margin:16px 0 0;color:#d8c6ee}.vd-lb-n:empty{display:none}
+.vd-lb-a{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+#leaderboards .vd-lb a.swx-go{min-height:52px;border-radius:16px;background:var(--jamg)!important;color:#fff!important;box-shadow:var(--btnsh)!important}
+.vd-lb .swx-code{min-height:52px;border-radius:16px;background:#1d0538;box-shadow:inset 0 0 0 2px var(--gold)}.vd-lb .swx-code b{color:var(--gold);font-family:'Lilita One',sans-serif}
+.vd-lb .swx-code>span:last-child{border-radius:10px;background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00}
+#leaderboards.lb-vdr :is(#lbxRaceTog,#lbxHow,#lbxNotice,.lbx-cd,.lbx-cta,.lbx-notes){display:none!important}
+#leaderboards.lb-vdr #lbxInfo{grid-template-columns:minmax(0,320px)!important;justify-content:center}
+#leaderboards.lb-vdr:is(.vdr-soon,.vdr-life) #lbxInfo{display:none!important}
+#leaderboards.lb-vdr.vdr-soon :is(#lbxPodium,#lb-full-list,#lbxLivePill){display:none!important}
+#leaderboards.lb-vdr.vdr-soon .vd-lb-soon{display:block}
+#leaderboards.lb-vdr.vdr-life .lbx-row>.p{visibility:hidden}
+#leaderboards.lb-vdr.vdr-life .lbx-step{display:none}
+
+/* share the leaderboard window */
+.sx-box{background:linear-gradient(180deg,#43167a,#230646)!important;border:1px solid var(--line-2)!important}
+.sx-imgw{background:#1d0538!important}.sx-cap{background:#1d0538!important;border:1px solid var(--line-2)!important;color:#fff!important;scrollbar-width:thin;scrollbar-color:#8a4fd0 transparent}
+.sx-h .sx-look{position:static!important;display:inline-block;margin-left:8px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.12)!important;color:#ffd2ea;font:600 .74rem 'Poppins',sans-serif;vertical-align:middle}
+.sx-b{border-radius:14px!important}.sx-b.sx-native{background:var(--jamg)!important;border:0!important;color:#fff!important;box-shadow:var(--btnsh)!important}
+.sx-b.sx-shuffle,.sx-b.sx-dl{background:#5a259c!important;border:1px solid var(--line-2)!important;color:#fff!important}
+
+/* games lobby: 7 games, three big cards then four */
+#games .gm-coin{--gc:rgba(255,200,31,.36);--gs:rgba(255,200,31,.7)}
+#games .gx-chips i.new{background:#8ddc12;color:#1f3d00;border-color:transparent}
+#games .gm-card{background:radial-gradient(90% 120% at 100% 30%,var(--gc,rgba(255,79,184,.3)),transparent 64%),linear-gradient(170deg,#4a1a8a,#250a49)}
+@media(min-width:1101px){#games .gm-grid{grid-template-columns:repeat(12,minmax(0,1fr))}#games .gm-card{grid-column:span 3}#games .gm-card:nth-child(-n+3){grid-column:span 4}
+#games .gm-card:nth-child(n+4){grid-template-columns:minmax(0,1fr) 40%;padding:20px 12px 18px 18px}#games .gm-card:nth-child(n+4) .gm-name{font-size:1.55rem}#games .gm-card:nth-child(n+4) .gm-meta{font-size:.8rem}}
+@media(max-width:1100px){#games .gm-card:first-child{grid-column:1/-1}}
+@media(max-width:700px){#games .gm-card:first-child{flex-direction:row;flex-wrap:wrap;text-align:left;padding:14px 16px}#games .gm-card:first-child .gx-txt{align-items:flex-start;flex:1 1 150px}#games .gm-card:first-child .gx-chips{justify-content:flex-start}#games .gm-card:first-child .gm-art{margin:0;order:0}#games .gm-card:first-child .gm-tag{width:100%;justify-content:center}}
+/* game switcher */
+#games .gm-switch button{display:inline-flex;align-items:center;gap:7px}#games .gm-switch button img{width:24px;height:24px;object-fit:contain}
+#games .gm-switch button.on{background:linear-gradient(180deg,#ffdc4a,#f9a800)!important;color:#3a1a00!important;border-color:transparent!important;box-shadow:0 3px 0 #a86200!important}
+
+/* ViperDraw offers */
+.vdx-of{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.vdx-of>div{grid-column:span 2;position:relative;padding:22px 18px 20px;border-radius:22px;text-align:center;background:radial-gradient(90% 70% at 50% 0,rgba(176,120,255,.34),transparent 70%),var(--card);border:1px solid var(--line-2)}
+.vdx-of>div:nth-child(-n+2){grid-column:span 3}
+.vdx-of img{width:58px;height:58px;object-fit:contain;margin-bottom:6px}.vdx-of small{display:block;font:600 .84rem 'Poppins';color:#d8c6ee}
+.vdx-of b{display:block;font:400 clamp(2.3rem,4.4vw,3.3rem)/1 'Lilita One',sans-serif;color:var(--gold)}.vdx-of h3{margin:6px 0 6px;font:400 1.22rem/1.2 'Lilita One',sans-serif;color:#fff}.vdx-of p{margin:0;font-size:.9rem;line-height:1.5;color:#d8c6ee}
+@media(max-width:820px){.vdx-of{grid-template-columns:1fr 1fr;gap:10px}.vdx-of>div,.vdx-of>div:nth-child(-n+2){grid-column:auto;padding:18px 10px 16px}.vdx-of>div:first-child{grid-column:1/-1}.vdx-of p{font-size:.82rem}.vdx-of h3{font-size:1.05rem}}
+#games .gx-cta{display:inline-flex;align-items:center;justify-content:center}#games .gx-cta .gx-cta-in{display:inline-flex;align-items:center;gap:8px}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
