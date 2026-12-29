@@ -20082,6 +20082,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       + '</a>';
   }
 
+  /* Instagram picture links expire: swap a dead one for the mascot */
+  document.addEventListener('error', function(e){
+    var im = e.target; if(!im || im.tagName !== 'IMG' || !im.closest) return;
+    var box = im.closest('.jpc-card, .sx-media'); if(!box || !(im.classList.contains('fg') || im.classList.contains('bg'))) return;
+    box.classList.add('no-pic'); if(im.classList.contains('bg')){ im.remove(); return; } im.classList.add('mascot'); im.removeAttribute('srcset'); if(im.src.indexOf('mascot-base') < 0) im.src = 'mascot-base.webp';
+  }, true);
+
   /* centre card bigger: scale and fade each card by its distance from the middle of the track */
   var cards = [], raf = 0, cur = 0;
   function paint(){
@@ -20339,6 +20346,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   ];
   var i = 0, root = null, mascot = null;
   function build(){
+    root = document.createElement('div'); root.className = 'jt'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Site tour');
     root.innerHTML = '<div class="jt-back"></div><div class="jt-spot"></div><div class="jt-card" tabindex="-1"><div class="jt-mas"></div><div class="jt-body"><span class="jt-k"></span><h3></h3><p class="jt-p"></p><div class="jt-earn"></div><p class="jt-small"></p>'
       + '<div class="jt-foot"><div class="jt-dots">' + STEPS.map(function(){ return '<i></i>'; }).join('') + '</div><span class="grow"></span><button type="button" class="jt-skip">Skip</button><button type="button" class="jt-prev">Back</button><button type="button" class="jt-next">Next</button></div></div></div>';
     document.body.appendChild(root);
@@ -21674,11 +21682,11 @@ html body #lbxPodium .lbx-pod.p1 .lbx-step b{font-size:1.85rem}
 /* ===== page titles: chunky pink and gold, like the logo ===== */
 html body .page h1.jth,html body h1.jth{display:block;width:100%;margin:10px 0 16px;font:400 clamp(2.6rem,5.6vw,4.3rem)/1.06 'Lilita One',sans-serif;letter-spacing:.012em;background:none!important;-webkit-text-fill-color:initial;color:inherit;filter:none!important;animation:none;isolation:isolate;transform:skewX(-6deg);transform-origin:0 100%}
 html body h1.jth .jt{position:relative;display:inline-block;white-space:nowrap;background:none!important;-webkit-text-fill-color:#1b0230;color:#1b0230;text-shadow:0.075em 0.000em 0 #1b0230,0.068em 0.033em 0 #1b0230,0.047em 0.059em 0 #1b0230,0.017em 0.073em 0 #1b0230,-0.017em 0.073em 0 #1b0230,-0.047em 0.059em 0 #1b0230,-0.068em 0.033em 0 #1b0230,-0.075em 0.000em 0 #1b0230,-0.068em -0.033em 0 #1b0230,-0.047em -0.059em 0 #1b0230,-0.017em -0.073em 0 #1b0230,0.017em -0.073em 0 #1b0230,0.047em -0.059em 0 #1b0230,0.068em -0.033em 0 #1b0230,0.075em 0.100em 0 #1b0230,0.068em 0.133em 0 #1b0230,0.047em 0.159em 0 #1b0230,0.017em 0.173em 0 #1b0230,-0.017em 0.173em 0 #1b0230,-0.047em 0.159em 0 #1b0230,-0.068em 0.133em 0 #1b0230,-0.075em 0.100em 0 #1b0230,-0.068em 0.067em 0 #1b0230,-0.047em 0.041em 0 #1b0230,-0.017em 0.027em 0 #1b0230,0.017em 0.027em 0 #1b0230,0.047em 0.041em 0 #1b0230,0.068em 0.067em 0 #1b0230!important}
-.jt::before,.jt::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap}
-.jt::before{color:#9a0058;-webkit-text-fill-color:#9a0058;text-shadow:0 .02em 0 #9a0058,0 .04em 0 #9a0058,0 .06em 0 #9a0058,0 .08em 0 #9a0058}
-.jt::after{background:linear-gradient(180deg,#ff8cc9 6%,#ff2d9e 34%,#fb068f 62%,#e0007c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
-.jt.y::before{color:#b45c00;-webkit-text-fill-color:#b45c00;text-shadow:0 .02em 0 #b45c00,0 .04em 0 #b45c00,0 .06em 0 #b45c00,0 .08em 0 #b45c00}
-.jt.y::after{background:linear-gradient(180deg,#fff08a 6%,#ffd21f 36%,#fdb900 66%,#f59a00);-webkit-background-clip:text;background-clip:text}
+.jth .jth .jt::before,.jth .jt::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap}
+.jth .jt::before{color:#9a0058;-webkit-text-fill-color:#9a0058;text-shadow:0 .02em 0 #9a0058,0 .04em 0 #9a0058,0 .06em 0 #9a0058,0 .08em 0 #9a0058}
+.jth .jt::after{background:linear-gradient(180deg,#ff8cc9 6%,#ff2d9e 34%,#fb068f 62%,#e0007c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.jth .jt.y::before{color:#b45c00;-webkit-text-fill-color:#b45c00;text-shadow:0 .02em 0 #b45c00,0 .04em 0 #b45c00,0 .06em 0 #b45c00,0 .08em 0 #b45c00}
+.jth .jt.y::after{background:linear-gradient(180deg,#fff08a 6%,#ffd21f 36%,#fdb900 66%,#f59a00);-webkit-background-clip:text;background-clip:text}
 #leaderboards h1.jth,.pt-switch h1.jth{text-align:center;transform-origin:50% 100%}
 .pt-switch h1.jth{margin-bottom:22px!important}
 .bth-head h1.jth{display:block!important}
@@ -21776,6 +21784,17 @@ html body #lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(180deg,#54209a,
 @media(max-width:760px){#lrStudio.lrs3 .lrx-b{font-size:.62rem;letter-spacing:-.01em}}
 /* logo file has a 32px clear border so its outline is never cut off */
 .jm-lock-i>img,.jm-sweep{inset:-3.4% auto auto -1.914%!important;width:103.828%!important;height:106.801%!important}
+
+.jpc-card.no-pic,.sx-media.no-pic{background:radial-gradient(70% 60% at 50% 40%,#c0238a,#3b1268)!important}
+.jpc-card.no-pic .jpc-play{display:none}
+:is(.jpc-card,.sx-media) img.fg.mascot{object-fit:contain!important;padding:14% 18% 34%;box-sizing:border-box}
+.sx-media img.fg.mascot{padding:8%}
+/* welcome tour in the new colours */
+.jt-card{background:linear-gradient(180deg,#43167a,#260748)!important;border:1px solid var(--line-2)!important}
+.jt-card::after{background:#43167a!important}.jt-card.above::after{background:#260748!important}
+.jt-card::before{background:linear-gradient(90deg,#ff6a00,#ff1f93 18%,#8a17f0 38%,#8ddc12 56%,#14a7f5 72%,#ffc81f 88%,#f0142e)}
+.jt-next{background:var(--jamg)!important;box-shadow:var(--btnsh)!important}.jt-dots i.on{background:#ff1f93}.jt-k{color:#ff9ed0}.jt-p b,.jt-cash b{color:var(--gold)}
+.jt-card.hero .jt-skip{width:100%;text-align:center}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
