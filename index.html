@@ -8314,7 +8314,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <div><img src="icons/trophy.webp" alt="" loading="lazy"><small>Up to</small><b>70K</b><h3>wager milestones</h3><p>Rewards as you pass each wager milestone.</p></div>
         </div>
         <div class="swx-lb">
-          <div><h2>Jammmy's ViperDraw leaderboard</h2><p>See who's on top among the players on code JAMMMY.</p></div>
+          <div id="vdHd"><h2>Jammmy's ViperDraw leaderboard</h2><p>See who's on top among the players on code JAMMMY.</p></div>
           <button type="button" class="swx-go" onclick="goToLeaderboard('viperdraw')">See the leaderboard</button>
         </div>
         <ol class="swx-steps">
@@ -10318,7 +10318,7 @@ function shareLeaderboardOnX(){
 
   var dates = document.getElementById('lb2-dates') ? document.getElementById('lb2-dates').textContent : '';
   var countdown = document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';
-  if(casino === 'viperdraw') dates = countdown = '';   /* ViperDraw sends no dates */
+  if(casino === 'viperdraw' && !_realPeriodOverride) dates = countdown = '';   /* no campaign running: no dates */
   var leaderboardUrl = 'https://jammmyrewards.com/#leaderboards';
 
   var caption = casinoLabel + (LB_RACE === 'previous' ? ' LEADERBOARD \u2014 FINAL RESULTS \ud83c\udfc1\n\n' : ' LEADERBOARD \ud83c\udfc6\n\n')
@@ -17501,7 +17501,7 @@ window.fruitSvg = function(key){
     var top = (_lastLbWagers || []).slice(0, 3), prizes = {};
     (window._lbRewards || []).forEach(function(p){ prizes[p.place] = p.winnings; });
     var pool = 0; Object.keys(prizes).forEach(function(k){ pool += Number(prizes[k]) || 0; });
-    var cd = casino !== 'viperdraw' && document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';   /* ViperDraw sends no end date */
+    var cd = (casino !== 'viperdraw' || _realPeriodOverride) && document.getElementById('lb-cd2') ? document.getElementById('lb-cd2').textContent : '';
     var final = LB_RACE === 'previous';
     return { casino: name, coins: coins, final: final,
       name1: name.toUpperCase(),
@@ -20006,9 +20006,20 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 <script>
 /* ViperDraw (30 Dec 2026): partners-page view, leaderboard tab (their Streamer API via the worker) and the animated banner */
 (function(){
+  /* partners page: the running campaign's prize pool and end date */
+  function vdHead(){
+    var h = document.getElementById('vdHd'); if(!h || h._at > Date.now() - 6e4) return; h._at = Date.now();
+    fetch(LB_PROXY_URL + '?casino=viperdraw').then(function(r){ return r.json(); }).then(function(d){
+      var m = d.meta || {}, w = (m.leaderboard && m.leaderboard.leaderboardRewards) || [], end = m.endDate && new Date(m.endDate), sum = w.reduce(function(a, x){ return a + (Number(x.winnings) || 0); }, 0);
+      if(!sum || !(end > new Date())) return;
+      h.querySelector('h2').textContent = '$' + sum.toLocaleString('en-US') + ' ViperDraw leaderboard';
+      h.querySelector('p').textContent = 'The top ' + w.length + ' players on code JAMMMY win. Ends ' + end.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + '.';
+    }).catch(function(){});
+  }
   var _pv = window.ptView;
   if(_pv) window.ptView = function(k){
     if(k !== 'viperdraw') return _pv(k);
+    vdHead();
     var root = document.querySelector('#new .pwx'); if(!root) return;
     _pv('double'); root.setAttribute('data-pt', 'viperdraw');
     document.querySelectorAll('#ptSwitch .pt-chip').forEach(function(c){ c.classList.toggle('on', c.dataset.k === 'viperdraw'); });
@@ -20017,7 +20028,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   var sec = document.getElementById('leaderboards'), note = document.getElementById('vdLbN'), _t = window.lbTab;
   if(_t) window.lbTab = lbTab = function(btn, casino){
     var v = casino === 'viperdraw';
-    if(sec){ sec.classList.toggle('lb-vdr', v); sec.classList.remove('vdr-soon', 'vdr-life'); }
+    if(sec){ sec.classList.toggle('lb-vdr', v); sec.classList.remove('vdr-soon', 'vdr-life', 'vdr-dates'); }
     if(v && LB_RACE === 'previous'){ CURRENT_LB_CASINO = 'viperdraw'; lbRace('current'); }   /* ViperDraw only sends one board */
     var out = _t(btn, casino);
     if(v){ var s = document.getElementById('lbxSub'); if(s) s.innerHTML = 'Play on ViperDraw under code <b>JAMMMY</b> and climb the board.'; }
@@ -20026,8 +20037,8 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   /* called with every ViperDraw reply; false = nothing to draw yet */
   window.vdrState = function(d){
     var m = d.meta || {}, soon = !!(d.error || m.comingSoon), life = m.source !== 'campaign';
-    if(sec){ sec.classList.toggle('vdr-soon', soon); sec.classList.toggle('vdr-life', !soon && life); }
-    if(note) note.innerHTML = soon ? '' : life ? 'All-time wagering on code <b>JAMMMY</b>. Prizes show up here when a leaderboard is running.' : 'Standings and prizes come straight from ViperDraw.';
+    if(sec){ sec.classList.toggle('vdr-soon', soon); sec.classList.toggle('vdr-life', !soon && life); sec.classList.toggle('vdr-dates', !!(!soon && m.startDate && m.endDate)); }
+    if(note) note.innerHTML = soon ? '' : life ? 'All-time wagering on code <b>JAMMMY</b>. Prizes show up here when a leaderboard is running.' : 'Prizes are paid by ViperDraw.' + (/^https:\/\/viperdraw\.com\//.test(m.url || '') ? ' <a href="' + m.url + '" target="_blank" rel="noopener">How wagering counts ↗</a>' : '');
     var n = ((m.leaderboard && m.leaderboard.leaderboardRewards) || []).length, pn = document.getElementById('lbxPaidN');
     if(pn && n) pn.textContent = n === 1 ? 'First place paid' : 'Top ' + n + ' paid';
     return !soon;
@@ -22067,8 +22078,8 @@ html body #lrStudio.lrs3 .lrx-tn.none{background:linear-gradient(180deg,#54209a,
 #leaderboards .vd-lb a.swx-go{min-height:52px;border-radius:16px;background:var(--jamg)!important;color:#fff!important;box-shadow:var(--btnsh)!important}
 .vd-lb .swx-code{min-height:52px;border-radius:16px;background:#1d0538;box-shadow:inset 0 0 0 2px var(--gold)}.vd-lb .swx-code b{color:var(--gold);font-family:'Lilita One',sans-serif}
 .vd-lb .swx-code>span:last-child{border-radius:10px;background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00}
-#leaderboards.lb-vdr :is(#lbxRaceTog,#lbxHow,#lbxNotice,.lbx-cd,.lbx-cta,.lbx-notes){display:none!important}
-#leaderboards.lb-vdr #lbxInfo{grid-template-columns:minmax(0,320px)!important;justify-content:center}
+#leaderboards.lb-vdr :is(#lbxRaceTog,#lbxHow,#lbxNotice,.lbx-cta,.lbx-notes){display:none!important}#leaderboards.lb-vdr:not(.vdr-dates) .lbx-cd{display:none!important}
+#leaderboards.lb-vdr:not(.vdr-dates) #lbxInfo{grid-template-columns:minmax(0,320px)!important;justify-content:center}
 #leaderboards.lb-vdr:is(.vdr-soon,.vdr-life) #lbxInfo{display:none!important}
 #leaderboards.lb-vdr.vdr-soon :is(#lbxPodium,#lb-full-list,#lbxLivePill){display:none!important}
 #leaderboards.lb-vdr.vdr-soon .vd-lb-soon{display:block}
@@ -22186,6 +22197,9 @@ html body #back-to-top::before,html body #back-to-top::after{display:none!import
 html body .user-pill .up-fruit{display:inline-flex;align-items:center;gap:4px;width:auto;height:24px;margin:0;padding:0 9px 0 5px;border-radius:99px;background:rgba(255,255,255,.09);flex-shrink:0;white-space:nowrap}
 .up-fruit em{font-style:normal;font-weight:600;font-size:.74rem;color:#fff}html body .user-pill .up-fruit.none{padding:0 9px;background:rgba(255,255,255,.06)}.up-fruit.none em{color:#cbb8ee}
 @media(max-width:480px){html body .user-pill .up-fruit{padding:0 7px 0 4px;gap:3px}.up-fruit em{font-size:.68rem}html body .user-pill{gap:6px}}
+
+.vd-lb-n a{color:#ffd76a;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(min-width:900px){#leaderboards.lb-vdr.vdr-dates #lbxInfo{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
