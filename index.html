@@ -5741,7 +5741,10 @@ html.pw-lb-hold .pwx-lb{display:none}
 #ranks .rk3-art::before{content:'';position:absolute;inset:12% 6% 0;background:radial-gradient(60% 60% at 60% 60%,rgba(168,85,247,.45),transparent 70%);filter:blur(10px);z-index:-1}
 #ranks .rk3-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
 
-@media(min-width:761px){#ranks .rk3-art img{animation:rk3Float 6s ease-in-out infinite}}
+#ranks .rk4-f{position:absolute;aspect-ratio:1;transform-origin:50% 96%;animation:rk4Hop 4.5s ease-in-out calc(var(--n)*.28s) infinite}
+#ranks .rk4-f svg{display:block;width:100%;height:100%}
+#ranks .rk4-sh{position:absolute;width:13%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,2,50,.75),color-mix(in srgb,var(--c) 55%,transparent) 70%,transparent)}
+@keyframes rk4Hop{0%,72%,100%{transform:none}76%{transform:scale(1.05,.94)}84%{transform:translateY(-9%) scale(.98,1.03)}92%{transform:scale(1.04,.96)}}
 
 @keyframes rk3Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 #ranks .rx-fruit{width:170px;height:170px}
@@ -5784,7 +5787,7 @@ html.pw-lb-hold .pwx-lb{display:none}
   #ranks .rk3-perks{justify-content:flex-start}
 }
 
-@media(prefers-reduced-motion:reduce){#ranks .rk3-art img{animation:none}}
+@media(prefers-reduced-motion:reduce){#ranks .rk4-f{animation:none}}
 .rk3-cel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(88,28,135,.82),rgba(8,4,18,.94) 70%);animation:rk3In .35s ease-out}
 .rk3-cel.out{animation:rk3Out .35s ease-in forwards}
 
@@ -8079,7 +8082,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <p class="rk-sub">Every dollar you wager with us counts: partner casinos under code <b>JAMMMY</b><span class="rk-gm"> and Jammmy Games</span>. Climb from Lemon to Dragon Fruit for coins, a bigger daily claim and your fruit role on Discord.</p>
           <p class="rx-since" id="rxSince" hidden></p>
         </div>
-        <div class="rk3-art"><img src="ranks-hero-3d.webp" srcset="ranks-hero-3d-s.webp 900w, ranks-hero-3d.webp 1680w" sizes="(max-width:760px) 100vw, 640px" alt="Glass Lemon, Orange, Watermelon, Pineapple and a crowned Dragon Fruit cheering on golden steps" width="1680" height="1050" decoding="async"></div>
+        <div class="rk3-art rk4" role="img" aria-label="Glass Lemon, Orange, Watermelon, Pineapple and Dragon Fruit on a rising row of glowing podiums"><img src="ranks-podium.webp" srcset="ranks-podium-s.webp 900w, ranks-podium.webp 1800w" sizes="(max-width:760px) 100vw, 640px" alt="" width="1800" height="1035" decoding="async"><i class="rk4-sh" style="left:8.02%;top:75.27%;--c:#ffc400"></i><span class="rk4-f" data-fruit="lemon" style="left:5.77%;top:48.90%;width:17.5%;--n:0"></span><i class="rk4-sh" style="left:25.53%;top:66.87%;--c:#ff6a00"></i><span class="rk4-f" data-fruit="orange" style="left:22.78%;top:36.98%;width:18.5%;--n:1"></span><i class="rk4-sh" style="left:43.50%;top:58.04%;--c:#ff1238"></i><span class="rk4-f" data-fruit="watermelon" style="left:39.50%;top:31.09%;width:21%;--n:2"></span><i class="rk4-sh" style="left:61.58%;top:48.92%;--c:#ff9d00"></i><span class="rk4-f" data-fruit="pineapple" style="left:57.33%;top:13.81%;width:21.5%;--n:3"></span><i class="rk4-sh" style="left:79.80%;top:38.52%;--c:#ff0a8c"></i><span class="rk4-f" data-fruit="dragonfruit" style="left:75.05%;top:1.88%;width:22.5%;--n:4"></span></div>
       </header>
 
       <div class="rx-hero" id="rkMe">
@@ -16305,6 +16308,13 @@ window.fruitSvg = function(key){
     if(key === 'watermelon'){ d += '<clipPath id="' + id + 's"><path clip-rule="evenodd" d="M0 0H600V600H0Z' + f.e.map(function(q){ return 'M' + (q[0] - 46) + ' ' + (q[1] - 58) + 'h92v104h-92Z'; }).join('') + 'M' + (f.m[0] - 52) + ' ' + (my - 32) + 'h104v78h-104Z"/></clipPath>'; face = '<g clip-path="url(#' + id + 's)">' + im('face') + '</g>' + face; }
     return '<svg viewBox="0 0 600 600" class="fr-badge gf gf-' + key + '" aria-hidden="true"><defs>' + d + '</defs>' + im('glass') + jam + bub + leaves + face + '</svg>';
   };
+  /* ranks hero: the fruits stand on the podiums, drawn the first time the page is opened */
+  document.addEventListener('DOMContentLoaded', function(){
+    var h = document.querySelector('.rk4'); if(!h) return;
+    var fill = function(){ h.querySelectorAll('.rk4-f').forEach(function(e){ if(!e.firstChild) e.innerHTML = glassFruit(e.dataset.fruit, 90); }); };
+    if(!('IntersectionObserver' in window)) return fill();
+    var o = new IntersectionObserver(function(q){ if(q.some(function(x){ return x.isIntersecting; })){ o.disconnect(); fill(); } }); o.observe(h);
+  });
 })();
 </script>
 <script>/* ================= JAMMMY RANKS page + nav badge ================= */
