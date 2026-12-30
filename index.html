@@ -16647,7 +16647,7 @@ window.fruitSvg = function(key){
     $('arkStart').innerHTML = RK.start_at
       ? 'Counting wagers since <b>' + new Date(RK.start_at).toLocaleString() + '</b>. Wagers from before then don\'t count.'
       : '<b>Not counting yet.</b> Counting starts the moment you tick Ranks on and save. Wagers from before then never count.';
-    $('arkStart').innerHTML += ' Ranks reset by themselves every 1 January at 05:30 UTC; only the last 7 days carry over.';
+    $('arkStart').innerHTML += ' Ranks reset by themselves every 1 January at 5:30 AM India time (00:00 UTC); only the last 7 days carry over.';
     $('arkGames').checked = RK.count_games !== false;
     $('arkRestart').style.display = RK.start_at ? '' : 'none';
     arkRender();
