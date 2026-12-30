@@ -52,3 +52,7 @@ body.candy .guess.down{background:linear-gradient(180deg,#ff8092,#f0344c 60%,#cf
 body.candy .guess[disabled]{filter:saturate(.5) brightness(.72);opacity:.75}
 body.candy .hands button.on,body.candy #seatSeg button.on{background:linear-gradient(180deg,#ffdc4a,#f9a800);color:#3a1a00}
 @media (max-width:900px){body.candy .stage::before,body.candy .table::before{height:18px;border-radius:20px 20px 0 0}}
+
+/* smallest phones */
+html,body{overflow-x:clip}
+@media (max-width:350px){body.candy header,body.candy .top{gap:6px!important;padding-inline:8px!important}body.candy header .ib,body.candy header button{flex:none}body.candy .bets .grid th,body.candy .bets .grid td{padding-inline:6px!important}}

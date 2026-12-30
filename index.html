@@ -5747,7 +5747,7 @@ html.pw-lb-hold .pwx-lb{display:none}
 #ranks .rk4{cursor:pointer}#ranks .rk4-film{position:absolute!important;inset:0;opacity:0;pointer-events:none}
 #ranks .rk4.film>img:first-child{opacity:0}#ranks .rk4.film .rk4-film{opacity:1}#ranks .rk4.film .rk4-f{animation:none;visibility:hidden}#ranks .rk4.film .rk4-sh{opacity:0}
 #ranks .rk4-sh{transition:opacity .4s .3s}
-#ranks .rk4-f svg{display:block;width:100%;height:100%}
+#ranks .rk4-f .gf{width:100%;height:100%}
 #ranks .rk4-sh{position:absolute;width:13%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,2,50,.75),color-mix(in srgb,var(--c) 55%,transparent) 70%,transparent)}
 @keyframes rk4Hop{0%,72%,100%{transform:none}76%{transform:scale(1.05,.94)}84%{transform:translateY(-9%) scale(.98,1.03)}92%{transform:scale(1.04,.96)}}
 
@@ -7757,7 +7757,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 </style>
 </head>
 <body>
-<div id="jamGlow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i><b></b><u style="--x:6%;--s:9px;--d:19s;--l:-2s;--c:#ff6ec0"></u><u style="--x:14%;--s:5px;--d:24s;--l:-11s;--c:#ffd76a"></u><u style="--x:23%;--s:7px;--d:21s;--l:-6s;--c:#c78bff"></u><u style="--x:33%;--s:4px;--d:27s;--l:-17s;--c:#ff9ed6"></u><u style="--x:42%;--s:6px;--d:23s;--l:-9s;--c:#ffd76a"></u><u style="--x:55%;--s:5px;--d:26s;--l:-3s;--c:#c78bff"></u><u style="--x:64%;--s:8px;--d:20s;--l:-13s;--c:#ff6ec0"></u><u style="--x:73%;--s:5px;--d:25s;--l:-19s;--c:#ffd76a"></u><u style="--x:82%;--s:7px;--d:22s;--l:-7s;--c:#ff9ed6"></u><u style="--x:91%;--s:9px;--d:18s;--l:-14s;--c:#c78bff"></u><u style="--x:97%;--s:5px;--d:28s;--l:-1s;--c:#ffd76a"></u></div>
+<div id="jamGlow" aria-hidden="true"><b></b><u style="--x:6%;--s:9px;--d:19s;--l:-2s;--c:#ff6ec0"></u><u style="--x:23%;--s:7px;--d:21s;--l:-6s;--c:#c78bff"></u><u style="--x:42%;--s:6px;--d:23s;--l:-9s;--c:#ffd76a"></u><u style="--x:64%;--s:8px;--d:20s;--l:-13s;--c:#ff6ec0"></u><u style="--x:82%;--s:7px;--d:22s;--l:-7s;--c:#ff9ed6"></u><u style="--x:91%;--s:9px;--d:18s;--l:-14s;--c:#c78bff"></u></div>
 <svg id="frDefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
 <radialGradient id="frCherry" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff9fb0"/><stop offset=".45" stop-color="#e11d48"/><stop offset="1" stop-color="#7f1d1d"/></radialGradient>
 <radialGradient id="frGrape" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e9d5ff"/><stop offset=".45" stop-color="#9333ea"/><stop offset="1" stop-color="#3b0764"/></radialGradient>
@@ -7876,15 +7876,15 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         c.y = first ? (Math.floor(c.i / 2) + rnd(.1, .8)) / (phone ? 2 : 4) * H : -c.s - rnd(0, 260); c.v = c.s * .55 + 18; c.f = rnd(0, 45); c.fs = rnd(12, 20) * (Math.random() < .5 ? -1 : 1);
         c.r = rnd(-.5, .5); c.rs = rnd(-.25, .25); c.a = side ? 1 : .42; return c;
       }
-      function size(){ var r = hero.getBoundingClientRect(); if(!r.width) return; var w = r.width, h = r.height; D = Math.min(2, devicePixelRatio || 1); cv.width = w * D; cv.height = h * D; var fresh = Math.abs(w - W) > 40; W = w; H = h;
+      function size(){ var r = hero.getBoundingClientRect(); if(!r.width) return; var w = r.width, h = r.height; D = Math.min(1.5, devicePixelRatio || 1); cv.width = w * D; cv.height = h * D; var fresh = Math.abs(w - W) > 40; W = w; H = h;
         if(fresh){ C = []; for(var i = 0; i < (W < 760 ? 3 : W < 1700 ? 6 : 8); i++) C.push(spawn({ i: i }, true)); C.sort(function(a, b){ return a.s - b.s; }); } }
       function draw(t){
-        raf = 0; if(!on) return; var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+        raf = 0; if(!on) return; if(t - last < 30){ raf = requestAnimationFrame(draw); return; } var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;   /* 30 frames a second is plenty for coins this slow */
         x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H);
         C.forEach(function(c){
           c.y += c.v * dt; c.f = (c.f + c.fs * dt + 45) % 45; c.r += c.rs * dt; if(c.y > H + c.s) spawn(c);
           var f = Math.floor(c.f) % 45, k = Math.min(1, Math.max(0, (H - c.y) / 110)) * Math.min(1, Math.max(0, (c.y + c.s) / 60)); if(k <= 0) return;
-          x.globalAlpha = c.a * k; x.save(); x.translate(c.x, c.y); x.rotate(c.r); x.drawImage(im, f % 9 * 200, Math.floor(f / 9) * 200, 200, 200, -c.s / 2, -c.s / 2, c.s, c.s); x.restore();
+          x.globalAlpha = c.a * k; x.save(); x.translate(c.x, c.y); x.rotate(c.r); var u = im.naturalWidth / 9; x.drawImage(im, f % 9 * u, Math.floor(f / 9) * u, u, u, -c.s / 2, -c.s / 2, c.s, c.s); x.restore();
         });
         raf = requestAnimationFrame(draw);
       }
@@ -7893,7 +7893,8 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         if('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else addEventListener('resize', size);
         if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis = e[e.length - 1].isIntersecting; set(vis); }).observe(hero); else set(true);
         document.addEventListener('visibilitychange', function(){ set(vis); }); };
-      im.src = 'coin-spin.webp';
+      var get = function(){ if(!document.documentElement.classList.contains('lite')) im.src = innerWidth < 760 ? 'coin-spin-s.webp' : 'coin-spin.webp'; };
+      if(document.readyState === 'complete') setTimeout(get, 600); else addEventListener('load', function(){ setTimeout(get, 600); });
     })();
     </script>
 
@@ -10181,7 +10182,7 @@ var acts=[{t:'claimed a weekly bonus',c:'cash',v:()=>'+$'+(20+Math.floor(Math.ra
           {t:'wagered this session',c:'cash',v:()=>'$'+(500+Math.floor(Math.random()*9500)).toLocaleString()}];
 var feed=document.getElementById('feed');
 function addFeed(){
-  if(!feed)return;
+  if(!feed||document.hidden||!feed.offsetParent)return;
   var n=names[Math.random()*names.length|0],a=acts[Math.random()*acts.length|0];
   var el=document.createElement('div');el.className='fi';
   el.innerHTML='<div class="fav">'+n[0].toUpperCase()+'</div><div class="ft"><b>'+n+'</b> '+a.t+'</div><div class="fa '+a.c+'">'+a.v()+'</div>';
@@ -10866,7 +10867,7 @@ function goSlide(n){
   dots.forEach((d,i)=>d.classList.toggle('active',i===n));
   curSlide=n;
 }
-setInterval(()=>goSlide((curSlide+1)%3),5000);
+setInterval(()=>{ if(!document.hidden && document.querySelector('.ps-slide')) goSlide((curSlide+1)%3); },5000);
 
 /* ============================================================
    WATCH LIVE SCROLL
@@ -16302,21 +16303,24 @@ window.fruitSvg = function(key){
    J: jam box (top, bottom, left, right), eyes, mouth, leaves (x, y, w, h, pivot x, pivot y), on a 600 x 600 canvas. */
 (function(){
   var uid = 0, V = '.webp?v=1', J = {"orange":{"j":[238,588,64,540],"e":[[226,359],[375,359]],"m":[300,421],"l":[[0,0,300,245,290,170],[300,0,300,245,300,170]]},"lemon":{"j":[257,555,33,562],"e":[[232,369],[367,369]],"m":[299,424],"l":[[0,0,600,300,310,170]]},"watermelon":{"j":[185,422,94,517],"e":[[370,261],[253,264]],"m":[312,311]},"pineapple":{"j":[281,591,126,479],"e":[[361,376],[243,377]],"m":[302,427],"l":[[0,0,600,300,300,205]]},"dragonfruit":{"j":[238,588,110,481],"e":[[363,371],[231,372]],"m":[297,424],"l":[[180,0,240,175,300,165],[0,120,150,345,130,300],[450,120,150,345,470,300]]}};
+  /* Stacked pictures instead of one big SVG (30 Dec 2026): every moving part is its own layer that only
+     rotates or squashes, so nothing is redrawn while it moves. Parts are cut out of the same art with clip-path. */
+  var pc = function(v){ return (v / 6).toFixed(2) + '%'; };
   window.glassFruit = function(key, level){
     var f = J[key]; if(!f) return (window.FRUIT_SVG && FRUIT_SVG.none) || '';
-    var b = f.j, id = 'gf' + (++uid), lv = Math.max(5, Math.min(100, level == null ? 100 : level)), H = b[1] - b[0], y = b[1] - H * lv / 100, full = lv >= 95, d = '', seed = (uid * 1.7 % 5).toFixed(1);
-    var im = function(t, x){ return '<image href="fruit-' + key + '-' + t + V + '" width="600" height="600"' + (x || '') + '/>'; };
-    var box = function(n, x, yy, w, h){ d += '<clipPath id="' + id + n + '"><rect x="' + x + '" y="' + yy + '" width="' + w + '" height="' + h + '"/></clipPath>'; return ' clip-path="url(#' + id + n + ')"'; };
-    var wave = function(n, dy){ d += '<clipPath id="' + id + n + '"><path class="gf-w ' + n + '" d="M-600 ' + (y + dy).toFixed(0) + 'q75 -20 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V640H-600Z"/></clipPath>'; return ' clip-path="url(#' + id + n + ')"'; };
-    var jam = full ? im('jam') : '<g' + wave('a', -10) + '>' + im('jam', ' opacity=".5"') + '</g><g' + wave('b', 4) + '>' + im('jam') + '</g>', bub = '';
-    [[.3, 8, 3.6, 0], [.42, 5, 4.4, 1.4], [.6, 9, 4, 2.3], [.7, 6, 3.3, .7]].forEach(function(q){ bub += '<circle class="gf-b" cx="' + (b[2] + (b[3] - b[2]) * q[0]).toFixed(0) + '" cy="' + (b[1] - H * .16).toFixed(0) + '" r="' + q[1] + '" style="--h:' + (-Math.max(0, H * (full ? .9 : lv / 100) - H * .24)).toFixed(0) + 'px;--d:' + q[2] + 's;--l:-' + q[3] + 's"/>'; });
-    var leaves = (f.l || []).map(function(q, i){ return '<g class="gf-l l' + i + '" style="transform-origin:' + q[4] + 'px ' + q[5] + 'px;animation-delay:-' + seed + 's"><g' + box('l' + i, q[0], q[1], q[2], q[3]) + '>' + im('leaf') + '</g></g>'; }).join('');
-    var ey = (f.e[0][1] + f.e[1][1]) / 2, my = f.m[1], cut = Math.round((ey + 45 + my) / 2 - 8);
-    var face = f.e.map(function(q, i){ return '<g class="gf-eye" style="transform-origin:' + q[0] + 'px ' + q[1] + 'px;animation-delay:-' + seed + 's"><g' + box('e' + i, q[0] - 46, q[1] - 58, 92, 104) + '>' + im('face') + '</g></g>'; }).join('')
-      + '<g class="gf-m" style="transform-origin:' + f.m[0] + 'px ' + (my - 26) + 'px"><g' + box('m', f.m[0] - 52, my - 32, 104, 78) + '>' + im('face') + '</g></g>';
+    var b = f.j, lv = Math.max(5, Math.min(100, level == null ? 100 : level)), H = b[1] - b[0], y = b[1] - H * lv / 100, full = lv >= 95, my = f.m[1], seed = (++uid * 1.7 % 5).toFixed(1);
+    var im = function(t, c, st){ return '<img src="fruit-' + key + '-' + t + V + '" alt="" draggable="false" decoding="async"' + (c ? ' class="' + c + '"' : '') + (st ? ' style="' + st + '"' : '') + '>'; };
+    var cut = function(x, yy, w, h){ return 'clip-path:inset(' + pc(yy) + ' ' + pc(600 - x - w) + ' ' + pc(600 - yy - h) + ' ' + pc(x) + ')'; };
+    var org = function(x, yy){ return ';transform-origin:' + pc(x) + ' ' + pc(yy) + ';animation-delay:-' + seed + 's'; };
+    var wave = function(off, dy){ var q = []; for(var i = 0; i <= 16; i++) q.push(pc(i * 37.5) + ' ' + pc(y + dy + Math.sin(i / 16 * Math.PI * 4 + off) * 9)); return 'polygon(' + q.join(',') + ',100% 100%,0 100%)'; };
+    var jam = full ? im('jam') : im('jam', 'gf-j b', '--w1:' + wave(0, -9) + ';--w2:' + wave(3.1, -9)) + im('jam', 'gf-j', '--w1:' + wave(2, 4) + ';--w2:' + wave(5.1, 4));
+    var bub = [[.3, 1.4, 3.6, 0], [.44, 1, 4.4, 1.4], [.62, 1.6, 4, 2.3]].map(function(q){ return '<i class="gf-b" style="left:' + pc(b[2] + (b[3] - b[2]) * q[0]) + ';top:' + pc(b[1] - H * .16) + ';width:' + (q[1] * 2) + '%;--h:' + (-Math.max(0, H * (full ? .9 : lv / 100) - H * .24) / (q[1] * 12) * 100).toFixed(0) + '%;--d:' + q[2] + 's;--l:-' + q[3] + 's"></i>'; }).join('');
+    var leaves = (f.l || []).map(function(q, i){ return im('leaf', 'gf-l l' + i, cut(q[0], q[1], q[2], q[3]) + org(q[4], q[5])); }).join('');
+    var bx = f.e.map(function(q){ return [q[0] - 46, q[1] - 58, 92, 104]; }), mo = [f.m[0] - 52, my - 32, 104, 78];
+    var face = bx.map(function(q, i){ return im('face', 'gf-eye', cut(q[0], q[1], q[2], q[3]) + org(f.e[i][0], f.e[i][1])); }).join('') + im('face', 'gf-m', cut(mo[0], mo[1], mo[2], mo[3]) + org(f.m[0], my - 26));
     /* watermelon seeds live in the face picture: everything outside the eyes and mouth stays still */
-    if(key === 'watermelon'){ d += '<clipPath id="' + id + 's"><path clip-rule="evenodd" d="M0 0H600V600H0Z' + f.e.map(function(q){ return 'M' + (q[0] - 46) + ' ' + (q[1] - 58) + 'h92v104h-92Z'; }).join('') + 'M' + (f.m[0] - 52) + ' ' + (my - 32) + 'h104v78h-104Z"/></clipPath>'; face = '<g clip-path="url(#' + id + 's)">' + im('face') + '</g>' + face; }
-    return '<svg viewBox="0 0 600 600" class="fr-badge gf gf-' + key + '" aria-hidden="true"><defs>' + d + '</defs>' + im('glass') + jam + bub + leaves + face + '</svg>';
+    if(key === 'watermelon') face = im('face', '', 'clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,' + bx.concat([mo]).map(function(q){ var x = pc(q[0]), X = pc(q[0] + q[2]), t = pc(q[1]), B = pc(q[1] + q[3]); return x + ' ' + t + ',' + X + ' ' + t + ',' + X + ' ' + B + ',' + x + ' ' + B + ',' + x + ' ' + t + ',0 0'; }).join(',') + ')') + face;
+    return '<span class="fr-badge gf gf-' + key + '" aria-hidden="true">' + im('glass') + jam + bub + leaves + face + '</span>';
   };
   /* ranks hero: the fruits stand on the podiums, drawn the first time the page is opened */
   document.addEventListener('DOMContentLoaded', function(){
@@ -18953,8 +18957,11 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     function short(x){ if(!x.d.on) return 'Off'; if(!x.at) return 'TBA'; return x.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', ''); }
     box.innerHTML = '<div class="hwk-r">' + L.map(function(x, i){
       return '<button type="button" data-i="' + i + '" class="hwk-d' + (x.d.on ? '' : ' off') + (x.mark ? ' ' + x.mark : '') + '" aria-label="' + esc(x.day.toLocaleDateString(undefined, { weekday: 'long' }) + ': ' + (x.d.on ? x.d.title || 'Stream' : 'No stream')) + '"><b>' + esc(x.day.toLocaleDateString(undefined, { weekday: 'short' })) + '</b><i>' + x.day.getDate() + '</i>'
-        + (x.d.img ? '<img alt="" src="' + API + x.d.img + '">' : '<span class="ph"><img class="ji" src="icons/tv.webp" alt=""></span>') + '<small>' + esc(short(x)) + '</small></button>';
+        + (x.d.img ? '<img alt="" decoding="async" ' + (window._hwkSeen ? 'src' : 'data-src') + '="' + API + x.d.img + '">' : '<span class="ph"><img class="ji" src="icons/tv.webp" alt=""></span>') + '<small>' + esc(short(x)) + '</small></button>';
     }).join('') + '</div><div class="hwk-x" aria-live="polite"></div>';
+    /* the day pictures load once this strip is on screen */
+    if(!window._hwkSeen){ var show = function(){ window._hwkSeen = 1; document.querySelectorAll('img[data-src^="' + API + '/api/stream/img"]').forEach(function(m){ m.src = m.dataset.src; m.removeAttribute('data-src'); }); };
+      if('IntersectionObserver' in window){ if(window._hwkIo) _hwkIo.disconnect(); window._hwkIo = new IntersectionObserver(function(q){ if(q.some(function(x){ return x.isIntersecting; })){ _hwkIo.disconnect(); show(); } }, { rootMargin: '120px' }); _hwkIo.observe(document.querySelector('.hwk-x').parentNode); } else show(); }
     var out = box.querySelector('.hwk-x');
     function pick(i){
       var x = L[i], lab = x.mark === 'air' ? 'On air now' : x.mark === 'today' ? 'Up next' : x.mark === 'next' ? 'Next stream' : '';
@@ -20348,7 +20355,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function card(p, now){
     var pays = p.pays && p.ends_at && p.ends_at > now;
     var media = p.thumb
-      ? '<img class="bg" src="' + esc(p.thumb) + '" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer"><img class="fg" src="' + esc(p.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      ? '<img class="bg" data-src="' + esc(p.thumb) + '" alt="" aria-hidden="true" referrerpolicy="no-referrer"><img class="fg" data-src="' + esc(p.thumb) + '" alt="" decoding="async" referrerpolicy="no-referrer">'
       : '<div class="jpc-text"><q>' + esc(p.title || 'New post') + '</q></div>';
     return '<a class="jpc-card" href="' + esc(p.url) + '" target="_blank" rel="noopener" aria-label="' + esc(NAMES[p.platform] + ': ' + (p.title || 'post')) + '">'
       + media
@@ -20366,6 +20373,13 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     box.classList.add('no-pic'); if(im.classList.contains('bg')){ im.remove(); return; } im.classList.add('mascot'); im.removeAttribute('srcset'); if(im.src.indexOf('mascot-base') < 0) im.src = 'mascot-base.webp';
   }, true);
 
+  /* these pictures are big (up to half a MB each), so each one loads only when its card is about to be seen */
+  function lazyPics(){
+    var go = function(c){ c.querySelectorAll('img[data-src]').forEach(function(m){ m.src = m.dataset.src; m.removeAttribute('data-src'); }); };
+    if(!('IntersectionObserver' in window)){ track.querySelectorAll('.jpc-card').forEach(go); return; }
+    var o = new IntersectionObserver(function(q){ q.forEach(function(x){ if(x.isIntersecting){ o.unobserve(x.target); go(x.target); } }); }, { rootMargin: '0px 60px', threshold: .12 });
+    track.querySelectorAll('.jpc-card').forEach(function(c){ o.observe(c); });
+  }
   /* centre card bigger: scale and fade each card by its distance from the middle of the track */
   var cards = [], raf = 0, cur = 0;
   function paint(){
@@ -20430,7 +20444,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       if(list.length < 3) return;   /* too few for a carousel: keep the section hidden */
       var html = list.map(function(p){ return card(p, now); }).join('');
       n = list.length;
-      track.innerHTML = html + html + html;
+      track.innerHTML = html + html + html; lazyPics();
       cards = [].slice.call(track.children);
       cards.forEach(function(c, i){ if(i < n || i >= 2 * n){ c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; } });
       track.querySelectorAll('img.fg').forEach(function(img){ if(img.complete && img.naturalWidth) tallCheck(img); else img.addEventListener('load', function(){ tallCheck(img); }); });
@@ -21696,11 +21710,10 @@ html body .login:hover{background:#481a78!important}
 .jm-code em{font:700 .84rem 'Poppins';color:#3a1a00;padding:8px 13px;border-radius:10px;background:linear-gradient(180deg,#ffdc4a,#f9a800)}
 .jm-hero small{display:block;margin-top:16px;color:#c3abdf;font-size:.84rem}
 /* pink jam pouring in from both sides (Jammmy's banner art) */
-html body::before,html body::after{content:"";display:block!important;position:absolute;z-index:-1;top:-14px;height:760px;pointer-events:none;background:no-repeat;background-size:auto 100%;inset-inline:auto;margin:0;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;animation:jmJam 11s ease-in-out infinite!important;will-change:transform}
+html body::before,html body::after{content:"";display:block!important;position:absolute;z-index:-1;top:-14px;height:760px;pointer-events:none;background:no-repeat;background-size:auto 100%;inset-inline:auto;margin:0;filter:none!important;opacity:1!important;mix-blend-mode:normal!important;animation:none!important}
 html body::before,html body::after{-webkit-mask:none;mask:none}
-html body::before{left:0;width:359px;background:url(jam-l.webp?v=2) right top/auto 100% no-repeat!important;transform-origin:0 40%}
-html body::after{right:0;left:auto;width:433px;background:url(jam-r.webp?v=2) left top/auto 100% no-repeat!important;transform-origin:100% 40%;animation-delay:-5s}
-@keyframes jmJam{50%{transform:scale(1.035) translateY(5px)}}
+html body::before{left:0;width:359px;background:url(jam-l.webp?v=3) right top/auto 100% no-repeat!important;}
+html body::after{right:0;left:auto;width:433px;background:url(jam-r.webp?v=3) left top/auto 100% no-repeat!important;}
 html body:not(:has(#home.show))::before,html body:not(:has(#home.show))::after{height:600px;width:max(96px,calc((100vw - 1130px)/2))}
 html body:not(:has(#home.show))::before{background-position:left -70px top 0!important;-webkit-mask:linear-gradient(90deg,#000 55%,transparent);mask:linear-gradient(90deg,#000 55%,transparent)}
 html body:not(:has(#home.show))::after{background-position:right -110px top 0!important;-webkit-mask:linear-gradient(270deg,#000 55%,transparent);mask:linear-gradient(270deg,#000 55%,transparent)}
@@ -21832,20 +21845,13 @@ nav .brand img{width:48px!important;height:48px!important}
 @keyframes jmIn2{from{opacity:0;transform:translateX(-50%) scale(.6)}}
 
 /* ===== glowing backdrop: stays put while the page scrolls, only moves with transforms ===== */
-#jamGlow{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#2c0650 0,#1d0438 55%,#23053f 100%)}
-#jamGlow i{position:absolute;border-radius:50%;will-change:transform}
-#jamGlow .g1{left:50%;top:-34vh;width:max(1100px,78vw);height:112vh;margin-left:calc(max(1100px,78vw)/-2);background:radial-gradient(closest-side,rgba(158,36,226,.72),rgba(128,22,196,.34) 48%,transparent);animation:jg1 16s ease-in-out infinite}
-#jamGlow .g2{left:-22vw;top:22vh;width:66vw;height:92vh;background:radial-gradient(closest-side,rgba(255,24,146,.36),rgba(214,12,132,.15) 52%,transparent);animation:jg2 21s ease-in-out infinite}
-#jamGlow .g3{right:-24vw;top:8vh;width:70vw;height:96vh;background:radial-gradient(closest-side,rgba(232,20,170,.34),rgba(160,16,170,.15) 52%,transparent);animation:jg3 24s ease-in-out infinite}
-#jamGlow .g4{left:16vw;bottom:-46vh;width:70vw;height:92vh;background:radial-gradient(closest-side,rgba(116,46,255,.44),rgba(90,26,206,.17) 52%,transparent);animation:jg2 27s ease-in-out -9s infinite}
+/* one still picture (30 Dec 2026): five drifting full-screen glows were the slowest thing on every page */
+#jamGlow{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;contain:strict;background:radial-gradient(max(550px,39vw) 56vh at 50% 22vh,rgba(158,36,226,.72),rgba(128,22,196,.34) 48%,transparent),radial-gradient(33vw 46vh at 11vw 68vh,rgba(255,24,146,.36),rgba(214,12,132,.15) 52%,transparent),radial-gradient(35vw 48vh at 89vw 56vh,rgba(232,20,170,.34),rgba(160,16,170,.15) 52%,transparent),radial-gradient(35vw 46vh at 51vw 100vh,rgba(116,46,255,.44),rgba(90,26,206,.17) 52%,transparent),linear-gradient(180deg,#2c0650 0,#1d0438 55%,#23053f 100%)}
 #jamGlow b{position:absolute;inset:0;background:url(grain.webp)}
 #jamGlow u{position:absolute;left:var(--x);bottom:-20px;width:calc(var(--s)*2.6);height:calc(var(--s)*2.6);border-radius:50%;background:radial-gradient(circle,var(--c) 18%,transparent 70%);opacity:0;will-change:transform,opacity;animation:jgUp var(--d) linear var(--l) infinite}
-@keyframes jg1{50%{transform:scale(1.14) translateY(3vh)}}
-@keyframes jg2{50%{transform:translate(7vw,-6vh) scale(1.12)}}
-@keyframes jg3{50%{transform:translate(-7vw,7vh) scale(1.1)}}
 @keyframes jgUp{0%{opacity:0;transform:none}12%{opacity:.5}80%{opacity:.35}100%{opacity:0;transform:translate(34px,-108vh)}}
 html body footer{background:rgba(18,2,34,.72)!important}
-.jm-rays{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,170,235,.13) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 12%,transparent 60%);mask:radial-gradient(closest-side,#000 12%,transparent 60%);animation:lbxSpin 90s linear infinite}
+.jm-rays{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border-radius:50%;background:url(rays-pink.webp) center/100% 100%;will-change:transform;animation:lbxSpin 90s linear infinite}
 .jm-hero{overflow:hidden}
 
 /* ===== ways to earn: closed until tapped ===== */
@@ -21878,7 +21884,7 @@ html body #lbxPodium .lbx-pod{width:auto;max-width:none;margin:0;order:0;grid-co
 .lbx-pod.p2{--j1:#ffb3dc;--j2:#ff2a9b;--j3:#a8005f;--jh:184px}
 .lbx-pod.p3{--j1:#b9e4ff;--j2:#22a7ff;--j3:#0a4fbf;--jh:150px}
 .jp-who{position:relative;padding-bottom:20px}
-.jp-rays{will-change:transform;position:absolute;left:50%;top:66px;width:380px;height:380px;margin:-190px;border-radius:50%;background:repeating-conic-gradient(rgba(255,206,50,.42) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 22%,transparent 88%);mask:radial-gradient(closest-side,#000 22%,transparent 88%);animation:lbxSpin 40s linear infinite}
+.jp-rays{will-change:transform;position:absolute;left:50%;top:66px;width:380px;height:380px;margin:-190px;border-radius:50%;background:url(rays-gold.webp) center/100% 100%;animation:lbxSpin 40s linear infinite}
 .jp-crown{position:absolute;z-index:3;left:50%;top:-44px;width:84px;height:auto;margin-left:-42px;animation:lbxBob 3s ease-in-out infinite}
 html body #lbxPodium .lbx-pod .lbx-av{width:94px;height:94px;margin-bottom:16px}
 html body #lbxPodium .lbx-pod.p1 .lbx-av{width:122px;height:122px}
@@ -21943,7 +21949,7 @@ html body #lbxPodium .lbx-pod.p1 .lbx-step b{font-size:1.85rem}
   .jp-rim{height:13px;border-radius:8px}.jp-glass{inset:11px 0 0;border-width:3px;border-radius:16px 16px 26px 26px}
   .jp-drop{width:28px;height:28px;top:20px}.jp-drop.two{width:22px;height:22px}
   #jamGlow u:nth-of-type(2n){display:none}
-  #jamGlow i,.jm-rays,html body::before,html body::after{animation:none!important}
+  .jm-rays,html body::before,html body::after{animation:none!important}
   .we-open{grid-template-columns:48px minmax(0,1fr) auto;gap:12px;padding:16px 14px}.we-open>img{width:48px;height:48px}
   .we-open b{font-size:1.3rem}.we-open small{font-size:.84rem}.we-open em{padding:11px}.we-open em i{display:none!important}
   html #home .we-grid .we-c{grid-template-columns:48px minmax(0,1fr)!important;gap:2px 14px!important;padding:15px 14px!important}
@@ -22218,6 +22224,33 @@ html body .user-pill .up-fruit{display:inline-flex;align-items:center;gap:4px;wi
 
 .vd-lb-n a{color:#ffd76a;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(min-width:900px){#leaderboards.lb-vdr.vdr-dates #lbxInfo{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important}}
+
+/* ===== speed (30 Dec 2026) ===== */
+/* glass fruits: stacked pictures, only transforms move; the glow is a still picture behind them */
+.gf{display:block;position:relative;aspect-ratio:1;overflow:visible;filter:none!important}
+.gf>img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.gf::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--tc,var(--fc,var(--rk,255,31,147))),.5),rgba(var(--tc,var(--fc,var(--rk,255,31,147))),.16) 62%,transparent)}
+#ranks .rk4-f .gf::before{display:none}
+.gf-j{clip-path:var(--w1)}.gf-j.b{opacity:.5}@keyframes gfJ{to{clip-path:var(--w2)}}
+.gf>.gf-l,.gf>.gf-eye,.gf>.gf-m{transform-box:border-box}
+.gf-b{position:absolute;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.95);opacity:0}
+#ranks .rx-fruit .gf-j,.pfr-art .gf-j{animation:gfJ 2.6s ease-in-out infinite alternate}#ranks .rx-fruit .gf-j.b,.pfr-art .gf-j.b{animation-duration:3.3s}
+#ranks .rx-fruit:has(.gf){filter:none!important}
+/* the ladder: only your rank and the next one move, the rest wake up when you point at them */
+#ranks .rk-tier:not(.nxt):not(.cur):not(:hover) .gf *{animation:none!important}#ranks .rk-tier:not(.nxt):not(.cur) .gf-b{display:none}
+#ranks .rx-ladder .rk-tier.locked .f .gf{filter:none!important}#ranks .rx-ladder .rk-tier.locked .f .gf>img{opacity:.9}
+/* slow devices (set by the check at the end of the page): keep the look, drop the extras */
+.lite #jamGlow u,.lite #jmRain,.lite .jm-sweep{display:none!important}
+.lite .jm-rays,.lite .jp-rays,.lite .rk4-f,.lite .gf *,.lite .jp-w,.lite .jp-b,.lite [class*=Sheen]::after,.lite [class*=sheen]::after{animation:none!important}
+.lite *,.lite *::before,.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite .mobbar,.lite header.nav,.lite nav.nav{background:#1a0430!important}
+.jpc-card.tall .bg{display:none}
+/* every screen size: nothing may push the page sideways */
+html,body{overflow-x:clip}
+@media(min-width:641px) and (max-width:1000px){.lbx-tabs{max-width:100%!important;box-sizing:border-box}.lbx-tabs .lbt{min-width:0!important;flex:1 1 0!important;padding-inline:10px!important}.lbx-tabs .lbt img{max-width:100%}}
+/* tablets and small laptops: the jam stays beside the text */
+@media(min-width:641px) and (max-width:1240px){html body:has(#home.show)::before{width:calc((100vw - 540px)/2)}html body:has(#home.show)::after{width:calc((100vw - 520px)/2)}}
+@media(min-width:641px) and (max-width:1000px){.lbx-tabs .lbt-jg{font-size:.8rem;white-space:normal;line-height:1.05}.lbx-tabs .lbt-jg img{display:none}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
@@ -22381,4 +22414,47 @@ html body .user-pill .up-fruit{display:inline-flex;align-items:center;gap:4px;wi
   footer .foot-bottom{padding:12px 66px 16px;font-size:.74rem;display:block}
 }
 </style>
+<script>
+/* ===== Speed (30 Dec 2026) =====
+   1. Looping animations that are scrolled out of view are paused, and carry on when they come back.
+   2. If this device can't keep up, <html class="lite"> turns off the extras (rays, sparks, coin rain, blurs).
+      Checked for real by timing frames, remembered for a day. ?lite=1 or ?lite=0 in the address forces it. */
+(function(){
+  var root = document.documentElement, KEY = 'jr_lite', q = /[?&]lite=([01])/.exec(location.search);
+  function lite(on){ root.classList.toggle('lite', on); try{ localStorage.setItem(KEY, JSON.stringify({ on: on, at: Date.now() })); }catch(e){} }
+  var saved = null; try{ saved = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+  if(saved && Date.now() - saved.at > 864e5) saved = null;
+  if(q) lite(q[1] === '1');
+  else if(saved && saved.on) root.classList.add('lite');
+  else if((navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) lite(true);
+  else if(!saved){
+    var bad = 0, runs = 0;
+    var check = function(){
+      if(document.hidden || runs >= 6) return runs < 6 && setTimeout(check, 5000); runs++;
+      var T = [], last = 0; requestAnimationFrame(function f(t){ if(last) T.push(t - last); last = t; if(T.length < 70 && !document.hidden) return requestAnimationFrame(f);
+        if(T.length < 70) return setTimeout(check, 4000);
+        T.sort(function(a, b){ return a - b; }); if(T[35] > 27){ if(++bad >= 2) return lite(true); } else bad = 0;   /* half the frames slower than 27 ms, twice */
+        setTimeout(check, 3500); });
+    };
+    addEventListener('load', function(){ setTimeout(check, 5000); });
+  }
+  if(!('IntersectionObserver' in window) || !Element.prototype.getAnimations) return;
+  var seen = new WeakSet();
+  var io = new IntersectionObserver(function(list){ list.forEach(function(x){
+    if(!x.boundingClientRect.width && !x.isIntersecting) return;   /* on a hidden page: nothing runs there anyway */
+    x.target.getAnimations({ subtree: true }).forEach(function(a){
+      var t = a.effect && a.effect.getTiming(); if(!t || t.iterations !== Infinity) return;   /* never touch entrances */
+      if(x.isIntersecting){ if(a.__off){ a.__off = 0; a.play(); } } else if(a.playState === 'running'){ a.__off = 1; a.pause(); }
+    });
+  }); }, { rootMargin: '150px 0px' });
+  /* watch the largest blocks that fit on a screen or two; bigger ones are split into their children */
+  function scan(){
+    var pg = document.querySelector('.page.show'); if(!pg) return; var max = innerHeight * 1.2, n = 0;
+    (function walk(e, d){ for(var c = e.firstElementChild; c && n < 160; c = c.nextElementSibling){ var h = c.offsetHeight; if(!h || /^(SCRIPT|STYLE)$/.test(c.tagName)) continue; if(h > max && d < 7) walk(c, d + 1); else if(!seen.has(c)){ seen.add(c); n++; io.observe(c); } } })(pg, 0);
+  }
+  var t = 0, soon = function(){ clearTimeout(t); t = setTimeout(scan, 900); };
+  addEventListener('load', soon); addEventListener('hashchange', soon); setInterval(function(){ if(!document.hidden) scan(); }, 6000);
+  if(typeof window.nav === 'function'){ var _n = window.nav; window.nav = nav = function(){ var o = _n.apply(this, arguments); soon(); return o; }; }
+})();
+</script>
 <!-- INJECTED STYLES -->
