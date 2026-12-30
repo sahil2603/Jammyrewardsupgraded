@@ -45,17 +45,17 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jammmyrewards.com/">
 <meta property="og:title" content="JammmyRewards — Community Casino Rewards">
-<meta property="og:description" content="Now live on Double: 50% of Jammmy's commission back and a $500 bi-weekly leaderboard. Also live on Swoobz: 100% welcome match up to 1,000 USDC. Use code JAMMMY.">
-<meta property="og:image" content="https://jammmyrewards.com/og-share.jpg?v=11">
-<meta property="og:image:width" content="1536">
-<meta property="og:image:height" content="804">
+<meta property="og:description" content="$1,500 in leaderboards: $500 bi-weekly on Double and $1,000 weekly on ViperDraw. Plus free games, ranks and Jammmy Coins. Use code JAMMMY.">
+<meta property="og:image" content="https://jammmyrewards.com/og-share.jpg?v=12">
+<meta property="og:image:width" content="1733">
+<meta property="og:image:height" content="907">
 <meta property="og:site_name" content="JammmyRewards">
 
 <!-- Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="JammmyRewards — Community Casino Rewards">
-<meta name="twitter:description" content="Now live on Double: 50% of Jammmy's commission back and a $500 bi-weekly leaderboard. Also live on Swoobz: 100% welcome match up to 1,000 USDC. Use code JAMMMY.">
-<meta name="twitter:image" content="https://jammmyrewards.com/og-share.jpg?v=11">
+<meta name="twitter:description" content="$1,500 in leaderboards: $500 bi-weekly on Double and $1,000 weekly on ViperDraw. Plus free games, ranks and Jammmy Coins. Use code JAMMMY.">
+<meta name="twitter:image" content="https://jammmyrewards.com/og-share.jpg?v=12">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5741,7 +5741,11 @@ html.pw-lb-hold .pwx-lb{display:none}
 #ranks .rk3-art::before{content:'';position:absolute;inset:12% 6% 0;background:radial-gradient(60% 60% at 60% 60%,rgba(168,85,247,.45),transparent 70%);filter:blur(10px);z-index:-1}
 #ranks .rk3-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
 
-#ranks .rk4-f{position:absolute;aspect-ratio:1;transform-origin:50% 96%;animation:rk4Hop 4.5s ease-in-out calc(var(--n)*.28s) infinite}
+#ranks .rk4-f{position:absolute;aspect-ratio:1;transform-origin:50% 96%;animation:rk4Drop .72s cubic-bezier(.3,.6,.4,1) calc(var(--n)*.14s) backwards,rk4Hop 4.5s ease-in-out calc(1.8s + var(--n)*.28s) infinite}
+@keyframes rk4Drop{0%{opacity:0;transform:translateY(-130%) rotate(-24deg) scale(.8)}25%{opacity:1}55%{transform:translateY(0) scale(1.12,.84)}75%{transform:translateY(-10%) scale(.97,1.04)}90%{transform:scale(1.03,.97)}100%{transform:none}}
+#ranks .rk4{cursor:pointer}#ranks .rk4-film{position:absolute!important;inset:0;opacity:0;pointer-events:none}
+#ranks .rk4.film>img:first-child{opacity:0}#ranks .rk4.film .rk4-film{opacity:1}#ranks .rk4.film .rk4-f{animation:none;visibility:hidden}#ranks .rk4.film .rk4-sh{opacity:0}
+#ranks .rk4-sh{transition:opacity .4s .3s}
 #ranks .rk4-f svg{display:block;width:100%;height:100%}
 #ranks .rk4-sh{position:absolute;width:13%;height:3.4%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,2,50,.75),color-mix(in srgb,var(--c) 55%,transparent) 70%,transparent)}
 @keyframes rk4Hop{0%,72%,100%{transform:none}76%{transform:scale(1.05,.94)}84%{transform:translateY(-9%) scale(.98,1.03)}92%{transform:scale(1.04,.96)}}
@@ -5787,7 +5791,7 @@ html.pw-lb-hold .pwx-lb{display:none}
   #ranks .rk3-perks{justify-content:flex-start}
 }
 
-@media(prefers-reduced-motion:reduce){#ranks .rk4-f{animation:none}}
+@media(prefers-reduced-motion:reduce){#ranks .rk4-f{animation:none}#ranks .rk4{cursor:auto}}
 .rk3-cel{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(88,28,135,.82),rgba(8,4,18,.94) 70%);animation:rk3In .35s ease-out}
 .rk3-cel.out{animation:rk3Out .35s ease-in forwards}
 
@@ -7846,11 +7850,11 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         <div class="jm-mas" aria-hidden="true"><img src="jr-mascot.webp" alt="" width="618" height="666"><img src="jr-blink.webp" alt=""></div>
       </div></div>
       <div class="jm-hero-t">
-        <h1><span class="jm-big" id="jmPool">$500</span> leaderboard, every two weeks</h1>
-        <p>Play on Double with code <b>JAMMMY</b>. Every bet counts, the top 10 get paid, and Jammmy gives you 50% of his commission back.</p>
+        <h1><span class="jm-big" id="jmPool">$1,500</span> in leaderboards</h1>
+        <p><b>$500</b> every two weeks on Double and <b>$1,000</b> every week on ViperDraw. Play with code <b>JAMMMY</b> to get on the boards.</p>
         <div class="jm-act">
           <a class="jm-btn p dbl-link" href="https://double.com/?ref=Jammmy" target="_blank" rel="noopener">Join Double</a>
-          <a class="jm-btn" onclick="goToLeaderboard('double')">See the board</a>
+          <a class="jm-btn" onclick="goToLeaderboard('double')">See the boards</a>
           <button type="button" class="jm-code" onclick="hxCopyCode(this)" aria-label="Copy code JAMMMY"><span>Code</span><b>JAMMMY</b><em class="hx-code-c">Copy</em></button>
         </div>
         <small>18+ only. Please play responsibly.</small>
@@ -10328,7 +10332,7 @@ function shareLeaderboardOnX(){
     + (LB_RACE !== 'previous' && countdown && countdown !== 'ENDED' ? '\u23f0 Ends in ' + countdown + '\n' : '')
     + '\n' + leaderboardUrl;
 
-  var imageUrl = casino === 'viperdraw' ? 'viperdraw-banner.webp' : 'https://www.jammmyrewards.com/share-' + casino + '' + '.png';
+  var imageUrl = casino === 'viperdraw' || casino === 'double' ? 'og-' + casino + '.jpg' : 'https://www.jammmyrewards.com/share-' + casino + '' + '.png';
   var xUrl = 'https://x.com/intent/post?text=' + encodeURIComponent(caption);
 
   var overlay = document.createElement('div');
@@ -15997,7 +16001,7 @@ window.addEventListener('scroll', forceRevealFallback, { passive:true, once:true
         if(soon || end){ window._hxRaceEnd = soon ? start : end; document.getElementById('jmCdL').textContent = soon ? 'Board opens in' : 'Board closes in'; hxKickRace(); }
         var rw = (m.leaderboard && m.leaderboard.leaderboardRewards) || [], pool = rw.reduce(function(t, x){ return t + (Number(x.winnings) || 0); }, 0);
         if(rw.length >= 5) PR = rw.slice(0, 5).map(function(x){ return Number(x.winnings) || 0; });
-        if(pool > 0 && Math.abs(pool - 500) > 5) document.getElementById('jmPool').textContent = usd(pool);
+        if(pool > 0 && Math.abs(pool - 500) > 5) document.getElementById('jmPool').textContent = usd(pool + 1000);   /* + ViperDraw's $1,000 weekly */
         document.getElementById('jmFirst').textContent = usd(PR[0]); if(pool > 0) POOL = Math.abs(pool - 500) > 5 ? pool : 500;
         paint(d.wagers.filter(function(w){ return Number(w.wager) > 0; }).slice(0, 5));
       }).catch(function(){});
@@ -16315,8 +16319,19 @@ window.fruitSvg = function(key){
   document.addEventListener('DOMContentLoaded', function(){
     var h = document.querySelector('.rk4'); if(!h) return;
     var fill = function(){ h.querySelectorAll('.rk4-f').forEach(function(e){ if(!e.firstChild) e.innerHTML = glassFruit(e.dataset.fruit, 90); }); };
-    if(!('IntersectionObserver' in window)) return fill();
-    var o = new IntersectionObserver(function(q){ if(q.some(function(x){ return x.isIntersecting; })){ o.disconnect(); fill(); } }); o.observe(h);
+    if(!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){ fill(); return; }
+    /* the podiums build themselves (a 2.5 s Blender film with a see-through background), then the sharp still
+       takes over and the fruits drop on. Tap to watch it again. If the film can't load, the still shows. */
+    var LEN = 2500, busy = false, blob = null, im = document.createElement('img'), t = 0; im.className = 'rk4-film'; im.alt = ''; h.appendChild(im);
+    var ready = function(){ clearTimeout(t); h.classList.remove('film'); busy = false; setTimeout(function(){ if(!busy && im.src){ URL.revokeObjectURL(im.src); im.removeAttribute('src'); } }, 60); };
+    var play = function(){
+      if(busy) return; busy = true; h.classList.add('film'); fill(); t = setTimeout(ready, 5000);
+      (blob ? Promise.resolve(blob) : fetch(innerWidth < 700 ? 'ranks-build-s.webp?v=1' : 'ranks-build.webp?v=1').then(function(r){ if(!r.ok) throw 0; return r.blob(); })).then(function(b){
+        blob = b; if(!busy) return; im.onload = function(){ if(!busy) return; clearTimeout(t); t = setTimeout(ready, LEN); }; im.onerror = ready; im.src = URL.createObjectURL(b);
+      }).catch(ready);
+    };
+    h.classList.add('film'); h.addEventListener('click', play);
+    var o = new IntersectionObserver(function(q){ if(q.some(function(x){ return x.isIntersecting; })){ o.disconnect(); play(); } }, { threshold: .2 }); o.observe(h);
   });
 })();
 </script>
@@ -20598,7 +20613,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   var STEPS = [
     { center: true, hero: true, k: 'Welcome', t: 'Hey! Welcome to JammmyRewards', p: 'This is Jammmy\'s community hub. You earn <b>Jammmy Coins</b> for watching, chatting and playing, then cash them out at his partner casinos. Want a 30-second tour?', next: 'Show me around', small: '18+ only. Play responsibly. No ads and no tracking cookies here.' },
     { sel: '#discordLoginBtn', k: 'Step 1', t: 'Log in with Discord', p: 'One click, no passwords. Your coins, rank and rewards are saved to your Discord account.' },
-    { sel: '.nav-links a[data-page="new"]', k: 'Step 2', t: 'Partner casinos', p: 'Play at Jammmy\'s partners with code <b>JAMMMY</b>. That puts you in the <b>$500 bi-weekly leaderboard</b>.' },
+    { sel: '.nav-links a[data-page="new"]', k: 'Step 2', t: 'Partner casinos', p: 'Play at Jammmy\'s partners with code <b>JAMMMY</b>. That puts you in the running for <b>$1,500 in leaderboards</b>.' },
     { sel: '.nav-links a[data-page="live"]', k: 'Step 3', t: 'The Live Room', p: 'Watch Jammmy right on the site and play along. Tap a feature under the screen (wheel, bingo, giveaways, polls, the shop) to open it, tap again to hide it.' },
     { center: true, earn: true, k: 'Step 4', t: 'So many ways to earn', p: 'Coins come from almost everything you do here:' },
     { center: true, k: 'Last step', t: 'You\'re all set!', p: 'Log in, claim your casino username on your <b>Profile</b>, and start stacking Jammmy Coins. See you in chat!', next: 'Let\'s go', end: true }
@@ -20694,7 +20709,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function items(g){
     var k = g.kick || {}, d = g.discord || {}, cd = g.code_drop || {}, r = g.ranks || [], top = r[r.length - 1];
     return [
-      ['<img class="ji" src="icons/trophy.webp" alt="">', '#fbbf24', 'Partner casinos', 'Play at Double or Swoobz with code JAMMMY for partner rewards and Jammmy\'s bi-weekly leaderboard.', '$500 every 2 weeks', "nav('leaderboards')"],
+      ['<img class="ji" src="icons/trophy.webp" alt="">', '#fbbf24', 'Partner casinos', 'Play at Double or ViperDraw with code JAMMMY for partner rewards and Jammmy\'s leaderboards.', '$1,500 in prizes', "nav('leaderboards')"],
       ['<img class="ji" src="icons/gift.webp" alt="">', '#e83fd8', 'Daily claim', 'Free coins every 24 hours on your Profile. Higher ranks claim more.', g.daily_base != null ? n(g.daily_base) + ' a day' + (top ? ', up to ' + n(top.daily) : '') : 'Every day', "nav('profile')"],
       ['<img class="ji" src="icons/chat.webp" alt="">', '#53fc18', 'Chat on Kick', 'Link your Kick and just be active in chat while Jammmy is live.', k.watch_on ? n(k.watch_coins) + (k.watch_coins == 1 ? ' coin' : ' coins') + ' every ' + n(k.watch_every) + ' min' + (k.watch_cap ? ' · up to ' + n(k.watch_cap) + ' a stream' : '') : 'While he\'s live', "nav('live')"],
       ['<img class="ji" src="icons/bolt.webp" alt="">', '#f6a65a', '!claim drops & code drops', 'Type !claim in Kick chat when a drop starts, or enter drop codes on your Profile. First ones win.', k.drops_on ? n(k.drop_amount) + ' coins · first ' + n(k.drop_winners) : 'First ones win', "nav('live')"],
