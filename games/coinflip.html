@@ -363,27 +363,35 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
 .cf{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;padding:30px 14px 16px;gap:8px;container-type:size}
 .cf-top{display:flex;align-items:center;gap:12px;min-height:44px}
 .cf-top .cur{font:400 clamp(1.7rem,4.4vw,2.7rem)/1 'Lilita One',sans-serif}.cf-top .nextp{font:600 .82rem 'Poppins';padding:7px 13px;border-radius:99px}
-.cf-field{position:relative;width:100%;display:grid;place-items:center;perspective:1100px;min-height:0}
-.cf-lift{--d:min(46cqh,56cqw,300px);position:relative;width:var(--d);height:var(--d);transform-style:preserve-3d;z-index:2}
-.cf-coin{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.cf-coin i{position:absolute;inset:.5%;border-radius:50%;background:linear-gradient(90deg,#a35a00,#ffcf3f 22%,#c97800 48%,#ffe27a 74%,#9a5200)}
-.cf-coin img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%}
-.cf-coin .h{transform:translateZ(calc(var(--d) * .038))}.cf-coin .tl{transform:rotateX(180deg) translateZ(calc(var(--d) * .038))}
-.cf-shadow{position:absolute;left:50%;bottom:6%;width:min(34cqh,42cqw,230px);height:22px;margin-left:calc(min(34cqh,42cqw,230px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(8,0,18,.75),transparent);z-index:1}
-.cf-ring{position:absolute;left:50%;top:50%;width:min(64cqh,76cqw,420px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,31,.34),rgba(255,31,147,.14) 55%,transparent);transition:background .35s;z-index:0}
+.cf-field{position:relative;width:100%;display:grid;place-items:center;min-height:0}
+.cf-lift{--d:min(52cqh,62cqw,340px);position:relative;width:var(--d);height:var(--d);z-index:2;will-change:transform;top:3cqh}
+.cf-lift canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(20,0,40,.45))}
+.cf-shadow{position:absolute;left:50%;bottom:-1.5cqh;width:min(38cqh,46cqw,250px);height:20px;margin-left:calc(min(38cqh,46cqw,250px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(8,0,18,.8),transparent);z-index:1}
+.cf-ring{position:absolute;left:50%;top:50%;width:min(74cqh,88cqw,500px);aspect-ratio:1;translate:-50% -46%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,31,.3),rgba(255,31,147,.13) 55%,transparent);transition:background .3s;z-index:0}
+.cf-hit{position:absolute;left:50%;bottom:-1cqh;width:min(52cqh,62cqw,340px);height:44px;translate:-50% 40%;border-radius:50%;border:3px solid rgba(255,216,106,.9);opacity:0;z-index:1;pointer-events:none}
+.cf-hit.go{animation:cfHit .5s ease-out}@keyframes cfHit{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(1.35)}}
 .cf.won .cf-ring{background:radial-gradient(closest-side,rgba(141,220,18,.5),rgba(141,220,18,.12) 60%,transparent)}.cf.missed .cf-ring{background:radial-gradient(closest-side,rgba(240,20,46,.42),rgba(240,20,46,.1) 60%,transparent)}
-.cf-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:42px}
-.cf-row span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(18,2,34,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);font:700 .82rem 'Poppins';color:#cdb6e8;transition:box-shadow .2s,transform .3s cubic-bezier(.34,1.56,.64,1)}
-.cf-row span.on{box-shadow:inset 0 0 0 2px #ffc81f,0 0 14px rgba(255,200,31,.45);transform:scale(1.1)}
-.cf-row img{width:34px;height:34px}.cf-row .ok{box-shadow:0 0 0 3px #8ddc12,0 0 16px rgba(141,220,18,.55)}.cf-row .no{box-shadow:0 0 0 3px #f0142e,0 0 16px rgba(240,20,46,.5)}
+.cf-top .cur{transition:color .2s}.cf-top .cur.bump{animation:cfB .38s cubic-bezier(.34,1.7,.5,1)}@keyframes cfB{35%{transform:scale(1.28)}}
+.cf.won .cur{color:#a5ea2f}.cf.missed .cur{color:#ff5a6e}
+.cf-row{display:flex;gap:8px;width:100%;overflow-x:auto;scrollbar-width:none;padding:8px 4px 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.cf-row::-webkit-scrollbar{display:none}
+.cf-row::before,.cf-row::after{content:'';flex:1 0 8px}
+.cf-row div{flex:none;width:62px;display:grid;justify-items:center;gap:5px;opacity:.55;transition:opacity .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cf-row span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(18,2,34,.6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);font:700 .85rem 'Poppins';color:#cdb6e8}
+.cf-row small{font:600 .74rem 'Poppins';color:#e6d8fa;white-space:nowrap}.cf-row img{width:42px;height:42px}
+.cf-row .on,.cf-row .ok,.cf-row .no{opacity:1}.cf-row .on{transform:scale(1.1)}.cf-row .on span{color:#fff;box-shadow:inset 0 0 0 3px #ffc81f,0 0 16px rgba(255,200,31,.5)}.cf-row .on small{color:#ffd76a}
+.cf-row .ok span{box-shadow:0 0 0 3px #8ddc12,0 0 14px rgba(141,220,18,.5)}.cf-row .ok small{color:#b9f04e}.cf-row .no span{box-shadow:0 0 0 3px #f0142e,0 0 14px rgba(240,20,46,.5)}.cf-row .no small{color:#ff8a98}
 .cf-hist{display:flex;gap:6px;height:28px;overflow:hidden;max-width:100%}.cf-hist img{width:26px;height:26px;opacity:.55}.cf-hist img:first-child{opacity:1}
-#stage .banner{top:auto;bottom:15%;translate:0 50%}
+#stage .banner{top:auto;bottom:33%;translate:0 50%}
 .cf-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cf-pick button{display:flex;align-items:center;justify-content:center;gap:9px;height:62px;border-radius:16px;border:0;cursor:pointer;color:#fff;font:400 1.12rem 'Lilita One',sans-serif;background:rgba(18,2,34,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .2s}
 .cf-pick img{width:42px;height:42px}
 .cf-pick button.on{background:linear-gradient(180deg,#6d2cc0,#43167a);box-shadow:inset 0 0 0 3px #ffc81f,0 8px 20px -8px rgba(255,200,31,.6);transform:translateY(-2px)}
+.cf-side .cf-l{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:600 .82rem 'Poppins';color:#e6d8fa}.cf-l span{color:#ffd76a}
+.cf-rnd{width:100%;height:42px;margin-top:10px;border:0;border-radius:13px;cursor:pointer;color:#e6d8fa;font:600 .86rem 'Poppins';background:rgba(18,2,34,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}.cf-rnd:disabled{opacity:.5;cursor:default}
+.cf-live .cf-pick button{background:linear-gradient(180deg,#ff3fa4,#c4096f);box-shadow:0 5px 0 #7d0447}.cf-live .cf-pick button.on{box-shadow:0 5px 0 #7d0447,inset 0 0 0 3px #ffd76a}.cf-live .cf-pick button:active{transform:translateY(3px)}
+.panel .deal.cash{background:linear-gradient(180deg,#a5ea2f,#5fae06)!important;color:#14290a!important;box-shadow:0 5px 0 #3b7300!important;text-shadow:none!important}.panel .deal.cash small{display:block;font:600 .8rem 'Poppins';opacity:.85}
 .cf-pick button:disabled{cursor:default}.cf-pick button:disabled:not(.on){opacity:.5}
-@media (max-width:900px){.cf-pick button{height:52px;font-size:1rem}.cf-pick img{width:34px;height:34px}.cf{padding:18px 8px 10px;gap:4px}.cf-row span{width:29px;height:29px;font-size:.72rem}.cf-row img{width:26px;height:26px}.cf-row{min-height:32px;gap:5px}.cf-hist{height:22px}.cf-hist img{width:20px;height:20px}}
+@media (max-width:900px){.cf-pick button{height:52px;font-size:1rem}.cf-pick img{width:34px;height:34px}.cf{padding:18px 8px 10px;gap:4px}.cf-row span,.cf-row img{width:32px;height:32px;font-size:.72rem}.cf-row{gap:3px;padding-top:5px}.cf-row div{width:52px;gap:3px}.cf-row small{font-size:.66rem}.cf-rnd{height:36px;margin-top:8px}.cf-side .cf-l{margin-bottom:6px}.cf-lift{--d:min(46cqh,60cqw)}.cf-hist{height:22px}.cf-hist img{width:20px;height:20px}}
 </style>
 <link rel="stylesheet" href="candy.css?v=20261126b">
 <link rel="stylesheet" href="jam.css?v=20261230">
@@ -407,8 +415,8 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
         <label for="bet">Bet amount <span>min 1</span></label>
         <div class="amt"><img src="../jammmy-coin.webp" alt=""><input id="bet" type="number" inputmode="decimal" min="1" step="1" aria-label="Bet amount in coins"><button class="q" type="button" data-q="half" data-for="bet">½</button><button class="q" type="button" data-q="double" data-for="bet">2×</button><button class="q qmax" type="button" data-q="max" data-for="bet" title="Bet all your coins, up to the max bet">Max</button></div>
       </div>
-      <div class="cf-side" data-dock><div class="cf-pick" id="sides" role="group" aria-label="Your side"><button type="button" data-side="heads"><img src="art/coin-heads.webp" alt="">Heads</button><button type="button" data-side="tails"><img src="art/coin-tails.webp" alt="">Tails</button></div></div>
-      <div class="fld"><label for="flips">Flips in a row <span>all must land your side</span></label><div class="sel"><select id="flips" aria-label="Flips in a row"></select></div></div>
+      <div class="cf-side" data-dock><div class="cf-l" id="sideL">Your side</div><div class="cf-pick" id="sides" role="group" aria-label="Your side"><button type="button" data-side="heads"><img src="art/coin-heads.webp" alt="">Heads</button><button type="button" data-side="tails"><img src="art/coin-tails.webp" alt="">Tails</button></div><button type="button" class="cf-rnd" id="rndBtn">🎲 Flip a random side</button></div>
+      <div class="fld hide" id="flipsF"><label for="flips">Flips in a row <span>all must land your side</span></label><div class="sel"><select id="flips" aria-label="Flips in a row"></select></div></div>
       <div id="autoBox" class="hide">
         <div class="duo">
           <div class="fld"><label for="aN">Rounds <span>0 = ∞</span></label><div class="amt sm"><input id="aN" type="number" min="0" step="1" inputmode="numeric" value="20"></div></div>
@@ -424,14 +432,14 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
         </div>
       </div>
       <button class="deal" id="dropBtn" type="button" data-dock>Flip</button>
-      <div class="stat"><span>You win</span><b id="winAmt" class="g">0</b></div>
+      <div class="stat"><span id="winL">You win</span><b id="winAmt" class="g">0</b></div>
       <div class="stat"><span>Chance to win</span><b id="chance">50%</b></div>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
       <div class="foot"><span>98% RTP · max win 100K</span><button type="button" onclick="openModal('rules')">How to play</button></div>
     </aside>
     <section class="stage" id="stage" aria-label="Coin Flip">
       <div class="cf" id="cf"><div class="cf-top"><b class="cur" id="cfMult">1.96×</b><span class="nextp" id="cfHint">Call it in the air</span></div>
-        <div class="cf-field"><div class="cf-ring"></div><div class="cf-shadow" id="cfShadow"></div><div class="cf-lift" id="cfLift"><div class="cf-coin" id="cfCoin"></div></div></div>
+        <div class="cf-field"><div class="cf-ring"></div><div class="cf-shadow" id="cfShadow"></div><div class="cf-hit" id="cfHit"></div><div class="cf-lift" id="cfLift"><canvas id="cfCoin" width="600" height="600" aria-hidden="true"></canvas></div></div>
         <div class="cf-row" id="cfRow" aria-live="polite"></div><div class="cf-hist" id="cfHist" aria-label="Last flips"></div></div>
       <div class="banner" id="banner"><div class="t"></div><div class="s"></div></div>
       <div class="toast" id="toast"></div>
@@ -451,14 +459,15 @@ window.addEventListener('keydown', function (e) { if (document.body.classList.co
     <button class="ibtn x" type="button" onclick="closeModal()" aria-label="Close">✕</button>
     <h2 id="rulesH">How to play Coin Flip</h2>
     <ul>
-      <li>Choose your bet and call <b>heads</b> (Jammmy's jar) or <b>tails</b> (the cherries).</li>
-      <li>Press <b>Flip</b>. If the coin lands on your side you win 1.96× your bet.</li>
-      <li>Feeling brave? Pick up to 10 flips in a row. Every flip has to land on your side, and each extra flip doubles the prize. The round stops at the first miss.</li>
-      <li>Every setting returns 98%. Biggest win per round: 100,000 coins.</li>
+      <li>Choose your bet, call <b>heads</b> (Jammmy's jar) or <b>tails</b> (the cherries) and press <b>Flip</b>.</li>
+      <li>Called it? You're at 1.96×. Now <b>cash out</b>, or flip again on either side to double it: 3.92×, 7.84×, 15.68× and so on.</li>
+      <li>One wrong call ends the round and loses the bet, so choose when to stop. A round goes up to 20 flips.</li>
+      <li>The return is 98% whenever you stop. Biggest win per round is 100,000 coins: when you reach it, the round cashes out for you.</li>
+      <li><b>Auto</b> plays one side for a set number of flips in a row, round after round.</li>
     </ul>
     <h3>What it pays</h3>
     <table class="pt" id="payT"></table>
-    <h3>Keyboard</h3><p>Space flips. H calls heads, T calls tails.</p>
+    <h3>Keyboard</h3><p>H calls heads, T calls tails. Space flips, then cashes out.</p>
   </div>
 </div>
 <div class="modal hide" id="m-fair" onclick="if(event.target===this)closeModal()">
@@ -677,14 +686,31 @@ var JX = (function () {
 
 
 /* ===== Coin Flip engine (same code as the worker) =====
-   One provably fair number per flip: under 0.5 is heads, otherwise tails. All flips have to land on
-   the called side; the round stops at the first miss. Pays 0.98 x 2^flips. */
-var COIN_RTP = 0.98, COIN_MAXWIN = 100000, COIN_MAX_FLIPS = 10;
+   One provably fair float per flip: under 0.5 = heads (the Jammmy face), otherwise tails.
+   Multipliers are the ones Stake's Flip uses: 0.98 x 2^flips, up to 20 flips (1.96x, 3.92x, 7.84x ...
+   1,027,604.48x), 98% back whenever you stop. Max win 100,000 coins: reaching it cashes the round out.
+   Manual: coinNew + coinStep, one flip at a time, any side each time, cash out after any win.
+   Auto: coinPlay, one side for a set number of flips, played in one go. */
+var COIN_RTP = 0.98, COIN_MAXWIN = 100000, COIN_MAX_FLIPS = 20;
 function coinMult(flips) { return Math.round(COIN_RTP * Math.pow(2, flips) * 100) / 100; }
 function coinPlay(floats, side, flips, bet) {
   var seq = [], won = true;
   for (var i = 0; i < flips; i++) { var f = floats[i] < 0.5 ? 'heads' : 'tails'; seq.push(f); if (f !== side) { won = false; break; } }
   return { seq: seq, won: won, mult: won ? coinMult(flips) : 0, payout: won ? Math.min(joFloor2(bet * coinMult(flips)), COIN_MAXWIN) : 0 };
+}
+function coinNew(bet) { return { bet: bet, live: true, sides: [], seq: [], wins: 0, won: false, phase: 'play', payout: 0, mult: 0 }; }
+function coinStep(s, side, f) {
+  if (s.phase !== 'play') throw new Error('Round is over');
+  if (side !== 'heads' && side !== 'tails') throw new Error('Pick heads or tails.');
+  var k = f < 0.5 ? 'heads' : 'tails'; s.sides.push(side); s.seq.push(k);
+  if (k !== side) { s.phase = 'done'; s.payout = 0; s.mult = 0; return s; }
+  s.wins++;
+  if (s.wins >= COIN_MAX_FLIPS || s.bet * coinMult(s.wins) >= COIN_MAXWIN) coinCashout(s);
+  return s;
+}
+function coinCashout(s) {
+  if (s.phase !== 'play' || !s.wins) throw new Error('Win a flip first');
+  s.mult = coinMult(s.wins); s.payout = Math.min(joFloor2(s.bet * s.mult), COIN_MAXWIN); s.phase = 'done'; s.won = true; s.cashed = true; return s;
 }
 
 /* ===== Jammmy Originals: shared page code (wallet, sounds, fairness, bets list, modals) ===== */
@@ -1037,104 +1063,195 @@ async function fairInitLive() { fillFair(); }
 var GAME = { key: 'coinflip', name: 'Coin Flip' };
 var MIN_BET = 1, SIDE = store.get('jo_cf_side', 'heads') === 'tails' ? 'tails' : 'heads', FLIPS = parseInt(store.get('jo_cf_flips', '1'), 10) || 1;
 if (!(FLIPS >= 1 && FLIPS <= COIN_MAX_FLIPS)) FLIPS = 1;
+var S = null, ROUND = null, FAIR_CUR = null;   /* the open manual round */
 var BUSY = false, AUTO = null, MODE = store.get('jo_cf_mode', 'manual') === 'auto' ? 'auto' : 'manual', SPEED = store.get('jo_cf_speed', 'normal');
 var getBet = betBox('bet', MIN_BET);
 GAME.onBetChange = function () { paintInfo(); };
+function playing() { return !!(S && S.phase === 'play'); }
+function short(m) { return m >= 1e6 ? (m / 1e6).toFixed(2) + 'M' : m >= 1e5 ? Math.round(m / 1e3) + 'K' : m >= 1000 ? Math.round(m).toLocaleString('en-US') : fmt(m); }
 var flipsEl = $('flips');
-for (var r = 1; r <= COIN_MAX_FLIPS; r++) { var o = document.createElement('option'); o.value = r; o.textContent = r; flipsEl.appendChild(o); }
+for (var r = 1; r <= COIN_MAX_FLIPS; r++) { var o = document.createElement('option'); o.value = r; o.textContent = r + ' (' + short(coinMult(r)) + '×)'; flipsEl.appendChild(o); }
 flipsEl.value = FLIPS;
 flipsEl.onchange = function () { FLIPS = +flipsEl.value; store.set('jo_cf_flips', FLIPS); SND.click(); idleRow(); paintInfo(); };
-$('payT').innerHTML = [1, 2, 3, 5, 7, 10].map(function (n) { return '<tr><td>' + n + (n === 1 ? ' flip' : ' flips in a row') + '</td><td>' + fmt(coinMult(n)) + '×</td></tr>'; }).join('');
-function setSide(k) { if (BUSY || AUTO) return; SIDE = k; store.set('jo_cf_side', k); SND.chip(); $('cf').classList.remove('won', 'missed'); idleRow(); landOn(k, 380); paintInfo(); }
-document.querySelectorAll('#sides button').forEach(function (b) { b.onclick = function () { setSide(b.dataset.side); }; });
+$('payT').innerHTML = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20].map(function (n) { return '<tr><td>' + n + (n === 1 ? ' flip' : ' flips in a row') + '</td><td>' + coinMult(n).toLocaleString('en-US', { minimumFractionDigits: 2 }) + '×</td></tr>'; }).join('');
+function setSide(k) { if (BUSY || AUTO || playing()) return; if (SIDE === k) return; SIDE = k; store.set('jo_cf_side', k); SND.chip(); $('cf').classList.remove('won', 'missed'); if (MODE === 'auto') idleRow(); C.turn(k); paintInfo(); }
 
-/* ── the coin: two faces and a stack of gold discs for the edge ── */
-var coin = $('cfCoin'), lift = $('cfLift'), shadow = $('cfShadow'), ANG = 0, spinA = null, hopA = null;
-(function () {
-  var h = ''; for (var i = -4; i <= 4; i++) h += '<i style="transform:translateZ(calc(var(--d) * ' + (i * 0.0088).toFixed(4) + '))"></i>';
-  coin.innerHTML = h + '<img class="h" src="art/coin-heads.webp" alt=""><img class="tl" src="art/coin-tails.webp" alt="">';
+/* ── the coin: 60 Blender frames of one full turn (6° each), drawn on a canvas ──
+   ang 0 = heads, 180 = tails. A sharp still covers it while it lies face up. */
+var C = (function () {
+  var cv = $('cfCoin'), x = cv.getContext('2d'), lift = $('cfLift'), sh = $('cfShadow'), N = 60, F = 384, COLS = 10;
+  var sheet = new Image(), rest = { heads: new Image(), tails: new Image() }, ang = 0, y = 0, raf = 0, mode = 'idle', t0 = 0, w0 = 0, job = null, last = 0, spin = 0;
+  sheet.src = 'art/coin-spin.webp'; rest.heads.src = 'art/coin-rest-heads.webp'; rest.tails.src = 'art/coin-rest-tails.webp';
+  sheet.onload = rest.heads.onload = rest.tails.onload = function () { if (mode === 'idle') draw(); };
+  var UP = 1350;   /* degrees per second in the air */
+  function size() { var d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * d); if (w && cv.width !== w) { cv.width = cv.height = w; } }
+  function frame(a, al) { if (!sheet.naturalWidth) return; var i = ((Math.round(a / 6) % N) + N) % N; x.globalAlpha = al; x.drawImage(sheet, (i % COLS) * F, Math.floor(i / COLS) * F, F, F, 0, 0, cv.width, cv.height); }
+  function draw() {
+    size(); var W = cv.width; if (!W) return; x.clearRect(0, 0, W, W);
+    var a = ((ang % 360) + 360) % 360, flat = Math.abs(spin) < 40 && (a < 2.5 || a > 357.5 || Math.abs(a - 180) < 2.5), im = flat ? rest[Math.abs(a - 180) < 90 ? 'tails' : 'heads'] : null;
+    if (im && im.naturalWidth) { x.globalAlpha = 1; x.drawImage(im, 0, 0, W, W); }
+    else { if (Math.abs(spin) > 700) { frame(ang - 20, .22); frame(ang - 11, .38); } frame(ang, 1); }   /* motion blur while it spins fast */
+    x.globalAlpha = 1;
+  }
+  function place(sx, sy, rot) {
+    lift.style.transform = 'translateY(' + (-y * 27).toFixed(2) + 'cqh) rotate(' + (rot || 0).toFixed(2) + 'deg) scale(' + ((sx || 1) * (1 + y * .1)).toFixed(3) + ',' + ((sy || 1) * (1 + y * .1)).toFixed(3) + ')';
+    sh.style.transform = 'scale(' + (1 - y * .5).toFixed(3) + ')'; sh.style.opacity = (1 - y * .65).toFixed(2);
+  }
+  function tick(t) {
+    var dt = Math.min(40, t - last) / 1000; last = t; var p = t - t0;
+    if (mode === 'toss') {          /* crouch, then up; hangs in the air until the answer is here */
+      var q = SP2();
+      if (p < 70 * q) { y = 0; spin = 0; place(1.05, .93); }
+      else { var u = Math.min(1, (p - 70 * q) / (300 * q)); y = 1 - Math.pow(1 - u, 2.4); spin = UP * (.55 + .45 * u) / q; if (u >= 1) y = 1 + .035 * Math.sin((p - 370 * q) / 110); ang += spin * dt; place(1, 1, Math.sin(p / 130) * 3); if (u >= 1 && job) fall(t); }
+    } else if (mode === 'fall') {   /* same speed as it had, arriving exactly on the right face */
+      var v = Math.min(1, p / job.ms); y = 1 - v * v; var e = v * (1.12 - .12 * v); ang = job.a + (job.b - job.a) * e; spin = UP; place(1, 1, (1 - v) * Math.sin(p / 130) * 3);
+      if (v >= 1) land(t);
+    } else if (mode === 'settle') { /* one small bounce and a wobble that dies out */
+      var s = p / job.set, b = Math.max(0, 1 - s); y = s < .42 ? .1 * Math.sin(Math.PI * s / .42) : 0;
+      ang = job.b + job.tilt * Math.exp(-4.2 * s) * Math.sin(s * 17); spin = 200 * b; var k = s < .14 ? 1 - s / .14 : 0; place(1 + .1 * k, 1 - .12 * k);
+      if (!job.told && s > .3) { job.told = 1; job.ok(); }
+      if (s >= 1) { ang = job.b % 360; spin = 0; y = 0; mode = 'idle'; place(); draw(); if (!job.told) job.ok(); job = null; raf = 0; return; }
+    }
+    draw(); raf = requestAnimationFrame(tick);
+  }
+  function SP2() { return Math.max(.35, C.speed || 1) * (typeof SP === 'number' ? SP : 1); }
+  function go(m) { mode = m; t0 = performance.now(); if (!raf) { last = t0; raf = requestAnimationFrame(tick); } }
+  function fall(t) { job.ms = 330 * SP2(); job.a = ang; var goal = job.k === 'tails' ? 180 : 0, min = ang + UP * job.ms / 1000 * .85 / SP2(); job.b = Math.ceil((min - goal) / 360) * 360 + goal; mode = 'fall'; t0 = t; }
+  function land(t) {
+    job.set = 620 * SP2(); job.tilt = 17; ang = job.b; mode = 'settle'; t0 = t; y = 0;
+    SND.play(function (n, tone, burst) { tone(n, 2350, .22, .1, 'triangle', 2100); tone(n, 3520, .4, .05, 'sine'); tone(n, 5270, .3, .022, 'sine'); burst(n, .045, 3400, 900, 1.1, .2); tone(n + .13, 2350, .1, .035, 'triangle'); burst(n + .13, .03, 3000, 1200, 1.1, .07); });
+    var rg = $('cfHit'); rg.classList.remove('go'); void rg.offsetWidth; rg.classList.add('go'); JX.buzz(14);
+  }
+  return {
+    speed: 1,
+    face: function (k) { ang = k === 'tails' ? 180 : 0; spin = 0; y = 0; place(); draw(); },
+    toss: function () {
+      if (job && job.ok && !job.told) job.ok(); job = null;
+      SND.play(function (t, tone, burst) { tone(t + .05, 2600, .5, .05, 'sine', 4300); tone(t + .05, 1300, .3, .06, 'triangle', 2200); burst(t + .05, .035, 5200, 2600, 2, .12); });
+      if (REDUCED) return; go('toss');
+    },
+    land: function (k) { if (REDUCED) { C.face(k); return wait(200); } return new Promise(function (ok) { job = { k: k, ok: ok }; if (mode !== 'toss') go('toss'); }); },
+    back: function (k) { return C.land(k); },
+    turn: function (k) { if (REDUCED || mode !== 'idle') { C.face(k); return; } var a = ang, b = k === 'tails' ? 180 : 360, s = performance.now(); if (a >= b) a -= 360; (function step(n) { if (mode !== 'idle') return; var v = Math.min(1, (n - s) / 340), e = 1 - Math.pow(1 - v, 3); ang = a + (b - a) * e; spin = v < 1 ? 300 : 0; y = .12 * Math.sin(Math.PI * v); place(); draw(); if (v < 1) requestAnimationFrame(step); else { ang = b % 360; draw(); } })(s); },
+    draw: draw, get ang() { return ang; }, get mode() { return mode; }
+  };
 })();
-function face(k) { ANG = k === 'heads' ? 0 : 180; coin.style.transform = 'rotateX(' + ANG + 'deg)'; }
-function stopAnim() { [spinA, hopA].forEach(function (a) { if (a) try { a.cancel(); } catch (e) {} }); spinA = hopA = null; }
-/* the moment you press: the coin is in the air while the server answers */
-var SPIN_MS = 260;
-function toss() {
-  SND.play(function (t, tone, burst) { tone(t, 1450, 0.5, 0.07, 'sine', 2300); tone(t, 2900, 0.35, 0.03, 'sine', 4200); burst(t, 0.03, 5000, 2500, 2, 0.1); });
-  if (REDUCED) return;
-  stopAnim();
-  spinA = coin.animate([{ transform: 'rotateX(' + ANG + 'deg)' }, { transform: 'rotateX(' + (ANG + 360) + 'deg)' }], { duration: SPIN_MS, iterations: Infinity });
-  hopA = lift.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-17cqh) scale(1.08)' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.4,1)', fill: 'forwards' });
-}
-/* bring it down on the side the server decided */
-function landOn(k, ms) {
-  if (REDUCED) { face(k); return wait(160); }
-  var from = ANG;
-  if (spinA && spinA.currentTime != null) from = ANG + (spinA.currentTime % SPIN_MS) / SPIN_MS * 360;
-  var goal = k === 'heads' ? 0 : 180, turns = Math.max(1, Math.round(ms / 230));
-  var to = Math.ceil((from - goal) / 360) * 360 + goal + turns * 360;
-  stopAnim();
-  var a = coin.animate([{ transform: 'rotateX(' + from + 'deg)' }, { transform: 'rotateX(' + to + 'deg)' }], { duration: ms, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'forwards' });
-  lift.animate([{ transform: 'translateY(-17cqh) scale(1.08)' }, { transform: 'translateY(-20cqh) scale(1.1)', offset: 0.22, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(0) scale(1.03,.97)', offset: 0.74, easing: 'ease-out' }, { transform: 'translateY(-3cqh) scale(1)', offset: 0.86, easing: 'ease-in' }, { transform: 'translateY(0) scale(1)' }], { duration: ms });
-  shadow.animate([{ transform: 'scale(.6)', opacity: 0.45 }, { transform: 'scale(.55)', opacity: 0.4, offset: 0.22 }, { transform: 'scale(1)', opacity: 1, offset: 0.74 }, { transform: 'scale(1)', opacity: 1 }], { duration: ms });
-  setTimeout(function () { SND.play(function (t, tone, burst) { tone(t, 2100, 0.16, 0.09, 'triangle', 1500); tone(t, 3400, 0.22, 0.05, 'sine'); burst(t, 0.05, 3200, 900, 1.2, 0.16); }); }, ms * 0.74);
-  return a.finished.catch(function () {}).then(function () { ANG = goal; coin.style.transform = 'rotateX(' + goal + 'deg)'; a.cancel(); });
-}
+addEventListener('resize', function () { C.draw(); });
 
-/* ── row of flips under the coin, and the last results ── */
+/* ── the ladder: every flip, what it landed on and what the next one pays ── */
 var ROW = [];
 function idleRow() { ROW = []; paintRow(-1); }
 function paintRow(now, side) {
-  var h = ''; for (var i = 0; i < FLIPS; i++) h += ROW[i] ? '<span class="' + (ROW[i] === (side || SIDE) ? 'ok' : 'no') + '"><img src="art/coin-' + ROW[i] + '.webp" alt="' + ROW[i] + '"></span>' : '<span' + (i === now ? ' class="on"' : '') + '>' + (i + 1) + '</span>';
-  $('cfRow').innerHTML = FLIPS > 1 ? h : '';
+  var h = '', n = MODE === 'auto' ? FLIPS : COIN_MAX_FLIPS;
+  for (var i = 0; i < n; i++) {
+    var v = ROW[i], c = v ? (v.ok ? 'ok' : 'no') : i === now ? 'on' : '';
+    h += '<div class="' + c + '"><span>' + (v ? '<img src="art/coin-' + v.k + '.webp" alt="' + v.k + '">' : i + 1) + '</span><small>' + short(coinMult(i + 1)) + '×</small></div>';
+  }
+  var el = $('cfRow'); el.innerHTML = h;
+  var at = Math.max(0, now >= 0 ? now : ROW.length - 1), k = el.children[at]; if (k) el.scrollTo({ left: k.offsetLeft - el.clientWidth / 2 + k.offsetWidth / 2, behavior: REDUCED ? 'auto' : 'smooth' });
 }
 function pushHist(k) { var h = $('cfHist'), im = document.createElement('img'); im.src = 'art/coin-' + k + '.webp'; im.alt = k; h.insertBefore(im, h.firstChild); while (h.children.length > 12) h.removeChild(h.lastChild); }
+function sparks(n) { if (!window.CANDY) return; var b = $('cfCoin').getBoundingClientRect(); CANDY.burst(b.left + b.width / 2, b.top + b.height / 2, { n: n, speed: 8, size: 6, colors: ['#ffd34d', '#ff4fb8', '#8ddc12', '#ffffff'] }); }
+function good(n) { SND.play(function (t, tone) { var f = 587.33 * Math.pow(2, Math.min(n, 14) / 12); tone(t, f, .22, .1, 'triangle'); tone(t + .08, f * 1.5, .3, .08, 'triangle'); tone(t + .08, f * 3, .2, .02, 'sine'); }); }
+function bump() { var m = $('cfMult'); m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump'); }
+function mark(c) { var cf = $('cf'); cf.classList.remove('won', 'missed'); if (c) cf.classList.add(c); }
 
-/* ── one round ── */
-var MS = { normal: [900, 640], fast: [520, 400], turbo: [280, 240] };
-async function play(bet, auto) {
-  setMsg(''); hideBanner();
-  var err = checkBet(bet, MIN_BET); if (err) { setMsg(err); return null; }
+/* ── manual: one flip at a time ── */
+function save() { if (LIVE) return; try { store.set('jo_cf_state', playing() ? JSON.stringify({ s: S, f: FAIR_CUR }) : ''); } catch (e) {} }
+async function flip(side) {
+  if (BUSY || AUTO || MODE !== 'manual') return;
+  setMsg(''); hideBanner(); var first = !playing(), bet = first ? getBet() : S.bet;
+  if (first) { var err = checkBet(bet, MIN_BET); if (err) return setMsg(err); ROW = []; S = null; }
+  SIDE = side; store.set('jo_cf_side', side); BUSY = true; C.speed = 1; mark(); paintRow(ROW.length); paintInfo();
+  if (first) walletAdd(-bet);
+  C.toss(); var bal, was = ROW.length ? ROW[ROW.length - 1].k : side;
+  try {
+    if (LIVE) {
+      try {
+        var d = first ? await api('/api/games/bet', { game: 'coinflip', bet: bet, side: side, live: true }) : await api('/api/games/act', { game: 'coinflip', action: side });
+        if (!d || !d.round) throw new Error('No answer, try again.');
+        ROUND = d.round; S = d.round.state; bal = d.balance; if (d.seeds) liveSeeds(d.seeds);
+      } catch (e) {
+        if (first) walletAdd(bet);
+        await C.back(was); liveErr(e); if (e.data && e.data.resume) await resume(); else paintRow(-1);
+        return;
+      }
+    } else {
+      if (first) { FAIR_CUR = await fairTake(); S = coinNew(bet); }
+      coinStep(S, side, (await joFloats(FAIR_CUR.server, FAIR_CUR.client, FAIR_CUR.nonce, S.seq.length + 1))[S.seq.length]);
+    }
+    var k = S.seq[S.seq.length - 1], ok = k === S.sides[S.sides.length - 1];
+    await C.land(k);
+    ROW = S.seq.map(function (q, i) { return { k: q, ok: q === S.sides[i] }; }); pushHist(k);
+    if (ok) {
+      mark('won'); good(S.wins); sparks(12 + Math.min(20, S.wins * 3)); bump(); paintRow(S.phase === 'play' ? ROW.length : -1);
+      if (S.phase === 'done') { toast(S.wins >= COIN_MAX_FLIPS ? 'All 20 flips! Cashed out' : 'Max win reached, cashed out'); done(bal); }
+    } else { mark('missed'); paintRow(-1); SND.lose(); if (LIVE && bal !== undefined) liveBalance(bal); showBanner('lose', 'It landed ' + k, 'You called ' + side, 1900); finishRound(); }
+  } finally { BUSY = false; save(); paintInfo(); }
+}
+async function cashOut() {
+  if (BUSY || !playing() || !S.wins) return; BUSY = true; paintInfo(); var bal;
+  try {
+    if (LIVE) { try { var d = await api('/api/games/act', { game: 'coinflip', action: 'cashout' }); ROUND = d.round; S = d.round.state; bal = d.balance; } catch (e) { liveErr(e); return; } }
+    else coinCashout(S);
+    done(bal);
+  } finally { BUSY = false; save(); paintInfo(); }
+}
+function done(bal) {   /* a win is banked */
+  if (LIVE) liveBalance(bal); else walletAdd(S.payout);
+  var big = S.mult >= 15; showBanner(big ? 'bj' : 'win', fmtX(S.mult), '+' + fmt(S.payout) + ' coins', 2400);
+  big ? SND.bigwin() : SND.win(); SND.coins(); coinBurst(Math.min(36, 10 + S.wins * 3)); finishRound();
+}
+function finishRound() {
+  paintRow(-1);
+  if (LIVE) { liveFinished(ROUND, S.bet, S.payout); return; }
+  addBet(S.bet, S.payout); FAIR.last = Object.assign({}, FAIR_CUR, { live: 1, sides: S.sides.slice() }); fillFair();
+}
+/* a round left open (closed tab, lost connection) carries on where it was */
+async function resume(data) {
+  if (LIVE) { try { data = data || await api('/api/games/state?game=coinflip'); } catch (e) { return; } if (!data || !data.round) return; ROUND = data.round; S = data.round.state; if (typeof data.balance === 'number') liveBalance(data.balance); }
+  if (!playing()) return;
+  if (MODE === 'auto') setMode('manual');
+  ROW = S.seq.map(function (q, i) { return { k: q, ok: q === S.sides[i] }; }); C.face(S.seq[S.seq.length - 1] || 'heads'); mark('won'); paintRow(ROW.length); toast('Your round is still open'); paintInfo();
+}
+
+/* ── auto: one side, a set number of flips, played in one go ── */
+var MS = { normal: 1, fast: .6, turbo: .36 };
+async function play(bet) {
+  setMsg(''); hideBanner(); var err = checkBet(bet, MIN_BET); if (err) { setMsg(err); return null; }
+  if (FLIPS > 1 && bet * coinMult(FLIPS - 1) >= COIN_MAXWIN) { setMsg('The max win is 100,000 coins. Pick fewer flips or a smaller bet.'); return null; }
   if (BUSY) return null;
-  BUSY = true; ROW = []; paintRow(0); paintInfo();
-  var cf = $('cf'); cf.classList.remove('won', 'missed');
-  walletAdd(-bet); toss();
+  BUSY = true; ROW = []; paintRow(0); paintInfo(); mark(); C.speed = MS[SPEED] || 1;
+  walletAdd(-bet); C.toss();
   var res, round = null, bal, seeds = null, side = SIDE, flips = FLIPS;
   if (LIVE) {
     try { var d = await api('/api/games/bet', { game: 'coinflip', bet: bet, side: side, flips: flips }); }
     catch (e) {
-      walletAdd(bet); await landOn(ANG === 180 ? 'tails' : 'heads', 420); BUSY = false; paintInfo();
-      if (auto && e.data && e.data.retry) return { retry: true };
-      liveErr(e); return null;
+      walletAdd(bet); await C.back(side); BUSY = false; paintInfo();
+      if (e.data && e.data.retry) return { retry: true };
+      liveErr(e); if (e.data && e.data.resume) { var a0 = AUTO; if (a0) stopAuto('Open round found'); await resume(); } return null;
     }
     round = d.round; res = d.round.state; bal = d.balance; liveSeeds(d.seeds);
   } else {
     seeds = await fairTake(); seeds.side = side; seeds.flips = flips;
     res = coinPlay(await joFloats(seeds.server, seeds.client, seeds.nonce, flips), side, flips, bet);
   }
-  var t = auto ? MS[SPEED] || MS.normal : MS.normal;
   for (var i = 0; i < res.seq.length; i++) {
-    if (i) { paintRow(i, side); toss(); await wait((auto && SPEED !== 'normal' ? 60 : 150) * SP); }
-    await landOn(res.seq[i], (i ? t[1] : t[0]) * SP);
-    ROW.push(res.seq[i]); pushHist(res.seq[i]); paintRow(-1, side);
-    if (res.seq[i] === side) {
-      $('cfMult').textContent = fmtX(coinMult(i + 1));
-      if (i < flips - 1) { SND.chip(); JX.buzz(12); }
-      if (window.CANDY) { var bx = coin.getBoundingClientRect(); CANDY.burst(bx.left + bx.width / 2, bx.top + bx.height / 2, { n: 14, speed: 7, size: 6, colors: ['#ffd34d', '#ff4fb8', '#8ddc12', '#ffffff'] }); }
-    }
-    if (i < res.seq.length - 1) await wait((auto && SPEED !== 'normal' ? 60 : 220) * SP);
+    if (i) { paintRow(i); C.toss(); }
+    await C.land(res.seq[i]); var ok = res.seq[i] === side; ROW.push({ k: res.seq[i], ok: ok }); pushHist(res.seq[i]); paintRow(-1);
+    if (ok) { $('cfMult').textContent = short(coinMult(i + 1)) + '×'; bump(); good(i + 1); if (SPEED === 'normal') sparks(12); }
+    if (i < res.seq.length - 1) await wait(140 * C.speed);
   }
   if (LIVE) { walletAdd(res.payout); if (bal !== undefined) liveBalance(bal); liveFinished(round, bet, res.payout); }
   else { walletAdd(res.payout); addBet(bet, res.payout); FAIR.last = seeds; fillFair(); }
-  cf.classList.add(res.won ? 'won' : 'missed');
+  mark(res.won ? 'won' : 'missed');
   if (res.won) {
-    if (flips >= 4) { SND.bigwin(); SND.coins(); coinBurst(Math.min(34, 10 + flips * 3)); showBanner('bj', fmtX(res.mult), '+' + fmt(res.payout) + ' coins', auto ? 900 : 2600); }
-    else { SND.win(); if (!auto || SPEED === 'normal') showBanner('win', fmtX(res.mult), '+' + fmt(res.payout) + ' coins', auto ? 700 : 1700); }
+    if (flips >= 4) { SND.bigwin(); SND.coins(); coinBurst(Math.min(34, 10 + flips * 3)); showBanner('bj', fmtX(res.mult), '+' + fmt(res.payout) + ' coins', 900); }
+    else if (SPEED === 'normal') { SND.win(); showBanner('win', fmtX(res.mult), '+' + fmt(res.payout) + ' coins', 700); }
   } else { SND.lose(); $('cfMult').textContent = '0.00×'; }
   BUSY = false; paintInfo(true);
   return res;
 }
-
-/* ── auto ── */
 function numIn(id) { var v = Number($(id).value); return v > 0 ? v : 0; }
 async function startAuto() {
   var base = getBet(), err = checkBet(base, MIN_BET); if (err) return setMsg(err);
@@ -1142,7 +1259,7 @@ async function startAuto() {
   paintInfo();
   while (AUTO === a) {
     if (a.sl && -a.profit + a.bet > a.sl) { stopAuto('Loss limit reached'); break; }
-    var bet = a.bet, res = await play(bet, true);
+    var bet = a.bet, res = await play(bet);
     if (AUTO !== a) { if (res && !res.retry) finish(a, bet, res); break; }
     if (!res) { stopAuto($('msg').textContent || 'Auto stopped'); break; }
     if (res.retry) { await wait(400); continue; }
@@ -1157,41 +1274,53 @@ function finish(a, bet, res) {
   if (res.payout < bet) { if (a.inc) a.bet = Math.min(LIMITS.maxBet, joRound2(a.bet * (1 + a.inc / 100))); } else if (a.reset) a.bet = a.base;
 }
 function stopAuto(why) { var a = AUTO; AUTO = null; if (a) toast((why || 'Auto stopped') + ' · ' + a.done + ' rounds, ' + (a.profit >= 0 ? '+' : '') + fmt(a.profit)); paintInfo(); }
-function setMode(m) { if (AUTO) return; MODE = m; store.set('jo_cf_mode', m); SND.click(); $('autoBox').classList.toggle('hide', m !== 'auto'); paintInfo(); }
+function setMode(m) { if (AUTO || BUSY) return; if (m === 'auto' && playing()) { setMsg('Cash out your round first.'); return; } MODE = m; store.set('jo_cf_mode', m); SND.click(); S = null; mark(); idleRow(); paintInfo(); }
 document.querySelectorAll('#modeSeg button').forEach(function (b) { b.onclick = function () { setMode(b.dataset.m); }; });
 document.querySelectorAll('#speedSeg button').forEach(function (b) { b.onclick = function () { SPEED = b.dataset.v; store.set('jo_cf_speed', SPEED); SND.click(); paintInfo(); }; });
-$('dropBtn').onclick = function () { if (MODE === 'auto') { AUTO ? stopAuto() : startAuto(); } else play(getBet(), false); };
+document.querySelectorAll('#sides button').forEach(function (b) { b.onclick = function () { if (playing()) flip(b.dataset.side); else setSide(b.dataset.side); }; });
+$('rndBtn').onclick = function () { flip(Math.random() < .5 ? 'heads' : 'tails'); };
+$('dropBtn').onclick = function () { if (MODE === 'auto') { AUTO ? stopAuto() : startAuto(); } else if (playing()) cashOut(); else flip(SIDE); };
 
 function paintInfo(keep) {
-  var lock = BUSY || !!AUTO, m = coinMult(FLIPS), bet = getBet() || 0;
-  document.querySelectorAll('#sides button').forEach(function (b) { b.classList.toggle('on', b.dataset.side === SIDE); b.setAttribute('aria-pressed', b.dataset.side === SIDE); b.disabled = lock; });
-  flipsEl.disabled = lock;
+  var on = playing(), auto = MODE === 'auto', lock = BUSY || !!AUTO, bet = (on ? S.bet : getBet()) || 0, n = auto ? FLIPS : on ? S.wins + 1 : 1, m = coinMult(n);
+  document.body.classList.toggle('cf-live', on);
+  document.querySelectorAll('#sides button').forEach(function (b) { var me = b.dataset.side === SIDE; b.classList.toggle('on', me && (!on || BUSY)); b.setAttribute('aria-pressed', me); b.disabled = lock; });
+  $('sideL').innerHTML = on ? 'Flip again <span>pays ' + short(m) + '×</span>' : 'Your side';
+  $('rndBtn').disabled = lock; $('rndBtn').classList.toggle('hide', auto);
+  $('autoBox').classList.toggle('hide', !auto); $('flipsF').classList.toggle('hide', !auto); flipsEl.disabled = lock;
   document.querySelectorAll('#modeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === MODE); b.disabled = !!AUTO; });
   document.querySelectorAll('#speedSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === SPEED); });
   ['aN', 'aP', 'aL', 'aInc', 'aReset'].forEach(function (id) { $(id).disabled = !!AUTO; });
-  $('bet').disabled = lock; document.querySelectorAll('.q').forEach(function (q) { q.disabled = lock; });
-  $('winAmt').textContent = fmt(Math.min(joFloor2(bet * m), COIN_MAXWIN)) + ' (' + fmt(m) + '×)';
-  var ch = 100 / Math.pow(2, FLIPS); $('chance').textContent = (ch >= 1 ? fmt(ch) : ch.toFixed(2)) + '%';
-  if (!keep && !BUSY) $('cfMult').textContent = fmtX(m);
-  $('cfHint').textContent = FLIPS === 1 ? 'You called ' + SIDE : FLIPS + ' ' + SIDE + ' in a row';
-  var db = $('dropBtn');
-  db.classList.toggle('stop', !!AUTO);
-  if (MODE === 'auto') { db.disabled = false; db.innerHTML = AUTO ? 'Stop auto<small>' + AUTO.done + (AUTO.n ? ' / ' + AUTO.n : '') + ' rounds · ' + (AUTO.profit >= 0 ? '+' : '') + fmt(AUTO.profit) + '</small>' : 'Start auto'; }
-  else { db.disabled = BUSY; db.textContent = FLIPS === 1 ? 'Flip' : 'Flip ' + FLIPS + ' times'; }
+  $('bet').disabled = lock || on; document.querySelectorAll('.q').forEach(function (q) { q.disabled = lock || on; });
+  $('winL').textContent = on ? 'Next flip pays' : 'You win'; $('winAmt').textContent = fmt(Math.min(joFloor2(bet * m), COIN_MAXWIN)) + ' (' + short(m) + '×)';
+  var ch = 100 / Math.pow(2, auto ? FLIPS : 1); $('chance').textContent = (ch >= 1 ? fmt(ch) : ch >= .01 ? ch.toFixed(2) : ch.toFixed(5)) + '%';
+  if (!keep && !BUSY) $('cfMult').textContent = !auto && S ? (S.phase === 'done' && !S.won ? '0.00×' : short(coinMult(S.wins)) + '×') : short(m) + '×';
+  $('cfHint').textContent = auto ? FLIPS === 1 ? 'You call ' + SIDE : FLIPS + ' ' + SIDE + ' in a row' : BUSY ? 'You called ' + SIDE : on ? 'Next flip: ' + short(m) + '×' : S && !S.won ? 'So close. Go again?' : S ? 'Cashed out' : 'Call it in the air';
+  var db = $('dropBtn'); db.classList.toggle('stop', !!AUTO); db.classList.toggle('cash', on);
+  if (auto) { db.disabled = false; db.innerHTML = AUTO ? 'Stop auto<small>' + AUTO.done + (AUTO.n ? ' / ' + AUTO.n : '') + ' rounds · ' + (AUTO.profit >= 0 ? '+' : '') + fmt(AUTO.profit) + '</small>' : 'Start auto'; }
+  else if (on) { db.disabled = BUSY; db.innerHTML = 'Cash out<small>' + short(coinMult(S.wins)) + '× · ' + fmt(Math.min(joFloor2(S.bet * coinMult(S.wins)), COIN_MAXWIN)) + ' coins</small>'; }
+  else { db.disabled = BUSY; db.textContent = 'Flip'; }
 }
-GAME.params = function (st) { return { side: st.side, flips: st.flips }; };
+GAME.params = function (st) { return st.live ? { live: 1, sides: st.sides, flips: st.sides.length } : { side: st.side, flips: st.flips }; };
 GAME.verify = async function (L) {
+  if (L.live) {
+    var f = await joFloats(L.server, L.client, L.nonce, L.sides.length);
+    return 'Flip by flip: ' + f.map(function (v, i) { var k = v < .5 ? 'heads' : 'tails'; return 'you called ' + L.sides[i] + ', it landed <b>' + k + '</b>'; }).join('; ') + '.';
+  }
   var res = coinPlay(await joFloats(L.server, L.client, L.nonce, L.flips), L.side, L.flips, 1);
   return 'You called ' + L.side + ' for ' + L.flips + (L.flips === 1 ? ' flip' : ' flips') + '. The coin landed <b>' + res.seq.join(', ') + '</b>: ' + (res.won ? 'a win at ' + fmt(res.mult) + '×.' : 'no win.');
 };
 document.addEventListener('keydown', function (e) {
   if (modalOpen() || (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
   var k = e.key.toLowerCase();
-  if (k === 'h') setSide('heads'); else if (k === 't') setSide('tails');
+  if (k === 'h' || k === 't') { var sd = k === 'h' ? 'heads' : 'tails'; if (playing()) flip(sd); else setSide(sd); }
   else if (e.key === ' ' || e.key === 'Enter') { if (e.target && e.target.tagName === 'BUTTON') return; e.preventDefault(); if (!$('dropBtn').disabled) $('dropBtn').click(); }
 });
-(async function init() { face(SIDE); idleRow(); if (MODE === 'auto') $('autoBox').classList.remove('hide'); paintInfo(); await commonInit(); paintInfo(); })();
-
+(async function init() {
+  C.face(SIDE); idleRow(); paintInfo(); var d = await commonInit();
+  if (d) await resume(d); else { try { var z = JSON.parse(store.get('jo_cf_state', '') || 'null'); if (z && z.s && z.s.phase === 'play') { S = z.s; FAIR_CUR = z.f; await resume(); } } catch (e) {} }
+  paintInfo();
+})();
 </script>
 <script>
 /* Fit to screen: size the game to the frame so the table and the dock (main buttons) are always visible together. */
