@@ -7837,6 +7837,17 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
   </a>
 </nav>
 
+<div class="sidetabs" aria-label="Requests">
+  <button type="button" class="sidetab slot gl" onclick="nav('requestslot')" title="Request a slot">
+    <img class="gl-ic" src="req-slot-icon-lg.webp?v=1" alt="" width="46" height="46">
+    <span class="gl-t"><small>Request a</small><b>Slot</b></span>
+  </button>
+  <button type="button" class="sidetab battle gl" onclick="nav('requestbattle')" title="Request a battle">
+    <img class="gl-ic" src="req-battle-icon-lg.webp?v=1" alt="" width="46" height="46">
+    <span class="gl-t"><small>Request a</small><b>Battle</b></span>
+  </button>
+</div>
+
 <main class="wrap">
 
   <!-- HOME -->
@@ -22251,6 +22262,18 @@ html,body{overflow-x:clip}
 /* tablets and small laptops: the jam stays beside the text */
 @media(min-width:641px) and (max-width:1240px){html body:has(#home.show)::before{width:calc((100vw - 540px)/2)}html body:has(#home.show)::after{width:calc((100vw - 520px)/2)}}
 @media(min-width:641px) and (max-width:1000px){.lbx-tabs .lbt-jg{font-size:.8rem;white-space:normal;line-height:1.05}.lbx-tabs .lbt-jg img{display:none}}
+/* Request a slot / battle tabs on the right edge (back 2 Jan 2027) */
+.sidetabs{top:52%;gap:12px}
+.sidetabs .sidetab.gl{width:112px;padding:14px 8px 13px;border-radius:22px 0 0 22px;border:2px solid #ff3fa8;border-right:0;
+  background:linear-gradient(160deg,#4a1a86,#25094d);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 30px -10px rgba(10,0,30,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.sidetabs .sidetab.battle.gl{border-color:#ffc42e}
+.sidetabs .sidetab.gl .gl-ic{width:58px;height:58px;object-fit:contain}
+.sidetabs .sidetab.gl .gl-t small{font-size:.72rem}
+.sidetabs .sidetab.gl .gl-t b{font-size:1.4rem;background:none;-webkit-text-fill-color:#fff;color:#fff}
+.sidetabs .sidetab.battle.gl .gl-t b{-webkit-text-fill-color:#ffd24a;color:#ffd24a}
+.sidetabs .sidetab.gl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:1439px){.sidetabs .sidetab.gl{width:76px;padding:9px 4px;border-radius:16px 0 0 16px}.sidetabs .sidetab.gl .gl-ic{width:40px;height:40px}.sidetabs .sidetab.gl .gl-t small{font-size:.58rem}.sidetabs .sidetab.gl .gl-t b{font-size:1.02rem}}
+@media(max-width:1319px){.sidetabs{display:none}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
