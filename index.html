@@ -8217,6 +8217,8 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         </div>
       </div>
 
+      <div class="rka" id="rkAcc" hidden></div>
+
       <div class="rx-reset" id="rxReset" hidden></div>
 
       <h2 class="rk-h2">The ladder</h2>
@@ -9324,6 +9326,13 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
         </div>
         <!-- RANKS TAB -->
         <div id="adminRanksTab" class="admin-tab-panel" style="display:none">
+          <div class="bt-card" id="arcBox">
+            <h4>🔎 Why isn't it counting?</h4>
+            <p class="ag-note">Look up a player who says their wager is missing. You'll see what counts, what doesn't, and why.</p>
+            <div id="arcFeeds"></div>
+            <form class="bt-row" onsubmit="event.preventDefault();arcFind()"><input id="arcQ" class="arc-q" maxlength="60" placeholder="Site name, Discord ID or casino name" aria-label="Player to look up"><button class="bt-btn p" type="submit">Check</button></form>
+            <div id="arcOut"></div>
+          </div>
           <div class="bt-card">
             <h4>🍒 Jammmy Ranks</h4>
             <p class="ag-note">A player's rank comes from what they've wagered on their verified partner accounts. Jammmy Games only count if you tick the box below (100 coins wagered = $1). Reaching a rank pays its coins once, sets their daily claim, and the Discord bot gives the role (paste the role ID from Discord). Ranks update about every 10 minutes.</p>
@@ -11735,6 +11744,7 @@ async function amtSave(){
       + '<div class="pfr-main"><small>Your rank</small><h3>' + esc(t ? t.name : 'No rank yet') + '</h3>'
       + (me.next ? '<div class="pfr-bar"><i style="width:' + Math.max(p > 0 ? 2 : 0, p * 100).toFixed(1) + '%"></i></div><p><b>' + usd(me.next.need_usd) + '</b> more to reach <b>' + esc(me.next.name) + '</b>' + (nx ? ', which pays ' + Number(nx.reward).toLocaleString() + ' coins and ' + nx.daily + ' a day' : '') + '</p>' : '<p>Top rank reached. Legend.</p>') + '</div>'
       + '<div class="pfr-stats"><div><span>Total wagered</span><b>' + usd(me.wager_usd) + '</b></div><div><span>Partner casinos</span><b>' + usd(me.partner_usd) + '</b></div>' + (me.games_count === false ? '' : '<div><span>Jammmy Games</span><b>' + usd(me.games_usd) + '</b></div>') + '<div><span>Daily claim</span><b>' + me.daily + ' coins</b></div></div>'
+      + (me.accounts ? '<div class="rka in">' + rkAccHtml(me) + '</div>' : '')
       + '<div class="pfr-foot"><span>' + (end ? 'Ranks reset in <b>' + d + (d === 1 ? ' day' : ' days') + '</b>. ' + (k ? (kt ? 'You\'re keeping <b>' + esc(kt.name) + '</b> with ' + usd(k.usd) + ' in the last 7 days.' : 'You\'ve wagered ' + usd(k.usd) + ' in the last 7 days; ' + usd(Math.max(0, T[0].min_usd - k.usd)) + ' more keeps ' + esc(T[0].name) + '.') : '') : '') + '</span><button type="button" onclick="nav(\'ranks\')">See all ranks</button></div>';
   }
   function showRank(me, cfg){
@@ -12615,7 +12625,7 @@ function switchAdminTab(tabId){
   if(tabId==='adminBotTab') loadBotAdmin();
   if(tabId==='adminSocialTab' && window.asxLoad) asxLoad();
   if(tabId==='adminGamesTab'){ agLoad(); if(window.gfOpen) gfOpen(); }
-  if(tabId==='adminRanksTab') arkLoad();
+  if(tabId==='adminRanksTab'){ arkLoad(); arcFind(true); }
   if(tabId==='adminPartnersTab') aptLoad();
   if(tabId==='adminChallengesTab') achLoad();
   if(tabId==='adminStreamTab' && window.ssLoad) ssLoad();
@@ -13194,7 +13204,8 @@ async function loadAdminOverview(){
           + (s.bar !== undefined ? '<div class="b"><i style="width:' + s.bar + '%"></i></div>' : '')
         + '</div>';
       };
-      grid.innerHTML = '<div class="adm-sec">Needs attention</div>' + todo.map(card).join('')
+      var down = (data.feeds || []).filter(function(f){ return !f.ok; });
+      grid.innerHTML = (down.length ? '<div class="arc-warn">⚠️ <b>' + down.map(function(f){ return KNOWN_CASINOS_DISPLAY[f.casino] || f.casino; }).join(' and ') + '</b> stopped sending wagers, so ranks there aren\'t going up. <button type="button" onclick="switchAdminTab(\'adminRanksTab\')">See details</button></div>' : '') + '<div class="adm-sec">Needs attention</div>' + todo.map(card).join('')
         + '<div class="adm-sec">Site</div>' + site.map(function(s, i){ return card(s, i + 4); }).join('');
     }
   }catch(e){ console.error('Failed to load admin overview:', e); }
@@ -13438,6 +13449,55 @@ document.addEventListener('click', function(e){
   if(b) _admLastBtn = { el: b, t: Date.now() };
 }, true);
 /* Discord profile picture (or the initial, if there's no picture or it fails to load). */
+/* Admin -> Ranks: look up why a player's wager isn't counting */
+function arcEsc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function arcFeed(f){
+  var n = KNOWN_CASINOS_DISPLAY[f.casino] || f.casino, ago = f.at ? Math.round((Date.now() - f.at) / 60000) : null, t = ago == null ? 'never' : ago < 60 ? ago + ' min ago' : ago < 2880 ? Math.round(ago / 60) + ' hours ago' : Math.round(ago / 1440) + ' days ago';
+  var x = f.ok ? n + ' is sending wagers. Last update ' + t + '.' : '<b>' + n + ' has stopped sending wagers.</b> Last update ' + t + '. New wagers there don\'t count until this is fixed.';
+  if(f.casino === 'viperdraw' && f.ok && f.key && f.key !== 'ok') x += ' Their key isn\'t working (' + arcEsc(f.key) + '), so only the top 10 players are counted.';
+  if(f.casino === 'viperdraw' && f.ok && !f.players) x += ' ViperDraw itself shows nobody with a wager on Jammmy\'s board right now.';
+  return '<div class="rka-r ' + (!f.ok ? 'no' : f.casino === 'viperdraw' && (f.key !== 'ok' || !f.players) ? 'wait' : 'ok') + '"><i></i><div><span>' + x + '</span></div></div>';
+}
+var _arcN = 0;
+async function arcFind(feedsOnly){
+  var q = feedsOnly === true ? '' : document.getElementById('arcQ').value.trim(), out = document.getElementById('arcOut'), n = ++_arcN;
+  if(feedsOnly !== true){ if(q.length < 2){ out.innerHTML = '<p class="ag-note">Type at least 2 letters.</p>'; return; } out.innerHTML = '<p class="ag-note">Checking…</p>'; }
+  try{
+    var r = await fetch(AUTH_API + '/api/admin/rank-check?q=' + encodeURIComponent(q), { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('jammy_session_token') }, cache: 'no-store' }), d = await r.json();
+    if(n !== _arcN) return;
+    if(r.status === 404){ out.innerHTML = '<p class="ag-note">Deploy the new worker first.</p>'; return; }
+    if(!r.ok) throw new Error(d.error || 'Something went wrong.');
+    document.getElementById('arcFeeds').innerHTML = '<div class="rka in">' + d.feeds.map(arcFeed).join('') + '</div>';
+    if(!q) return;
+    var m = function(v){ return '$' + Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+    var h = d.players.map(function(p){
+      return '<div class="rka in"><div class="arc-h">' + uavHtml(p.avatar, p.username, 34) + '<div><strong>' + arcEsc(p.username) + '</strong><span>' + (p.rank ? arcEsc(p.rank.charAt(0).toUpperCase() + p.rank.slice(1)) : 'No rank') + ' · ' + m(p.wager_usd) + ' counted</span></div></div>'
+        + p.accounts.map(function(a){ var w = rkAccWhy(a, d.counting_since, true); return '<div class="rka-r ' + w[0] + '"><i></i><div><strong>' + KNOWN_CASINOS_DISPLAY[a.casino] + '</strong><span>' + w[1] + '</span></div><b class="amt">' + m(a.usd) + '</b></div>'; }).join('') + '</div>';
+    }).join('');
+    if(d.unlinked.length) h += '<div class="rka in"><h3>Casino names nobody has linked</h3>' + d.unlinked.map(function(u){ return '<div class="rka-r no"><i></i><div><strong>' + arcEsc(u.name) + '</strong><span>On ' + KNOWN_CASINOS_DISPLAY[u.casino] + '. They need to link this account on their profile.</span></div><b class="amt">' + m(u.usd) + '</b></div>'; }).join('') + '</div>';
+    out.innerHTML = h || '<p class="ag-note">Nobody found with that name, on the site or under code JAMMMY. If they play on Double, their name may be hidden there.</p>';
+  }catch(e){ if(n === _arcN && feedsOnly !== true) out.innerHTML = '<p class="ag-note">' + arcEsc(e.message) + '</p>'; }
+}
+/* what each partner account adds to a player's rank, and why one adds nothing (ranks page, profile, admin) */
+function rkAccWhy(a, since, admin){
+  var e = function(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }, u = function(n){ return '$' + Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+  var nm = a.name ? '<b>' + e(a.name) + '</b>' : '', d = since ? new Date(since).toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' }) : '';
+  if(a.status === 'none') return ['no', admin ? 'Not linked, so nothing counts.' : 'Not linked yet, so your wagers here don\'t count.'];
+  if(a.status === 'pending') return ['wait', nm + ': waiting for an admin to approve the link. Then it counts.'];
+  if(a.status === 'rejected') return ['no', nm + ': the link was rejected.' + (admin ? '' : ' Send it again with a clearer screenshot.')];
+  var old = a.before > 0 ? ' The ' + u(a.before) + ' from before ' + d + ' was last year\'s and doesn\'t count.' : '';
+  if(a.usd > 0) return ['ok', nm + ': counting.' + old];
+  if(a.seen) return ['wait', nm + ': nothing wagered since ' + d + '.' + old];
+  return ['wait', nm + ': no wagers seen under this name.' + (a.casino === 'double' ? ' It has to be under code JAMMMY, and the name can\'t be hidden on Double.' : ' It has to be under code JAMMMY.')];
+}
+function rkAccHtml(me){
+  if(!me || !me.enabled || !me.accounts) return '';
+  return '<h3>What counts for ' + (new Date().getUTCFullYear()) + '</h3>' + me.accounts.map(function(a){
+    var w = rkAccWhy(a, me.counting_since), n = KNOWN_CASINOS_DISPLAY[a.casino] || a.casino, link = a.status === 'none' || a.status === 'rejected';
+    return '<div class="rka-r ' + w[0] + '"><i></i><div><strong>' + n + '</strong><span>' + w[1] + '</span></div>' + (link ? '<button type="button" onclick="rkGoLink()">Link it</button>' : '<b class="amt">$' + Number(a.usd || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }) + '</b>') + '</div>';
+  }).join('') + '<p>New wagers can take about 15 minutes to show up here.</p>';
+}
+function rkGoLink(){ nav('profile'); setTimeout(function(){ var t = document.getElementById('pfCasinoLinks'); if(t) t.scrollIntoView({ behavior:'smooth', block:'center' }); }, 900); }
 function uavHtml(url, name, size, extra){
   var i = pccEsc(String(name || '?').trim().charAt(0).toUpperCase() || '?');
   return '<span class="uav'+(extra ? ' '+extra : '')+'" style="--s:'+(size||32)+'px" data-i="'+i+'">'
@@ -16482,6 +16542,7 @@ window.fruitSvg = function(key){
     var ring = $('rxRing'), C = 565.5, setRing = function(p){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ ring.style.strokeDashoffset = (C * (1 - p / 100)).toFixed(1); }); }); };
     var nx = $('rxNext');
     if(!me){
+      if($('rkAcc')) $('rkAcc').hidden = true;
       $('rkMeName').textContent = 'Unranked';
       $('rkMeW').innerHTML = '<button type="button" onclick="startDiscordLogin()">Log in with Discord to see your rank</button>';
       $('rkBar').style.width = '0%'; $('rkMeNext').textContent = ''; $('rxPct').textContent = ''; setRing(0); nx.hidden = true;
@@ -16506,6 +16567,7 @@ window.fruitSvg = function(key){
       $('rkMeNext').textContent = 'Top rank reached. Legend.';
     }
     var cu = function(id, v){ var el = $(id); if(!el) return; if(REDUCE){ el.textContent = usd(v); return; } var t0 = performance.now(), D = 900; (function f(t){ var k = Math.min(1, (t - t0) / D); k = 1 - Math.pow(1 - k, 3); el.textContent = usd(v * k); if(k < 1) requestAnimationFrame(f); else el.textContent = usd(v); })(t0); };
+    var ra = $('rkAcc'); if(ra){ ra.innerHTML = rkAccHtml(me); ra.hidden = !ra.innerHTML; }
     cu('rkPartner', me.partner_usd); cu('rkGames', me.games_usd);
     $('rkDaily').textContent = me.daily + ' coins';
   }
@@ -22528,6 +22590,20 @@ html,body{overflow-x:clip}
 .sidetabs .sidetab.gl:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:1439px){.sidetabs .sidetab.gl{width:76px;padding:9px 4px;border-radius:16px 0 0 16px}.sidetabs .sidetab.gl .gl-ic{width:40px;height:40px}.sidetabs .sidetab.gl .gl-t small{font-size:.58rem}.sidetabs .sidetab.gl .gl-t b{font-size:1.02rem}}
 @media(max-width:1319px){.sidetabs{display:none}}
+/* what counts for your rank, per partner account (2 Jan 2027) */
+.rka{margin:16px 0 0;padding:18px 20px;border-radius:22px;background:#2c0a52;border:1px solid rgba(255,255,255,.1)}
+.rka.in{grid-column:1/-1;width:100%;box-sizing:border-box;margin:10px 0 0;padding:12px 14px;background:#1d0538;border-radius:16px;text-align:left}
+.rka h3{font:400 1.1rem 'Lilita One',sans-serif;margin:0 0 6px;color:#fff}.rka p{margin:8px 0 0;font-size:.78rem;color:#cbb6e4}
+.rka-r{display:flex;align-items:center;gap:12px;padding:9px 0}.rka-r+.rka-r{border-top:1px solid rgba(255,255,255,.08)}
+.rka-r i{flex:none;width:11px;height:11px;border-radius:50%;background:#4ade80}.rka-r.wait i{background:#fbbf24}.rka-r.no i{background:#f87171}
+.rka-r>div{flex:1;min-width:0}.rka strong{display:block;color:#fff;font-size:.95rem}.rka-r span,.arc-h span{font-size:.84rem;color:#d8c6ee;overflow-wrap:anywhere;line-height:1.45}.rka-r span b{color:#fff}
+.rka .amt{flex:none;font:400 1.1rem 'Lilita One',sans-serif;color:#fff}
+.rka-r button,.arc-warn button{flex:none;border:0;cursor:pointer;padding:9px 16px;border-radius:12px;background:var(--jamg);color:#fff;font:700 .84rem Poppins,sans-serif}
+.arc-h{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.arc-q{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#160229;color:#fff;font:inherit}
+#arcBox{margin-bottom:16px}#arcBox form{margin-top:12px}
+.arc-warn{grid-column:1/-1;padding:13px 16px;border-radius:16px;background:#4a1010;border:2px solid #f87171;color:#fff;font-size:.92rem}.arc-warn button{margin-left:8px;padding:6px 12px}
+#rkSplit>[hidden]{display:none!important}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
