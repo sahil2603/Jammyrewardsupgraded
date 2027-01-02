@@ -8232,7 +8232,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <h2 class="rk-h2">How it works</h2>
           <div class="rk4-steps">
             <div class="rk4-step" style="--i:0"><span class="ic"><img class="ji" src="icons/slots.webp" alt=""></span><div><b>Wager with us</b><p>Play on our partner casinos under code JAMMMY (link your account on your Profile)<span class="rk-gm" hidden>, or play Jammmy Games</span>.</p></div></div>
-            <div class="rk4-step" style="--i:1"><span class="ic"><img class="ji" src="icons/bolt.webp" alt=""></span><div><b>Your rank updates by itself</b><p>About every 10 minutes. It stays yours until the yearly reset on 1 January.</p></div></div>
+            <div class="rk4-step" style="--i:1"><span class="ic"><img class="ji" src="icons/bolt.webp" alt=""></span><div><b>Your rank updates by itself</b><p>About every 10 minutes. It stays yours until the reset on the 1st of the month.</p></div></div>
             <div class="rk4-step" style="--i:2"><span class="ic"><img class="ji" src="icons/gift.webp" alt=""></span><div><b>Get rewarded</b><p>Each new rank pays its coins once, raises your daily claim and gives you the fruit role in Discord.</p></div></div>
           </div>
           <div class="rk4-calc" id="rk4Calc">
@@ -11738,7 +11738,7 @@ async function amtSave(){
     b.hidden = false;
     var T = cfg.tiers, t = T.filter(function(x){ return x.key === me.rank; })[0], nx = me.next && T.filter(function(x){ return x.key === me.next.key; })[0];
     var lo = t ? t.min_usd : 0, p = me.next ? Math.max(0, Math.min(1, (me.wager_usd - lo) / Math.max(1, me.next.min_usd - lo))) : 1;
-    var c = RK_RGB[me.rank || (nx && nx.key)] || '192,132,252', end = me.resets_at ? new Date(me.resets_at) : null, d = end ? Math.max(0, Math.ceil((end - Date.now()) / 864e5)) : null, k = me.keep, kt = k && T.filter(function(x){ return x.key === k.rank; })[0];
+    var c = RK_RGB[me.rank || (nx && nx.key)] || '192,132,252', end = me.resets_at ? rkNext1st() : null, d = end ? Math.max(0, Math.ceil((end - Date.now()) / 864e5)) : null, k = me.keep, kt = k && T.filter(function(x){ return x.key === k.rank; })[0];
     b.style.setProperty('--rk', c);
     b.innerHTML = '<div class="pfr-art">' + (window.glassFruit ? glassFruit(t ? t.key : nx ? nx.key : 'lemon', t ? 34 + p * 62 : 5 + p * 80) : '') + '</div>'
       + '<div class="pfr-main"><small>Your rank</small><h3>' + esc(t ? t.name : 'No rank yet') + '</h3>'
@@ -13485,18 +13485,20 @@ function rkAccWhy(a, since, admin){
   if(a.status === 'none') return ['no', admin ? 'Not linked, so nothing counts.' : 'Not linked yet, so your wagers here don\'t count.'];
   if(a.status === 'pending') return ['wait', nm + ': waiting for an admin to approve the link. Then it counts.'];
   if(a.status === 'rejected') return ['no', nm + ': the link was rejected.' + (admin ? '' : ' Send it again with a clearer screenshot.')];
-  var old = a.before > 0 ? ' The ' + u(a.before) + ' from before ' + d + ' was last year\'s and doesn\'t count.' : '';
+  var old = a.before > 0 ? ' The ' + u(a.before) + ' from before ' + d + ' no longer counts since the reset.' : '';
   if(a.usd > 0) return ['ok', nm + ': counting.' + old];
   if(a.seen) return ['wait', nm + ': nothing wagered since ' + d + '.' + old];
   return ['wait', nm + ': no wagers seen under this name.' + (a.casino === 'double' ? ' It has to be under code JAMMMY, and the name can\'t be hidden on Double.' : ' It has to be under code JAMMMY.')];
 }
 function rkAccHtml(me){
   if(!me || !me.enabled || !me.accounts) return '';
-  return '<h3>What counts for ' + (new Date().getUTCFullYear()) + '</h3>' + me.accounts.map(function(a){
+  return '<h3>What counts right now</h3>' + me.accounts.map(function(a){
     var w = rkAccWhy(a, me.counting_since), n = KNOWN_CASINOS_DISPLAY[a.casino] || a.casino, link = a.status === 'none' || a.status === 'rejected';
     return '<div class="rka-r ' + w[0] + '"><i></i><div><strong>' + n + '</strong><span>' + w[1] + '</span></div>' + (link ? '<button type="button" onclick="rkGoLink()">Link it</button>' : '<b class="amt">$' + Number(a.usd || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }) + '</b>') + '</div>';
   }).join('') + '<p>New wagers can take about 15 minutes to show up here.</p>';
 }
+/* ranks reset on the 1st of every month, 00:00 UTC */
+function rkNext1st(){ var n = new Date(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)); }
 function rkGoLink(){ nav('profile'); setTimeout(function(){ var t = document.getElementById('pfCasinoLinks'); if(t) t.scrollIntoView({ behavior:'smooth', block:'center' }); }, 900); }
 function uavHtml(url, name, size, extra){
   var i = pccEsc(String(name || '?').trim().charAt(0).toUpperCase() || '?');
@@ -16571,10 +16573,11 @@ window.fruitSvg = function(key){
     cu('rkPartner', me.partner_usd); cu('rkGames', me.games_usd);
     $('rkDaily').textContent = me.daily + ' coins';
   }
-  /* yearly reset: countdown, and in the last 7 days whether you're keeping a rank */
+  /* monthly reset: countdown, and in the last 7 days whether you're keeping a rank */
   function paintReset(){
     var b = $('rxReset'), at = (ME && ME.resets_at) || (CFG && CFG.resets_at); if(!b) return;
     if(!at){ b.hidden = true; return; }
+    at = rkNext1st();
     var end = new Date(at), left = end - Date.now(), d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
     var when = end.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) + ', ' + end.toISOString().slice(11, 16) + ' UTC', k = ME && ME.keep, h2 = '';
     var from = new Date(end - 7 * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -16582,7 +16585,7 @@ window.fruitSvg = function(key){
       var t = CFG.tiers.filter(function(x){ return x.key === k.rank; })[0], nx = CFG.tiers.filter(function(x){ return x.min_usd > k.usd; })[0];
       h2 = '<div class="rx-keep' + (t ? ' ok' : '') + '">' + (t ? fruitSvg(t.key) : '') + '<div><small>Your last 7 days</small><b>' + usd(k.usd) + '</b><span>' + (t ? 'You\'re keeping <b>' + esc(t.name) + '</b>.' : 'No rank kept yet.') + (nx ? ' ' + usd(nx.min_usd - k.usd) + ' more keeps ' + esc(nx.name) + '.' : '') + '</span></div></div>';
     }
-    b.innerHTML = '<div class="rx-rs-t"><h3>Ranks reset every 1 January</h3><p>Everyone starts the year fresh on <b>' + when + '</b>. Only your last 7 days before the reset carry over, so you keep a rank if you wager its full amount between <b>' + from + '</b> and the reset.</p></div>'
+    b.innerHTML = '<div class="rx-rs-t"><h3>Ranks reset on the 1st of every month</h3><p>The next fresh start is <b>' + when + '</b>. Only your last 7 days before the reset carry over, so you keep a rank if you wager its full amount between <b>' + from + '</b> and the reset.</p></div>'
       + '<div class="rx-rs-c" aria-label="Time until the reset"><div><b>' + Math.max(0, d) + '</b><small>days</small></div><div><b>' + Math.max(0, h) + '</b><small>hrs</small></div><div><b>' + Math.max(0, m) + '</b><small>min</small></div></div>' + h2;
     b.classList.toggle('wide', !!h2); b.hidden = false;
     var gm = ME ? ME.games_count : CFG.games_count, gr = $('rkGames'); if(gr && gm !== undefined) gr.parentNode.hidden = !gm;
@@ -16811,7 +16814,7 @@ window.fruitSvg = function(key){
     $('arkStart').innerHTML = RK.start_at
       ? 'Counting wagers since <b>' + new Date(RK.start_at).toLocaleString() + '</b>. Wagers from before then don\'t count.'
       : '<b>Not counting yet.</b> Counting starts the moment you tick Ranks on and save. Wagers from before then never count.';
-    $('arkStart').innerHTML += ' Ranks reset by themselves every 1 January at 5:30 AM India time (00:00 UTC); only the last 7 days carry over.';
+    $('arkStart').innerHTML += ' Ranks reset by themselves on the 1st of every month at 5:30 AM India time (00:00 UTC); only the last 7 days carry over.';
     $('arkGames').checked = RK.count_games !== false;
     $('arkRestart').style.display = RK.start_at ? '' : 'none';
     arkRender();
