@@ -9453,10 +9453,12 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <div class="ss-pane" id="ssGwPane">
             <div class="bt-card" id="ssGwNew">
               <h4>🎁 New giveaway</h4>
-              <p class="ag-note">Viewers join with <b>!join</b> in Kick chat and/or a Join button on the Live Room. When you roll, the reel spins on everyone's screen and lands on the same winner.</p>
+              <p class="ag-note">Viewers join with <b>!join</b> in Kick chat and/or a Join button on the Live Room. When you draw, the machine runs on everyone's screen and picks the same winner. Draw one winner at a time, and each person can win once.</p>
               <div class="ach-grid">
                 <label class="bt-f c4">Title<input id="ssGwTitle" maxlength="60" placeholder="e.g. 1,000 coin giveaway"></label>
-                <label class="bt-f">Prize (coins)<input id="ssGwPrize" type="number" min="0" value="1000"></label>
+                <label class="bt-f">Prize each (coins)<input id="ssGwPrize" type="number" min="0" value="1000" oninput="ssGwTot()"></label>
+                <label class="bt-f">Winners<input id="ssGwDraws" type="number" min="1" max="20" value="1" oninput="ssGwTot()"></label>
+                <div class="bt-f"><span>Total prize</span><b id="ssGwTot" class="gwd-tot">1,000 coins</b></div>
                 <label class="bt-f c12" style="flex-direction:row;flex-wrap:wrap;gap:14px;align-items:center">
                   <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwKick" checked> !join in Kick chat</span>
                   <span style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="ssGwSite" checked> Join button on the site</span>
@@ -9470,11 +9472,12 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
             </div>
             <div class="bt-card" id="ssGwRun" style="display:none">
               <div class="ss-acts" style="margin:0 0 6px"><h4 style="margin:0" id="ssGwRunT"></h4><span class="grow"></span><span class="ss-msg" id="ssGwInfo" style="margin:0"></span></div>
-              <div class="lr-reel" id="ssGwReel"><div class="mark"></div><div class="trk"></div></div>
+              <div class="gwd-tiles" id="ssGwTiles"></div>
+              <div class="gwd-grid adm"><div class="gwd-wrap" id="ssGwWrap"><div class="gwd-stage" id="ssGwStage"></div><button type="button" class="gwd-fs" onclick="ssGwFull()">⛶ Full screen</button></div><div class="gwd-side"><section class="gwd-b"><h3>Winners</h3><ol class="gwd-wins" id="ssGwWins"></ol></section></div></div>
               <div class="ss-big">
                 <button class="bt-btn" id="ssGwCloseBtn" onclick="ssGwAct('gw_close')">🔒 Close entries</button>
-                <button class="bt-btn p" id="ssGwRollBtn" onclick="ssGwRoll()">🎰 ROLL</button>
-                <button class="bt-btn" id="ssGwRerollBtn" onclick="ssGwRoll(true)">↻ Reroll</button>
+                <button class="bt-btn p" id="ssGwRollBtn" onclick="ssGwRoll()">🎰 Draw</button>
+                <button class="bt-btn" id="ssGwRerollBtn" onclick="ssGwRoll(true)">↻ Not here, draw again</button>
                 <button class="bt-btn g" id="ssGwPayBtn" onclick="ssGwPay()">✓ Confirm winner &amp; pay</button>
                 <span class="grow"></span>
                 <button class="bt-btn" onclick="ssGwEnd()">End</button>
@@ -19738,37 +19741,107 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     return new Promise(function(res){ setTimeout(function(){ done(); res(); }, ms + 80); });
   }
   window.__reelRoll = reelRoll;
+  /* ---- the draw machine: loaded the first time a giveaway is on screen; the card reel is the fallback ---- */
+  var _jd = null;
+  function jamDraw(){
+    if(document.querySelector('.lite')) return Promise.resolve(null);
+    try{ var c = document.createElement('canvas'); if(!(c.getContext('webgl2'))) return Promise.resolve(null); }catch(e){ return Promise.resolve(null); }
+    if(!_jd) _jd = new Promise(function(res){ var go = function(){ res(window.JamDraw || null); }; if(window.JamDraw) return go(); var x = document.createElement('script'); x.src = 'jam-draw.js?v=1'; x.onload = function(){ (document.fonts && document.fonts.load ? document.fonts.load('40px "Lilita One"').catch(function(){}) : Promise.resolve()).then(go); }; x.onerror = function(){ _jd = null; res(null); }; document.head.appendChild(x); });
+    return _jd;
+  }
+  /* one stage = one machine plus its winner label. Used by the Live Room and by Admin. */
+  function gwStage(el){
+    var S = { el: el, m: null, n: null, q: Promise.resolve(), names: [] };
+    el.innerHTML = '<div class="gwd-load">Setting up the machine…</div><div class="gwd-lab" hidden></div><div class="lr-reel" hidden><div class="mark"></div><div class="trk"></div></div>';
+    var lab = el.querySelector('.gwd-lab'), reel = el.querySelector('.lr-reel');
+    S.ready = jamDraw().then(function(J){
+      if(!el.isConnected) return;
+      try{ if(J) S.m = J.mount(el, { tick: function(k){ click(k); } }); }catch(e){ console.warn('draw machine', e); S.m = null; }
+      var l = el.querySelector('.gwd-load'); if(l) l.remove();
+      if(S.m) S.m.names(S.names); else { el.classList.add('flat'); reel.hidden = false; }
+    });
+    S.setNames = function(a){ S.names = a; if(S.m) S.m.names(a); };
+    S.label = function(top, name){ lab.hidden = !name; lab.innerHTML = name ? '<small>' + esc(top) + '</small><b>' + esc(name) + '</b>' : ''; };
+    S.idle = function(){ S.n = null; S.label('', ''); S.ready.then(function(){ if(S.m && S.n == null) S.m.idle(); }); };
+    /* roll = the server's draw; name = what to write on the ball */
+    S.play = function(roll, name, top, animate){
+      S.n = roll.n; if(animate) S.label('', '');
+      return S.ready.then(function(){
+        if(S.m){ if(animate) return S.m.draw(name); S.m.show(name); return; }
+        return reelRoll(reel, roll, animate);
+      }).then(function(){ if(S.n === roll.n) S.label(top, name); });
+    };
+    S.destroy = function(){ if(S.m) S.m.destroy(); S.m = null; };
+    return S;
+  }
+  window.__gwStage = gwStage;
+  function gwTiles(G){
+    var d = G.draws || 1, t = [['Prize pool', G.prize ? n2(G.prize * d) + ' coins' : 'Prize'], [d > 1 ? 'Winners' : 'Winner', G.prize && d > 1 ? d + ' × ' + n2(G.prize) : String(d)], ['Players in', n2(G.entries)], ['Can win', 'Once each']];
+    if(!G.prize) t.shift();
+    return t.map(function(x){ return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
+  }
+  function gwWins(G, hideN){
+    var w = (G.wins || []).filter(function(x){ return x.n !== hideN; }), d = G.draws || 1;
+    if(!w.length && G.roll && G.roll.n !== hideN) w = [{ n: G.roll.n, name: G.roll.winner, st: G.paid ? 'paid' : 'picked' }];
+    var ok = 0, h = w.map(function(x){ if(x.st !== 'out') ok++; return '<li class="' + x.st + '"><i>' + (x.st === 'out' ? '–' : ok) + '</i><b>' + esc(x.name) + '</b><span>' + (x.st === 'paid' ? (G.prize ? '+' + n2(G.prize) + ' coins' : 'Winner') : x.st === 'out' ? 'Not here, drawn again' : 'Checking…') + '</span></li>'; }).join('');
+    for(var i = ok; i < d && G.status !== 'done'; i++) h += '<li class="wait"><i>' + (i + 1) + '</i><b>' + (i === ok ? 'Up next' : 'Waiting') + '</b><span>' + (G.prize ? n2(G.prize) + ' coins' : '') + '</span></li>';
+    return h;
+  }
+  function gwFair(G){
+    if(!G.seed_hash) return '';
+    return '<details class="gwd-fair"><summary>Is the draw fair?</summary><p>A secret code is made before anyone joins, and its fingerprint is shown here right away. The code decides every winner, and you get to see it when the giveaway ends, so nobody can change the result.</p>'
+      + '<dl><dt>Fingerprint (SHA-256)</dt><dd>' + esc(G.seed_hash) + '</dd>' + (G.seed ? '<dt>Secret code</dt><dd>' + esc(G.seed) + '</dd>' : '') + '</dl>'
+      + (G.seed ? '<button type="button" class="lr-btn" onclick="lrGwCheck(this)">Check the draws</button><div class="gwd-chk"></div>' : '<p>The secret code shows up here when the giveaway is over.</p>') + '</details>';
+  }
+  async function sha(t){ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(function(x){ return x.toString(16).padStart(2, '0'); }).join(''); }
+  window.lrGwCheck = async function(btn){
+    var G = LR.st && LR.st.giveaway, o = btn.parentNode.querySelector('.gwd-chk'); if(!G || !G.seed) return;
+    var ok = await sha(G.seed) === G.seed_hash, h = '<p>' + (ok ? '✓ The code matches the fingerprint.' : '✕ The code does not match the fingerprint.') + '</p>';
+    for(var i = 0; i < G.wins.length; i++){ var w = G.wins[i]; if(!w.pool) continue; var v = Math.min(w.pool - 1, Math.floor(parseInt((await sha(G.seed + ':' + G.id + ':' + w.n)).slice(0, 13), 16) / 4503599627370496 * w.pool)) + 1;
+      h += '<p>' + (v === w.pick ? '✓' : '✕') + ' Draw ' + w.n + ': number ' + v + ' of ' + w.pool + ', ' + esc(w.name) + '</p>'; }
+    o.innerHTML = h;
+  };
   async function lrGiveaway(G){
     var card = $('lrGwCard'); if(!card) return;
-    if(!G){ card.hidden = true; return; }
+    if(!G){ card.hidden = true; if(X.gw){ X.gw.S.destroy(); X.gw = null; $('lrGw').innerHTML = ''; } return; }
     card.hidden = false; $('lrGwTitle').textContent = G.title || 'Giveaway';
-    var pill = $('lrGwPill'), st = G.status;
-    pill.textContent = st === 'open' ? 'OPEN' : st === 'closed' ? 'ENTRIES CLOSED' : st === 'rolled' ? 'ROLLING' : 'WINNER'; pill.classList.toggle('live', st === 'open' || st === 'rolled');
-    var me = await loadMe(); var joined = me && me.gw && me.gw.id === G.id && me.gw.joined;
-    var how = [];
-    if(G.src_kick) how.push('type <b>!join</b> in Kick chat'); if(G.src_site) how.push('tap Join below');
-    var top = '<div class="lr-gwtop">' + (G.prize ? '<span class="lr-chip"><img class="ji" src="icons/trophy.webp" alt=""> <b>' + n2(G.prize) + '</b> coins</span>' : '') + '<span class="lr-chip"><b>' + G.entries + '</b> entered</span>' + (G.need_link ? '<span class="lr-chip">Linked Kick accounts only</span>' : '') + '</div>';
-    var box = $('lrGw');
-    var key = G.id + ':' + (G.roll ? G.roll.n + ':' + G.paid : 0);
-    if(G.roll){
-      if(X.gwSeen === key) return;   /* already showing this roll */
-      X.gwSeen = key;
-      box.innerHTML = top + '<div class="lr-reel" id="lrReel"><div class="mark"></div><div class="trk"></div></div><div class="lr-gwwin" id="lrGwWin"></div>';
-      var fresh = LR.st && LR.st.now - G.roll.at < 15000;
-      await reelRoll($('lrReel'), G.roll, fresh);
-      $('lrGwWin').innerHTML = '<small>' + (G.paid ? 'WINNER' : 'THE REEL PICKED') + '</small>🎉 ' + esc(G.roll.winner) + (G.prize && G.paid ? ' wins ' + n2(G.prize) + ' coins!' : '');
-      if(fresh) confetti();
-      return;
+    var me = await loadMe(), joined = !!(me && me.gw && me.gw.id === G.id && me.gw.joined), box = $('lrGw'), st = G.status, W = X.gw;
+    if(!W || W.id !== G.id || !box.firstChild){
+      if(W) W.S.destroy();
+      box.innerHTML = '<div class="gwd-tiles"></div><div class="gwd-grid"><div class="gwd-stage"></div><div class="gwd-side"><section class="gwd-b gwd-me"></section><section class="gwd-b"><h3>Winners</h3><ol class="gwd-wins"></ol></section><section class="gwd-b gwd-how"></section></div></div>';
+      W = X.gw = { id: G.id, S: gwStage(box.querySelector('.gwd-stage')), roll: null, hide: null, k: {} };
     }
-    if(X.gwSeen === key + ':' + G.entries + ':' + st + ':' + !!joined) return;
-    X.gwSeen = key + ':' + G.entries + ':' + st + ':' + !!joined;
-    var btn = st !== 'open' ? '<p class="lr-sub" style="text-align:center;margin:10px 0 0">Entries are closed. The roll is coming up on stream.</p>'
-      : joined ? '<div class="lr-row"><span class="lr-ok">✓ You\'re in! Good luck.</span></div>'
-      : G.src_site ? '<div class="lr-row"><button class="lr-btn red" onclick="lrJoin(this)">' + (tok() ? '<img class="ji" src="icons/gift.webp" alt=""> Join the giveaway' : 'Log in with Discord to join') + '</button></div>' : '';
-    box.innerHTML = top + '<p class="lr-sub" style="margin:0">To enter, ' + how.join(' or ') + '. One entry each.</p>' + btn
-      + (G.recent.length ? '<div class="lr-names">' + G.recent.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + (G.entries > G.recent.length ? '<span>+' + (G.entries - G.recent.length) + ' more</span>' : '') + '</div>' : '');
+    W.G = G; W.joined = joined;
+    var put = function(sel, html){ if(W.k[sel] === html) return; W.k[sel] = html; var e = box.querySelector(sel); if(e) e.innerHTML = html; };
+    W.paint = function(){
+      var g = W.G, d = g.draws || 1, busy = W.hide != null, pill = $('lrGwPill');
+      pill.textContent = busy ? 'DRAWING' : g.status === 'open' ? 'OPEN' : g.status === 'done' ? 'FINISHED' : g.status === 'rolled' ? 'WINNER' : 'DRAW COMING UP'; pill.classList.toggle('live', busy || g.status === 'open' || g.status === 'rolled');
+      put('.gwd-tiles', gwTiles(g));
+      var odds = g.left || g.entries, how = []; if(g.src_kick) how.push('type <b>!join</b> in Kick chat'); if(g.src_site) how.push('tap <b>Join</b>');
+      put('.gwd-me', g.status === 'open'
+        ? (W.joined ? '<h3>You\'re in! 🎉</h3><p>Your chance in each draw is <b>1 in ' + n2(Math.max(1, odds)) + '</b>.</p>'
+          : '<h3>Join the giveaway</h3><p>' + (how.length ? 'To enter, ' + how.join(' or ') + '. It\'s free.' : 'Jammmy added the names for this one.') + '</p>' + (g.src_site ? '<button class="lr-btn red" onclick="lrJoin(this)">' + (tok() ? '<img class="ji" src="icons/gift.webp" alt=""> Join' : 'Log in with Discord to join') + '</button>' : ''))
+        : g.status === 'done' ? '<h3>That\'s a wrap</h3><p>' + (d > 1 ? 'All the winners are below.' : 'The winner is below.') + ' Catch the next one on stream.</p>'
+        : '<h3>' + (busy ? 'Drawing now…' : 'Entries are closed') + '</h3><p>' + (W.joined ? 'You\'re in. Good luck!' : 'Watch the machine pick a winner.') + '</p>');
+      put('.gwd-wins', gwWins(g, W.hide));
+      var fair = box.querySelector('.gwd-fair'), open = fair && fair.open;
+      put('.gwd-how', '<h3>How it works</h3><ol class="gwd-steps"><li><b>Get in</b><span>' + (how.length ? how.join(' or ').replace(/^t/, 'T') : 'Jammmy adds the names') + (g.need_link ? '. You need a Kick account linked on your profile' : '') + '.</span></li><li><b>Same chance for everyone</b><span>One entry each, and you can win once.</span></li><li><b>Live draw</b><span>The machine picks ' + (d > 1 ? d + ' winners, one at a time' : 'one winner') + '. ' + (g.prize ? 'Coins go straight to your site account.' : '') + '</span></li></ol>' + gwFair(g)
+        + ((g.past || []).length ? '<h3 style="margin-top:16px">Past winners</h3><ul class="gwd-past">' + g.past.map(function(x){ return '<li><b>' + esc(x.name) + '</b><span>' + (x.prize ? n2(x.prize) + ' coins' : esc(x.title || '')) + ' · ' + new Date(x.at).toLocaleDateString(undefined, { day:'numeric', month:'short' }) + '</span></li>'; }).join('') + '</ul>' : ''));
+      if(open && (fair = box.querySelector('.gwd-fair'))) fair.open = true;
+    };
+    if(!W.hide) W.S.setNames(G.recent || []);
+    if(G.roll && W.roll !== G.roll.n){
+      var fresh = LR.st && LR.st.now - G.roll.at < 15000, n = G.roll.n, d = G.draws || 1;
+      W.roll = n; if(fresh) W.hide = n; W.paint();
+      var done = (G.wins || []).filter(function(x){ return x.st === 'paid' && x.n < n; }).length;
+      await W.S.play(G.roll, G.roll.winner, d > 1 ? 'Winner ' + Math.min(d, done + 1) + ' of ' + d : 'Winner', fresh);
+      if(X.gw !== W) return;
+      if(W.hide === n) W.hide = null;
+      if(fresh) confetti();
+    } else if(!G.roll && W.roll != null){ W.roll = null; W.S.idle(); }
+    W.paint();
   }
-  window.lrJoin = async function(btn){ btn.disabled = true; var d = await act2({ do: 'join' }); if(d){ X.me = null; X.gwSeen = null; await loadMe(true); lrRender(); } else btn.disabled = false; };
+  window.lrJoin = async function(btn){ btn.disabled = true; var d = await act2({ do: 'join' }); if(d){ X.me = null; await loadMe(true); lrRender(); } else btn.disabled = false; };
   var _stake = 100;
   async function lrPred(P){
     var card = $('lrPredCard'); if(!card) return;
@@ -19956,14 +20029,19 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     /* giveaway */
     var G = d.giveaway, run = G && G.status !== 'done';
     $('ssGwNew').style.display = run ? 'none' : ''; $('ssGwRun').style.display = run ? '' : 'none';
+    if(!run && SS.gwS && !SS.gwBusy){ SS.gwS.destroy(); SS.gwS = null; SS.gwId = null; }
     if(run){
       $('ssGwRunT').textContent = '🎁 ' + (G.title || 'Giveaway') + (G.prize ? ' · ' + n2(G.prize) + ' coins' : '');
       $('ssGwInfo').textContent = G.status === 'open' ? 'Entries open' : G.status === 'closed' ? 'Entries closed' : 'Winner picked';
       $('ssGwCloseBtn').textContent = G.status === 'open' ? '🔒 Close entries' : '🔓 Reopen entries';
-      $('ssGwCloseBtn').disabled = !!G.roll; $('ssGwRollBtn').hidden = !!G.roll; $('ssGwRerollBtn').hidden = !G.roll; $('ssGwPayBtn').hidden = !G.roll;
-      $('ssGwPayBtn').textContent = G.prize ? '✓ Confirm winner & pay ' + n2(G.prize) : '✓ Confirm winner';
+      var dr = G.draws || 1, nx = Math.min(dr, (G.done || 0) + 1), busy = !!SS.gwBusy, drawn = !!(G.roll || (G.wins || []).length);
+      $('ssGwCloseBtn').hidden = drawn; $('ssGwRollBtn').hidden = !!G.roll || busy; $('ssGwRerollBtn').hidden = !G.roll || busy; $('ssGwPayBtn').hidden = !G.roll || busy;
+      $('ssGwRollBtn').textContent = '🎰 Draw winner' + (dr > 1 ? ' ' + nx + ' of ' + dr : '');
+      $('ssGwPayBtn').textContent = G.prize ? '✓ Confirm & pay ' + n2(G.prize) : '✓ Confirm winner';
+      $('ssGwTiles').innerHTML = gwTiles(G);
+      if(!SS.gwS || SS.gwId !== G.id){ if(SS.gwS) SS.gwS.destroy(); SS.gwId = G.id; SS.gwS = gwStage($('ssGwStage')); SS.gwKey = null; }
       var key = G.id + ':' + (G.roll ? G.roll.n : 0);
-      if(SS.gwKey !== key){ SS.gwKey = key; var box = $('ssGwReel'); if(G.roll) window.__reelRoll(box, G.roll, false); else box.querySelector('.trk').innerHTML = ''; }
+      if(SS.gwKey !== key && !busy){ SS.gwKey = key; if(!G.roll) SS.gwS.idle(); else SS.gwShow = G.roll; }
       ssGwEntries();
     }
     /* prediction */
@@ -19999,29 +20077,38 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   document.addEventListener('input', function(e){ if(e.target.id === 'ssRainEach' || e.target.id === 'ssRainMax') ssRainCost(); });
   async function ssGwEntries(){
     var d = await call({ action: 'gw_entries' }); if(!d || !d.entries) return;
+    var G = SS.d && SS.d.giveaway, W = d.wins || [], left = d.entries.filter(function(e){ return !e.out; });
+    if(G && SS.gwS){
+      if(!SS.gwBusy){ SS.gwS.setNames(left.slice(0, 40).map(function(e){ return e.name; })); $('ssGwWins').innerHTML = gwWins(Object.assign({}, G, W.length ? { wins: W } : {})); }
+      if(SS.gwShow && !SS.gwBusy){ var sh = SS.gwShow, me = W.filter(function(x){ return x.n === sh.n; })[0]; SS.gwShow = null; SS.gwS.play(sh, me ? me.name : sh.winner, 'Winner', false); }
+    }
     $('ssGwN').textContent = '(' + d.entries.filter(function(e){ return !e.out; }).length + ')';
     $('ssGwEnt').innerHTML = d.entries.map(function(e){ return '<span class="' + (e.out ? 'out' : '') + '" title="' + esc(e.src) + (e.uid ? ', has a site account' : ', no site account') + '">' + esc(e.name || '?') + ' <em>' + (e.src === 'kick' ? 'KICK' : e.src === 'site' ? 'SITE' : 'LIST') + (e.uid ? '' : ' · no acct') + '</em><button type="button" onclick="ssGwOut(\'' + esc(e.k) + '\')" title="Remove">✕</button></span>'; }).join('') || '<span>No entries yet</span>';
   }
   window.ssGwOut = async function(k){ await act({ action: 'gw_kick_out', k: k }); ssGwEntries(); };
   window.ssGwCreate = async function(){
     var list = $('ssGwList').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-    var d = await act({ action: 'gw_create', title: $('ssGwTitle').value, prize: Number($('ssGwPrize').value) || 0, src_kick: $('ssGwKick').checked, src_site: $('ssGwSite').checked, need_link: $('ssGwLink').checked, list: list, kick: $('ssGwSay').checked }, $('ssGwMsg'), 'Giveaway started. It shows on the Live Room.');
+    var d = await act({ action: 'gw_create', title: $('ssGwTitle').value, prize: Number($('ssGwPrize').value) || 0, draws: Number($('ssGwDraws').value) || 1, src_kick: $('ssGwKick').checked, src_site: $('ssGwSite').checked, need_link: $('ssGwLink').checked, list: list, kick: $('ssGwSay').checked }, $('ssGwMsg'), 'Giveaway started. It shows on the Live Room.');
     if(d){ $('ssGwList').value = ''; ssLoad(); }
   };
   window.ssGwAct = async function(a){ var G = SS.d.giveaway; if(a === 'gw_close' && G && G.status === 'closed') a = 'gw_open'; var d = await act({ action: a, kick: true }, $('ssGwRunMsg')); if(d) ssLoad(); };
+  window.ssGwTot = function(){ var p = Math.max(0, Number($('ssGwPrize').value) || 0), d = Math.min(20, Math.max(1, Number($('ssGwDraws').value) || 1)); $('ssGwTot').textContent = p ? n2(p * d) + ' coins' : 'No coins'; };
+  window.ssGwFull = function(){ var w = $('ssGwWrap'); if(document.fullscreenElement) document.exitFullscreen(); else if(w.requestFullscreen) w.requestFullscreen(); else if(w.webkitRequestFullscreen) w.webkitRequestFullscreen(); };
   window.ssGwRoll = async function(re){
-    if(re && !await jmConfirm('Reroll? The current winner is taken out and a new one is picked.')) return;
-    $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = true; $('ssGwRunMsg').textContent = 'Rolling…';
-    var d = await act({ action: 'gw_roll' }, $('ssGwRunMsg'));
-    if(!d){ $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = false; return; }
-    var st = await call(); if(st && !st.error){ SS.d = st; var G = st.giveaway; SS.gwKey = G.id + ':' + G.roll.n;
-      $('ssGwRollBtn').hidden = true; $('ssGwRerollBtn').hidden = true; $('ssGwPayBtn').hidden = true;
-      await window.__reelRoll($('ssGwReel'), G.roll, true); confetti();
-      $('ssGwRunMsg').textContent = '🎉 ' + d.winner + (d.linked ? '' : ' (no site account, so coins can\'t be sent)') + '. Confirm to pay and announce, or reroll if they\'re not here.'; }
-    $('ssGwRollBtn').disabled = $('ssGwRerollBtn').disabled = false; ss2UI();
+    if(SS.gwBusy || re && !await jmConfirm('Draw again? The current winner is taken out and a new one is picked.')) return;
+    SS.gwBusy = true; var M = $('ssGwRunMsg'); M.textContent = 'Drawing…'; ss2UI();
+    try{
+      var d = await act({ action: 'gw_roll' }, M); if(!d) return;
+      var st = await call();
+      if(st && !st.error && st.giveaway && st.giveaway.roll){
+        var G = SS.d.giveaway = st.giveaway, dr = G.draws || 1; SS.gwKey = G.id + ':' + G.roll.n;
+        await SS.gwS.play(G.roll, d.winner, dr > 1 ? 'Winner ' + Math.min(dr, (G.done || 0) + 1) + ' of ' + dr : 'Winner', true); confetti();
+        M.textContent = '🎉 ' + d.winner + (d.linked || !G.prize ? '. ' : ' has no site account, so coins can\'t be sent. ') + 'Confirm to ' + (G.prize ? 'pay and announce' : 'announce') + ', or draw again if they\'re not here.';
+      }
+    } finally { SS.gwBusy = false; ss2UI(); }
   };
-  window.ssGwPay = async function(){ var G = SS.d.giveaway; if(!await jmConfirm(G.prize ? 'Pay ' + n2(G.prize) + ' coins to the winner and announce it?' : 'Confirm the winner and announce it?')) return; var d = await act({ action: 'gw_pay', kick: true, discord: true }, $('ssGwRunMsg')); if(d) ssLoad(); };
-  window.ssGwEnd = async function(){ if(!await jmConfirm('End this giveaway without paying anyone?')) return; await act({ action: 'gw_end' }); ssLoad(); };
+  window.ssGwPay = async function(){ var G = SS.d.giveaway; if(!await jmConfirm(G.prize ? 'Pay ' + n2(G.prize) + ' coins to the winner and announce it?' : 'Confirm the winner and announce it?')) return; $('ssGwPayBtn').disabled = true; var d = await act({ action: 'gw_pay', kick: true, discord: true, n: G.roll && G.roll.n }, $('ssGwRunMsg')); $('ssGwPayBtn').disabled = false; if(d && d.message) $('ssGwRunMsg').textContent = '✓ ' + d.message; if(d) ssLoad(); };
+  window.ssGwEnd = async function(){ if(!await jmConfirm('End this giveaway now? Winners you already confirmed keep their coins. Nobody else gets paid.')) return; await act({ action: 'gw_end' }); ssLoad(); };
   window.ssPredCreate = async function(){ var d = await act({ action: 'pred_create', question: $('ssPredQ').value, a: $('ssPredA').value, b: $('ssPredB').value, max_bet: Number($('ssPredMax').value) || 1000, kick: $('ssPredSay').checked }, $('ssPredMsg'), 'Prediction is live.'); if(d){ $('ssPredQ').value = ''; ssLoad(); } };
   window.ssPredAct = async function(a, o){
     var P = SS.d.prediction; if(!P) return;
@@ -22613,6 +22700,40 @@ html,body{overflow-x:clip}
 #arcBox{margin-bottom:16px}#arcBox form{margin-top:12px}
 .arc-warn{grid-column:1/-1;padding:13px 16px;border-radius:16px;background:#4a1010;border:2px solid #f87171;color:#fff;font-size:.92rem}.arc-warn button{margin-left:8px;padding:6px 12px}
 #rkSplit>[hidden]{display:none!important}
+/* ===== giveaway draw machine: Live Room + Admin (3 Jan 2027) ===== */
+.gwd-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.gwd-tiles:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.gwd-tiles div{padding:12px 16px;border-radius:16px;background:#1d0538;border:1px solid rgba(255,255,255,.1)}
+.gwd-tiles span{display:block;font:500 .78rem Poppins,sans-serif;color:#cbb6e4}.gwd-tiles b{font:400 1.25rem/1.25 'Lilita One',sans-serif;color:#fff}
+.gwd-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:14px;align-items:start}
+.gwd-stage{position:relative;height:clamp(420px,46vw,600px);border-radius:22px;overflow:hidden;background:radial-gradient(70% 62% at 50% 42%,#7a24c4,#3b0f6e 62%,#220643);border:1px solid rgba(255,255,255,.12)}
+.gwd-stage canvas{opacity:0;animation:gwdIn .6s .1s forwards}@keyframes gwdIn{to{opacity:1}}
+.gwd-load{position:absolute;inset:0;display:grid;place-items:center;color:#d8c6ee;font:600 .9rem Poppins,sans-serif}
+.gwd-lab{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;max-width:90%;padding:10px 24px 12px;border-radius:18px;text-align:center;background:#1a0430;border:2px solid #ffc42e;box-shadow:0 14px 34px rgba(0,0,0,.5);animation:gwdPop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes gwdPop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.gwd-lab[hidden],.gwd-stage .lr-reel[hidden]{display:none}
+.gwd-lab small{display:block;font:700 .78rem Poppins,sans-serif;color:#ffd24a}.gwd-lab b{font:400 clamp(1.4rem,3vw,2.1rem)/1.15 'Lilita One',sans-serif;color:#fff;overflow-wrap:anywhere}
+.gwd-stage.flat{height:auto;padding:20px 0 110px}.gwd-stage .lr-reel{margin:0 14px!important;background:#1d0538!important}
+.gwd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gwd-b{padding:16px;border-radius:18px;background:#1d0538;border:1px solid rgba(255,255,255,.1);color:#d8c6ee;font-size:.9rem;text-align:left}
+.gwd-b h3{margin:0 0 6px;font:400 1.15rem 'Lilita One',sans-serif;color:#fff}.gwd-b p{margin:0 0 10px;line-height:1.5}.gwd-b p:last-child{margin:0}.gwd-b p b{color:#fff}
+.gwd-b .lr-btn{width:100%;justify-content:center}
+.gwd-wins,.gwd-steps,.gwd-past{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.gwd-wins{max-height:290px;overflow:auto}
+.gwd-wins li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.gwd-wins i,.gwd-steps li::before{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:400 1rem 'Lilita One',sans-serif;background:#3c1468;color:#d8c6ee}
+.gwd-wins b{flex:1;min-width:0;color:#fff;overflow-wrap:anywhere}.gwd-wins span{flex:none;font-size:.78rem}
+.gwd-wins .paid i{background:#ffc42e;color:#3a1500}.gwd-wins .paid span{color:#ffd24a;font-weight:700}.gwd-wins .picked{box-shadow:inset 0 0 0 2px #ff3fa8}.gwd-wins .out{opacity:.55}.gwd-wins .out b{text-decoration:line-through}.gwd-wins .wait b{color:#a98fc8;font-weight:500}
+.gwd-steps{counter-reset:g}.gwd-steps li{counter-increment:g;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 10px}.gwd-steps li::before{content:counter(g);grid-row:1/3;background:#ff2d9e;color:#fff}.gwd-steps b{color:#fff}.gwd-steps span{font-size:.83rem;line-height:1.45}.gwd-steps span b{font-weight:700}
+.gwd-past li{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}.gwd-past b{color:#fff}
+.gwd-fair{margin-top:12px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;font-size:.82rem}.gwd-fair summary{cursor:pointer;font-weight:700;color:#ffb3da}.gwd-fair p{margin:8px 0}.gwd-fair dt{font-weight:700;color:#fff}.gwd-fair dd{margin:2px 0 8px;font:500 .72rem ui-monospace,monospace;overflow-wrap:anywhere}
+.gwd-wrap{position:relative}.gwd-fs{position:absolute;right:12px;top:12px;z-index:4;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;background:#1a0430;color:#fff;font:700 .8rem Poppins,sans-serif;cursor:pointer}
+.gwd-wrap:fullscreen{background:#220643}.gwd-wrap:fullscreen .gwd-stage{height:100vh;border:0;border-radius:0}.gwd-wrap:fullscreen .gwd-fs{opacity:0;transition:opacity .2s}.gwd-wrap:fullscreen:hover .gwd-fs{opacity:1}
+.gwd-wrap:fullscreen .gwd-lab{bottom:5vh;padding:18px 44px 22px}.gwd-wrap:fullscreen .gwd-lab b{font-size:3.6rem}.gwd-wrap:fullscreen .gwd-lab small{font-size:1.2rem}
+.gwd-tot{display:block;padding:10px 0;font:400 1.2rem 'Lilita One',sans-serif;color:#ffd24a}
+.ss-big [hidden]{display:none!important}
+#adminStreamTab #ssGwPayBtn,#adminStreamTab #ssGwRollBtn{background:var(--jamg)!important;color:#fff!important;border-color:transparent!important;font-size:1.05rem;padding:13px 26px}
+@media(max-width:900px){.gwd-grid{grid-template-columns:minmax(0,1fr)}.gwd-grid:not(.adm) .gwd-side{display:contents}.gwd-me{order:-1}.gwd-stage{height:min(80vw,460px)}.gwd-tiles,.gwd-tiles:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
