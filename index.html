@@ -8232,7 +8232,7 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
           <h2 class="rk-h2">How it works</h2>
           <div class="rk4-steps">
             <div class="rk4-step" style="--i:0"><span class="ic"><img class="ji" src="icons/slots.webp" alt=""></span><div><b>Wager with us</b><p>Play on our partner casinos under code JAMMMY (link your account on your Profile)<span class="rk-gm" hidden>, or play Jammmy Games</span>.</p></div></div>
-            <div class="rk4-step" style="--i:1"><span class="ic"><img class="ji" src="icons/bolt.webp" alt=""></span><div><b>Your rank updates by itself</b><p>About every 10 minutes. It stays yours until the reset on the 1st of the month.</p></div></div>
+            <div class="rk4-step" style="--i:1"><span class="ic"><img class="ji" src="icons/bolt.webp" alt=""></span><div><b>Your rank updates by itself</b><p>Every few minutes. It stays yours until the reset on the 1st of the month.</p></div></div>
             <div class="rk4-step" style="--i:2"><span class="ic"><img class="ji" src="icons/gift.webp" alt=""></span><div><b>Get rewarded</b><p>Each new rank pays its coins once, raises your daily claim and gives you the fruit role in Discord.</p></div></div>
           </div>
           <div class="rk4-calc" id="rk4Calc">
@@ -13495,7 +13495,7 @@ function rkAccHtml(me){
   return '<h3>What counts right now</h3>' + me.accounts.map(function(a){
     var w = rkAccWhy(a, me.counting_since), n = KNOWN_CASINOS_DISPLAY[a.casino] || a.casino, link = a.status === 'none' || a.status === 'rejected';
     return '<div class="rka-r ' + w[0] + '"><i></i><div><strong>' + n + '</strong><span>' + w[1] + '</span></div>' + (link ? '<button type="button" onclick="rkGoLink()">Link it</button>' : '<b class="amt">$' + Number(a.usd || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }) + '</b>') + '</div>';
-  }).join('') + '<p>New wagers can take about 15 minutes to show up here.</p>';
+  }).join('') + '<p>New wagers usually show up here within 5 minutes.</p>';
 }
 /* ranks reset on the 1st of every month, 00:00 UTC */
 function rkNext1st(){ var n = new Date(); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)); }
@@ -16592,6 +16592,12 @@ window.fruitSvg = function(key){
     document.querySelectorAll('.rk-gm').forEach(function(e){ e.hidden = !(gm && CFG.games_opt); });
   }
   setInterval(function(){ var pg = document.getElementById('ranks'); if(CFG && pg && pg.classList.contains('show') && !document.hidden) paintReset(); }, 30000);
+  /* the page is open: look for new wagers every minute, and repaint only when something changed */
+  setInterval(function(){
+    var pg = document.getElementById('ranks'); if(!CFG || !ME || !pg || !pg.classList.contains('show') || document.hidden) return;
+    var k = function(m){ return m ? m.rank + '|' + m.wager_usd + '|' + JSON.stringify(m.accounts || 0) : ''; }, was = k(ME);
+    loadMe().then(function(m){ if(m && k(m) !== was) paintMe(); });
+  }, 60000);
   function paintLadder(){
     var me = ME, curIdx = -1, tiers = CFG.tiers, n = tiers.length;
     tiers.forEach(function(t, i){ if(me && t.key === me.rank) curIdx = i; });
