@@ -7675,6 +7675,8 @@ button.bth-cell:hover{filter:brightness(1.25)}
 .bth-mini{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px;width:90px}
 .bth-mini i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
 .bth-lock{font-size:.7rem;color:#fde68a}
+.bth-tk{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}.bth-tk label{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.9rem;cursor:pointer}.bth-tk input{width:19px;height:19px;accent-color:#ff2d9e;flex:none}
+.bth-did{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.bth-did li{padding:5px 11px;border-radius:99px;font-size:.8rem;background:rgba(255,255,255,.05);color:#a98fc8}.bth-did .y{background:rgba(74,222,128,.15);color:#b6f5cb;font-weight:600}
 /* ── 2 Jan 2027: simpler mod day + faster admin review ── */
 body.on-booth .sidetabs{display:none!important}
 .bth-top.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -8741,9 +8743,9 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
                   <input type="file" id="pfWalletFile" accept="image/*" onchange="pickWalletProof(this)">
                   <img id="pfWalletPreview" class="rdx-thumb" alt="" style="display:none">
                   <span class="rdx-up-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M16 12.5h2"/><path d="M2.5 9.5h19"/></svg></span>
-                  <span class="rdx-up-t"><b id="pfWalletName">2. Upload Double wallet screenshot</b><small>Wallet &rarr; Deposit &rarr; <span>USDT</span> on <span>Ethereum (ERC-20)</span>, address showing</small></span>
+                  <span class="rdx-up-t"><b id="pfWalletName">2. Upload Double wallet screenshot</b><small>Wallet &rarr; Deposit &rarr; <span>USDT</span> on <span class="usdt-net">Ethereum (ERC-20)</span>, address showing</small></span>
                 </label>
-                <label class="rdx-f"><span>3. Your Double USDT address (Ethereum / ERC-20)</span>
+                <label class="rdx-f"><span>3. Your Double USDT address, <em class="usdt-net" style="font-style:normal">Ethereum (ERC-20)</em></span>
                   <div class="rdx-addr">
                     <input id="pfDblAddr" type="text" class="pf-select" placeholder="0x… paste it from Double" autocomplete="off" spellcheck="false" maxlength="80" oninput="dblAddrCheck()" onpaste="setTimeout(dblAddrCheck,0)">
                     <button type="button" class="rdx-paste" onclick="dblAddrPaste()">Paste</button>
@@ -8754,7 +8756,13 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
               <div id="pfRedeemEligibilityNote" class="rdx-note"></div>
               <button class="admin-btn-primary rdx-go" onclick="submitRedeem()" id="pfRedeemBtn">Redeem</button>
               <div class="rdx-fine"><span id="pfRedeemMinTxt">Min $20</span> &middot; paid in 1&ndash;7 days &middot; <button type="button" class="rdx-terms-btn" onclick="this.closest('.rdx').classList.toggle('terms-open')">Terms</button></div>
-              <p class="rdx-terms">Redemptions are reviewed before payout. Your casino deposits (on the casino you redeem to, or for crypto the casino you play on) in the last 7 days must be more than the amount you redeem, shown in the screenshot you attach. Double payouts are sent as USDT on Ethereum (ERC-20) to the Double deposit address you paste, which must match your wallet screenshot. Jammmy can decline, delay or reverse any redemption if wager manipulation, multi-accounting or other abuse is found.</p>
+              <div class="rdx-terms"><h4>Redemption terms</h4><ul>
+                <li><b>Monthly limit by rank.</b> The rank you hold when you redeem sets how much you can redeem that month. Limits and ranks reset on the 1st (00:00 UTC). What you already redeemed this month counts.</li>
+                <li class="rdx-caps" id="pfCaps"></li>
+                <li><b>Deposits come first.</b> What you deposited in the last 7 days must be more than what you redeem. Attach a screenshot that shows it: your Double deposits for Double, or the casino you play on for crypto.</li>
+                <li><b>Double payouts</b> are sent as USDT on <span class="usdt-net">Ethereum (ERC-20)</span>. Attach a screenshot of your Double wallet with that address showing, and paste the same address. A wrong address or network can't be recovered.</li>
+                <li><b>Minimum</b> is $20 to Double and $50 to crypto. Every redemption is checked before payout, which takes 1 to 7 days.</li>
+                <li>Jammmy can decline, delay or reverse a redemption for wager manipulation, more than one account, edited screenshots or other abuse.</li></ul></div>
             </div>
             <div id="pfRedeemResult" style="display:none"></div>
           </div>
@@ -11927,15 +11935,16 @@ function renderProfile(data){
   _redeemMinCrypto = data.min_redeem_coins_crypto;
   _redeemMinPlatform = data.min_redeem_coins_platform;
   /* monthly cap: redeem the balance up to what's left of it this month */
-  var mon = data.redeem_month || null, usd = function(c){ return '$' + (c / data.coins_per_dollar).toFixed(2); };
+  var mon = data.redeem_month || null; _redeemMon = mon; if(mon && mon.usdt_net) setUsdtNet(mon.usdt_net); rdxCaps(mon);
+  var usd = function(c){ return '$' + (c / data.coins_per_dollar).toFixed(2); };
   _redeemBalance = mon ? Math.min(data.user.coin_balance, mon.left) : data.user.coin_balance;
   var capEl = document.getElementById('pfRedeemCap');
   if(capEl){
     capEl.hidden = !mon;
     if(mon){
       capEl.querySelector('i').style.width = Math.min(100, mon.used / mon.cap * 100) + '%';
-      capEl.querySelector('b').textContent = usd(mon.left) + ' left this month';
-      capEl.querySelector('span').textContent = usd(mon.used) + ' of ' + usd(mon.cap) + ' redeemed. Resets ' + new Date(mon.resets_at).toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }) + '.';
+      capEl.querySelector('b').textContent = usd(mon.left) + ' left this month' + (mon.rank_name ? ' · ' + mon.rank_name : '');
+      capEl.querySelector('span').textContent = usd(mon.used) + ' of ' + usd(mon.cap) + ' redeemed. Resets ' + new Date(mon.resets_at).toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }) + '.' + rdxNext(mon);
     }
   }
   if(mon && mon.left < lowestMin && data.user.coin_balance >= lowestMin){
@@ -12469,7 +12478,7 @@ function dblAddrCheck(){
     hint.classList.toggle('bad', !!v && !ok);
     hint.innerHTML = !v ? 'On Double press <b>Copy address</b>, then paste it here. It starts with <b>0x</b>.'
       : ok ? '✓ Looks right. Check it matches your screenshot.'
-      : 'That doesn’t look like an Ethereum (ERC-20) address. It should start with 0x and be 42 characters (yours is ' + v.length + ').';
+      : 'That doesn’t look like a ' + usdtNetName() + ' address. It should start with 0x and be 42 characters (yours is ' + v.length + ').';
   }
   updateRedeemEligibilityNote();
 }
@@ -12478,9 +12487,18 @@ async function dblAddrPaste(){
   try{ var t = await navigator.clipboard.readText(); if(el){ el.value = t || ''; dblAddrCheck(); } }
   catch(e){ if(el) el.focus(); alert('Your browser blocked pasting. Tap the box and paste it yourself (long-press → Paste).'); }
 }
+/* monthly limits by rank, and the network Double payouts go out on (both come from the server) */
+var _redeemMon = null, _usdtNet = 'erc';
+function setUsdtNet(n){ _usdtNet = n; document.querySelectorAll('.usdt-net').forEach(function(e){ e.textContent = usdtNetName(); }); }
+function usdtNetName(){ return _usdtNet === 'bsc' ? 'BSC (BEP-20)' : 'Ethereum (ERC-20)'; }
+function rdxCaps(mon){
+  var el = document.getElementById('pfCaps'); if(!el) return; var c = mon && mon.caps; el.hidden = !c; if(!c) return;
+  el.innerHTML = c.map(function(x){ return '<span class="' + (x.key === (mon.rank || 'none') ? 'me' : '') + '">' + pccEsc(x.name) + '<b>$' + x.cap / 100 + '</b></span>'; }).join('');
+}
+function rdxNext(mon){ var c = mon.caps, i; if(!c) return ''; for(i = 0; i < c.length && c[i].key !== (mon.rank || 'none'); i++); for(i++; i < c.length; i++) if(c[i].cap > mon.cap) return ' ' + c[i].name + ' raises your limit to $' + c[i].cap / 100 + '.'; return ''; }
 function updateRedeemEligibilityNote(){
   var min = _pfRedeemMethod === 'crypto' ? _redeemMinCrypto : _redeemMinPlatform;
-  var minTxt = document.getElementById('pfRedeemMinTxt'); if(minTxt) minTxt.textContent = 'Min $' + Math.round(min / 100).toLocaleString() + (_pfRedeemMethod === 'crypto' ? ' for crypto' : '') + ', max $50 a month';
+  var minTxt = document.getElementById('pfRedeemMinTxt'); if(minTxt) minTxt.textContent = 'Min $' + Math.round(min / 100).toLocaleString() + (_pfRedeemMethod === 'crypto' ? ' for crypto' : '') + (_redeemMon ? ', max $' + _redeemMon.cap / 100 + ' a month' : '');
   var btn = document.getElementById('pfRedeemBtn');
   var noteEl = document.getElementById('pfRedeemEligibilityNote');
   if(!btn) return;
@@ -12494,12 +12512,13 @@ function updateRedeemEligibilityNote(){
   var blocked = unverified || _redeemBalance < min || noProof || walletMissing;
   if(_redeemBalance < min){
     var needed = min - _redeemBalance;
-    if(noteEl) noteEl.textContent = 'You need ' + needed.toLocaleString() + ' more coins to redeem here (minimum ' + min.toLocaleString() + ').';
+    var capped = _redeemMon && _redeemMon.caps && _redeemMon.cap < min;   /* crypto starts above this rank's whole limit */
+    if(noteEl) noteEl.textContent = capped ? 'Crypto starts at $' + min / 100 + ', and your limit as ' + _redeemMon.rank_name + ' is $' + _redeemMon.cap / 100 + ' a month. Redeem to Double, or rank up.' : _redeemMon && _redeemMon.left < min && _redeemBalance === _redeemMon.left ? 'You have $' + (_redeemMon.left / 100).toFixed(2) + ' left of this month\'s limit, and the minimum here is $' + min / 100 + '.' : 'You need ' + needed.toLocaleString() + ' more coins to redeem here (minimum ' + min.toLocaleString() + ').';
   } else if(noteEl) noteEl.textContent = '';
   /* The button says what's still missing, so there's no extra hint text. */
   if(btn && !btn.dataset.busy){
     btn.textContent = unverified ? 'Verify your account first'
-      : _redeemBalance < min ? 'Not enough coins'
+      : _redeemBalance < min ? (_redeemMon && _redeemMon.left < min && _redeemBalance === _redeemMon.left ? 'Over your monthly limit' : 'Not enough coins')
       : !_depositProof ? 'Upload deposit screenshot'
       : !(chk && chk.checked) ? 'Confirm your deposits'
       : needWallet && !_walletProof ? 'Upload Double wallet screenshot'
@@ -12564,10 +12583,10 @@ async function submitRedeem(){
     if(!platformUsername){ alert('You need a verified '+PLATFORM_LABELS[_pfRedeemMethod]+' account to redeem there. Claim your username in Casino accounts and wait for approval.'); return; }
     payload.platform_username = platformUsername;
     if(_pfRedeemMethod === 'double'){
-      if(!_walletProof){ alert('Please attach a screenshot of your Double wallet showing your USDT (Ethereum) deposit address.'); return; }
-      if(!dblAddrOk()){ alert('Please paste your Double USDT deposit address (Ethereum / ERC-20). It starts with 0x and is 42 characters long.'); return; }
+      if(!_walletProof){ alert('Please attach a screenshot of your Double wallet showing your USDT deposit address on ' + usdtNetName() + '.'); return; }
+      if(!dblAddrOk()){ alert('Please paste your Double USDT deposit address on ' + usdtNetName() + '. It starts with 0x and is 42 characters long.'); return; }
       payload.wallet_proof = _walletProof;
-      payload.wallet_address = dblAddrVal();
+      payload.wallet_address = dblAddrVal(); payload.wallet_network = _usdtNet;
     }
     timingNote = 'Funds will be credited on '+PLATFORM_LABELS[_pfRedeemMethod]+' within 1-7 days.';
   }
@@ -13931,7 +13950,7 @@ async function loadAdminRedemptions(status){
         var logo = RD_LOGOS[r.redeem_method], cname = CASINO_DISPLAY_NAMES[r.redeem_method]||r.redeem_method;
         pay = '<div class="rq-spec rd-casino '+pccEsc(r.redeem_method)+'"><span>PAY ON</span><b>'+(logo ? '<img src="'+logo+'" alt="'+pccEsc(cname)+'" title="'+pccEsc(cname)+'">' : pccEsc(cname))+'</b></div>'
           + '<div class="rq-spec"><span>TO USERNAME</span><b><span style="word-break:break-all">'+pccEsc(r.platform_username||'—')+'</span>'+copyBtn(r.platform_username)+'</b></div>'
-          + (r.wallet_address ? '<div class="rq-spec wide"><span>DOUBLE USDT ADDRESS<i class="rd-addr-tag">ETHEREUM · ERC-20</i></span><b><span class="mono">'+pccEsc(r.wallet_address)+'</span>'+copyBtn(r.wallet_address)+'</b></div>' : '');
+          + (r.wallet_address ? '<div class="rq-spec wide"><span>DOUBLE USDT ADDRESS<i class="rd-addr-tag' + (/BEP/.test(r.crypto_currency || '') ? ' bsc">BSC · BEP-20' : '">ETHEREUM · ERC-20') + '</i></span><b><span class="mono">'+pccEsc(r.wallet_address)+'</span>'+copyBtn(r.wallet_address)+'</b></div>' : '');
       } else {
         var cc = String(r.crypto_currency||''), m = cc.match(/^(\S+)\s*\((.+)\)$/);
         pay = '<div class="rq-spec" style="border-color:rgba(96,165,250,.45);background:rgba(96,165,250,.12)"><span>SEND</span><b>'+pccEsc(m ? m[1] : (cc||'Crypto'))+'</b></div>'
@@ -16616,7 +16635,7 @@ window.fruitSvg = function(key){
       return '<div class="rk-tier ' + cls + '" style="--i:' + i + ';--tc:' + tc(t.key)[0] + '">' + (i === curIdx ? '<span class="rx-you">You are here</span>' : isNext ? '<span class="rx-you rk4-togo">' + usd(me.next.need_usd) + ' to go</span>' : '')
         + '<span class="f">' + glassFruit(t.key, !me || cls.indexOf('got') >= 0 ? 96 : isNext ? 10 + Math.max(0, Math.min(1, (me.wager_usd - (curIdx >= 0 ? tiers[curIdx].min_usd : 0)) / (t.min_usd - (curIdx >= 0 ? tiers[curIdx].min_usd : 0)))) * 80 : 8) + (cls === 'locked' ? '<i class="rk3-lock" aria-hidden="true"></i>' : '') + '</span><span class="n">' + esc(t.name) + '</span>'
         + '<span class="m"><b>' + usd(t.min_usd) + '</b> wagered</span>'
-        + '<div class="rk3-perks"><span class="pc"><b>+' + Number(t.reward).toLocaleString() + '</b> coins</span><span class="pd"><b>' + t.daily + '</b> a day</span><span class="pr">' + esc(t.name) + ' role</span></div>'
+        + '<div class="rk3-perks"><span class="pc"><b>+' + Number(t.reward).toLocaleString() + '</b> coins</span><span class="pd"><b>' + t.daily + '</b> a day</span><span class="pr">' + esc(t.name) + ' role</span>' + (t.redeem_usd ? '<span class="px">Redeem <b>$' + t.redeem_usd + '</b> a month</span>' : '') + '</div>'
         + '<span class="cnt">' + cnt + ' player' + (cnt === 1 ? '' : 's') + '</span></div>';
     }).join('');
     /* rail fill: up to your fruit, plus how far you are towards the next one */
@@ -17231,6 +17250,7 @@ window.fruitSvg = function(key){
 .uf-who h2{margin:0;font:400 2rem/1.05 'Lilita One',sans-serif;color:#fff;letter-spacing:.01em}
 .uf-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .uf-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font:600 .72rem 'Poppins'}
+.uf-chip.rkc{color:#fff;background:#3a0f63;border-color:#ff3fa8}.uf-chip.rkc.no{color:#cbb6e6;border-color:rgba(255,255,255,.18)}.uf-chip.rkc i{width:18px;height:18px;display:inline-flex}.uf-chip.rkc i svg,.uf-chip.rkc i img{width:18px;height:18px}.uf-chip.rkw{color:#bde9ff;border-color:rgba(96,200,255,.45);background:rgba(96,200,255,.12)}
 .uf-chip.id{font-family:ui-monospace,monospace;cursor:pointer}
 .uf-chip.id:hover{border-color:#7dd3fc;color:#e0f2fe}
 .uf-chip.adm{color:#fde68a;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.12)}
@@ -17387,6 +17407,9 @@ window.fruitSvg = function(key){
   window.ufCopy = function(v){ try{ navigator.clipboard.writeText(v); }catch(e){} };
 
   var TAB_LIST = [['overview', 'Overview', '📋'], ['coins', 'Coins', '🪙'], ['redeem', 'Redemptions', '💸'], ['games', 'Games', '🎮'], ['community', 'Community', '💬'], ['security', 'Security', '🛡️'], ['log', 'Staff log', '📝']];
+  function rkName(d){ var k = d.accounts.rank && d.accounts.rank.rank_key; return !k ? '' : e(d.accounts.rank_name || k.charAt(0).toUpperCase() + k.slice(1).replace('fruit', ' Fruit')); }
+  /* partner wagers since the 1st, per casino */
+  function monthBy(m){ return m.by.length ? m.by.map(function(x){ return e(CASINO_DISPLAY_NAMES[x.casino] || x.casino) + ' ' + usd(x.usd) + (x.since ? ' (race from ' + when(x.since).split(',')[0].replace(/ \d{4}$/, '') + ')' : ''); }).join(' · ') : 'no verified Double or ViperDraw account'; }
   function paintHead(){
     var d = UF.d, u = d.user, nm = String(u.username || '').replace(/'/g, "\\'");
     var ring = u.is_blocked ? '248,113,113' : u.is_admin ? '251,191,36' : u.is_mod ? '96,165,250' : '129,140,248';
@@ -17394,6 +17417,8 @@ window.fruitSvg = function(key){
     var chips = '<span class="uf-chip id" title="Copy Discord ID" onclick="ufCopy(\'' + e(u.discord_id) + '\');this.textContent=\'Copied ✓\'">' + e(u.discord_id) + ' ⧉</span>'
       + (u.is_admin ? '<span class="uf-chip adm">★ Admin</span>' : '') + (u.is_mod ? '<span class="uf-chip mod">Mod</span>' : '') + (u.is_blocked ? '<span class="uf-chip blk">⛔ Blocked</span>' : '')
       + (d.security.linked.length ? '<span class="uf-chip warn">⚠ ' + d.security.linked.length + ' linked account' + (d.security.linked.length > 1 ? 's' : '') + '</span>' : '')
+      + '<span class="uf-chip rkc' + (rkName(d) ? '' : ' no') + '">' + (rkName(d) ? '<i>' + fruitSvg(d.accounts.rank.rank_key) + '</i>' : '') + (rkName(d) || 'Unranked') + '</span>'
+      + (d.accounts.month ? '<span class="uf-chip rkw">' + usd(d.accounts.month.usd) + ' wagered this month</span>' : '')
       + '<span class="uf-chip">Joined ' + when(u.created_at).split(',')[0] + '</span>'
       + (vis && vis.last_at ? '<span class="uf-chip">Seen ' + ago(vis.last_at) + '</span>' : '');
     document.getElementById('ufHead').innerHTML = (u.avatar ? '<div class="uf-banner" style="background-image:url(\'' + e(u.avatar) + '\')"></div>' : '<div class="uf-banner" style="background:radial-gradient(circle at 20% 30%,rgba(' + ring + ',.7),transparent 60%),radial-gradient(circle at 80% 80%,rgba(99,102,241,.6),transparent 60%)"></div>')
@@ -17425,6 +17450,8 @@ window.fruitSvg = function(key){
     if(!noFlags && s.ips.some(function(x){ return x.vpn; })) out += '<div class="uf-flag warn">Has logged in from a VPN or hosting network.</div>';
     if(g.open.length) out += '<div class="uf-flag warn">' + g.open.length + ' game round' + (g.open.length > 1 ? 's' : '') + ' still open (' + g.open.map(function(o){ return GAME[o.game] || o.game; }).join(', ') + ').</div>';
     out += '<div class="uf-tiles">'
+      + (a.month ? tile('Wagered this month', usd(a.month.usd), '', monthBy(a.month), 'blue') : '')
+      + tile('Rank', rkName(d) || 'Unranked', '', a.rank ? usd(a.rank.wager_usd) + ' counted towards ranks' : 'nothing counted yet', 'violet')
       + tile('Balance', c(u.coin_balance), 'gold')
       + tile('Coins received, all time', c(d.coins.earned), 'pos', 'everything credited')
       + tile('Coins removed, all time', c(d.coins.spent), 'neg', 'redeems + deductions')
@@ -17439,7 +17466,7 @@ window.fruitSvg = function(key){
     out += sec('Accounts', '<div class="uf-kv">'
       + '<div><span>Casino accounts</span>' + casinos + '</div>'
       + '<div><span>Kick</span>' + (a.kick ? '<b>' + e(a.kick.kick_username) + '</b> · linked ' + when(a.kick.linked_at).split(',')[0] : 'not linked') + '</div>'
-      + '<div><span>Jammmy rank</span>' + (rk && rk.rank_key ? '<b>' + e(rk.rank_key) + '</b> · ' + usd(rk.wager_usd) + ' counted' : 'no rank yet' + (rk ? ' · ' + usd(rk.wager_usd) + ' counted' : '')) + '</div>'
+      + '<div><span>Jammmy rank</span>' + (rk && rk.rank_key ? '<b>' + rkName(d) + '</b> · ' + usd(rk.wager_usd) + ' counted' : 'no rank yet' + (rk ? ' · ' + usd(rk.wager_usd) + ' counted' : '')) + '</div>'
       + '<div><span>Jammmy Games leaderboard (this month)</span>' + (lb ? (lb.staff ? 'staff, not ranked' : '<b>#' + lb.place + '</b> · ' + c(lb.wagered) + ' counted' + (lb.prize ? ' · prize ' + c(lb.prize) : '')) : 'not on the board') + '</div>'
       + '<div><span>Daily claim</span>' + (u.last_daily_claim_at ? 'last ' + when(u.last_daily_claim_at) : 'never claimed') + (u.streak ? ' · ' + u.streak + '-day streak' : '') + '</div>'
       + '<div><span>Discord</span>' + (cm.discord ? (Number(cm.discord.counted) || 0).toLocaleString() + ' counted messages · ' + c(cm.discord.coins) + ' coins' : 'no tracked activity') + '</div>'
@@ -21003,7 +21030,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     grid.innerHTML = items(g || {}).map(function(e, i){
       return '<button type="button" class="we-c" style="--c:' + e[1] + ';--d:' + (i * 45) + 'ms" onclick="' + e[5] + '"><span class="we-ic">' + e[0] + '</span><b>' + esc(e[2]) + '</b><span class="we-tx">' + esc(e[3]) + '</span><em>' + esc(e[4]) + '</em></button>';
     }).join('');
-    if(g && g.redeem_min_platform) document.getElementById('weCashTx').innerHTML = 'From <b>' + n(g.redeem_min_platform) + ' coins</b> as partner casino balance, or <b>' + n(g.redeem_min_crypto) + ' coins</b> as crypto.' + (g.redeem_month_cap ? ' Up to <b>$' + n(g.redeem_month_cap / 100) + '</b> a month.' : '');
+    if(g && g.redeem_min_platform) document.getElementById('weCashTx').innerHTML = 'From <b>' + n(g.redeem_min_platform) + ' coins</b> as partner casino balance, or <b>' + n(g.redeem_min_crypto) + ' coins</b> as crypto.' + (g.redeem_month_by_rank ? ' Up to <b>$' + n(g.redeem_month_by_rank[0] / 100) + ' to $' + n(g.redeem_month_by_rank[1] / 100) + '</b> a month, by rank.' : g.redeem_month_cap ? ' Up to <b>$' + n(g.redeem_month_cap / 100) + '</b> a month.' : '');
   }
   paint(null);
   var loaded = false;
@@ -21021,13 +21048,17 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 (function(){
   var B = { tab:'me', off:0, user:null, data:null, team:null, shots:[], rTimers:[], clock:null, nowSkew:0 };
   var CAT_IC = { chat:'💬', stream:'🎥', outreach:'🤝', ops:'📣' };
-  var CAT_SHORT = { chat:'Chat', stream:'Stream', outreach:'Outreach', ops:'Tickets' };
+  var CAT_SHORT = { chat:'Chat', stream:'Stream', outreach:'Outreach', ops:'Socials' };
   var CAT_HINT = {
     chat: 'Screenshot of you chatting / helping in #general',
     stream: 'Screenshot of you active in Kick chat during the stream',
     outreach: 'Screenshot of your outreach DMs / posts and any sign-ups',
     ops: 'Announcement posted, tickets answered, other jobs'
   };
+  /* Jammmy's task list per job */
+  function tasksOf(k){ return catOf(k).tasks || []; }
+  function ticked(l){ return String(l && l.tasks || '').split(',').filter(Boolean); }
+  function taskList(l){ var t = tasksOf(l.cat), on = ticked(l); return !t.length || !on.length ? '' : '<ul class="bth-did">' + t.map(function(x){ var y = on.indexOf(x[0]) > -1; return '<li class="' + (y ? 'y' : '') + '">' + (y ? '✓ ' : '') + esc(x[1]) + '</li>'; }).join('') + '</ul>'; }
   var DAYN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function tk(){ try{ return localStorage.getItem('jammy_session_token') || ''; }catch(e){ return ''; } }
@@ -21186,7 +21217,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var yMiss = d.cats.filter(function(c){ return !logAt(d.yesterday, c.key); }), yIn = Date.parse(d.yesterday + 'T00:00:00Z') >= w.start;
       h += '<div class="bth-card bth-step"><h3><i>2</i> Proof of your work <em>' + done + ' of ' + d.cats.length + ' sent</em></h3><div class="bth-tiles">' + d.cats.map(function(c){
         var l = logAt(d.today, c.key), st = l ? l.status : '', t = { approved:'✓ Approved', pending:'⏳ Sent, waiting', rejected:'✕ Fix this' }[st] || '+ Send proof';
-        return '<button type="button" class="bth-tile ' + st + '" onclick="bthCell(\'' + c.key + '\',\'' + d.today + '\')"><span class="ic">' + CAT_IC[c.key] + '</span><span class="n"><b>' + esc(c.name) + '</b><small>' + money(c.pay / 7) + ' today</small></span><span class="st">' + t + '</span></button>';
+        return '<button type="button" class="bth-tile ' + st + '" onclick="bthCell(\'' + c.key + '\',\'' + d.today + '\')"><span class="ic">' + CAT_IC[c.key] + '</span><span class="n"><b>' + esc(c.name) + '</b><small>' + money(c.pay / 7) + ' today' + ((c.tasks || []).length ? ' · ' + (l && ticked(l).length ? ticked(l).length + ' of ' + c.tasks.length + ' done' : c.tasks.map(function(x){ return esc(x[1]); }).join(' · ')) : '') + '</small></span><span class="st">' + t + '</span></button>';
       }).join('') + '</div>';
       if(done < d.cats.length) h += '<button type="button" class="bth-btn wide" style="margin-top:12px" onclick="bthCheckin()">Send proof for today</button>';
       if(yMiss.length && yIn) h += '<div class="bth-yes">Yesterday: ' + yMiss.length + ' not sent. <button type="button" class="bth-a" onclick="bthCheckin(null,\'' + d.yesterday + '\')">Send them now</button>, you have until ' + tm(dayEnd) + '.</div>';
@@ -21307,6 +21338,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var t = tm(d.week.end - B.nowSkew);
     return '<details class="bth-card bth-how"' + (B.how ? ' open' : '') + ' ontoggle="bthHow(this.open)"><summary>❓ How pay and time work</summary><ul>'
       + '<li><b>Pay:</b> up to ' + money(d.base) + ' a week, split over ' + d.cats.length + ' jobs. Every day an admin approves adds 1/7 of that job: ' + d.cats.map(function(c){ return esc(CAT_SHORT[c.key] || c.name) + ' ' + money(c.pay / 7); }).join(', ') + '.</li>'
+      + (d.cats.some(function(c){ return (c.tasks || []).length; }) ? '<li><b>What counts:</b> ' + d.cats.map(function(c){ return esc(c.name) + ' (' + (c.tasks || []).map(function(t){ return esc(t[1].charAt(0).toLowerCase() + t[1].slice(1)); }).join(', ') + ')'; }).join('; ') + '. Fill this booth in every day: it\'s how you get paid.</li>' : '')
       + '<li><b>Your day</b> starts and ends at ' + t + ' your time. You can send proof for today and yesterday.</li>'
       + (d.v >= 2 ? '<li><b>Sent back?</b> You have ' + Math.round(d.fix_ms / 864e5) + ' days to fix it, and it still counts for the day it was for.</li>' : '')
       + '<li><b>Active time</b> doesn\'t change your pay by itself. Admins see it next to your proof. The goal is ' + hm(d.day_goal_ms) + ' a day.</li>'
@@ -21436,14 +21468,14 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var h = '<h3>Send proof ' + x() + '</h3><p class="sub">An admin checks it, then it\'s added to your pay.</p>';
     h += fix ? '<div class="bth-f"><span>For ' + dayName(day) + '</span></div>' : '<div class="bth-f"><span>Which day?</span><div class="bth-seg" id="bthDaySeg"><button type="button" data-d="' + d.today + '">Today · ' + dayName(d.today) + '</button><button type="button" data-d="' + d.yesterday + '">Yesterday · ' + dayName(d.yesterday) + '</button></div></div>';
     h += '<div class="bth-f"><span>What did you do?' + (fix ? '' : ' <em>Pick more than one if the same screenshots show it.</em>') + '</span><div class="bth-opts" id="bthCats"></div></div>';
-    h += '<div id="bthWhy"></div>';
+    h += '<div id="bthTasks"></div><div id="bthWhy"></div>';
     h += '<div class="bth-f"><span>Screenshots</span>' + dropHtml() + '<div id="bthReuse"></div><small id="bthKeep" style="display:block;color:var(--faint);font-size:.78rem;margin-top:6px"></small></div>';
     h += '<label class="bth-f"><span>Note (optional)</span><textarea id="bthNoteIn" maxlength="600"></textarea></label>';
     h += '<label class="bth-f"><span>Link (optional)</span><input id="bthLinkIn" type="url" placeholder="https://…" maxlength="400"></label>';
     h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthSendLog()">Send</button></div>';
     modal(h); wireDrop();
-    B.ci = { cats: [cat], day: day, fix: fix, used: {} };
-    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.onclick = function(){ B.ci.day = b.dataset.d; var left = B.ci.cats.filter(function(c){ var l = logOf(B.ci.day, c); return !l || l.status !== 'approved'; }); var nx = d.cats.find(function(c){ return !logOf(B.ci.day, c.key); }); B.ci.cats = left.length ? left : nx ? [nx.key] : B.ci.cats.slice(0, 1); ciPaint(); }; });
+    B.ci = { cats: [cat], day: day, fix: fix, used: {}, tasks: {}, seen: {} };
+    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.onclick = function(){ B.ci.day = b.dataset.d; B.ci.tasks = {}; B.ci.seen = {}; var left = B.ci.cats.filter(function(c){ var l = logOf(B.ci.day, c); return !l || l.status !== 'approved'; }); var nx = d.cats.find(function(c){ return !logOf(B.ci.day, c.key); }); B.ci.cats = left.length ? left : nx ? [nx.key] : B.ci.cats.slice(0, 1); ciPaint(); }; });
     ciPaint();
   };
   function ciPaint(){
@@ -21457,6 +21489,11 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       if(b.getAttribute('aria-disabled') === 'true' || ci.fix) return;
       var i = ci.cats.indexOf(b.dataset.c); if(i > -1){ if(ci.cats.length > 1) ci.cats.splice(i, 1); } else ci.cats.push(b.dataset.c); err(''); ciPaint();
     }; });
+    /* what exactly they did, per ticked job (what was sent before is ticked already) */
+    ci.cats.forEach(function(c){ if(ci.seen[c]) return; ci.seen[c] = 1; var t = tasksOf(c); ticked(logOf(ci.day, c)).forEach(function(k){ ci.tasks[c + ':' + k] = 1; }); if(t.length === 1) ci.tasks[c + ':' + t[0][0]] = 1; });
+    document.getElementById('bthTasks').innerHTML = ci.cats.filter(function(c){ return tasksOf(c).length; }).map(function(c){
+      return '<div class="bth-f bth-tk"><span>' + CAT_IC[c] + ' ' + esc(catOf(c).name) + ': tick what you did</span>' + tasksOf(c).map(function(t){ var k = c + ':' + t[0]; return '<label><input type="checkbox" data-t="' + k + '"' + (ci.tasks[k] ? ' checked' : '') + '>' + esc(t[1]) + '</label>'; }).join('') + '</div>'; }).join('');
+    document.querySelectorAll('#bthTasks input').forEach(function(i){ i.onchange = function(){ if(i.checked) ci.tasks[i.dataset.t] = 1; else delete ci.tasks[i.dataset.t]; err(''); }; });
     var one = ci.cats.length === 1, lg = one ? logOf(ci.day, ci.cats[0]) : null, pend = lg && lg.status === 'pending';
     document.getElementById('bthWhy').innerHTML = lg && lg.status === 'rejected' ? '<div class="bth-why">Sent back: “' + esc(lg.reason || 'no reason given') + '”. Add a better screenshot and send again.</div>' : lg && lg.status === 'approved' ? '<div class="bth-why" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35);color:#bbf7d0">✓ Already approved for this day.</div>' : '';
     var note = document.getElementById('bthNoteIn'), link = document.getElementById('bthLinkIn');
@@ -21480,6 +21517,8 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   window.bthSendLog = async function(){
     var btn = document.getElementById('bthSend'), ci = B.ci, lbl = btn.textContent, sent = 0;
     var bare = !B.shots.length && !ci.cats.every(function(c){ var l = logOf(ci.day, c); return l && l.status === 'pending' && l.proofs; });
+    var none = ci.cats.filter(function(c){ return tasksOf(c).length && !tasksOf(c).some(function(t){ return ci.tasks[c + ':' + t[0]]; }); })[0];
+    if(none){ err('Tick what you did for “' + catOf(none).name + '”.'); return; }
     if(bare){ err('Add at least one screenshot.'); return; }
     btn.disabled = true;
     var body = { day: ci.day, note: document.getElementById('bthNoteIn').value, link: document.getElementById('bthLinkIn').value.trim(), proofs: B.shots };
@@ -21488,7 +21527,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     try{
       while(todo.length){
         btn.textContent = ci.cats.length > 1 ? 'Sending ' + (sent + 1) + ' of ' + (sent + todo.length) + '…' : 'Sending…';
-        await api('/api/booth/log', Object.assign({ cat: todo[0] }, body)); todo.shift(); sent++;
+        await api('/api/booth/log', Object.assign({ cat: todo[0], tasks: tasksOf(todo[0]).length ? tasksOf(todo[0]).map(function(t){ return t[0]; }).filter(function(t){ return ci.tasks[todo[0] + ':' + t]; }) : undefined }, body)); todo.shift(); sent++;
       }
       closeM(); toast('✅ Sent! An admin will check it.'); bthLoad();
     }catch(e){
@@ -21505,6 +21544,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var c = catOf(cat), t = new Date(Date.parse(day + 'T00:00:00Z'));
     var h = '<h3>' + CAT_IC[cat] + ' ' + esc(c.name) + ' ' + x() + '</h3><p class="sub">' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' · <span class="bth-pill ' + lg.status + '" style="margin:0">' + lg.status.toUpperCase() + '</span></p>';
     if(lg.reason) h += '<div class="bth-why">❌ ' + esc(lg.reason) + '</div>';
+    h += taskList(lg);
     if(lg.note) h += '<p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px">' + esc(lg.note) + '</p>';
     if(lg.link) h += '<p style="margin:0 0 10px"><a href="' + esc(lg.link) + '" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;overflow-wrap:anywhere">' + esc(lg.link) + '</a></p>';
     h += '<div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>';
@@ -21808,7 +21848,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     h += items.length ? order.map(function(u){
       var l = by[u], r0 = l[0].r, logs = l.filter(function(x){ return x.k === 'log'; }), sum = logs.reduce(function(a, x){ return a + catOf(x.r.cat).pay / 7; }, 0);
       return '<div class="bth-grp"><div class="bth-grp-h"><div class="who">' + (window.uavHtml ? uavHtml(r0.avatar, r0.username, 34) : '') + '<div><b>' + esc(mname(r0)) + '</b><small>' + l.length + ' waiting' + (sum ? ' · ' + money(sum) : '') + ' · oldest ' + ago(l[0].t) + '</small></div></div>' + (logs.length > 1 && d.v >= 2 ? '<button type="button" class="bth-btn sm ghost" onclick="bthMany(\'' + esc(u) + '\')">Approve all ' + logs.length + '</button>' : '') + '</div>'
-        + l.map(function(it){ var r = it.r; return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div class="what">' + what(it) + ' ' + (it.k === 'log' ? dayH(r) : '') + (r.note ? '<small>“' + esc(r.note) + '”</small>' : '') + '</div><button type="button" class="bth-btn sm" onclick="bthRv(' + it.i + ')">Check' + (r.proofs > 1 ? ' (' + r.proofs + ')' : '') + '</button></div>'; }).join('') + '</div>';
+        + l.map(function(it){ var r = it.r; return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div class="what">' + what(it) + ' ' + (it.k === 'log' ? dayH(r) : '') + (it.k === 'log' && ticked(r).length ? '<small>✓ ' + tasksOf(r.cat).filter(function(t){ return ticked(r).indexOf(t[0]) > -1; }).map(function(t){ return esc(t[1]); }).join(' · ') + '</small>' : '') + (r.note ? '<small>“' + esc(r.note) + '”</small>' : '') + '</div><button type="button" class="bth-btn sm" onclick="bthRv(' + it.i + ')">Check' + (r.proofs > 1 ? ' (' + r.proofs + ')' : '') + '</button></div>'; }).join('') + '</div>';
     }).join('') : '<div class="bth-empty">🎉 All caught up. Nothing to check.</div>';
     h += '</div>';
     /* team */
@@ -21851,6 +21891,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var r = it.r, many = rv.list.length > 1;
     var h = '<h3><span class="who">' + (window.uavHtml ? uavHtml(r.avatar, r.username, 34) : '') + '<span>' + esc(mname(r)) + (many ? '<small>' + (rv.n + 1) + ' of ' + rv.list.length + '</small>' : '') + '</span></span>' + '<button type="button" class="bth-x" onclick="bthRvEnd()" aria-label="Close">✕</button></h3>';
     h += '<div class="bth-rv-w">' + what(it) + (it.k === 'log' ? ' · ' + money(catOf(r.cat).pay / 7) + ' ' + dayH(r) : '') + (r.status && it.one ? ' <span class="bth-pill ' + r.status + '">' + r.status.toUpperCase() + '</span>' : '') + '</div>';
+    if(it.k === 'log') h += taskList(r);
     if(r.note) h += '<p class="bth-rv-n">“' + esc(r.note) + '”</p>';
     if(r.link) h += '<p class="bth-rv-n"><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link) + '</a></p>';
     h += '<div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>';
@@ -22734,6 +22775,14 @@ html,body{overflow-x:clip}
 .ss-big [hidden]{display:none!important}
 #adminStreamTab #ssGwPayBtn,#adminStreamTab #ssGwRollBtn{background:var(--jamg)!important;color:#fff!important;border-color:transparent!important;font-size:1.05rem;padding:13px 26px}
 @media(max-width:900px){.gwd-grid{grid-template-columns:minmax(0,1fr)}.gwd-grid:not(.adm) .gwd-side{display:contents}.gwd-me{order:-1}.gwd-stage{height:min(80vw,460px)}.gwd-tiles,.gwd-tiles:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* redemption terms and limits by rank (3 Jan 2027) */
+div.rdx-terms{margin-top:14px;padding:16px 18px;border-radius:16px;background:#160229;border:1px solid var(--ln);font-size:.86rem;line-height:1.55;color:#d8c6ee}
+.rdx-terms h4{margin:0 0 8px;font:400 1.1rem 'Lilita One',sans-serif;color:#fff}.rdx-terms ul{margin:0;padding:0 0 0 18px;display:grid;gap:9px}.rdx-terms b{color:#fff}
+.rdx-terms .rdx-caps{list-style:none;margin-left:-18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rdx-terms .rdx-caps[hidden]{display:none}
+.rdx-caps span{padding:8px 11px;border-radius:12px;background:#2c0a52;border:1px solid rgba(255,255,255,.1);font-size:.8rem}.rdx-caps span b{display:block;font:400 1.15rem 'Lilita One',sans-serif;color:#ffd24a}.rdx-caps .me{border:2px solid #ff3fa8}
+.rk3-perks .px{flex-basis:100%;text-align:center}
+.rd-addr-tag.bsc{background:#f3ba2f!important;color:#1a1204!important}
+@media(max-width:420px){.rdx-terms .rdx-caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="mobCentre">
 /* ===== Phone layout (Dec 2026, Jammmy's notes): everything centred, one-line week, short footer ===== */
