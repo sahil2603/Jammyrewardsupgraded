@@ -7675,6 +7675,94 @@ button.bth-cell:hover{filter:brightness(1.25)}
 .bth-mini{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px;width:90px}
 .bth-mini i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
 .bth-lock{font-size:.7rem;color:#fde68a}
+/* ── 2 Jan 2027: simpler mod day + faster admin review ── */
+body.on-booth .sidetabs{display:none!important}
+.bth-top.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.bth-top.two{grid-template-columns:minmax(0,1fr)}}
+.bth-day{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin:4px 2px 10px}
+.bth-day h2,.bth-h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:1.45rem;margin:0}
+.bth-h3{font-size:1.25rem}
+.bth-day span{font-size:.86rem;color:var(--muted)}.bth-day span b{color:#fde68a}
+.bth-step h3{margin-bottom:14px}
+.bth-step h3 i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1rem;background:#ff2d9e;color:#fff}
+.bth-step h3 em{margin-left:auto;font:600 .8rem Poppins,sans-serif;color:var(--muted)}
+.bth-btn.big{padding:16px;font-size:1.08rem}
+.bth-a{all:unset;cursor:pointer;color:#ff9ad0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bth-a:focus-visible,.bth-btn:focus-visible,.bth-tile:focus-visible,.bth-opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bth-on{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.4)}
+.bth-on small{display:block;font-size:.8rem;color:#a7f3c0;margin-top:2px}
+.bth-tiles{display:flex;flex-direction:column;gap:8px}
+.bth-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#160229;border:1.5px solid rgba(255,255,255,.14);transition:border-color .15s,background .15s}
+.bth-tile:hover{border-color:#ff5cb5;background:#230540}
+.bth-tile .ic{font-size:1.25rem}.bth-tile .n{flex:1;min-width:0}.bth-tile .n b{display:block;font-size:.92rem;line-height:1.25}.bth-tile .n small{font-size:.76rem;color:var(--muted)}
+.bth-tile .st{flex:none;font-size:.8rem;font-weight:700;color:#ff9ad0}
+.bth-tile.approved{border-color:rgba(74,222,128,.55)}.bth-tile.approved .st{color:#4ade80}
+.bth-tile.pending{border-color:rgba(251,191,36,.5)}.bth-tile.pending .st{color:#fbbf24}
+.bth-tile.rejected{border-color:#f87171}.bth-tile.rejected .st{color:#fca5a5}
+.bth-yes{margin-top:12px;font-size:.84rem;color:var(--muted)}
+.bth-card.bth-fix{margin-bottom:14px;border:2px solid #f87171!important}
+.bth-fix .why{color:#fecaca!important;font-size:.84rem!important}
+.bth-how{margin-bottom:14px;padding:0!important}
+.bth-how summary,.bth-bulw summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none}
+.bth-how summary::after,.bth-bulw summary::after{content:"+";float:right;font-size:1.2rem;line-height:1}
+.bth-how[open] summary::after,.bth-bulw[open] summary::after{content:"–"}
+.bth-how ul{margin:0;padding:0 20px 16px 38px;display:grid;gap:8px;font-size:.88rem;line-height:1.5;color:var(--muted)}.bth-how ul b{color:#fff}
+.bth-opt{position:relative;padding-right:38px}
+.bth-opt .tick{position:absolute;right:11px;top:11px;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font:800 .75rem Poppins,sans-serif;color:#fff}
+.bth-opt.on .tick{background:#ff2d9e;border-color:#ff2d9e}
+.bth-f>span em{font-style:normal;font-weight:500;color:var(--faint)}
+@media(max-width:520px){.bth-opts:not(#bthPl){grid-template-columns:minmax(0,1fr)}.bth-md{padding:16px}.bth-acts{position:sticky;bottom:-16px;background:#130c26;padding:10px 0 12px;margin-bottom:-12px}.bth-acts .bth-btn{flex:1;padding-inline:10px}#bthPl{grid-template-columns:repeat(2,minmax(0,1fr))!important}#bthDaySeg{display:flex}#bthDaySeg button{flex:1;text-align:center;padding:8px 6px;font-size:.78rem}}
+.bth-re{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.8rem;color:var(--muted)}.bth-re span{flex-basis:100%}
+.bth-re button,.bth-chips button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;font-size:.8rem;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.bth-re button:hover,.bth-chips button:hover{border-color:#ff5cb5}.bth-re button.on{background:#ff2d9e;border-color:#ff2d9e}
+.bth-toast.act{pointer-events:none}.bth-toast.act.show{pointer-events:auto}
+.bth-toast button{all:unset;cursor:pointer;margin-left:14px;color:#fde68a;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#bthPill{position:fixed;left:18px;bottom:18px;z-index:78;display:flex;align-items:center;gap:8px;padding:9px 10px 9px 16px;border-radius:99px;border:1.5px solid #4ade80;background:#14331f;color:#fff;font:600 .84rem Poppins,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#bthPill[hidden]{display:none}#bthPill .bth-dot{margin:0}#bthPill b{font-variant-numeric:tabular-nums}#bthPill em{font-style:normal;background:#4ade80;color:#06240f;font-weight:800;padding:5px 11px;border-radius:99px}
+#bthPill.hot{border-color:#fbbf24;background:#3d2a05}#bthPill.hot em{background:#fbbf24;color:#2a1b00}
+@media(max-width:820px){#bthPill{left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* admin */
+.bth-owe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;margin-bottom:12px;border-radius:18px;background:#3a2504;border:2px solid #ffc42e}
+.bth-owe b{display:block;font-size:1.02rem;color:#ffe08a}.bth-owe span{font-size:.85rem;color:#f4dfb5;overflow-wrap:anywhere}
+.bth-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bth-nums div{padding:12px 16px;border-radius:16px;background:#2c0a52;border:1px solid rgba(255,255,255,.1)}
+.bth-nums b{display:block;font:400 1.6rem 'Lilita One',sans-serif;line-height:1.1}.bth-nums span{font-size:.8rem;color:var(--muted)}
+.bth-nums .hot{border-color:#ffc42e}.bth-nums .hot b{color:#ffd24a}
+@media(max-width:640px){.bth-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bth-grp{padding:14px 0 4px;border-top:1px solid rgba(255,255,255,.1)}.bth-grp:first-of-type{margin-top:4px}
+.bth-grp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bth-grp-h .who,.bth-md h3 .who{display:flex;align-items:center;gap:10px;min-width:0}.bth-grp-h small,.bth-md h3 small{display:block;font:500 .78rem Poppins,sans-serif;color:var(--muted)}
+.bth-grp .bth-qi{margin-bottom:8px}.bth-grp .bth-qi .what{margin:0;color:#fff}.bth-grp .what small{display:block;color:var(--muted);margin-top:3px}
+@media(max-width:640px){.bth-grp .bth-qi{grid-template-columns:minmax(0,1fr) auto}}
+.bth-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.bth-team{grid-template-columns:minmax(0,1fr)}}
+.bth-m{display:flex;flex-direction:column;gap:12px}
+.bth-m-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bth-m-h .who{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-width:0}.bth-m-h .who span b{display:block;overflow-wrap:anywhere}.bth-m-h .who:hover b{text-decoration:underline}.bth-m-h small{font-size:.78rem;color:var(--muted)}
+.bth-m-h .tot{text-align:right;flex:none}.bth-m-h .tot b{display:block;font:400 1.6rem 'Lilita One',sans-serif;line-height:1;color:#4ade80}
+.bth-m-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.bth-m-c div{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:.82rem;gap:4px 6px}.bth-m-c span{color:var(--muted)}.bth-m-c small{font-weight:500;color:var(--faint)}
+.bth-dots{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.bth-dots u{height:7px;border-radius:3px;background:rgba(255,255,255,.12)}.bth-dots .a{background:#4ade80}.bth-dots .p{background:#fbbf24}
+.bth-m-l{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--muted)}
+.bth-m-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.82rem;color:var(--muted)}
+.bth-m-b input,.bth-rv-a input,#bthRvWhy{font:inherit;color:#fff;background:#160229;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;box-sizing:border-box}
+.bth-m-b label input{width:76px;margin-left:6px}.bth-m-b .nt{flex:1;min-width:150px}
+.bth-m-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;font-size:.84rem}
+.bth-bulw{margin-top:18px;border-radius:20px;background:#2c0a52;border:1px solid rgba(255,255,255,.1)}.bth-bulw summary span{font-weight:400;font-size:.84rem;color:var(--muted);margin-left:8px}.bth-bulw>div{padding:0 10px 10px}
+.bth-md.rv{display:flex;flex-direction:column;padding-bottom:0;width:min(980px,94vw)!important}
+.bth-rv-w{font-size:.95rem;margin:6px 0 10px}.bth-rv-n{margin:0 0 10px;font-size:.9rem;color:var(--muted);overflow-wrap:anywhere;white-space:pre-wrap}.bth-rv-n a{color:#93c5fd}
+.bth-rv-b{position:sticky;bottom:0;margin:12px -20px 0;padding:12px 20px;background:#130c26;border-top:1px solid rgba(255,255,255,.12)}
+.bth-rv-b .bth-err:empty{display:none}.bth-rv-b .bth-acts{margin-top:0;position:static;padding:0;margin-bottom:0}.bth-rv-b [hidden]{display:none!important}
+.bth-rv-a{display:flex;align-items:center;gap:6px;margin-right:auto;font-size:.86rem}.bth-rv-a input{width:96px}
+.bth-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}#bthRvWhy{width:100%;margin-bottom:10px}
+.bth-rv-b .bth-btn.ok{min-width:140px}
+@media(max-width:520px){.bth-rv-b .bth-btn.ok{min-width:0}}
+.bth-btn:not(.ok):not(.no):not(.ghost){background:var(--jamg,linear-gradient(180deg,#ff4fb0,#e6007e));box-shadow:0 6px 18px rgba(230,0,126,.3)}
+.bth-acts{position:sticky;bottom:-20px;z-index:2;background:#130c26;padding:12px 0 20px;margin-bottom:-20px}
+body:has(#bthOv) .bth-toast{bottom:auto;top:14px}
+.bth-m-c span{white-space:nowrap}
+@media(max-width:700px){.bth-head,.bth-week,.bth-day{justify-content:center;text-align:center}.bth-head p{text-align:center}.bth-reset{flex-basis:100%;text-align:center}.bth-day{flex-direction:column;align-items:center}.bth-rv-a{flex-basis:100%;margin:0}.bth-rv-b .bth-acts{flex-wrap:wrap}.bth-rv-b{margin:12px -16px 0;padding:12px 16px}.bth-lines{grid-template-columns:minmax(0,1fr)}.bth-acts{bottom:-16px;margin-bottom:-16px;padding-bottom:16px}}
+
 </style>
 <style id="navColours">
 /* each top-menu item has its own colour; the sliding underline takes the active one's colour */
@@ -10042,11 +10130,12 @@ html body .nav-links a{opacity:.9}html body .nav-links a:hover,html body .nav-li
 function updateNavIndicator(){
   var indicator=document.querySelector('.nav-indicator');
   var activeLink=document.querySelector('.nav-links a.active');
+  if(indicator&&!activeLink) indicator.style.opacity='0';   /* pages without a menu link (Mod Booth, profile, admin) */
   if(!indicator||!activeLink) return;
   var linkRect=activeLink.getBoundingClientRect();
   var wrapRect=activeLink.parentElement.getBoundingClientRect();
   indicator.style.left=(linkRect.left-wrapRect.left+14)+'px';
-  indicator.style.width=Math.max(0,linkRect.width-28)+'px';
+  indicator.style.width=Math.max(0,linkRect.width-28)+'px'; indicator.style.opacity='';
   try{ var nc=getComputedStyle(activeLink).getPropertyValue('--nc').trim(); indicator.style.setProperty('--nav-ind', nc || ''); }catch(e){}
 }
 window.addEventListener('resize',function(){
@@ -10067,6 +10156,7 @@ function showPage(id){
   if(id !== 'games' && window.gmLobby && document.getElementById('gmPlay') && !document.getElementById('gmPlay').hidden) gmLobby(true);
   if(id==='bonuses') id='new';   /* Bonuses page was removed: old links go to the Power.win page */
   document.body.classList.toggle('on-admin', id==='admin');
+  document.body.classList.toggle('on-booth', id==='booth');
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
   var pg=document.getElementById(id);
   if(!pg){id='home';pg=document.getElementById('home');}
@@ -13090,13 +13180,14 @@ async function loadAdminOverview(){
         {label:'Slot requests', value: data.pending_slot_requests, tab:'adminSlotsTab', ic:'slot', c:2},
         {label:'Battle requests', value: data.pending_battle_requests, tab:'adminBattlesTab', ic:'sword', c:3},
       ];
+      if(data.pending_booth != null) todo.push({label:'Mod proofs to check', value: data.pending_booth, tab:'_booth', ic:'check', c:2});
       var site = [
         {label:'Total users', value: Number(data.total_users || 0).toLocaleString(), sub: '+' + (data.new_signups_today || 0) + ' today', up: (data.new_signups_today || 0) > 0, ic:'users', c:1},
         {label:'Coins in circulation', value: Math.floor(data.total_coins_in_circulation || 0).toLocaleString(), ic:'coin', c:4},
       ];
       var card = function(s, i){
         var hot = s.tab && s.value > 0;
-        return '<div class="admin-overview-card adm-stat' + (hot ? ' hot' : '') + (s.tab ? ' link' : '') + '" style="animation-delay:' + (i * 0.04) + 's"' + (s.tab ? ' onclick="switchAdminTab(\'' + s.tab + '\')"' : '') + '>'
+        return '<div class="admin-overview-card adm-stat' + (hot ? ' hot' : '') + (s.tab ? ' link' : '') + '" style="animation-delay:' + (i * 0.04) + 's"' + (s.tab ? ' onclick="' + (s.tab === '_booth' ? 'nav(\'booth\')' : 'switchAdminTab(\'' + s.tab + '\')') + '"' : '') + '>'
           + (s.ic ? '<div class="ic c' + s.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[s.ic] + '</svg></div>' : '')
           + '<div class="k">' + s.label + '</div><div class="v">' + s.value + '</div>'
           + (s.sub ? '<div class="s' + (s.up ? ' up' : '') + '">' + s.sub + '</div>' : '')
@@ -13184,7 +13275,7 @@ function admGreeting(cu){
 }
 function admSetAttention(data){
   var sub = document.getElementById('adminSubhead'); if(!sub || _adminModOnly) return;
-  var n = (Number(data.pending_claims) || 0) + (Number(data.pending_redemptions) || 0) + (Number(data.pending_slot_requests) || 0) + (Number(data.pending_battle_requests) || 0);
+  var n = (Number(data.pending_claims) || 0) + (Number(data.pending_redemptions) || 0) + (Number(data.pending_slot_requests) || 0) + (Number(data.pending_battle_requests) || 0) + (Number(data.pending_booth) || 0);
   sub.innerHTML = n ? '<b>' + n + (n === 1 ? ' thing needs' : ' things need') + '</b> your attention today.' : '<span class="ok">All clear.</span> Nothing is waiting on you right now.';
 }
 function admRefresh(){
@@ -20772,7 +20863,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 (function(){
   var B = { tab:'me', off:0, user:null, data:null, team:null, shots:[], rTimers:[], clock:null, nowSkew:0 };
   var CAT_IC = { chat:'💬', stream:'🎥', outreach:'🤝', ops:'📣' };
-  var CAT_SHORT = { chat:'Chat', stream:'Stream', outreach:'Outreach', ops:'Tickets etc.' };
+  var CAT_SHORT = { chat:'Chat', stream:'Stream', outreach:'Outreach', ops:'Tickets' };
   var CAT_HINT = {
     chat: 'Screenshot of you chatting / helping in #general',
     stream: 'Screenshot of you active in Kick chat during the stream',
@@ -20790,15 +20881,19 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   function ago(t){ var s = Math.max(0, (now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.floor(s / 60) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : Math.floor(s / 86400) + 'd ago'; }
   function catOf(k){ return ((B.data || B.team || {}).cats || []).find(function(c){ return c.key === k; }) || { name:k, pay:0 }; }
   async function api(path, body){
-    var r = await fetch(AUTH_API + path, body ? { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tk() }, body: JSON.stringify(body) } : { headers:{ 'Authorization':'Bearer ' + tk() } });
+    var r;
+    try{ r = await fetch(AUTH_API + path, body ? { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + tk() }, body: JSON.stringify(body) } : { headers:{ 'Authorization':'Bearer ' + tk() } }); }
+    catch(e){ throw new Error('Couldn\'t reach the server. Check your connection and try again.'); }
     var j = {}; try{ j = await r.json(); }catch(e){}
-    if(!r.ok) throw new Error(j.error || ('Something went wrong (' + r.status + ').'));
+    if(!r.ok){ var er = new Error(j.error || ('Something went wrong (' + r.status + ').')); er.stale = j.stale; throw er; }
     return j;
   }
-  function toast(msg){
+  function toast(msg, undo){
     var t = document.getElementById('bthToast');
     if(!t){ t = document.createElement('div'); t.id = 'bthToast'; t.className = 'bth-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 3200);
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, undo ? 7000 : 3600);
+    t.classList.toggle('act', !!undo);
+    if(undo){ var u = document.createElement('button'); u.type = 'button'; u.textContent = 'Undo'; u.onclick = function(){ t.classList.remove('show'); undo(); }; t.appendChild(u); }
   }
   function staff(){ var u = null; try{ u = JSON.parse(localStorage.getItem('jammy_user') || 'null'); }catch(e){} return u && (u.is_admin || u.is_mod) ? u : null; }
 
@@ -20810,7 +20905,7 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     if(!u) return;
     /* admins aren't paid through the booth: they only get the Team view (review + mods' pay) */
     document.getElementById('bthTabs').hidden = true;
-    document.getElementById('bthSub').textContent = u.is_admin ? 'Check your mods\' proof and keep track of their weekly pay.' : 'Switch on when you work, send proof each day, watch your pay fill up.';
+    document.getElementById('bthSub').textContent = u.is_admin ? 'Check your mods\' proof and keep track of their weekly pay.' : 'Do these two things each day you work: start a shift, and send proof of what you did.';
     if(!B.clock) B.clock = setInterval(tick, 1000);
     if(u.is_admin){ if(B.user){ bthTab('me'); } else { bthTab('team'); } }
     else bthLoad();
@@ -20833,23 +20928,54 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     bthTab(u && u.is_admin && !B.user ? 'team' : 'me');
     window.scrollTo(0, 0);
   };
-  async function bthLoad(){
-    var el = document.getElementById('bthMe');
+  function shown(){ var b = document.getElementById('booth'); return !!(b && b.classList.contains('show')); }
+  function retry(e, fn){ return '<div class="bth-card" style="text-align:center;padding:34px 18px"><p style="margin:0 0 14px">' + esc(e.message) + '</p><button type="button" class="bth-btn" onclick="' + fn + '">Try again</button></div>'; }
+  /* the same answer as last time (apart from the clock) isn't painted again, so nothing jumps under someone's finger */
+  function sig(d){ return JSON.stringify(d, function(k, v){ return k === 'now' ? undefined : v; }); }
+  async function bthLoad(quiet){
+    var el = document.getElementById('bthMe'), key = B.off + '|' + (B.user || '');
     try{
       var d = await api('/api/booth?week=' + B.off + (B.user ? '&user=' + encodeURIComponent(B.user) : ''));
+      if(key !== B.off + '|' + (B.user || '')) return;   /* they moved on while this was loading */
       B.nowSkew = d.now - Date.now();
-      B.data = d;
-      paintMe();
+      var g = sig(d), same = quiet === true && g === B.meSig; B.data = d; B.meSig = g; B.meKey = key;
+      if(!B.user && d.week.current) setShift(d.summary.on_shift);
+      if(!same && !(quiet === true && busy())) paintMe(); else if(same === false) B.meSig = '';
       if(!B.user && B.off === 0) arm(d.reminders);
-    }catch(e){ el.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
+    }catch(e){
+      if(quiet === true) return;
+      if(B.meKey === key && el.querySelector('.bth-card')) toast(e.message); else el.innerHTML = retry(e, 'bthReload()');
+    }
   }
+  window.bthReload = function(){ if(B.tab === 'team') teamLoad(); else bthLoad(); };
+  /* don't repaint while someone is typing, reading a pop-up or has an unsaved box open */
+  function busy(){
+    if(document.getElementById('bthOv') || document.getElementById('bthLbx') || document.getElementById('jmDlg')) return true;
+    var a = document.activeElement; if(a && a.closest && a.closest('#bthApp') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    return !!document.querySelector('#bthTeamBody input[data-dirty]');
+  }
+  function auto(){ if(document.hidden || !shown() || !staff() || busy()) return; if(B.tab === 'team') teamLoad(true); else bthLoad(true); }
+  setInterval(auto, 60000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) setTimeout(auto, 300); });
+  /* the running shift, kept outside the page so the timer also shows while they're elsewhere on the site */
+  function setShift(o){ B.shift = o ? { due: (o.due || o.deadline) - B.nowSkew, off: o.deadline - B.nowSkew, first: !o.last_ping } : null; if(B.shift && !B.clock) B.clock = setInterval(function(){ tick(); }, 1000); pill(); }
+  function pill(){
+    var p = document.getElementById('bthPill'), on = B.shift && B.shift.off > Date.now() && !shown() && !document.body.classList.contains('gm-playing');
+    if(!on){ if(p) p.hidden = true; return; }
+    if(!p){ p = document.createElement('button'); p.type = 'button'; p.id = 'bthPill'; p.innerHTML = '<span class="bth-dot"></span><span>On shift</span><b></b><em>Send proof</em>'; p.onclick = function(){ bthPing(); }; document.body.appendChild(p); }
+    p.hidden = false; var left = B.shift.due - Date.now();
+    p.querySelector('b').textContent = left > 0 ? mmss(left) : 'Late!'; p.classList.toggle('hot', left < 10 * 60000);
+  }
+  function mmss(ms){ var m = Math.max(0, Math.floor(ms / 60000)), x = Math.max(0, Math.floor(ms / 1000) % 60); return m + ':' + (x < 10 ? '0' : '') + x; }
+  function tm(t){ return new Date(t).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }); }
+  function dayName(k){ var t = new Date(Date.parse(k + 'T00:00:00Z')); return DAYN[t.getUTCDay()] + ' ' + fmtD(t); }
   function weekHead(w){
     var end = w.end - 1, lbl = w.current ? 'This week' : fmtD(w.start) + ' – ' + fmtD(end);
     document.getElementById('bthWLabel').innerHTML = esc(lbl) + (w.current ? ' <small style="color:var(--faint);font-weight:500">' + fmtD(w.start) + ' – ' + fmtD(end) + '</small>' : '');
     document.getElementById('bthNext').disabled = B.off >= 0;
     var r = document.getElementById('bthReset');
     r.dataset.end = w.current ? w.end : '';
-    r.innerHTML = w.current ? 'New week starts Sunday 00:00 UTC · <b id="bthCd"></b>' : '<span class="bth-now" style="background:rgba(255,255,255,.08);color:var(--muted)">PAST WEEK</span>';
+    r.innerHTML = w.current ? 'New week starts ' + new Date(w.end - B.nowSkew).toLocaleString([], { weekday:'long', hour:'numeric', minute:'2-digit' }) + ' your time · <b id="bthCd"></b>' : '<span class="bth-now" style="background:rgba(255,255,255,.08);color:var(--muted)">PAST WEEK</span>';
     tick();
   }
   function tick(){
@@ -20869,51 +20995,71 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var base = d.base, earnPct = Math.min(100, s.earned / base * 100), pendPct = Math.min(100 - earnPct, s.pending / base * 100);
     var depPct = Math.min(100, s.deposits.approved / d.depo_goal * 100);
     var onShift = !!s.on_shift;
-    var h = bulHtml(d.bulletin, w);
-    h += '<div class="bth-top">';
-    /* shift */
-    h += '<div class="bth-card"><h3>⏱ Shift</h3><p class="bth-cap">' + (mine ? 'Switch on when you start. Send an activity screenshot at least every 60 min to keep it on.' : 'Counted active time.') + '</p>';
-    var live = onShift && w.current && s.on_shift.last_ping;   /* counted time grows only after a proof */
+    var h = '', canPing2 = d.v >= 2;
+    function logAt(day, cat){ return d.logs.find(function(l){ return l.day === day && l.cat === cat; }); }
+    /* needs fixing */
+    if(mine && (d.fix || []).length){
+      h += '<div class="bth-card bth-fix"><h3>✍️ Needs fixing</h3><p class="bth-cap">An admin sent these back. Fix them in time and they can still be paid.</p><div class="bth-list">' + d.fix.map(function(f, i){
+        var t = f.kind === 'dep' ? '🤝 Deposit · ' + esc(f.player) + ' · ' + money(f.amount) : CAT_IC[f.cat] + ' ' + esc(catOf(f.cat).name) + ' · ' + dayName(f.day);
+        return '<div class="bth-item"><div class="t"><b>' + t + '</b><small class="why">“' + esc(f.reason || 'No reason given') + '”</small><small>Fix it by ' + new Date(f.until - B.nowSkew).toLocaleString([], { weekday:'short', hour:'numeric', minute:'2-digit' }) + '</small></div><button type="button" class="bth-btn sm" onclick="bthFix(' + i + ')">Fix it</button></div>';
+      }).join('') + '</div></div>';
+    }
+    h += bulHtml(d.bulletin, w);
+    var goal = d.day_goal_ms, todayMs = s.today_ms || 0, live = onShift && w.current && s.on_shift.last_ping;   /* counted time grows only after a proof */
+    var cap = onShift ? (s.on_shift.due || s.on_shift.deadline) : 0, attr = live ? ' data-live="' + d.now + '" data-cap="' + cap + '"' : '';
+    function goalBar(){ var met = todayMs >= goal; return '<div class="bth-goal' + (met ? ' met' : '') + '"><div class="bth-pt-top"><span>Active time today' + (met ? ' ✓' : '') + '</span><b><span id="bthToday" data-base="' + todayMs + '"' + attr + '>' + hm(todayMs) + '</span> / ' + hm(goal) + '</b></div><div class="bth-pt-bar"><i style="width:' + Math.min(100, todayMs / goal * 100) + '%"></i></div></div>'; }
     if(editable){
-      h += '<button type="button" class="bth-sw' + (onShift ? ' on' : '') + '" id="bthSw" onclick="bthShift()" aria-pressed="' + onShift + '"><span class="trk"><i></i></span><span><b>' + (onShift ? '<span class="bth-dot"></span>You\'re on shift' : 'You\'re off shift') + '</b><small>' + (onShift ? 'Started ' + new Date(s.on_shift.since).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + ' · <span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' : 'Tap to start your shift') + '</small></span></button>';
-    } else if(onShift){ h += '<div class="bth-sw on" aria-disabled="true"><span class="trk"><i></i></span><span><b><span class="bth-dot"></span>On shift now</b><small><span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' + (s.on_shift.last_ping ? ' · last proof ' + ago(s.on_shift.last_ping) : ' · no proof yet') + '</small></span></div>'; }
-    if(onShift && editable){
-      var first = !s.on_shift.last_ping;
-      h += '<div class="bth-pt" id="bthPt" data-deadline="' + (s.on_shift.deadline - B.nowSkew) + '" data-gap="' + d.ping_gap_ms + '">'
-         + '<div class="bth-pt-top"><span>' + (first ? 'Send your first proof within' : 'Next activity proof due in') + '</span><b id="bthPtLeft">–</b></div>'
-         + '<div class="bth-pt-bar"><i id="bthPtBar"></i></div>'
-         + '<button type="button" class="bth-btn wide" onclick="bthPing()">📸 Send activity proof</button>'
-         + '<small>' + (first ? 'Your time starts counting once your first proof is in.' : s.on_shift.proofs + ' proof' + (s.on_shift.proofs === 1 ? '' : 's') + ' this shift · each one keeps you on for 60 min') + '</small></div>';
+      var dayEnd = Date.parse(d.today + 'T00:00:00Z') + 864e5 - B.nowSkew;
+      h += '<div class="bth-day"><h2>Today · ' + dayName(d.today) + '</h2><span>Ends at <b>' + tm(dayEnd) + '</b> your time</span></div><div class="bth-top two">';
+      /* 1: shift */
+      h += '<div class="bth-card bth-step"><h3><i>1</i> Your shift</h3>';
+      if(onShift){
+        var first = !s.on_shift.last_ping;
+        h += '<div class="bth-on"><span><span class="bth-dot"></span><b>You\'re on shift</b><small>since ' + tm(s.on_shift.since - B.nowSkew) + ' · <span id="bthShiftT" data-since="' + s.on_shift.since + '"></span></small></span><button type="button" class="bth-btn sm ghost" id="bthSw" onclick="bthShift()">End shift</button></div>';
+        h += '<div class="bth-pt" id="bthPt" data-gap="' + d.ping_gap_ms + '"><div class="bth-pt-top"><span id="bthPtTxt">' + (first ? 'First screenshot due in' : 'Next screenshot due in') + '</span><b id="bthPtLeft">–</b></div><div class="bth-pt-bar"><i id="bthPtBar"></i></div>'
+          + '<button type="button" class="bth-btn wide" onclick="bthPing()">📸 Send a screenshot</button><small>' + (first ? 'Your time shows up here once your first screenshot is in.' : s.on_shift.proofs + ' sent this shift. Each one covers the next 60 minutes.') + '</small></div>';
+      } else {
+        if(s.auto_off_at && now() - s.auto_off_at < 6 * 3600e3) h += '<div class="bth-off" style="margin:0 0 10px">Your last shift switched off at ' + tm(s.auto_off_at - B.nowSkew) + ' because no screenshot came in. The time you had proof for is saved.</div>';
+        h += '<button type="button" class="bth-btn wide big" id="bthSw" onclick="bthShift()">▶ Start my shift</button><p class="bth-cap" style="margin:10px 0 0">Then send one screenshot of what you\'re doing every hour.' + (canPing2 ? ' Forgot to start? <button type="button" class="bth-a" onclick="bthPing()">Send a screenshot now</button> and it starts by itself.' : '') + '</p>';
+      }
+      h += goalBar() + '<div class="bth-note">' + hm(s.active_ms) + ' this week · ' + s.days_met + ' of 7 days reached ' + hm(goal) + '</div></div>';
+      /* 2: check-in */
+      var done = d.cats.filter(function(c){ var l = logAt(d.today, c.key); return l && l.status !== 'rejected'; }).length;
+      var yMiss = d.cats.filter(function(c){ return !logAt(d.yesterday, c.key); }), yIn = Date.parse(d.yesterday + 'T00:00:00Z') >= w.start;
+      h += '<div class="bth-card bth-step"><h3><i>2</i> Proof of your work <em>' + done + ' of ' + d.cats.length + ' sent</em></h3><div class="bth-tiles">' + d.cats.map(function(c){
+        var l = logAt(d.today, c.key), st = l ? l.status : '', t = { approved:'✓ Approved', pending:'⏳ Sent, waiting', rejected:'✕ Fix this' }[st] || '+ Send proof';
+        return '<button type="button" class="bth-tile ' + st + '" onclick="bthCell(\'' + c.key + '\',\'' + d.today + '\')"><span class="ic">' + CAT_IC[c.key] + '</span><span class="n"><b>' + esc(c.name) + '</b><small>' + money(c.pay / 7) + ' today</small></span><span class="st">' + t + '</span></button>';
+      }).join('') + '</div>';
+      if(done < d.cats.length) h += '<button type="button" class="bth-btn wide" style="margin-top:12px" onclick="bthCheckin()">Send proof for today</button>';
+      if(yMiss.length && yIn) h += '<div class="bth-yes">Yesterday: ' + yMiss.length + ' not sent. <button type="button" class="bth-a" onclick="bthCheckin(null,\'' + d.yesterday + '\')">Send them now</button>, you have until ' + tm(dayEnd) + '.</div>';
+      h += '</div></div>';
     }
-    if(s.auto_off_at && mine && !onShift && w.current && now() - s.auto_off_at < 6 * 3600e3) h += '<div class="bth-off">⏹ Your shift switched off at ' + new Date(s.auto_off_at - B.nowSkew).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + ' because no proof came in for 60 min.</div>';
-    if(w.current){
-      var goal = d.day_goal_ms, tPct = Math.min(100, (s.today_ms || 0) / goal * 100), met = (s.today_ms || 0) >= goal;
-      h += '<div class="bth-goal' + (met ? ' met' : '') + '"><div class="bth-pt-top"><span>Today ' + (met ? '✓ goal hit' : '· goal ' + hm(goal)) + '</span><b><span id="bthToday" data-base="' + (s.today_ms || 0) + '"' + (live ? ' data-live="' + d.now + '" data-cap="' + s.on_shift.deadline + '"' : '') + '>' + hm(s.today_ms || 0) + '</span> / ' + hm(goal) + '</b></div><div class="bth-pt-bar"><i style="width:' + tPct + '%"></i></div></div>';
+    h += '<div class="bth-top' + (editable ? ' two' : '') + '">';
+    if(!editable){
+      h += '<div class="bth-card"><h3>⏱ Active time</h3>';
+      if(onShift) h += '<div class="bth-on"><span><span class="bth-dot"></span><b>On shift now</b><small><span id="bthShiftT" data-since="' + s.on_shift.since + '"></span>' + (s.on_shift.last_ping ? ' · last screenshot ' + ago(s.on_shift.last_ping) : ' · no screenshot yet') + '</small></span></div>';
+      if(w.current) h += goalBar();
+      h += '<div class="bth-hours"><b id="bthHrs" data-base="' + s.active_ms + '"' + attr + '>' + hm(s.active_ms) + '</b><span>' + (w.current ? 'this week' : 'that week') + ' · ' + s.days_met + ' of 7 days reached ' + hm(goal) + '</span></div></div>';
     }
-    h += '<div class="bth-hours"><b id="bthHrs" data-base="' + s.active_ms + '"' + (live ? ' data-live="' + d.now + '" data-cap="' + s.on_shift.deadline + '"' : '') + '>' + hm(s.active_ms) + '</b><span>counted ' + (w.current ? 'this week' : 'that week') + ' · ' + s.days_met + '/7 days hit ' + hm(d.day_goal_ms) + '</span></div>';
-    h += '<div class="bth-note">Only time covered by activity proof counts. No proof for 60 min and your shift switches off by itself.</div></div>';
     /* pay */
-    h += '<div class="bth-card"><div class="bth-pay"><div><h3>💸 Pay this week</h3><div class="bth-big">' + money(s.total) + '<small>so far</small></div></div>' + (s.paid ? '<span class="bth-paid">✓ PAID ' + money(s.paid.amount) + '</span>' : '') + '</div>';
+    var extra = s.paid ? Math.round((s.total - s.paid.amount) * 100) / 100 : 0;
+    h += '<div class="bth-card"><div class="bth-pay"><div><h3>💸 Pay ' + (w.current ? 'this week' : 'that week') + '</h3><div class="bth-big">' + money(s.total) + '<small>approved</small></div></div>' + (s.paid ? '<span class="bth-paid">✓ PAID ' + money(s.paid.amount) + '</span>' : '') + '</div>';
     h += '<div class="bth-bar" role="img" aria-label="' + money(s.earned) + ' approved and ' + money(s.pending) + ' waiting, of ' + money(base) + '"><i class="ok" style="width:' + earnPct + '%"></i><i class="pd" style="width:' + pendPct + '%"></i></div>';
-    h += '<div class="bth-lines"><div><span><i class="bth-k" style="background:#4ade80"></i>Approved</span><b>' + money(s.earned) + '</b></div><div><span><i class="bth-k" style="background:#fbbf24"></i>Waiting review</span><b>' + money(s.pending) + '</b></div>'
-       + '<div><span>Base pay</span><b>' + money(base) + '</b></div><div><span><i class="bth-k" style="background:#f472b6"></i>Incentive</span><b>' + money(s.bonus) + '</b></div>'
-       + '<div class="tot"><span>Expected this week</span><b>' + money(s.expected) + '</b></div></div>';
+    h += '<div class="bth-lines"><div><span><i class="bth-k" style="background:#4ade80"></i>Approved</span><b>' + money(s.earned) + '</b></div><div><span><i class="bth-k" style="background:#fbbf24"></i>Waiting for an admin</span><b>' + money(s.pending) + '</b></div>'
+       + (s.bonus ? '<div><span><i class="bth-k" style="background:#f472b6"></i>Incentive</span><b>' + money(s.bonus) + '</b></div>' : '') + '<div><span>Max base pay</span><b>' + money(base) + '</b></div></div>';
+    if(extra > 0) h += '<div class="bth-note" style="color:#fde68a">' + money(extra) + ' was approved after you were paid. An admin can see it\'s still owed.</div>';
     if(s.bonus_note) h += '<div class="bth-note">🎁 ' + esc(s.bonus_note) + '</div>';
     h += '</div>';
     /* deposits */
-    h += '<div class="bth-card bth-dep' + (s.deposits.unlocked ? ' unl' : '') + '"><h3>🤝 Outreach deposits</h3><p class="bth-cap">Deposits under code JAMMMY you brought in. ' + money(d.depo_goal) + '+ unlocks an incentive.</p>';
+    h += '<div class="bth-card bth-dep' + (s.deposits.unlocked ? ' unl' : '') + '"><h3>🤝 Outreach deposits</h3><p class="bth-cap">Players you brought in who deposited with code JAMMMY.</p>';
     h += '<div><b class="n">' + money(s.deposits.approved) + '</b> <span class="of">/ ' + money(d.depo_goal) + '</span></div>';
     h += '<div class="bth-bar"><i class="ok" style="width:' + depPct + '%"></i></div>';
-    h += '<div class="bth-msg' + (s.deposits.unlocked ? ' good' : '') + '">' + (s.deposits.unlocked ? (s.bonus ? '🎉 Incentive added: ' + money(s.bonus) : '🎉 Incentive unlocked! An admin will add your bonus.') : money(d.depo_goal - s.deposits.approved) + ' more to unlock the incentive') + (s.deposits.pending ? ' · ' + money(s.deposits.pending) + ' waiting review' : '') + '</div>';
+    h += '<div class="bth-msg' + (s.deposits.unlocked ? ' good' : '') + '">' + (s.deposits.unlocked ? (s.bonus ? '🎉 Incentive added: ' + money(s.bonus) : '🎉 Incentive unlocked! An admin will add your bonus.') : money(d.depo_goal - s.deposits.approved) + ' more to unlock the incentive') + (s.deposits.pending ? ' · ' + money(s.deposits.pending) + ' waiting' : '') + '</div>';
     if(editable) h += '<div style="margin-top:12px"><button type="button" class="bth-btn sm ghost wide" onclick="bthDepNew()">+ Log a deposit</button></div>';
     h += '</div></div>';
-    /* check-in CTA */
-    if(editable){
-      var todayDone = d.logs.filter(function(l){ return l.day === d.today; }).length;
-      h += '<div class="bth-cta"><div><b>' + (todayDone >= d.cats.length ? '🌟 All 4 sent for today!' : '✅ Send today\'s proof') + '</b><span>' + (todayDone >= d.cats.length ? 'Nice work. You can still fix anything that gets rejected.' : todayDone + ' of ' + d.cats.length + ' done today. Each approved day adds to your pay. Missed yesterday? You can still send it.') + '</span></div><button type="button" class="bth-btn" onclick="bthCheckin()">Check in</button></div>';
-    }
+    if(mine) h += howHtml(d);
     /* grid */
-    h += '<div class="bth-card"><div class="bth-ch"><div><h3>📅 Your week</h3><p class="bth-cap" style="margin:0">Each approved day adds 1/7 of that line\'s weekly pay.</p></div><span class="bth-msg">' + s.cats.reduce(function(a, c){ return a + c.approved_days; }, 0) + ' / ' + (d.cats.length * 7) + ' days approved</span></div><div class="bth-gwrap"><div class="bth-grid">';
+    h += '<div class="bth-card"><div class="bth-ch"><div><h3>📅 Your week</h3><p class="bth-cap" style="margin:0">Tap a box to see what was sent.</p></div><span class="bth-msg">' + s.cats.reduce(function(a, c){ return a + c.approved_days; }, 0) + ' / ' + (d.cats.length * 7) + ' days approved</span></div><div class="bth-gwrap"><div class="bth-grid">';
     h += '<div class="bth-g0"></div>';
     for(var i = 0; i < 7; i++){ var dt = w.start + i * 864e5, k = dkey(dt); h += '<div class="bth-gh' + (k === d.today ? ' today' : '') + '"><b>' + (k === d.today ? 'Today' : DAYN[i]) + '</b>' + new Date(dt).getUTCDate() + '</div>'; }
     h += '<div class="bth-gh bth-gE"><b>Earned</b></div>';
@@ -20939,19 +21085,19 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       }
       h += '<div class="bth-earn">' + money(sc.earned) + (sc.pending ? '<small>+' + money(sc.pending) + ' waiting</small>' : '<small>of ' + money(c.pay) + '</small>') + '</div>';
     });
-    h += '</div></div><div class="bth-legend"><span><i style="background:rgba(74,222,128,.5)"></i>Approved</span><span><i style="background:rgba(251,191,36,.5)"></i>Waiting for admin</span><span><i style="background:rgba(248,113,113,.5)"></i>Rejected, tap to see why</span>' + (editable ? '<span><i style="border:1.5px dashed #f9a8d4"></i>Tap + to send proof (today or yesterday)</span>' : '') + '</div></div>';
+    h += '</div></div><div class="bth-legend"><span><i style="background:rgba(74,222,128,.5)"></i>Approved</span><span><i style="background:rgba(251,191,36,.5)"></i>Waiting for admin</span><span><i style="background:rgba(248,113,113,.5)"></i>Sent back, tap to see why</span>' + (editable ? '<span><i style="border:1.5px dashed #f9a8d4"></i>Tap + to send proof (today or yesterday)</span>' : '') + '</div></div>';
     /* activity proofs sent during shifts */
     if(d.pings && d.pings.length){
       var showAll = B.allPings, pl = showAll ? d.pings : d.pings.slice(0, 6);
-      h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><div><h3>📸 Activity proofs</h3><p class="bth-cap" style="margin:0">Screenshots sent during shifts ' + (w.current ? 'this week' : 'that week') + '.</p></div><span class="bth-msg">' + d.pings.length + ' sent</span></div><div class="bth-list">'
-        + pl.map(function(pg){ return '<div class="bth-item"><div class="t"><b>' + new Date(pg.at - B.nowSkew).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' }) + '</b>' + (pg.note ? '<small>' + esc(pg.note) + '</small>' : '') + '</div><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'ping\',' + pg.id + ',\'Activity proof\')">View</button></div>'; }).join('')
+      h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><div><h3>📸 Shift screenshots</h3><p class="bth-cap" style="margin:0">Sent during shifts ' + (w.current ? 'this week' : 'that week') + '.</p></div><span class="bth-msg">' + d.pings.length + ' sent</span></div><div class="bth-list">'
+        + pl.map(function(pg){ return '<div class="bth-item"><div class="t"><b>' + new Date(pg.at - B.nowSkew).toLocaleString([], { weekday:'short', hour:'2-digit', minute:'2-digit' }) + '</b>' + (pg.note ? '<small>' + esc(pg.note) + '</small>' : '') + '</div><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'ping\',' + pg.id + ',\'Shift screenshot\')">View</button></div>'; }).join('')
         + '</div>' + (d.pings.length > 6 ? '<div style="margin-top:10px"><button type="button" class="bth-btn sm ghost" onclick="bthAllPings()">' + (showAll ? 'Show fewer' : 'Show all ' + d.pings.length) + '</button></div>' : '') + '</div>';
     }
     /* deposits list */
     if(d.deposits.length){
       h += '<div class="bth-card" style="margin-top:14px"><div class="bth-ch"><h3>🧾 Deposits logged</h3></div><div class="bth-list">' + d.deposits.map(function(x){
         var amt = x.status === 'approved' && x.approved_amount != null && x.approved_amount !== x.amount ? '<s style="opacity:.5">' + money(x.amount) + '</s> ' + money(x.approved_amount) : money(x.amount);
-        return '<div class="bth-item"><div class="t"><b>' + esc(x.player) + ' · ' + amt + '<span class="bth-pill ' + x.status + '">' + x.status.toUpperCase() + '</span></b><small>' + ago(x.created_at) + (x.note ? ' · ' + esc(x.note) : '') + (x.reason ? ' · ❌ ' + esc(x.reason) : '') + '</small></div>'
+        return '<div class="bth-item"><div class="t"><b>' + esc(x.player) + ' · ' + amt + '<span class="bth-pill ' + x.status + '">' + (x.status === 'rejected' ? 'SENT BACK' : x.status === 'pending' ? 'WAITING' : 'APPROVED') + '</span></b><small>' + ago(x.created_at) + (x.note ? ' · ' + esc(x.note) : '') + (x.reason ? ' · ❌ ' + esc(x.reason) : '') + '</small></div>'
           + '<button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'dep\',' + x.id + ')">Proof</button>' + ((mine && x.status !== 'approved') || d.me.is_admin ? '<button type="button" class="bth-x" title="Delete" onclick="bthDel(\'deposit\',' + x.id + ')">✕</button>' : '') + '</div>';
       }).join('') + '</div></div>';
     }
@@ -20983,68 +21129,88 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       var h = document.getElementById(id);
       if(h && h.dataset.live){ h.textContent = hm(Number(h.dataset.base) + Math.max(0, Math.min(now(), Number(h.dataset.cap)) - Number(h.dataset.live))); }
     });
-    var pt = document.getElementById('bthPt');
+    pill();
+    var S = B.shift; if(!S) return;
+    var left = S.due - Date.now(), late = left <= 0, pt = document.getElementById('bthPt');
     if(pt){
-      var left = Number(pt.dataset.deadline) - Date.now(), gap = Number(pt.dataset.gap) || 36e5;
-      var lEl = document.getElementById('bthPtLeft'), bar = document.getElementById('bthPtBar');
-      var mm = Math.max(0, Math.floor(left / 60000)), ss = Math.max(0, Math.floor(left / 1000) % 60);
-      if(lEl) lEl.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss;
-      if(bar) bar.style.width = Math.max(0, Math.min(100, left / gap * 100)) + '%';
+      var gap = Number(pt.dataset.gap) || 36e5, tx = document.getElementById('bthPtTxt');
+      document.getElementById('bthPtLeft').textContent = mmss(late ? S.off - Date.now() : left);
+      if(late && tx) tx.textContent = 'Late! Send one before it switches off';
+      document.getElementById('bthPtBar').style.width = Math.max(0, Math.min(100, left / gap * 100)) + '%';
       pt.classList.toggle('warn', left < 15 * 60000 && left >= 5 * 60000);
       pt.classList.toggle('crit', left < 5 * 60000);
-      /* heads-up once at 10 min left (toast + browser alert if turned on) */
-      if(left < 10 * 60000 && left > 0 && B.warnedFor !== pt.dataset.deadline){
-        B.warnedFor = pt.dataset.deadline;
-        fire({ id: 'pt', next_at: pt.dataset.deadline, text: '10 minutes left: send an activity proof to keep your shift on' });
-      }
-      if(left <= 0 && !B.reloading){ B.reloading = true; setTimeout(function(){ B.reloading = false; bthLoad(); }, 1500); }
     }
+    /* heads-up once at 10 min left (on screen + browser alert if turned on), on any page */
+    if(left < 10 * 60000 && left > 0 && B.warnedFor !== S.due){ B.warnedFor = S.due; fire({ id: 'pt', next_at: S.due, text: '10 minutes left: send a screenshot to keep your shift on' }); }
+    if(S.off <= Date.now() && !B.reloading){ B.reloading = true; setTimeout(function(){ B.reloading = false; if(shown() && B.tab === 'me' && !B.user) bthLoad(); else bthPoll(); }, 2000); }
   };
 
+  function howHtml(d){
+    var t = tm(d.week.end - B.nowSkew);
+    return '<details class="bth-card bth-how"' + (B.how ? ' open' : '') + ' ontoggle="bthHow(this.open)"><summary>❓ How pay and time work</summary><ul>'
+      + '<li><b>Pay:</b> up to ' + money(d.base) + ' a week, split over ' + d.cats.length + ' jobs. Every day an admin approves adds 1/7 of that job: ' + d.cats.map(function(c){ return esc(CAT_SHORT[c.key] || c.name) + ' ' + money(c.pay / 7); }).join(', ') + '.</li>'
+      + '<li><b>Your day</b> starts and ends at ' + t + ' your time. You can send proof for today and yesterday.</li>'
+      + (d.v >= 2 ? '<li><b>Sent back?</b> You have ' + Math.round(d.fix_ms / 864e5) + ' days to fix it, and it still counts for the day it was for.</li>' : '')
+      + '<li><b>Active time</b> doesn\'t change your pay by itself. Admins see it next to your proof. The goal is ' + hm(d.day_goal_ms) + ' a day.</li>'
+      + '<li><b>Shift screenshots:</b> one an hour. ' + (d.v >= 2 ? 'Up to ' + Math.round(d.grace_ms / 60000) + ' minutes late is fine, after that the shift switches off. ' : '') + 'You\'ll get a Discord DM 10 minutes before it\'s due.</li>'
+      + '<li><b>Incentive:</b> ' + money(d.depo_goal) + ' in approved deposits in one week unlocks a bonus.</li></ul></details>';
+  }
+  window.bthHow = function(o){ B.how = o; };
+  window.bthFix = function(i){ var f = B.data.fix[i]; if(!f) return; if(f.kind === 'dep') bthDepNew(f); else bthCheckin(f.cat, f.day); };
   window.bthAllPings = function(){ B.allPings = !B.allPings; paintMe(); };
-  window.bthPing = function(){
-    var h = '<h3>📸 Activity proof ' + x() + '</h3><p class="sub">A screenshot of what you\'re doing right now (chat, stream, tickets, outreach). It keeps your shift on for another 60 minutes.</p>';
-    h += '<div class="bth-f"><span>Screenshot <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '</div>';
+  window.bthPing = function(end){
+    var off = !B.shift;
+    var h = '<h3>📸 ' + (end ? 'One last screenshot' : 'Shift screenshot') + ' ' + x() + '</h3><p class="sub">' + (end ? 'You haven\'t sent a screenshot this shift yet, so none of this time counts. Add one now and it will.' : 'Show what you\'re doing right now: chat, stream, tickets or outreach. It covers the next 60 minutes.' + (off ? ' Your shift starts when you send it.' : '')) + '</p>';
+    h += '<div class="bth-f"><span>Screenshot</span>' + dropHtml() + '</div>';
     h += '<label class="bth-f"><span>What are you doing? (optional)</span><input id="bthPgN" maxlength="300" placeholder="Answering questions in #general"></label>';
-    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthPingSend()">Send proof</button></div>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts">' + (end ? '<button type="button" class="bth-btn ghost" onclick="bthEndNow()">End without it</button>' : '<button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button>') + '<button type="button" class="bth-btn" id="bthSend" onclick="bthPingSend(' + !!end + ')">' + (end ? 'Send and end shift' : 'Send') + '</button></div>';
     modal(h); wireDrop();
   };
-  window.bthPingSend = async function(){
-    var b = document.getElementById('bthSend');
+  window.bthPingSend = async function(end){
+    var b = document.getElementById('bthSend'), lbl = b.textContent;
     if(!B.shots.length){ err('Add a screenshot first.'); return; }
     b.disabled = true; b.textContent = 'Sending…';
-    try{ await api('/api/booth/ping', { proofs: B.shots, note: document.getElementById('bthPgN').value }); closeM(); toast('✅ Proof in. Your shift is on for another 60 min.'); bthLoad(); }
-    catch(e){ err(e.message); b.disabled = false; b.textContent = 'Send proof'; if(/shift is off/i.test(e.message)) setTimeout(function(){ closeM(); bthLoad(); }, 1800); }
+    try{
+      var r = await api('/api/booth/ping', { proofs: B.shots, note: document.getElementById('bthPgN').value, end: !!end });
+      if(end && !r.ended) await api('/api/booth/shift', { on: false });
+      closeM(); toast(end ? '✅ Saved. Shift ended, your time is counted.' : r.started ? '🟢 Shift started, screenshot saved.' : '✅ Saved. You\'re covered for the next 60 minutes.'); bthPoll(); if(shown()) bthLoad();
+    }catch(e){ err(e.message); b.disabled = false; b.textContent = lbl; }
   };
   window.bthShift = async function(){
-    var sw = document.getElementById('bthSw'), on = !(B.data.summary.on_shift);
-    if(sw) sw.disabled = true;
-    try{
-      var r = await api('/api/booth/shift', { on: on });
-      toast(on ? '🟢 Shift started. Send your first activity proof within 60 min.' : '⏹ Shift ended');
-      bthLoad();
-    }catch(e){ toast(e.message); if(sw) sw.disabled = false; }
+    var on = !(B.data.summary.on_shift);
+    if(!on && !B.data.summary.on_shift.last_ping){ bthPing(true); return; }
+    if(!on){ var ok = window.jmConfirm ? await jmConfirm('End your shift now?', { title:'End shift', ok:'End shift' }) : confirm('End your shift now?'); if(!ok) return; }
+    shiftSet(on);
   };
+  window.bthEndNow = function(){ closeM(); shiftSet(false); };
+  async function shiftSet(on){
+    var sw = document.getElementById('bthSw'); if(sw) sw.disabled = true;
+    try{ await api('/api/booth/shift', { on: on }); toast(on ? '🟢 Shift started. Send your first screenshot within the hour.' : '⏹ Shift ended'); bthLoad(); }
+    catch(e){ toast(e.message); if(sw) sw.disabled = false; }
+  }
 
   /* ── modal helpers ── */
   function modal(html){
-    closeM();
+    closeM(); B.rv = null;
     var o = document.createElement('div'); o.className = 'bth-ov'; o.id = 'bthOv';
     o.innerHTML = '<div class="bth-md" role="dialog" aria-modal="true">' + html + '</div>';
-    o.addEventListener('mousedown', function(e){ if(e.target === o) closeM(); });
+    o.addEventListener('input', function(){ o._dirty = true; });
+    o.addEventListener('mousedown', function(e){ if(e.target === o) softClose(); });
     document.body.appendChild(o);
     document.addEventListener('keydown', escKey, true);
-    var f = o.querySelector('input:not([type=file]),textarea,button.bth-opt'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 40);
+    var f = o.querySelector('#bthDrop') && !o.querySelector('#bthDp') ? null : o.querySelector('input:not([type=file]):not([id^=bthRv]),textarea,button.bth-opt'); if(f && !(window.matchMedia && matchMedia('(pointer:coarse)').matches)) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 40);
     return o;
   }
-  function escKey(e){ if(e.key === 'Escape' && !document.getElementById('bthLbx')){ e.stopPropagation(); closeM(); } }   /* the full-screen viewer closes first */
+  function escKey(e){ if(e.key === 'Escape' && !document.getElementById('bthLbx')){ if(document.getElementById('jmDlg')) return; e.stopPropagation(); softClose(); } }   /* the full-screen viewer closes first */
+  /* a stray click outside the box or Esc never throws away screenshots or typed text */
+  function softClose(){ var o = document.getElementById('bthOv'); if(o && ((o.querySelector('#bthDrop') && B.shots.length) || o._dirty)){ toast('Still open so you don\'t lose what you added. Use ✕ to close it.'); return; } closeM(); }
   function closeM(){ var o = document.getElementById('bthOv'); if(o) o.remove(); document.removeEventListener('keydown', escKey, true); document.removeEventListener('paste', onPaste, true); }
   window.bthClose = closeM;
   function x(){ return '<button type="button" class="bth-x" onclick="bthClose()" aria-label="Close">✕</button>'; }
   function err(m){ var e = document.getElementById('bthErr'); if(e) e.textContent = m || ''; }
 
   /* screenshots: click, drag-drop or paste (Ctrl+V) */
-  function dropHtml(){ return '<div class="bth-drop" id="bthDrop" tabindex="0" role="button" onclick="document.getElementById(\'bthFile\').click()"><b>📸 Add screenshots</b><span>Tap to choose, drag them in, or paste (Ctrl+V)</span><small>Up to 3 images</small><input type="file" id="bthFile" accept="image/*" multiple hidden onchange="bthFiles(this.files);this.value=\'\'"></div><div class="bth-thumbs" id="bthThumbs"></div>'; }
+  function dropHtml(){ return '<div class="bth-drop" id="bthDrop" tabindex="0" role="button" onclick="document.getElementById(\'bthFile\').click()"><b>📸 Add screenshots</b><span>Tap to choose, drag them in, or paste (Ctrl+V). Up to 3.</span><input type="file" id="bthFile" accept="image/*" multiple hidden onchange="bthFiles(this.files);this.value=\'\'"></div><div class="bth-thumbs" id="bthThumbs"></div>'; }
   function wireDrop(){
     B.shots = [];
     var d = document.getElementById('bthDrop'); if(!d) return;
@@ -21085,7 +21251,10 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     });
   }
   window.bthFiles = async function(files){
-    err('');
+    err(''); var ov = document.getElementById('bthOv'), sb = document.getElementById('bthSend'), was = sb && sb.disabled; if(sb) sb.disabled = true;
+    try{ await addFiles(files); }finally{ if(sb && ov && ov.isConnected) sb.disabled = was; }
+  };
+  async function addFiles(files){
     var list = Array.prototype.slice.call(files || []).filter(function(f){ return /^image\//.test(f.type); });
     if(!list.length){ err('Please choose image files (screenshots).'); return; }
     for(var i = 0; i < list.length; i++){
@@ -21098,67 +21267,90 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
     var t = document.getElementById('bthThumbs'); if(!t) return;
     t.innerHTML = B.shots.map(function(s, i){ return '<div><img src="' + s + '" alt="Screenshot ' + (i + 1) + '"><button type="button" aria-label="Remove" onclick="bthShotDel(' + i + ')">✕</button></div>'; }).join('');
   }
-  window.bthShotDel = function(i){ B.shots.splice(i, 1); paintThumbs(); };
+  window.bthShotDel = function(i){ B.shots.splice(i, 1); paintThumbs(); if(B.ci && document.getElementById('bthReuse')) ciPaint(); };
 
   /* ── check-in ── */
+  function logOf(day, cat){ var d = B.data; return d.logs.find(function(l){ return l.day === day && l.cat === cat; }) || (d.fix || []).find(function(f){ return f.kind === 'log' && f.day === day && f.cat === cat; }); }
   window.bthCheckin = function(cat, day){
-    var d = B.data;
-    day = day || d.today;
-    if(!cat){ var nx = d.cats.find(function(c){ return !d.logs.some(function(l){ return l.day === day && l.cat === c.key; }); }); cat = nx ? nx.key : d.cats[0].key; }
-    var y = new Date(Date.parse(d.yesterday + 'T00:00:00Z')), t0 = new Date(Date.parse(d.today + 'T00:00:00Z'));
-    var h = '<h3>Send proof ' + x() + '</h3><p class="sub">Pick what you did, add screenshots, send. An admin checks it and your pay goes up.</p>';
-    h += '<div class="bth-f"><span>Which day?</span><div class="bth-seg" id="bthDaySeg"><button type="button" data-d="' + d.today + '">Today · ' + DAYN[t0.getUTCDay()] + ' ' + t0.getUTCDate() + '</button><button type="button" data-d="' + d.yesterday + '">Yesterday · ' + DAYN[y.getUTCDay()] + ' ' + y.getUTCDate() + '</button></div></div>';
-    h += '<div class="bth-f"><span>What did you do?</span><div class="bth-opts" id="bthCats"></div></div>';
+    var d = B.data; day = day || d.today;
+    if(!cat){ var nx = d.cats.find(function(c){ return !logOf(day, c.key); }) || d.cats.find(function(c){ var l = logOf(day, c.key); return l && l.status === 'rejected'; }); cat = nx ? nx.key : d.cats[0].key; }
+    var fix = day !== d.today && day !== d.yesterday;
+    var h = '<h3>Send proof ' + x() + '</h3><p class="sub">An admin checks it, then it\'s added to your pay.</p>';
+    h += fix ? '<div class="bth-f"><span>For ' + dayName(day) + '</span></div>' : '<div class="bth-f"><span>Which day?</span><div class="bth-seg" id="bthDaySeg"><button type="button" data-d="' + d.today + '">Today · ' + dayName(d.today) + '</button><button type="button" data-d="' + d.yesterday + '">Yesterday · ' + dayName(d.yesterday) + '</button></div></div>';
+    h += '<div class="bth-f"><span>What did you do?' + (fix ? '' : ' <em>Pick more than one if the same screenshots show it.</em>') + '</span><div class="bth-opts" id="bthCats"></div></div>';
     h += '<div id="bthWhy"></div>';
-    h += '<div class="bth-f"><span>Proof screenshots <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '<small id="bthKeep" style="display:block;color:var(--faint);font-size:.75rem;margin-top:6px"></small></div>';
-    h += '<label class="bth-f"><span>Short note (optional)</span><textarea id="bthNoteIn" maxlength="600"></textarea></label>';
+    h += '<div class="bth-f"><span>Screenshots</span>' + dropHtml() + '<div id="bthReuse"></div><small id="bthKeep" style="display:block;color:var(--faint);font-size:.78rem;margin-top:6px"></small></div>';
+    h += '<label class="bth-f"><span>Note (optional)</span><textarea id="bthNoteIn" maxlength="600"></textarea></label>';
     h += '<label class="bth-f"><span>Link (optional)</span><input id="bthLinkIn" type="url" placeholder="https://…" maxlength="400"></label>';
-    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthSendLog()">Send for review</button></div>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthSendLog()">Send</button></div>';
     modal(h); wireDrop();
-    B.ci = { cat: cat, day: day };
-    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.onclick = function(){ B.ci.day = b.dataset.d; ciPaint(); }; });
+    B.ci = { cats: [cat], day: day, fix: fix, used: {} };
+    document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.onclick = function(){ B.ci.day = b.dataset.d; var left = B.ci.cats.filter(function(c){ var l = logOf(B.ci.day, c); return !l || l.status !== 'approved'; }); var nx = d.cats.find(function(c){ return !logOf(B.ci.day, c.key); }); B.ci.cats = left.length ? left : nx ? [nx.key] : B.ci.cats.slice(0, 1); ciPaint(); }; });
     ciPaint();
   };
   function ciPaint(){
     var d = B.data, ci = B.ci;
     document.querySelectorAll('#bthDaySeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.d === ci.day); });
-    document.getElementById('bthCats').innerHTML = d.cats.map(function(c){
-      var lg = d.logs.find(function(l){ return l.day === ci.day && l.cat === c.key; }), st = lg ? lg.status : '';
-      return '<button type="button" class="bth-opt' + (c.key === ci.cat ? ' on' : '') + '"' + (st === 'approved' ? ' aria-disabled="true"' : '') + ' data-c="' + c.key + '">' + CAT_IC[c.key] + ' <b>' + esc(c.name) + '</b>' + (st ? '<span class="bth-pill ' + st + '">' + (st === 'approved' ? '✓' : st === 'pending' ? 'SENT' : 'FIX') + '</span>' : '') + '<small>' + money(c.pay / 7) + ' for this day</small></button>';
+    document.getElementById('bthCats').innerHTML = d.cats.filter(function(c){ return !ci.fix || ci.cats.indexOf(c.key) > -1; }).map(function(c){
+      var lg = logOf(ci.day, c.key), st = lg ? lg.status : '', on = ci.cats.indexOf(c.key) > -1;
+      return '<button type="button" class="bth-opt' + (on ? ' on' : '') + '" aria-pressed="' + on + '"' + (st === 'approved' ? ' aria-disabled="true"' : '') + ' data-c="' + c.key + '"><i class="tick">' + (on ? '✓' : '') + '</i>' + CAT_IC[c.key] + ' <b>' + esc(c.name) + '</b>' + (st ? '<span class="bth-pill ' + st + '">' + (st === 'approved' ? 'DONE' : st === 'pending' ? 'SENT' : 'FIX') + '</span>' : '') + '<small>' + esc(CAT_HINT[c.key] || '') + '</small></button>';
     }).join('');
-    document.querySelectorAll('#bthCats .bth-opt').forEach(function(b){ b.onclick = function(){ if(b.getAttribute('aria-disabled') === 'true') return; ci.cat = b.dataset.c; ciPaint(); }; });
-    var lg = d.logs.find(function(l){ return l.day === ci.day && l.cat === ci.cat; });
-    document.getElementById('bthWhy').innerHTML = lg && lg.status === 'rejected' ? '<div class="bth-why">❌ Rejected: ' + esc(lg.reason || 'no reason given') + '. Fix it and send again.</div>' : lg && lg.status === 'approved' ? '<div class="bth-why" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35);color:#bbf7d0">✓ Already approved for this day.</div>' : '';
+    document.querySelectorAll('#bthCats .bth-opt').forEach(function(b){ b.onclick = function(){
+      if(b.getAttribute('aria-disabled') === 'true' || ci.fix) return;
+      var i = ci.cats.indexOf(b.dataset.c); if(i > -1){ if(ci.cats.length > 1) ci.cats.splice(i, 1); } else ci.cats.push(b.dataset.c); err(''); ciPaint();
+    }; });
+    var one = ci.cats.length === 1, lg = one ? logOf(ci.day, ci.cats[0]) : null, pend = lg && lg.status === 'pending';
+    document.getElementById('bthWhy').innerHTML = lg && lg.status === 'rejected' ? '<div class="bth-why">Sent back: “' + esc(lg.reason || 'no reason given') + '”. Add a better screenshot and send again.</div>' : lg && lg.status === 'approved' ? '<div class="bth-why" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.35);color:#bbf7d0">✓ Already approved for this day.</div>' : '';
     var note = document.getElementById('bthNoteIn'), link = document.getElementById('bthLinkIn');
-    if(note && !note.dataset.touched){ note.value = lg ? (lg.note || '') : ''; note.oninput = function(){ note.dataset.touched = 1; }; }
-    if(link && !link.dataset.touched){ link.value = lg ? (lg.link || '') : ''; link.oninput = function(){ link.dataset.touched = 1; }; }
-    note.placeholder = CAT_HINT[ci.cat] || '';
-    document.getElementById('bthKeep').textContent = lg && lg.status === 'pending' && lg.proofs ? 'Already sent ' + lg.proofs + ' screenshot' + (lg.proofs > 1 ? 's' : '') + '. Add new ones to replace them, or just update the note.' : '';
-    document.getElementById('bthSend').disabled = !!(lg && lg.status === 'approved');
-    document.getElementById('bthSend').textContent = lg && lg.status === 'pending' ? 'Update' : lg && lg.status === 'rejected' ? 'Send again' : 'Send for review';
+    if(!note.dataset.touched){ note.value = lg ? (lg.note || '') : ''; note.oninput = function(){ note.dataset.touched = 1; }; }
+    if(!link.dataset.touched){ link.value = lg ? (lg.link || '') : ''; link.oninput = function(){ link.dataset.touched = 1; }; }
+    document.getElementById('bthKeep').textContent = pend && lg.proofs ? 'You already sent ' + lg.proofs + ' screenshot' + (lg.proofs > 1 ? 's' : '') + '. New ones replace them.' : '';
+    /* shift screenshots from that day, so nobody has to upload the same picture twice */
+    var ps = (d.pings || []).filter(function(p){ return dkey(p.at) === ci.day; }).slice(0, 8);
+    document.getElementById('bthReuse').innerHTML = ps.length ? '<div class="bth-re"><span>Or use one you sent on shift:</span>' + ps.map(function(p){ var u = ci.used[p.id] && B.shots.indexOf(ci.used[p.id]) > -1; return '<button type="button" class="' + (u ? 'on' : '') + '" onclick="bthUse(' + p.id + ',this)" title="' + esc(p.note || '') + '">' + (u ? '✓ ' : '') + tm(p.at - B.nowSkew) + (p.note ? ' · ' + esc(p.note.slice(0, 22)) : '') + '</button>'; }).join('') + '</div>' : '';
+    var sb = document.getElementById('bthSend'); sb.disabled = !!(lg && lg.status === 'approved');
+    sb.textContent = pend ? 'Update' : ci.cats.length > 1 ? 'Send for ' + ci.cats.length + ' jobs' : 'Send';
   }
+  window.bthUse = async function(id, btn){
+    var ci = B.ci, have = ci.used[id], i = have ? B.shots.indexOf(have) : -1;
+    if(i > -1){ B.shots.splice(i, 1); paintThumbs(); ciPaint(); return; }
+    if(B.shots.length >= 3){ err('3 screenshots at most. Remove one first.'); return; }
+    btn.disabled = true;
+    try{ var r = await api('/api/booth/proof?kind=ping&ref=' + id); if(B.ci !== ci || !document.getElementById('bthReuse')) return; if(!r.images.length) throw new Error('That screenshot is gone.'); if(B.shots.length < 3){ ci.used[id] = r.images[0]; B.shots.push(r.images[0]); } err(''); paintThumbs(); ciPaint(); }
+    catch(e){ err(e.message); btn.disabled = false; }
+  };
   window.bthSendLog = async function(){
-    var btn = document.getElementById('bthSend'), lg = B.data.logs.find(function(l){ return l.day === B.ci.day && l.cat === B.ci.cat; });
-    if(!B.shots.length && !(lg && lg.status === 'pending' && lg.proofs)){ err('Add at least one screenshot as proof.'); return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
+    var btn = document.getElementById('bthSend'), ci = B.ci, lbl = btn.textContent, sent = 0;
+    var bare = !B.shots.length && !ci.cats.every(function(c){ var l = logOf(ci.day, c); return l && l.status === 'pending' && l.proofs; });
+    if(bare){ err('Add at least one screenshot.'); return; }
+    btn.disabled = true;
+    var body = { day: ci.day, note: document.getElementById('bthNoteIn').value, link: document.getElementById('bthLinkIn').value.trim(), proofs: B.shots };
+    if(body.link && !/^https?:\/\//i.test(body.link)) body.link = 'https://' + body.link;
+    var todo = ci.cats.slice();
     try{
-      await api('/api/booth/log', { cat: B.ci.cat, day: B.ci.day, note: document.getElementById('bthNoteIn').value, link: document.getElementById('bthLinkIn').value, proofs: B.shots });
-      closeM(); toast('✅ Sent! An admin will check it soon.'); bthLoad();
-    }catch(e){ err(e.message); btn.disabled = false; btn.textContent = 'Send for review'; }
+      while(todo.length){
+        btn.textContent = ci.cats.length > 1 ? 'Sending ' + (sent + 1) + ' of ' + (sent + todo.length) + '…' : 'Sending…';
+        await api('/api/booth/log', Object.assign({ cat: todo[0] }, body)); todo.shift(); sent++;
+      }
+      closeM(); toast('✅ Sent! An admin will check it.'); bthLoad();
+    }catch(e){
+      /* what went through stays sent, only the rest is left ticked */
+      ci.cats = todo; if(sent) bthLoad(true); ciPaint(); err((sent ? sent + ' sent. The rest didn\'t go through: ' : '') + e.message); btn.disabled = false; btn.textContent = sent ? 'Send the rest' : lbl;
+    }
   };
   /* tap a grid cell */
   window.bthCell = function(cat, day){
     var d = B.data, lg = d.logs.find(function(l){ return l.day === day && l.cat === cat; });
     var mine = !B.user || B.user === d.me.id, canLog = mine && d.week.current && (day === d.today || day === d.yesterday);
     if(!lg){ if(canLog) bthCheckin(cat, day); return; }
-    if(canLog && lg.status !== 'approved'){ bthCheckin(cat, day); return; }
+    if((canLog && lg.status !== 'approved') || (mine && lg.status === 'rejected' && (d.fix || []).some(function(f){ return f.kind === 'log' && f.id === lg.id; }))){ bthCheckin(cat, day); return; }
     var c = catOf(cat), t = new Date(Date.parse(day + 'T00:00:00Z'));
     var h = '<h3>' + CAT_IC[cat] + ' ' + esc(c.name) + ' ' + x() + '</h3><p class="sub">' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' · <span class="bth-pill ' + lg.status + '" style="margin:0">' + lg.status.toUpperCase() + '</span></p>';
     if(lg.reason) h += '<div class="bth-why">❌ ' + esc(lg.reason) + '</div>';
     if(lg.note) h += '<p style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px">' + esc(lg.note) + '</p>';
     if(lg.link) h += '<p style="margin:0 0 10px"><a href="' + esc(lg.link) + '" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;overflow-wrap:anywhere">' + esc(lg.link) + '</a></p>';
     h += '<div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>';
-    h += '<div class="bth-acts">' + ((mine && lg.status !== 'approved') || d.me.is_admin ? '<button type="button" class="bth-btn no" onclick="bthDel(\'log\',' + lg.id + ')">Delete</button>' : '') + '<button type="button" class="bth-btn ghost" onclick="bthClose()">Close</button></div>';
+    h += '<div class="bth-acts">' + ((mine && lg.status !== 'approved') || d.me.is_admin ? '<button type="button" class="bth-btn no" onclick="bthDel(\'log\',' + lg.id + ')">Delete</button>' : '') + (d.me.is_admin ? '<button type="button" class="bth-btn" onclick="bthRvOne(' + lg.id + ')">' + (lg.status === 'pending' ? 'Review' : 'Change decision') + '</button>' : '') + '<button type="button" class="bth-btn ghost" onclick="bthClose()">Close</button></div>';
     modal(h); loadGal('log', lg.id);
   };
   async function loadGal(kind, ref){
@@ -21222,23 +21414,25 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
   window.bthProofs = function(kind, ref, title){ var o = modal('<h3>' + esc(title || 'Proof') + ' ' + x() + '</h3><div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>'); var md = o && o.querySelector('.bth-md'); if(md) md.classList.add('wide'); loadGal(kind, ref); };
 
   /* ── deposits, posts, reminders ── */
-  window.bthDepNew = function(){
-    var h = '<h3>🤝 Log a deposit ' + x() + '</h3><p class="sub">A player you brought in deposited under code JAMMMY. An admin checks it before it counts.</p>';
+  window.bthDepNew = function(f){
+    B.depFix = f && f.id ? f : null;
+    var h = '<h3>🤝 ' + (B.depFix ? 'Fix this deposit ' : 'Log a deposit ') + x() + '</h3><p class="sub">A player you brought in deposited with code JAMMMY. An admin checks it before it counts.</p>' + (B.depFix ? '<div class="bth-why">Sent back: “' + esc(f.reason || '') + '”</div>' : '');
     h += '<label class="bth-f"><span>Player\'s Double username</span><input id="bthDp" maxlength="60" placeholder="e.g. parth62" autocomplete="off"></label>';
     h += '<label class="bth-f"><span>Deposit amount ($)</span><input id="bthDa" type="number" min="1" step="0.01" inputmode="decimal" placeholder="100"></label>';
-    h += '<div class="bth-f"><span>Proof screenshot <em style="color:#f9a8d4;font-style:normal">(required)</em></span>' + dropHtml() + '</div>';
+    h += '<div class="bth-f"><span>Screenshot' + (B.depFix ? ' <em>Leave empty to keep the one you sent.</em>' : '') + '</span>' + dropHtml() + '</div>';
     h += '<label class="bth-f"><span>Note (optional)</span><input id="bthDn" maxlength="400" placeholder="Found them on X, sent the code in DMs"></label>';
-    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthDepSend()">Send for review</button></div>';
+    h += '<div class="bth-err" id="bthErr"></div><div class="bth-acts"><button type="button" class="bth-btn ghost" onclick="bthClose()">Cancel</button><button type="button" class="bth-btn" id="bthSend" onclick="bthDepSend()">Send</button></div>';
     modal(h); wireDrop();
+    if(B.depFix){ document.getElementById('bthDp').value = f.player; document.getElementById('bthDa').value = f.amount; document.getElementById('bthDn').value = f.note || ''; }
   };
   window.bthDepSend = async function(){
     var b = document.getElementById('bthSend'), p = document.getElementById('bthDp').value.trim(), a = parseFloat(document.getElementById('bthDa').value);
     if(!p){ err('Enter the player\'s username.'); return; }
     if(!(a > 0)){ err('Enter the deposit amount.'); return; }
-    if(!B.shots.length){ err('Add a screenshot as proof.'); return; }
+    if(!B.shots.length && !B.depFix){ err('Add a screenshot as proof.'); return; }
     b.disabled = true; b.textContent = 'Sending…';
-    try{ await api('/api/booth/deposit', { player: p, amount: a, note: document.getElementById('bthDn').value, proofs: B.shots }); closeM(); toast('🤝 Deposit sent for review'); bthLoad(); }
-    catch(e){ err(e.message); b.disabled = false; b.textContent = 'Send for review'; }
+    try{ await api('/api/booth/deposit', { id: B.depFix ? B.depFix.id : undefined, player: p, amount: a, note: document.getElementById('bthDn').value, proofs: B.shots }); closeM(); toast('🤝 Deposit sent for review'); bthLoad(); }
+    catch(e){ err(e.message); b.disabled = false; b.textContent = 'Send'; }
   };
   window.bthPostNew = function(){
     var pl = B.data.platforms;
@@ -21310,11 +21504,12 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
       }
     });
   }
+  function bthPoll(){ return api('/api/booth').then(function(d){ B.nowSkew = d.now - Date.now(); arm(d.reminders); setShift(d.summary.on_shift); }).catch(function(){}); }
   /* staff get their reminders armed on every page, refreshed every 15 min */
   window.bthBg = function(){
     if(!staff() || B.bg) return;
     B.bg = true;
-    var go = function(){ if(!staff()) return; api('/api/booth').then(function(d){ B.nowSkew = d.now - Date.now(); arm(d.reminders); }).catch(function(){}); };
+    var go = function(){ if(staff()) bthPoll(); };
     setTimeout(go, 4000); setInterval(go, 15 * 60000);
   };
   if(staff()) window.bthBg();
@@ -21417,68 +21612,127 @@ var DOUBLE = { rankUpEnds: Date.UTC(2026, 11, 28, 18, 29, 0), url: 'https://doub
 
   /* ── admin: team ── */
   async function teamLoad(quiet){
-    var el = document.getElementById('bthTeam');
+    var el = document.getElementById('bthTeam'), off = B.off;
     try{
-      var d = await api('/api/booth/team?week=' + B.off);
-      B.team = d;
-      var n = d.queue.logs.length + d.queue.deposits.length;
-      document.getElementById('bthQn').textContent = n || '';
-      if(B.tab === 'team'){ weekHead(d.week); paintTeam(); }
-    }catch(e){ if(!quiet) el.innerHTML = '<div class="bth-empty">' + esc(e.message) + '</div>'; }
+      var d = await api('/api/booth/team?week=' + off);
+      if(off !== B.off) return;
+      B.nowSkew = d.now - Date.now();
+      var g = sig(d), same = quiet === true && g === B.teamSig;
+      if(quiet === true && !same && busy()) return;
+      B.team = d; B.teamSig = g;
+      document.getElementById('bthQn').textContent = d.queue.logs.length + d.queue.deposits.length || '';
+      if(B.tab === 'team' && !same){ weekHead(d.week); paintTeam(); }
+    }catch(e){ if(quiet === true) return; if(document.getElementById('bthTeamBody')) toast(e.message); else el.innerHTML = retry(e, 'bthReload()'); }
   }
+  function queue(){
+    var q = B.team.queue;
+    return q.logs.map(function(l){ return { k:'log', r:l, t:l.updated_at || l.created_at }; }).concat(q.deposits.map(function(x){ return { k:'dep', r:x, t:x.created_at }; })).sort(function(a, b){ return a.t - b.t; });
+  }
+  function mname(r){ return r.username || r.user_id; }
+  function what(it){ var r = it.r; return it.k === 'log' ? CAT_IC[r.cat] + ' <b>' + esc(catOf(r.cat).name) + '</b> · ' + dayName(r.day) : '🤝 <b>Deposit</b> · ' + esc(r.player) + ' · ' + money(r.amount); }
+  function dayH(r){ var g = (B.team || {}).day_goal_ms || 0; return r.day_active_ms == null ? '' : '<span class="bth-dayh ' + (r.day_active_ms >= g ? 'ok' : 'low') + '">⏱ ' + (r.day_active_ms ? hm(r.day_active_ms) + ' active' : 'No shift time') + ' that day</span>'; }
+  function oweOf(m){ return m.owed != null ? m.owed : Math.max(0, Math.round((m.total - (m.paid ? m.paid.amount : 0)) * 100) / 100); }
   function paintTeam(){
-    var d = B.team, q = d.queue, h = '';
-    var items = q.logs.map(function(l){ return { k:'log', r:l, t:l.created_at }; }).concat(q.deposits.map(function(x){ return { k:'dep', r:x, t:x.created_at }; })).sort(function(a, b){ return a.t - b.t; });
-    h += '<div class="bth-card" style="margin-bottom:14px"><div class="bth-ch"><div><h3>📥 Waiting for review</h3><p class="bth-cap" style="margin:0">Pay only goes up once you approve. Check the screenshots first.</p></div><span class="bth-msg">' + items.length + ' to check</span></div><div class="bth-q">';
-    h += items.length ? items.map(function(it){
-      var r = it.r, c = it.k === 'log' ? catOf(r.cat) : null, t = it.k === 'log' ? new Date(Date.parse(r.day + 'T00:00:00Z')) : null;
-      var what = it.k === 'log' ? CAT_IC[r.cat] + ' <b>' + esc(c.name) + '</b> · ' + DAYN[t.getUTCDay()] + ' ' + fmtD(t) + ' <span style="color:var(--faint)">(' + money(c.pay / 7) + ')</span>'
-        : '🤝 <b>Deposit</b> · ' + esc(r.player) + ' · ' + money(r.amount);
-      return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div><div class="who">' + (window.uavHtml ? uavHtml(r.avatar, r.username, 32) : '') + '<div><b>' + esc(r.username || r.user_id) + '</b><small>' + ago(r.created_at) + '</small></div></div>'
-        + '<div class="what">' + what + (it.k === 'log' && r.day_active_ms != null ? ' <span class="bth-dayh ' + (r.day_active_ms >= d.day_goal_ms ? 'ok' : 'low') + '">⏱ ' + hm(r.day_active_ms) + ' active that day' + (r.day_active_ms >= d.day_goal_ms ? ' ✓' : ' (goal ' + hm(d.day_goal_ms) + ')') + '</span>' : '') + (r.note ? '<br>“' + esc(r.note) + '”' : '') + (r.link ? '<br><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link.slice(0, 70)) + '</a>' : '') + '</div></div>'
-        + '<div class="btns"><button type="button" class="bth-btn sm ghost" onclick="bthProofs(\'' + it.k + '\',' + r.id + ',\'Proof from ' + esc(String(r.username || '').replace(/'/g, '')) + '\')">👁 ' + (r.proofs || 0) + ' screenshot' + (r.proofs === 1 ? '' : 's') + '</button>'
-        + (it.k === 'dep' ? '<input class="bth-amt" type="number" step="0.01" min="0" value="' + r.amount + '" id="bthAm_' + r.id + '" aria-label="Amount to count" title="Change if the real deposit is different">' : '')
-        + '<button type="button" class="bth-btn sm ok" onclick="bthRev(\'' + it.k + '\',' + r.id + ',true)">✓ Approve</button><button type="button" class="bth-btn sm no" onclick="bthRejOpen(\'' + it.k + '\',' + r.id + ')">✕ Reject</button></div>'
-        + '<div class="rej" id="bthRj_' + it.k + r.id + '" hidden><input placeholder="Why? They\'ll get this in a Discord DM" maxlength="300"><button type="button" class="bth-btn sm no" onclick="bthRev(\'' + it.k + '\',' + r.id + ',false)">Reject</button></div></div>';
-    }).join('') : '<div class="bth-empty">🎉 Nothing waiting. All caught up.</div>';
-    h += '</div></div>';
-    /* team table */
-    h += '<div class="bth-card"><div class="bth-ch"><div><h3>👥 Team ' + (d.week.current ? 'this week' : 'that week') + '</h3><p class="bth-cap" style="margin:0">Days approved out of 7 (⏳ = waiting). Tap a name to open their booth.</p></div></div><div class="bth-tw"><table class="bth-tt"><thead><tr><th>Member</th><th>Active</th>';
-    d.cats.forEach(function(c){ h += '<th title="' + esc(c.name) + '">' + CAT_IC[c.key] + ' ' + esc(CAT_SHORT[c.key] || c.name) + '</th>'; });
-    h += '<th>Deposits</th><th>Earned</th><th>Incentive</th><th>Total</th><th>Paid</th></tr></thead><tbody>';
-    h += d.team.filter(function(m){ return !m.is_admin; }).map(function(m){
-      var row = '<tr><td><button type="button" class="nm" onclick="bthOpenUser(\'' + m.user_id + '\')">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 26) : '') + esc(m.username) + (m.on_shift ? ' <span class="bth-dot" title="On shift now"></span>' : '') + '</button>' + (m.pending_reviews ? '<div class="bth-lock">⏳ ' + m.pending_reviews + ' to review</div>' : '') + '</td><td>' + hm(m.active_ms) + '<div style="font-size:.7rem;color:' + (m.days_met ? '#86efac' : 'var(--faint)') + '">' + m.days_met + '/7 days ≥' + hm(d.day_goal_ms) + '</div></td>';
-      m.cats.forEach(function(c){ row += '<td class="bth-days">' + c.approved_days + '<span style="color:var(--faint);font-weight:500">/7</span>' + (c.pending_days ? '<small>⏳' + c.pending_days + '</small>' : '') + '</td>'; });
-      row += '<td>' + money(m.deposits.approved) + (m.deposits.unlocked ? ' <span class="bth-lock" title="Incentive unlocked">🎉</span>' : '') + '</td>';
-      row += '<td class="n">' + money(m.earned) + '<div class="bth-mini"><i style="width:' + Math.min(100, m.earned / d.base * 100) + '%"></i></div></td>';
-      row += '<td><div class="bth-bon"><input type="number" min="0" step="0.01" value="' + (m.bonus || '') + '" placeholder="0" id="bthBn_' + m.user_id + '" aria-label="Incentive for ' + esc(m.username) + '"><button type="button" class="bth-btn sm ghost" onclick="bthBonus(\'' + m.user_id + '\')">Save</button></div></td>';
-      row += '<td class="n"><b>' + money(m.total) + '</b></td>';
-      row += '<td>' + (m.paid ? '<span class="bth-paid" title="by ' + esc(m.paid.by || '') + '">✓ ' + money(m.paid.amount) + '</span> <button type="button" class="bth-x" title="Undo" onclick="bthPaid(\'' + m.user_id + '\',false)">↺</button>' : '<button type="button" class="bth-btn sm ok" onclick="bthPaid(\'' + m.user_id + '\',true)"' + (m.total > 0 ? '' : ' disabled') + '>Mark paid</button>') + '</td></tr>';
-      return row;
-    }).join('') || '<tr><td colspan="11" class="bth-empty">No mods yet. Make someone a mod in Admin → Users.</td></tr>';
-    h += '</tbody></table></div></div>';
+    var d = B.team, items = queue(), h = '', mods = d.team.filter(function(m){ return !m.is_admin; });
+    /* finished weeks with money still owed */
+    (d.owing || []).filter(function(w){ return w.week !== d.week.key; }).forEach(function(w){
+      var a = Date.parse(w.week + 'T00:00:00Z'), off = Math.round((a - (d.week.start - B.off * 6048e5)) / 6048e5);
+      h += '<div class="bth-owe"><div><b>' + (w.total ? '💸 ' + money(w.total) + ' not marked as paid' : '📥 ' + w.pending + ' proof' + (w.pending === 1 ? '' : 's') + ' still to check') + '</b><span>Week of ' + fmtD(a) + ' – ' + fmtD(a + 6 * 864e5) + (w.mods.length ? ' · ' + w.mods.map(function(m){ return esc(m.username) + ' ' + money(m.owed); }).join(', ') : '') + (w.total && w.pending ? ' · ' + w.pending + ' still to check' : '') + '</span></div><button type="button" class="bth-btn sm" onclick="bthGo(' + off + ')">Open that week</button></div>';
+    });
+    /* numbers */
+    var on = mods.filter(function(m){ return m.on_shift; }), tot = mods.reduce(function(a, m){ return a + m.total; }, 0), owe = mods.reduce(function(a, m){ return a + oweOf(m); }, 0);
+    h += '<div class="bth-nums"><div' + (items.length ? ' class="hot"' : '') + '><b>' + items.length + '</b><span>to check</span></div><div><b>' + (d.week.current ? on.length : mods.filter(function(m){ return m.active_ms; }).length) + '</b><span>' + (d.week.current ? 'on shift now' : 'mods were active') + '</span></div><div><b>' + money(tot) + '</b><span>approved ' + (d.week.current ? 'this week' : 'that week') + '</span></div><div><b>' + money(owe) + '</b><span>still to pay</span></div></div>';
+    /* review, grouped per mod */
+    var by = {}, order = [];
+    items.forEach(function(it, i){ it.i = i; var u = it.r.user_id; if(!by[u]){ by[u] = []; order.push(u); } by[u].push(it); });
+    B.q = items;
+    h += '<div class="bth-card" style="margin-bottom:14px"><div class="bth-ch"><div><h3>📥 Waiting for you</h3><p class="bth-cap" style="margin:0">Mods get paid for a day once you approve it.</p></div>' + (items.length ? '<button type="button" class="bth-btn" onclick="bthRv(0)">' + (items.length > 1 ? 'Check all ' + items.length : 'Check it') + '</button>' : '') + '</div>';
+    h += items.length ? order.map(function(u){
+      var l = by[u], r0 = l[0].r, logs = l.filter(function(x){ return x.k === 'log'; }), sum = logs.reduce(function(a, x){ return a + catOf(x.r.cat).pay / 7; }, 0);
+      return '<div class="bth-grp"><div class="bth-grp-h"><div class="who">' + (window.uavHtml ? uavHtml(r0.avatar, r0.username, 34) : '') + '<div><b>' + esc(mname(r0)) + '</b><small>' + l.length + ' waiting' + (sum ? ' · ' + money(sum) : '') + ' · oldest ' + ago(l[0].t) + '</small></div></div>' + (logs.length > 1 && d.v >= 2 ? '<button type="button" class="bth-btn sm ghost" onclick="bthMany(\'' + esc(u) + '\')">Approve all ' + logs.length + '</button>' : '') + '</div>'
+        + l.map(function(it){ var r = it.r; return '<div class="bth-qi' + (it.k === 'dep' ? ' dep' : '') + '" id="bthQ_' + it.k + r.id + '"><div class="what">' + what(it) + ' ' + (it.k === 'log' ? dayH(r) : '') + (r.note ? '<small>“' + esc(r.note) + '”</small>' : '') + '</div><button type="button" class="bth-btn sm" onclick="bthRv(' + it.i + ')">Check' + (r.proofs > 1 ? ' (' + r.proofs + ')' : '') + '</button></div>'; }).join('') + '</div>';
+    }).join('') : '<div class="bth-empty">🎉 All caught up. Nothing to check.</div>';
+    h += '</div>';
+    /* team */
+    h += '<div class="bth-ch" style="margin:22px 2px 10px"><h3 class="bth-h3">👥 Team ' + (d.week.current ? 'this week' : 'that week') + '</h3></div><div class="bth-team">';
+    h += mods.map(function(m){
+      var o = oweOf(m), id = m.user_id;
+      var c = '<div class="bth-card bth-m"><div class="bth-m-h"><button type="button" class="who" onclick="bthOpenUser(\'' + id + '\')" title="Open their booth">' + (window.uavHtml ? uavHtml(m.avatar, m.username, 40) : '') + '<span><b>' + esc(m.username) + '</b><small>' + (m.on_shift ? '<span class="bth-dot"></span>On shift' : m.former ? 'No longer a mod' : 'Off shift') + (m.pending_reviews ? ' · ' + m.pending_reviews + ' to check' : '') + '</small></span></button><div class="tot"><b>' + money(m.total) + '</b><small>of ' + money(d.base + (m.bonus || 0)) + '</small></div></div>';
+      c += '<div class="bth-m-c">' + m.cats.map(function(k){ return '<div title="' + esc(k.name) + '"><span>' + CAT_IC[k.key] + ' ' + esc(CAT_SHORT[k.key] || k.name) + '</span><b>' + k.approved_days + '<small>/7 days</small></b><i class="bth-dots">' + [0,1,2,3,4,5,6].map(function(n){ return '<u class="' + (n < k.approved_days ? 'a' : n < k.approved_days + k.pending_days ? 'p' : '') + '"></u>'; }).join('') + '</i></div>'; }).join('') + '</div>';
+      c += '<div class="bth-m-l"><span>⏱ ' + hm(m.active_ms) + ' active, ' + m.days_met + '/7 days at ' + hm(d.day_goal_ms) + '</span><span>🤝 ' + money(m.deposits.approved) + ' deposits' + (m.deposits.unlocked ? ' <b class="bth-lock">incentive unlocked</b>' : '') + '</span></div>';
+      c += '<div class="bth-m-b"><label>Incentive $<input type="number" min="0" step="0.01" inputmode="decimal" value="' + (m.bonus || '') + '" placeholder="0" id="bthBn_' + id + '" oninput="this.dataset.dirty=1;bthBonOn(\'' + id + '\')"></label><input class="nt" maxlength="200" placeholder="What is it for? (they see this)" value="' + esc(m.bonus_note || '') + '" id="bthBnN_' + id + '" aria-label="What the incentive is for" oninput="this.dataset.dirty=1;bthBonOn(\'' + id + '\')"><button type="button" class="bth-btn sm ghost" id="bthBnS_' + id + '" onclick="bthBonus(\'' + id + '\')" hidden>Save</button></div>';
+      c += '<div class="bth-m-f">' + (m.paid ? '<span class="bth-paid" title="by ' + esc(m.paid.by || '') + '">✓ Paid ' + money(m.paid.amount) + '</span><button type="button" class="bth-a" onclick="bthPaid(\'' + id + '\',false)">Undo</button>' : '') + (o > 0 ? '<button type="button" class="bth-btn sm ok" onclick="bthPaid(\'' + id + '\',true)">Mark ' + money(o) + (m.paid ? ' more' : '') + ' as paid</button>' : m.paid ? '' : '<span class="bth-msg">Nothing to pay yet</span>') + '</div></div>';
+      return c;
+    }).join('') || '<div class="bth-card bth-empty">No mods yet. Make someone a mod in Admin → Users.</div>';
+    h += '</div>';
     var tv = document.getElementById('bthTeam');
-    if(!document.getElementById('bthTeamBody')){ tv.innerHTML = '<div id="bthBulTeam" style="margin-bottom:14px"></div><div id="bthTeamBody"></div>'; bthBulMount('bthBulTeam'); }
+    if(!document.getElementById('bthTeamBody')){
+      tv.innerHTML = '<div id="bthTeamBody"></div><details class="bth-bulw"><summary>📌 Bulletin <span>Tell your mods what to focus on this week or today</span></summary><div id="bthBulTeam"></div></details>';
+      bthBulMount('bthBulTeam');
+    }
     document.getElementById('bthTeamBody').innerHTML = h;
   }
-  window.bthRejOpen = function(k, id){ var r = document.getElementById('bthRj_' + k + id); if(r){ r.hidden = !r.hidden; if(!r.hidden) r.querySelector('input').focus(); } };
-  window.bthRev = async function(k, id, ok){
-    var body = { kind: k, id: id, ok: ok };
-    if(!ok){ var inp = document.querySelector('#bthRj_' + k + id + ' input'); body.reason = inp ? inp.value.trim() : ''; if(!body.reason){ toast('Write a reason first'); if(inp) inp.focus(); return; } }
-    if(ok && k === 'dep'){ var a = document.getElementById('bthAm_' + id); if(a) body.amount = a.value; }
-    var card = document.getElementById('bthQ_' + k + id); if(card) card.style.opacity = '.4';
-    try{ await api('/api/booth/review', body); toast(ok ? '✓ Approved' : '✕ Rejected, they\'ll get a DM'); teamLoad(); }
-    catch(e){ toast(e.message); if(card) card.style.opacity = ''; }
+  window.bthGo = function(off){ B.off = Math.min(0, off); teamLoad(); window.scrollTo(0, 0); };
+  window.bthBonOn = function(id){ document.getElementById('bthBnS_' + id).hidden = false; };
+  window.bthMany = async function(uid){
+    var l = B.q.filter(function(x){ return x.k === 'log' && x.r.user_id === uid; }); if(!l.length) return;
+    var ok = window.jmConfirm ? await jmConfirm('Approve all ' + l.length + ' from ' + mname(l[0].r) + ' without opening the screenshots?', { title:'Approve all', ok:'Approve all' }) : confirm('Approve all?'); if(!ok) return;
+    try{ var r = await api('/api/booth/approve-many', { items: l.map(function(x){ return { id: x.r.id, seen: x.t }; }) }); toast('✓ ' + r.done + ' approved' + (r.skipped ? '. ' + r.skipped + ' changed just now, check those again' : '')); }
+    catch(e){ toast(e.message); }
+    teamLoad();
   };
+
+  /* ── review: one proof after another, screenshot and buttons together ── */
+  var WHY = ['The screenshot doesn\'t show the work', 'Too small or blurry to read', 'It\'s from a different day', 'Same screenshot as before', 'Show your name in it'];
+  window.bthRv = function(i){ rvOpen(B.q.slice(i).concat(B.q.slice(0, i)), 0); };
+  window.bthRvOne = function(id){ var d = B.data, l = d.logs.find(function(x){ return x.id === id; }); if(l) rvOpen([{ k:'log', one:true, r: Object.assign({ username: d.who.username, avatar: d.who.avatar, user_id: d.who.id }, l), t: l.updated_at || l.created_at }], 0); };
+  function rvOpen(list, n){ rvPaint({ list: list, n: n, done: 0 }); }
+  function rvPaint(rv){
+    var it = rv.list[rv.n];
+    if(!it){ closeM(); toast(rv.done ? '🎉 Done, ' + rv.done + ' checked' : 'Nothing left to check'); if(B.tab === 'team') teamLoad(); else bthLoad(); return; }
+    var r = it.r, many = rv.list.length > 1;
+    var h = '<h3><span class="who">' + (window.uavHtml ? uavHtml(r.avatar, r.username, 34) : '') + '<span>' + esc(mname(r)) + (many ? '<small>' + (rv.n + 1) + ' of ' + rv.list.length + '</small>' : '') + '</span></span>' + '<button type="button" class="bth-x" onclick="bthRvEnd()" aria-label="Close">✕</button></h3>';
+    h += '<div class="bth-rv-w">' + what(it) + (it.k === 'log' ? ' · ' + money(catOf(r.cat).pay / 7) + ' ' + dayH(r) : '') + (r.status && it.one ? ' <span class="bth-pill ' + r.status + '">' + r.status.toUpperCase() + '</span>' : '') + '</div>';
+    if(r.note) h += '<p class="bth-rv-n">“' + esc(r.note) + '”</p>';
+    if(r.link) h += '<p class="bth-rv-n"><a href="' + esc(r.link) + '" target="_blank" rel="noopener noreferrer">' + esc(r.link) + '</a></p>';
+    h += '<div class="bth-gal" id="bthGal"><div class="bth-empty">Loading screenshots…</div></div>';
+    h += '<div class="bth-rv-b"><div id="bthRvRej" hidden><div class="bth-chips">' + WHY.map(function(w, i){ return '<button type="button" data-w="' + i + '">' + esc(w) + '</button>'; }).join('') + '</div><input id="bthRvWhy" maxlength="300" placeholder="Tell them what to fix" aria-label="Reason"></div><div class="bth-err" id="bthErr"></div><div class="bth-acts">'
+      + (it.k === 'dep' ? '<label class="bth-rv-a">Count $<input type="number" step="0.01" min="0" id="bthRvAmt" value="' + r.amount + '"></label>' : '')
+      + (many ? '<button type="button" class="bth-btn ghost" id="bthRvS">Skip</button>' : '') + '<button type="button" class="bth-btn no" id="bthRvN">✕ Send back</button><button type="button" class="bth-btn ok" id="bthRvY">✓ Approve</button></div></div>';
+    var o = modal(h); o.querySelector('.bth-md').classList.add('wide', 'rv'); B.rv = rv; loadGal(it.k, r.id);
+    var rej = o.querySelector('#bthRvRej'), why = o.querySelector('#bthRvWhy'), N = o.querySelector('#bthRvN'), Y = o.querySelector('#bthRvY');
+    o._dirty = false;
+    o.querySelectorAll('.bth-chips button').forEach(function(b){ b.onclick = function(){ why.value = WHY[b.dataset.w]; why.focus(); }; });
+    var S = o.querySelector('#bthRvS'); if(S) S.onclick = function(){ rv.n++; rvPaint(rv); };
+    N.onclick = function(){ if(rej.hidden){ rej.hidden = false; Y.hidden = true; if(S) S.textContent = 'Cancel', S.onclick = function(){ rvPaint(rv); }; why.focus(); return; } go(false); };
+    Y.onclick = function(){ go(true); };
+    why.onkeydown = function(e){ if(e.key === 'Enter') go(false); };
+    async function go(ok){
+      var body = { kind: it.k, id: r.id, ok: ok, queue: it.one ? undefined : true, seen: it.t };
+      if(!ok){ body.reason = why.value.trim(); if(!body.reason){ err('Pick or write a reason so they can fix it.'); why.focus(); return; } }
+      if(ok && it.k === 'dep') body.amount = o.querySelector('#bthRvAmt').value;
+      Y.disabled = N.disabled = true;
+      try{
+        await api('/api/booth/review', body); rv.done++; rv.n++;
+        var v2 = (B.team || B.data || {}).v >= 2;
+        toast(ok ? '✓ Approved ' + mname(r) : '✕ Sent back to ' + mname(r), ok && v2 && !it.one ? async function(){ try{ await api('/api/booth/review', { kind: it.k, id: r.id, undo: true }); toast('Back in the waiting list'); if(!document.getElementById('bthOv')) teamLoad(); }catch(e){ toast(e.message); } } : null);
+        if(rv.n >= rv.list.length && !many){ closeM(); if(B.tab === 'team') teamLoad(); else bthLoad(); return; }
+        rvPaint(rv);
+      }catch(e){ err(e.message); Y.disabled = N.disabled = false; if(e.stale){ rv.n++; setTimeout(function(){ if(B.rv === rv) rvPaint(rv); }, 1600); } }
+    }
+  }
+  window.bthRvEnd = function(){ var did = B.rv && B.rv.done; closeM(); if(did){ if(B.tab === 'team') teamLoad(); else bthLoad(); } };
   window.bthBonus = async function(uid){
     var v = document.getElementById('bthBn_' + uid).value;
-    try{ await api('/api/booth/week', { user_id: uid, week: B.team.week.key, bonus: v === '' ? 0 : v, bonus_note: '' }); toast('🎁 Incentive saved'); teamLoad(); }
+    try{ await api('/api/booth/week', { user_id: uid, week: B.team.week.key, bonus: v === '' ? 0 : v, bonus_note: document.getElementById('bthBnN_' + uid).value.trim() }); toast('🎁 Incentive saved'); teamLoad(); }
     catch(e){ toast(e.message); }
   };
   window.bthPaid = async function(uid, paid){
-    var m = B.team.team.find(function(t){ return t.user_id === uid; });
-    if(paid){ var ok = window.jmConfirm ? await jmConfirm('Mark ' + money(m.total) + ' as paid to ' + m.username + ' for this week?\n\nThey\'ll get a Discord DM.', { title:'Mark as paid', ok:'Mark paid' }) : confirm('Mark paid?'); if(!ok) return; }
-    try{ await api('/api/booth/week', { user_id: uid, week: B.team.week.key, paid: paid }); toast(paid ? '💸 Marked as paid' : 'Paid mark removed'); teamLoad(); }
+    var m = B.team.team.find(function(t){ return t.user_id === uid; }), w = B.team.week, ok;
+    if(document.querySelector('#bthBn_' + CSS.escape(uid) + '[data-dirty]')){ toast('Save the incentive first'); return; }
+    var msg = paid ? 'Mark ' + money(oweOf(m)) + ' as paid to ' + m.username + ' for ' + (w.current ? 'this week' : 'the week of ' + fmtD(w.start)) + '?' + (w.current ? '\n\nThe week isn\'t over yet. Anything you approve later shows up as still owed.' : m.pending_reviews ? '\n\nThey still have ' + m.pending_reviews + ' waiting to be checked.' : '') + '\n\nThis only records it, it doesn\'t send money. They get a Discord DM.' : 'Remove the paid mark for ' + m.username + '?';
+    ok = window.jmConfirm ? await jmConfirm(msg, { title: paid ? 'Mark as paid' : 'Undo paid', ok: paid ? 'Mark paid' : 'Remove' }) : confirm(msg); if(!ok) return;
+    try{ await api('/api/booth/week', { user_id: uid, week: w.key, paid: paid }); toast(paid ? '💸 Marked as paid' : 'Paid mark removed'); teamLoad(); }
     catch(e){ toast(e.message); }
   };
 })();
